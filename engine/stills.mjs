@@ -19,9 +19,9 @@ const webpackOverride = (c) => {
   return {...c, plugins, resolve: {...c.resolve, alias: {...(c.resolve?.alias ?? {}), '@story': path.resolve(here, 'src/videos', slug)}}};
 };
 const serveUrl = await bundle({entryPoint: path.join(here, 'src/index.ts'), webpackOverride, publicDir: path.join(here, 'public')});
-// a local Chrome headless shell (REMOTION_BROWSER, or the one pre-installed on cloud machines) instead of downloading one
-const browserExecutable = process.env.REMOTION_BROWSER || (fs.existsSync('/opt/pw-browsers/chromium_headless_shell') ? '/opt/pw-browsers/chromium_headless_shell' : null);
-const opts = {chromiumOptions: process.platform === 'darwin' ? {gl: 'angle'} : {}, timeoutInMilliseconds: 600000, inputProps: {voice: false}, browserExecutable};
+// browser: TOON_BROWSER or REMOTION_BROWSER, else the Chrome headless shell pre-installed on cloud machines, else Remotion downloads one
+const browserExecutable = process.env.TOON_BROWSER || process.env.REMOTION_BROWSER || (fs.existsSync('/opt/pw-browsers/chromium_headless_shell') ? '/opt/pw-browsers/chromium_headless_shell' : null);
+const opts = {...(browserExecutable ? {browserExecutable} : {}), chromiumOptions: process.platform === 'darwin' ? {gl: 'angle'} : {}, timeoutInMilliseconds: 600000, inputProps: {voice: false}};
 const composition = await selectComposition({serveUrl, id: 'Video', ...opts});
 for (const f of frames.split(',').map(Number)) {
   const t = Date.now(), fr = Math.max(0, Math.min(composition.durationInFrames - 1, f));

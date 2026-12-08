@@ -2,8 +2,8 @@ import {Config} from '@remotion/cli/config';
 import path from 'path';
 import webpack from 'webpack';
 import fs from 'fs';
-// a local Chrome headless shell (REMOTION_BROWSER, or the one pre-installed on cloud machines) instead of downloading one
-const BROWSER = process.env.REMOTION_BROWSER || (fs.existsSync('/opt/pw-browsers/chromium_headless_shell') ? '/opt/pw-browsers/chromium_headless_shell' : '');
+// browser: TOON_BROWSER or REMOTION_BROWSER, else the Chrome headless shell pre-installed on cloud machines, else Remotion downloads one
+const BROWSER = process.env.TOON_BROWSER || process.env.REMOTION_BROWSER || (fs.existsSync('/opt/pw-browsers/chromium_headless_shell') ? '/opt/pw-browsers/chromium_headless_shell' : '');
 if (BROWSER) Config.setBrowserExecutable(BROWSER);
 // Mac: use the GPU (Metal). Other systems keep Remotion's default.
 if (process.platform === 'darwin') Config.setChromiumOpenGlRenderer('angle');

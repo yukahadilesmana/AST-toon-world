@@ -1,162 +1,258 @@
 [
-  {
-    "id": "goldman",
-    "role": "Store owner / inventor hero",
-    "age": "adult man",
-    "costume": "fedora, round glasses, navy suit, apron, red tie",
-    "shape": "proud dumpling-shaped ball head",
-    "code": "code/engine/chars/charparts.ts \u2192 LOOKS['goldman'], SHAPES['goldman']"
-  },
-  {
-    "id": "woman",
-    "role": "Shopper",
-    "age": "adult woman",
-    "costume": "teal cloche hat, orange dress with cream dots",
-    "shape": "round egg head, pert hat",
-    "code": "code/engine/chars/charparts.ts \u2192 LOOKS['woman'], SHAPES['woman']"
-  },
-  {
-    "id": "man",
-    "role": "Strong worker",
-    "age": "adult man",
-    "costume": "grey flat cap, cream shirt, blue overalls, big arms, mustache",
-    "shape": "square ball head, wide",
-    "code": "code/engine/chars/charparts.ts \u2192 LOOKS['man'], SHAPES['man']"
-  },
-  {
-    "id": "grandma",
-    "role": "Grandma",
-    "age": "elderly woman",
-    "costume": "white bun, glasses, purple dress with lace",
-    "shape": "soft pear, a bit smaller",
-    "code": "code/engine/chars/charparts.ts \u2192 LOOKS['grandma'], SHAPES['grandma']"
-  },
-  {
-    "id": "youngman",
-    "role": "Young man",
-    "age": "young man",
-    "costume": "straw boater, slick hair, mustard vest, navy trousers",
-    "shape": "ball head, rakish hat",
-    "code": "code/engine/chars/charparts.ts \u2192 LOOKS['youngman'], SHAPES['youngman']"
-  },
-  {
-    "id": "youngwoman",
-    "role": "Young woman",
-    "age": "young woman",
-    "costume": "wavy blond hair, teal dress with light dots",
-    "shape": "round egg",
-    "code": "code/engine/chars/charparts.ts \u2192 LOOKS['youngwoman'], SHAPES['youngwoman']"
-  },
-  {
-    "id": "shopper",
-    "role": "Tired shopper",
-    "age": "adult woman",
-    "costume": "orange cloche, blue dress with dots",
-    "shape": "round",
-    "code": "code/engine/chars/charparts.ts \u2192 LOOKS['shopper'], SHAPES['shopper']"
-  },
-  {
-    "id": "shopper2",
-    "role": "Gentleman shopper",
-    "age": "adult man",
-    "costume": "grey fedora, brick-red suit, mustache",
-    "shape": "squarish",
-    "code": "code/engine/chars/charparts.ts \u2192 LOOKS['shopper2'], SHAPES['shopper2']"
-  },
-  {
-    "id": "kid",
-    "role": "Kid",
-    "age": "child",
-    "costume": "teal cap, mustard shirt, blue shorts",
-    "shape": "round, big head, small body",
-    "code": "code/engine/chars/charparts.ts \u2192 LOOKS['kid'], SHAPES['kid']"
-  },
-  {
-    "id": "magee",
-    "role": "Old inventor",
-    "age": "elderly man",
-    "costume": "tan fedora, grey hair, brown suit, glasses, mustache",
-    "shape": "ball head, slight forward lean",
-    "code": "code/engine/chars/charparts.ts \u2192 LOOKS['magee'], SHAPES['magee']"
-  },
-  {
-    "id": "preacher",
-    "role": "Stern preacher",
-    "age": "adult man",
-    "costume": "black fedora, black suit, white collar",
-    "shape": "narrow, stiff",
-    "code": "code/engine/chars/charparts.ts \u2192 LOOKS['preacher'], SHAPES['preacher']"
-  },
-  {
-    "id": "rancher",
-    "role": "Rancher",
-    "age": "adult man",
-    "costume": "wide tan hat, brown vest, blue trousers, mustache",
-    "shape": "wide square jaw",
-    "code": "code/engine/chars/charparts.ts \u2192 LOOKS['rancher'], SHAPES['rancher']"
-  },
-  {
-    "id": "cop",
-    "role": "Policeman",
-    "age": "adult man",
-    "costume": "navy police cap, navy uniform, gold buttons, mustache",
-    "shape": "square jaw, upright",
-    "code": "code/engine/chars/charparts.ts \u2192 LOOKS['cop'], SHAPES['cop']"
-  },
-  {
-    "id": "nurse",
-    "role": "Nurse",
-    "age": "adult woman",
-    "costume": "white cloche with teal band, white dress, teal trim",
-    "shape": "round egg",
-    "code": "code/engine/chars/charparts.ts \u2192 LOOKS['nurse'], SHAPES['nurse']"
-  },
-  {
-    "id": "teacher",
-    "role": "Teacher",
-    "age": "adult woman",
-    "costume": "hair bun, glasses, mustard dress",
-    "shape": "soft round",
-    "code": "code/engine/chars/charparts.ts \u2192 LOOKS['teacher'], SHAPES['teacher']"
-  },
-  {
-    "id": "banker",
-    "role": "Banker",
-    "age": "adult man",
-    "costume": "black fedora, grey suit, red tie, mustache",
-    "shape": "squarish, leans back",
-    "code": "code/engine/chars/charparts.ts \u2192 LOOKS['banker'], SHAPES['banker']"
-  },
-  {
-    "id": "oldman",
-    "role": "Old man",
-    "age": "elderly man",
-    "costume": "brown flat cap, white hair, glasses, brown vest",
-    "shape": "soft, leans forward, a bit smaller",
-    "code": "code/engine/chars/charparts.ts \u2192 LOOKS['oldman'], SHAPES['oldman']"
-  },
-  {
-    "id": "paperboy",
-    "role": "Paperboy",
-    "age": "child",
-    "costume": "red cap, cream shirt, grey shorts",
-    "shape": "round, big head",
-    "code": "code/engine/chars/charparts.ts \u2192 LOOKS['paperboy'], SHAPES['paperboy']"
-  },
-  {
-    "id": "mechanic",
-    "role": "Mechanic",
-    "age": "adult man",
-    "costume": "blue cap, blue overalls over cream shirt, big arms",
-    "shape": "wide square jaw",
-    "code": "code/engine/chars/charparts.ts \u2192 LOOKS['mechanic'], SHAPES['mechanic']"
-  },
-  {
-    "id": "baker",
-    "role": "Baker",
-    "age": "adult woman",
-    "costume": "wavy hair, pink dress with dots, apron",
-    "shape": "round",
-    "code": "code/engine/chars/charparts.ts \u2192 LOOKS['baker'], SHAPES['baker']"
-  }
+ {
+  "id": "goldman",
+  "role": "Store owner / inventor hero",
+  "age": "adult man",
+  "costume": "fedora, round glasses, navy suit, apron, red tie",
+  "shape": "proud dumpling-shaped ball head",
+  "code": "code/engine/chars/charparts.ts → LOOKS['goldman'], SHAPES['goldman']"
+ },
+ {
+  "id": "woman",
+  "role": "Shopper",
+  "age": "adult woman",
+  "costume": "teal cloche hat, orange dress with cream dots",
+  "shape": "round egg head, pert hat",
+  "code": "code/engine/chars/charparts.ts → LOOKS['woman'], SHAPES['woman']"
+ },
+ {
+  "id": "man",
+  "role": "Strong worker",
+  "age": "adult man",
+  "costume": "grey flat cap, cream shirt, blue overalls, big arms, mustache",
+  "shape": "square ball head, wide",
+  "code": "code/engine/chars/charparts.ts → LOOKS['man'], SHAPES['man']"
+ },
+ {
+  "id": "grandma",
+  "role": "Grandma",
+  "age": "elderly woman",
+  "costume": "white bun, glasses, purple dress with lace",
+  "shape": "soft pear, a bit smaller",
+  "code": "code/engine/chars/charparts.ts → LOOKS['grandma'], SHAPES['grandma']"
+ },
+ {
+  "id": "youngman",
+  "role": "Young man",
+  "age": "young man",
+  "costume": "straw boater, slick hair, mustard vest, navy trousers",
+  "shape": "ball head, rakish hat",
+  "code": "code/engine/chars/charparts.ts → LOOKS['youngman'], SHAPES['youngman']"
+ },
+ {
+  "id": "youngwoman",
+  "role": "Young woman",
+  "age": "young woman",
+  "costume": "wavy blond hair, teal dress with light dots",
+  "shape": "round egg",
+  "code": "code/engine/chars/charparts.ts → LOOKS['youngwoman'], SHAPES['youngwoman']"
+ },
+ {
+  "id": "shopper",
+  "role": "Tired shopper",
+  "age": "adult woman",
+  "costume": "orange cloche, blue dress with dots",
+  "shape": "round",
+  "code": "code/engine/chars/charparts.ts → LOOKS['shopper'], SHAPES['shopper']"
+ },
+ {
+  "id": "shopper2",
+  "role": "Gentleman shopper",
+  "age": "adult man",
+  "costume": "grey fedora, brick-red suit, mustache",
+  "shape": "squarish",
+  "code": "code/engine/chars/charparts.ts → LOOKS['shopper2'], SHAPES['shopper2']"
+ },
+ {
+  "id": "kid",
+  "role": "Kid",
+  "age": "child",
+  "costume": "teal cap, mustard shirt, blue shorts",
+  "shape": "round, big head, small body",
+  "code": "code/engine/chars/charparts.ts → LOOKS['kid'], SHAPES['kid']"
+ },
+ {
+  "id": "magee",
+  "role": "Old inventor",
+  "age": "elderly man",
+  "costume": "tan fedora, grey hair, brown suit, glasses, mustache",
+  "shape": "ball head, slight forward lean",
+  "code": "code/engine/chars/charparts.ts → LOOKS['magee'], SHAPES['magee']"
+ },
+ {
+  "id": "preacher",
+  "role": "Stern preacher",
+  "age": "adult man",
+  "costume": "black fedora, black suit, white collar",
+  "shape": "narrow, stiff",
+  "code": "code/engine/chars/charparts.ts → LOOKS['preacher'], SHAPES['preacher']"
+ },
+ {
+  "id": "rancher",
+  "role": "Rancher",
+  "age": "adult man",
+  "costume": "wide tan hat, brown vest, blue trousers, mustache",
+  "shape": "wide square jaw",
+  "code": "code/engine/chars/charparts.ts → LOOKS['rancher'], SHAPES['rancher']"
+ },
+ {
+  "id": "cop",
+  "role": "Policeman",
+  "age": "adult man",
+  "costume": "navy police cap, navy uniform, gold buttons, mustache",
+  "shape": "square jaw, upright",
+  "code": "code/engine/chars/charparts.ts → LOOKS['cop'], SHAPES['cop']"
+ },
+ {
+  "id": "nurse",
+  "role": "Nurse",
+  "age": "adult woman",
+  "costume": "white cloche with teal band, white dress, teal trim",
+  "shape": "round egg",
+  "code": "code/engine/chars/charparts.ts → LOOKS['nurse'], SHAPES['nurse']"
+ },
+ {
+  "id": "teacher",
+  "role": "Teacher",
+  "age": "adult woman",
+  "costume": "hair bun, glasses, mustard dress",
+  "shape": "soft round",
+  "code": "code/engine/chars/charparts.ts → LOOKS['teacher'], SHAPES['teacher']"
+ },
+ {
+  "id": "banker",
+  "role": "Banker",
+  "age": "adult man",
+  "costume": "black fedora, grey suit, red tie, mustache",
+  "shape": "squarish, leans back",
+  "code": "code/engine/chars/charparts.ts → LOOKS['banker'], SHAPES['banker']"
+ },
+ {
+  "id": "oldman",
+  "role": "Old man",
+  "age": "elderly man",
+  "costume": "brown flat cap, white hair, glasses, brown vest",
+  "shape": "soft, leans forward, a bit smaller",
+  "code": "code/engine/chars/charparts.ts → LOOKS['oldman'], SHAPES['oldman']"
+ },
+ {
+  "id": "paperboy",
+  "role": "Paperboy",
+  "age": "child",
+  "costume": "red cap, cream shirt, grey shorts",
+  "shape": "round, big head",
+  "code": "code/engine/chars/charparts.ts → LOOKS['paperboy'], SHAPES['paperboy']"
+ },
+ {
+  "id": "mechanic",
+  "role": "Mechanic",
+  "age": "adult man",
+  "costume": "blue cap, blue overalls over cream shirt, big arms",
+  "shape": "wide square jaw",
+  "code": "code/engine/chars/charparts.ts → LOOKS['mechanic'], SHAPES['mechanic']"
+ },
+ {
+  "id": "baker",
+  "role": "Baker",
+  "age": "adult woman",
+  "costume": "wavy hair, pink dress with dots, apron",
+  "shape": "round",
+  "code": "code/engine/chars/charparts.ts → LOOKS['baker'], SHAPES['baker']"
+ },
+ {
+  "id": "bedulg",
+  "role": "Easy-going young man (hero)",
+  "age": "adult man",
+  "costume": "clean-shaven, glossy black rock'n'roll pompadour, black shades, plain black tee with an original punk print (skull with a mohawk on a starburst + PUNK), blue jeans",
+  "shape": "wide ball, a bit wide",
+  "code": "code/engine/chars/charparts.ts → LOOKS['bedulg'], SHAPES['bedulg']"
+ },
+ {
+  "id": "pacar",
+  "role": "Sweet girlfriend",
+  "age": "young woman",
+  "costume": "long straight black hair, pink dress, gold belt, pearls, gold shoes",
+  "shape": "soft egg, slightly small",
+  "code": "code/engine/chars/charparts.ts → LOOKS['pacar'], SHAPES['pacar']"
+ },
+ {
+  "id": "satpam",
+  "role": "Security guard",
+  "age": "adult man",
+  "costume": "navy cap, white uniform, navy trousers, mustache",
+  "shape": "square, upright, wide",
+  "code": "code/engine/chars/charparts.ts → LOOKS['satpam'], SHAPES['satpam']"
+ },
+ {
+  "id": "penjual",
+  "role": "Street-food seller",
+  "age": "adult man",
+  "costume": "orange head band, green shirt, apron, mustache",
+  "shape": "friendly, wide",
+  "code": "code/engine/chars/charparts.ts → LOOKS['penjual'], SHAPES['penjual']"
+ },
+ {
+  "id": "wancoy",
+  "role": "Podcast host who explains the plan",
+  "age": "adult man",
+  "costume": "bleached blond crop, black tee with cream sleeves and an original bird print, dark trousers, big arms",
+  "shape": "round, broad jaw, wide",
+  "code": "code/engine/chars/charparts.ts → LOOKS['wancoy'], SHAPES['wancoy']"
+ },
+ {
+  "id": "rico",
+  "role": "Podcast co-host, the sceptic who asks",
+  "age": "adult man",
+  "costume": "purple cap, black side-parted hair, black tee with a small original cat print, grey trousers, white sneakers",
+  "shape": "oval, cap a bit askew, slightly small",
+  "code": "code/engine/chars/charparts.ts → LOOKS['rico'], SHAPES['rico']"
+ },
+ {
+  "id": "ope",
+  "role": "Kampung legend, abang-abangan: cool but quirky",
+  "age": "adult man",
+  "costume": "black shoulder-length mane, black shades, open red plaid flannel over a white tank, thick gold chain with a medallion, thin mustache, toothpick, blue jeans, red flip-flops",
+  "shape": "lanky, tall, slim, cocky lean back",
+  "code": "code/engine/chars/charparts.ts → LOOKS['ope'], SHAPES['ope']"
+ },
+ {
+  "id": "ibu",
+  "role": "Kampung ibu-ibu",
+  "age": "adult woman",
+  "costume": "dark bun, teal daster with cream dots, coral slippers",
+  "shape": "round, wide, slightly small",
+  "code": "code/engine/chars/charparts.ts → LOOKS['ibu'], SHAPES['ibu']"
+ },
+ {
+  "id": "pakrt",
+  "role": "Pak RT (neighbourhood head)",
+  "age": "adult man",
+  "costume": "black peci, glasses, orange shirt, dark trousers, mustache",
+  "shape": "square jaw, wide",
+  "code": "code/engine/chars/charparts.ts → LOOKS['pakrt'], SHAPES['pakrt']"
+ },
+ {
+  "id": "wancoyk",
+  "role": "Wancoy at home, storyteller of 'Ucus' (face and build from the user's photo)",
+  "age": "adult man",
+  "costume": "short black spiky crop, black band tee with an original print (flames, ring badge, guitar, lightning bolt, stars, blank ribbon; no lettering), dark trousers",
+  "shape": "round, broad jaw, stocky, wide 1.2",
+  "code": "code/engine/chars/charparts.ts → LOOKS['wancoyk'], SHAPES['wancoyk']"
+ },
+ {
+  "id": "istriw",
+  "role": "Wancoy's wife",
+  "age": "adult woman",
+  "costume": "dark brown bob, purple dress with cream trim",
+  "shape": "soft oval, slightly small 0.96",
+  "code": "code/engine/chars/charparts.ts → LOOKS['istriw'], SHAPES['istriw']"
+ },
+ {
+  "id": "anakw",
+  "role": "Wancoy's kid",
+  "age": "child",
+  "costume": "black kid hair, teal tee, red shoes",
+  "shape": "small 0.6, big head",
+  "code": "code/engine/chars/charparts.ts → LOOKS['anakw'], SHAPES['anakw']"
+ }
 ]

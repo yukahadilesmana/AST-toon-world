@@ -9,7 +9,7 @@ import {CART_K, SHAPES, SK, LOOKS, FACE, Who, View, Expr, Vis, HandK, EXPR, Part
 
 type V3 = [number, number, number];
 export type ActName = 'idle' | 'walk' | 'talk' | 'push' | 'point' | 'cross' | 'flex' | 'shrug' | 'slump' | 'bounce' | 'cheer' | 'tired' | 'tiredWalk'
-  | 'wink' | 'lookSide' | 'think' | 'present' | 'proud' | 'eureka' | 'pull' | 'wave' | 'run' | 'cycle' | 'squat' | 'lift';
+  | 'wink' | 'lookSide' | 'think' | 'present' | 'proud' | 'eureka' | 'pull' | 'wave' | 'run' | 'cycle' | 'squat' | 'lift' | 'tug' | 'stop' | 'salute' | 'ears' | 'drive' | 'laugh' | 'ngakak' | 'comb' | 'nod' | 'swag' | 'knock' | 'give';
 export type PersonP = {
   who: Who; p: V3; act?: ActName; expr?: Expr;
   from?: {act: ActName; expr?: Expr}; k?: number;     // cross-fade from a previous action (k: 0 = from, 1 = act)
@@ -128,6 +128,8 @@ function walk(c: Ctx, amp = 1, pace = c.pace): Pose {
 const ACTS: Record<ActName, (c: Ctx) => Pose> = {
   idle,
   walk: (c) => walk(c),
+  stop: (c) => { const p = idle(c), e = backOut(c.lf / 8); p.aR = blendArm(p.aR, [1.5, 0.62, 0], e); p.hR = 'open'; p.aL = HIP_HAND; p.lean = -0.04 * e; p.brow = 0.01; return p; },   // BADAK: palm-out 'stop!'
+  tug: (c) => { const p = idle(c), j = 0.05 * Math.sin(c.t * 9 + c.s); p.lean = -0.16 + j * 0.4; p.aR = [1.35 + j, 0.18, 0]; p.aL = [1.28 + j, 0.24, 0]; p.hR = p.hL = 'fist'; p.hd = -0.08 + j; return p; },   // MONGOL: tug of war (use view 'side')
   pull: (c) => { const p = walk(c); if (c.view !== 'side') { p.aR = [0.42, -0.08, 0]; p.hR = 'fist'; } else p.aL = [-0.7, 0.1, 0]; return p; },
   talk: (c) => {
     const p = idle(c), B = 16, q = c.f + c.s * 7, bi = Math.floor(q / B), bt = (q % B) / B;
@@ -241,6 +243,71 @@ const ACTS: Record<ActName, (c: Ctx) => Pose> = {
     return p;
   },
   wave: (c) => { const p = idle(c), e = backOut(c.lf / 8); p.aR = blendArm(p.aR, [2.3, 0.35 + 0.4 * Math.sin(c.f * 0.55), 0], e); p.hR = 'open'; p.hd = 0.05; return p; },
+  // ---- KOTA (Bedul jemput pacar, 2026-12-07) ----
+  salute: (c) => {   // guard's salute: right hand flat at the brow (just outside the head disc), elbow out, standing tall
+    const p = idle(c), e = backOut(c.lf / 7);
+    if (c.view === 'side') p.aR = blendArm(p.aR, armIK(0.26, SK.NECK + SK.HC + 0.05, -1, 'side'), e);
+    else p.aR = blendArm(p.aR, armIK(0.27, SK.NECK + SK.HC + 0.06, -1), e);
+    p.hR = 'open'; p.aL = [0.03, 0.02, 0]; p.tsy = 1.03; p.lookY = 0.01; p.hd = 0.02 * Math.sin(c.t * 1.5);
+    p.lL = [0.02, 0, 0, 0]; p.lR = [0.02, 0, 0, 0]; p.y = 0.025 * Math.sin(Math.PI * cl(c.lf / 7)) * (c.lf < 7 ? 1 : 0);
+    return p;
+  },
+  ears: (c) => {   // both hands over the ears (too loud!), head shaking
+    const p = idle(c), e = backOut(c.lf / 6), j = Math.sin(c.f * 1.1 + c.s), ty = SK.NECK + SK.HC - 0.01;
+    p.aR = blendArm(p.aR, armIK(0.275, ty, -1), e); p.aL = blendArm(p.aL, armIK(0.275, ty, -1), e); p.hL = p.hR = 'open';
+    p.hd = 0.06 * j; p.tsy = 0.97; p.sh = 0.02; p.x = 0.01 * j; p.brow = 0.02;
+    return p;
+  },
+  drive: (c) => {   // seated driver: both hands on the steering wheel, small steering wiggle
+    const p = idle(c), w = 0.02 * Math.sin(c.t * 1.3 + c.s);
+    if (c.view === 'side') { p.aR = armIK(0.3, 0.3 + w, -1, 'side'); p.aL = armIK(0.28, 0.31 - w, -1, 'side'); }
+    else { p.aR = armIK(0.12, 0.24 + w, 1); p.aL = armIK(0.12, 0.24 - w, 1); }
+    p.hL = p.hR = 'fist'; p.tilt = 2 * w; return p;
+  },
+  laugh: (c) => {   // belly laugh: quick shoulder bobs, head rocking, one hand on the belly, the other flapping
+    const p = idle(c), b = Math.abs(Math.sin(c.f * 0.5 + c.s)), w = Math.sin(c.f * 0.25 + c.s);
+    p.tsy = 1 + 0.025 * b; p.sh = 0.015 * b; p.hy = 0.008 * b; p.hd = 0.07 * w; p.lookY = 0.01; p.brow = 0.012;
+    p.aL = armIK(0.0, 0.12, 1); p.hL = 'open'; p.aR = [0.45 + 0.2 * b, 0.9 + 0.35 * b, 0]; p.hR = 'open';
+    return p;
+  },
+  ngakak: (c) => {   // PODCAST (2026-12-07): helpless laughter - body bouncing and rocking side to side, head thrown about, one hand slapping the knee / table, the other on the belly
+    const p = idle(c), b = Math.abs(Math.sin(c.f * 0.62 + c.s)), r = Math.sin(c.f * 0.17 + c.s), slap = Math.pow(pos(Math.sin(c.f * 0.52 + c.s * 3)), 3), e = sm(c.lf / 6);
+    p.tsy = 1 + 0.035 * b; p.sh = 0.022 * b; p.hy = 0.012 * b; p.hd = (0.12 * r + 0.04 * b) * e; p.tilt = 0.07 * r * e; p.x = 0.02 * r * e; p.lookY = 0.022; p.brow = 0.016;
+    p.aL = blendArm(p.aL, armIK(-0.03, 0.1, 1), e); p.hL = 'open';
+    p.aR = blendArm(p.aR, [0.95 - 0.7 * slap, 0.7 + 0.5 * slap, 0], e); p.hR = 'open';
+    return p;
+  },
+  // ---- OPE (Ope mau nikah, 2026-12-08) ----
+  comb: (c) => {   // cool guy slicks his mane back: right hand sweeps from the temple over the top of the head, left hand on the hip, chin up
+    const p = idle(c), e = backOut(c.lf / 7), u = 0.5 - 0.5 * Math.cos(Math.min(1, c.lf / 22) * Math.PI), hy = SK.NECK + SK.HC;
+    p.aR = blendArm(p.aR, armIK(0.25 - 0.12 * u, hy + SK.RY * (0.25 + 0.8 * u), -1), e); p.hR = 'open'; p.aL = HIP_HAND;
+    p.hd = -0.08 * e + 0.015 * Math.sin(c.t * 1.4); p.tsy = 1.025; p.lookY = -0.004; p.turn = 0.1; p.lL = [0.07, 0, 0, 0]; p.lR = [0.05, 0, 0, 0];
+    return p;
+  },
+  nod: (c) => {   // "iya iya iya": quick eager nods, palms a little open
+    const p = idle(c), n = pos(Math.sin(c.f * 0.95 + c.s)), e = sm(c.lf / 5);
+    p.hy = -0.016 * n * e; p.lookY = (0.004 + 0.012 * n) * e; p.tsy = 1 - 0.008 * n; p.hd = 0.03 * Math.sin(c.f * 0.3);
+    p.aR = blendArm(p.aR, [0.55, 0.85, 0.2], e); p.aL = blendArm(p.aL, [0.4, 0.5, 0.1], e); p.hR = 'open';
+    return p;
+  },
+  swag: (c) => {   // slow cocky strut: long lazy steps, chest out, leaning back, head bobbing to the beat
+    const p = walk(c, 1.15, c.pace * 0.8), ph = TAU * c.pace * 0.8 * c.t + c.s * 2;
+    p.lean = c.view === 'side' ? -0.04 : p.lean; p.tsy *= 1.02; p.hd = 0.06 * Math.sin(ph - 0.6); p.tilt = -0.05 * Math.sin(ph);
+    if (c.view !== 'side') { p.aR = [0.2 + 0.12 * Math.sin(ph - 0.3), 0.25 + 0.15 * Math.sin(ph + 0.2), 0]; p.aL = [0.2 - 0.12 * Math.sin(ph - 0.3), 0.25 - 0.15 * Math.sin(ph + 0.2), 0]; }
+    return p;
+  },
+  knock: (c) => {   // knocks on a door: right fist forward at shoulder height, three quick raps
+    const p = idle(c), e = backOut(c.lf / 6), r = pos(Math.sin(c.f * 0.9)) * (c.lf % 40 < 22 ? 1 : 0);
+    if (c.view === 'side') p.aR = blendArm(p.aR, armIK(0.3 + 0.03 * r, 0.02, -1, 'side'), e); else p.aR = blendArm(p.aR, armIK(0.3 + 0.03 * r, -0.02, -1), e);
+    p.hR = 'fist'; p.hd = 0.03; p.look = 0.3;
+    return p;
+  },
+  give: (c) => {   // hands something over: right arm reaching forward-out, palm up
+    const p = idle(c), e = backOut(c.lf / 8);
+    if (c.view === 'side') p.aR = blendArm(p.aR, armIK(0.36, -0.08, -1, 'side'), e); else p.aR = blendArm(p.aR, [1.15, 0.35, 0.2], e);
+    p.hR = 'open'; p.hd = 0.04; p.tsy = 1.01;
+    return p;
+  },
   // ---- R21 space-gym actions (engine v1.2) ----
   run: (c) => {   // treadmill run in place: bigger stride, bent pumping arms, forward lean
     const pace = c.pace * 1.7, p = walk(c, 1.4, pace), ph = TAU * pace * c.t + c.s * 2;
