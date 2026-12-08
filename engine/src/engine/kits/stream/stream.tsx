@@ -41,7 +41,7 @@ function drawWood(base: string) { const [c, g] = cv(256, 256); g.fillStyle = bas
   for (let y = 0; y < 256; y += 32) { g.fillStyle = 'rgba(0,0,0,.18)'; g.fillRect(0, y, 256, 2); const off = rnd() * 256; g.fillRect(off, y, 2, 32); }
   for (let i = 0; i < 70; i++) { g.strokeStyle = 'rgba(0,0,0,.07)'; g.lineWidth = 1; const y = rnd() * 256; g.beginPath(); g.moveTo(0, y); g.bezierCurveTo(80, y + 6, 170, y - 6, 256, y); g.stroke(); } return c; }
 /** acoustic foam: hexagon panels in teal / orange / dark */
-function drawFoam() { const [c, g] = cv(512, 512); g.clearRect(0, 0, 512, 512); const R = 40, cols = ['#2fb8b0', '#f28a2a', '#2a2240', '#2fb8b0', '#e94d6a'];
+function drawFoam() { const [c, g] = cv(512, 512); g.clearRect(0, 0, 512, 512); const R = 40, cols = ['#2fb8b0', '#f28a2a', '#ffd34d', '#2fb8b0', '#e94d6a'];
   let k = 0; for (let row = 0; row < 7; row++) for (let col = 0; col < 7; col++) { const x = 40 + col * R * 1.75 + (row % 2) * R * 0.875, y = 40 + row * R * 1.5;
     if (Math.hypot(x - 256, y - 256) > 230) continue;
     g.beginPath(); for (let i = 0; i < 6; i++) { const a = Math.PI / 6 + i * Math.PI / 3; g.lineTo(x + R * 0.92 * Math.cos(a), y + R * 0.92 * Math.sin(a)); } g.closePath();
@@ -60,9 +60,9 @@ function drawChat() { const [c, g] = cv(256, 160); g.fillStyle = '#141428'; g.fi
 function drawKeys() { const [c, g] = cv(256, 96); g.fillStyle = '#1b1a26'; g.fillRect(0, 0, 256, 96); const h = g.createLinearGradient(0, 0, 256, 0);
   ['#ff3fb4', '#f2b234', '#8dff9a', '#2ee6ff', '#7a5cff'].forEach((col, i) => h.addColorStop(i / 4, col));
   for (let r = 0; r < 4; r++) for (let k = 0; k < 14; k++) { g.fillStyle = h; g.fillRect(6 + k * 17.6, 8 + r * 21, 14, 16); g.fillStyle = 'rgba(20,18,30,.55)'; g.fillRect(8 + k * 17.6, 10 + r * 21, 10, 11); } return c; }
-function drawDeskFront() { const [c, g] = cv(512, 160); g.fillStyle = '#15142a'; g.fillRect(0, 0, 512, 160); const h = g.createLinearGradient(0, 0, 512, 0);
+function drawDeskFront() { const [c, g] = cv(512, 160), v = g.createLinearGradient(0, 0, 0, 160); v.addColorStop(0, '#b08cff'); v.addColorStop(1, '#8a64f0'); g.fillStyle = v; g.fillRect(0, 0, 512, 160); const h = g.createLinearGradient(0, 0, 512, 0);
   h.addColorStop(0, '#ff3fb4'); h.addColorStop(0.5, '#7a5cff'); h.addColorStop(1, '#2ee6ff'); g.fillStyle = h; g.fillRect(0, 8, 512, 7); g.globalAlpha = 0.35; g.fillRect(0, 15, 512, 10); g.globalAlpha = 1;
-  g.fillStyle = 'rgba(255,255,255,.05)'; for (let x = 0; x < 512; x += 64) g.fillRect(x, 30, 2, 130);
+  g.fillStyle = 'rgba(255,255,255,.12)'; for (let x = 0; x < 512; x += 64) g.fillRect(x, 30, 2, 130);
   g.save(); g.translate(400, 92); g.rotate(-0.2); g.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 14 : 32; g.lineTo(r * Math.cos(a), r * Math.sin(a)); } g.closePath(); g.fillStyle = '#f2b234'; g.fill(); g.lineWidth = 4; g.strokeStyle = INK; g.stroke(); g.restore();
   g.save(); g.translate(120, 96); g.rotate(0.12); g.fillStyle = '#2ee6ff'; g.beginPath(); g.roundRect(-46, -20, 92, 40, 12); g.fill(); g.lineWidth = 4; g.strokeStyle = INK; g.stroke();
   g.fillStyle = INK; g.font = `22px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('GG WP', 0, 2); g.restore(); return c; }
@@ -111,12 +111,12 @@ function makeMats() {
   const toon = lookToon, add = (map: THREE.Texture, opacity = 1) => new THREE.MeshBasicMaterial({map, transparent: true, opacity, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, fog: false});
   return {
     // live room
-    wallLive: toon({map: tx(drawWall('#5b2f93', '#2a1650'), 3, 1)}), floorLive: toon({map: tx(drawWood('#7a4a32'), 3, 3)}), rug: toon({color: '#2fb8b0'}), rugEdge: toon({color: '#f2b234'}),
+    wallLive: toon({map: tx(drawWall('#7d4cc8', '#3a2070'), 3, 1)}), floorLive: toon({map: tx(drawWood('#7a4a32'), 3, 3)}), rug: toon({color: '#2fb8b0'}), rugEdge: toon({color: '#f2b234'}),
     ceil: toon({color: '#3a2460'}), foam: new THREE.MeshToonMaterial({map: tx(drawFoam()), transparent: true, alphaTest: 0.5}),
     neon: add(tx(drawNeon('LIVE', '#ff2f6c'))), neonGlow: add(tx(drawGlow('rgba(255,60,120,0.7)')), 0.55), strip: new THREE.MeshBasicMaterial({map: tx(drawStrip()), toneMapped: false}),
     stripGlow: new THREE.MeshBasicMaterial({map: tx(drawWash('rgba(170,90,255,0.65)')), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, fog: false}),
     shade: new THREE.MeshBasicMaterial({map: tx(drawShade()), transparent: true, opacity: 0.5, depthWrite: false}),
-    desk: toon({color: '#1f1d2c'}), deskMat: toon({color: '#5a3cc8'}), deskFront: new THREE.MeshBasicMaterial({map: tx(drawDeskFront()), toneMapped: false}), deskTop: toon({color: '#2a2838'}), deskEdge: toon({color: '#ff3fb4'}), dark: toon({color: '#232232'}), metal: toon({color: '#9aa0b4'}),
+    desk: toon({color: '#6a4cc0'}), deskMat: toon({color: '#5a3cc8'}), deskFront: new THREE.MeshBasicMaterial({map: tx(drawDeskFront()), toneMapped: false}), deskTop: toon({color: '#3b3458'}), deskEdge: toon({color: '#ff3fb4'}), dark: toon({color: '#232232'}), metal: toon({color: '#9aa0b4'}),
     chairBlack: toon({color: '#1c1b26'}), chairRed: toon({color: '#e2312b'}), keys: new THREE.MeshBasicMaterial({map: tx(drawKeys()), toneMapped: false}),
     chat: new THREE.MeshBasicMaterial({map: tx(drawChat()), toneMapped: false}), pad: toon({color: '#2ee6ff'}), can: toon({color: '#8dff9a'}), canTop: toon({color: '#c8ccd8'}),
     globe: toon({map: tx(drawGlobe())}), gold: toon({color: '#e6b84a'}), ring: new THREE.MeshBasicMaterial({color: new THREE.Color(1.6, 1.55, 1.45), toneMapped: false}),
@@ -320,7 +320,8 @@ export const StreamLights: React.FC<{room: 'live' | 'carpet' | 'sma' | null; k?:
   {room === 'live' && <>
     <pointLight position={[93.2, 2.0, 3.6]} intensity={6} distance={5} decay={1.4} color={'#ff3fb4'} />
     <pointLight position={[97.0, 2.2, 3.6]} intensity={5} distance={5} decay={1.4} color={'#2ee6ff'} />
-    <pointLight position={[95.0, 1.4, 6.6]} intensity={5} distance={6} decay={1.5} color={'#fff4e6'} />
+    <pointLight position={[95.0, 1.4, 6.6]} intensity={8} distance={6} decay={1.5} color={'#fff4e6'} />
+    <pointLight position={[95.0, 0.5, 6.9]} intensity={5} distance={4} decay={1.5} color={'#ffd8f4'} />
   </>}
   {room === 'carpet' && <>
     <spotLight position={[103, 3.1, 6.5]} target={tgt} angle={0.55} penumbra={0.7} intensity={45} distance={9} decay={1.4} color={'#fff1d6'} castShadow shadow-bias={-0.0004} />
