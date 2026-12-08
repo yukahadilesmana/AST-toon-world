@@ -1,4 +1,4 @@
-# Character bank — 20 characters
+# Character bank — 37 characters
 
 All share one style: white ball head (#fdf9f6), dot eyes, line mouth, thin dark stick limbs, ball hands, dark warm ink outline (#241726) heavier on the lower edge, body ~1.5–2 heads, costume = identity. Exact colours/shapes live in `code/src/engine/chars/charparts.ts` (LOOKS + SHAPES); the rig (walk, grip a cart, carry a basket, gaze, 16 expressions, mouth shapes) is `rig.tsx`.
 
@@ -32,8 +32,22 @@ All share one style: white ball head (#fdf9f6), dot eyes, line mouth, thin dark 
 | 26 | `veteran` | Old office man | elderly man | white hair, glasses, olive cardigan vest | soft, a bit smaller |
 | 27 | `colleague` | Office colleague | adult woman | black bob, slate-blue dress | round egg |
 | 28 | `colleague2` | Office colleague | adult man | dark suit, light shirt, mustard tie | squarish |
+| 29 | `bedulg` | Easy-going young man (hero) | adult man | clean-shaven, glossy black rock'n'roll pompadour (`pompadour`), black shades (`shades`), plain black tee with an original punk print (`tee`: skull with a mohawk on a starburst + PUNK), blue jeans | wide ball, a bit wide (1.06) |
+| 30 | `pacar` | Sweet girlfriend | young woman | long straight black hair, pink dress, gold belt, pearls, gold shoes | soft egg, slightly small (0.97) |
+| 31 | `satpam` | Security guard | adult man | navy cap, white uniform, navy trousers, mustache | square, upright, wide (1.1) |
+| 32 | `penjual` | Street-food seller | adult man | orange head band, green shirt, apron, mustache | friendly, wide (1.06) |
+| 33 | `wancoy` | Podcast host who explains the plan (big talker) | adult man | bleached blond crop (`crop`), black tee with cream sleeves and an original bird print (`print: 'bird'`), dark trousers, big arms | round, broad jaw, wide (1.16) |
+| 34 | `rico` | Podcast co-host, the sceptic who asks | adult man | purple cap (`cap`), black side-parted hair, black tee with a small original cat print (`print: 'cat'`), grey trousers, white sneakers | oval, cap a bit askew, slightly small (0.98) |
+| 35 | `ope` | Kampung legend, abang-abangan: cool but quirky | adult man | black shoulder-length mane (`gondrong`), black shades, open red plaid flannel (`flannel`) over a white tank, thick gold rope chain with a medallion (`chain: true`), thin mustache, a toothpick in the mouth corner (`pick: true`), blue jeans, red flip-flops | lanky, tall (1.03), slim (0.96), cocky lean back |
+| 36 | `ibu` | Kampung ibu-ibu (opens her door) | adult woman | dark bun, teal daster with cream dots, coral slippers | round, wide (1.12), slightly small (0.97) |
+| 37 | `pakrt` | Pak RT (neighbourhood head) | adult man | black peci, glasses, orange shirt, dark trousers, mustache | square jaw, wide (1.1) |
+| 38 | `wancoyk` | Wancoy at home (storyteller of "Ucus"; face + build from the user's photo) | adult man | short black spiky crop (`crop`), black band tee with an original print (`print: 'band'`: flames, red ring badge, cream guitar, yellow lightning bolt, stars, a blank ribbon, no lettering), dark trousers | round, broad jaw, stocky, wide (1.2) |
+| 39 | `istriw` | Wancoy's wife | adult woman | dark brown bob, purple dress with cream trim and a yellow accent | soft oval, slightly small (0.96) |
+| 40 | `anakw` | Wancoy's kid | child | black kid hair, teal tee with a mustard band, red shoes | small (0.6), big head (headK 1.14) |
 
 ## Make your own
-Copy any entry in LOOKS/SHAPES and change: hat (fedora/cloche/cap/boater), hairStyle (part/bob/bun/slick/kid/wave), outfit (suit/vest/overalls/dress/kid/flight), main/second/accent colours, glasses, mustache, apron, dots, scale (kids ~0.65), wide (big men ~1.1–1.2). Add the new id to the `Who` type.
+Copy any entry in LOOKS/SHAPES and change: hat (fedora/cloche/cap/boater), hairStyle (part/bob/bun/slick/kid/wave/mohawk/gondrong/long/pompadour/crop), outfit (suit/vest/overalls/dress/kid/flight/flannel/tee), tee print (punk/bird/cat/band, all original), main/second/accent colours, glasses, shades (black sunglasses), mustache, beard, pearls, apron, dots, scale (kids ~0.65), wide (big men ~1.1–1.2). Add the new id to the `Who` type.
 
-Expressions (`Expr` in charparts.ts): neutral, happy, fake, sad, smirk, worried, surprised, closed, wink, angry, smug, tired, proud, rage, grin, shock — plus talking mouth shapes.
+Expressions (`Expr` in charparts.ts): neutral, happy, fake, sad, smirk, worried, surprised, closed, wink, angry, smug, tired, proud, rage, grin, shock, lol (big open laugh) — plus talking mouth shapes.
+
+Acts worth knowing (`ActName` in rig.tsx): `comb` = cool guy slicks his hair back (hand over the head, other hand on the hip); `nod` = eager "iya iya iya" nods; `swag` = slow cocky strut (use like `walk`, move `p` yourself); `knock` = knocks on a door; `give` = hands something over; `ngakak` = helpless laughter (body bouncing and rocking, head thrown about, one hand slapping the knee / table); pair it with expr `lol` and `talk: true` so the mouth follows the recorded laugh. Seated people: `sit: true`. Never mirror (`dir: -1`) a character whose shirt has text (bedulg's PUNK would read backwards).

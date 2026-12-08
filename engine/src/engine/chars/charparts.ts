@@ -25,15 +25,21 @@ const INK_DX = 0.005, INK_DY = 0.007;   // SHAPE: brush weight - ink is heavier 
 const LIMB = '#3a2a2c';                 // stick limbs (reference: dark sticks + ball hands)
 const LIMB_INK = 0.0105;                // limb/hand/foot outline (was 9 mm)
 
-export type Who = 'goldman' | 'woman' | 'man' | 'grandma' | 'youngman' | 'youngwoman' | 'shopper' | 'shopper2' | 'kid' | 'magee' | 'preacher' | 'rancher' | 'cop' | 'astro' | 'astro2' | 'astro3' | 'kenji' | 'boss' | 'veteran' | 'colleague' | 'colleague2';
+export type Who = 'goldman' | 'woman' | 'man' | 'grandma' | 'youngman' | 'youngwoman' | 'shopper' | 'shopper2' | 'kid' | 'magee' | 'preacher' | 'rancher' | 'cop' | 'astro' | 'astro2' | 'astro3' | 'kenji' | 'boss' | 'veteran' | 'colleague' | 'colleague2' | 'dimas' | 'sinta' | 'nelayan' | 'turis' | 'turis2' | 'chairilm' | 'chairil' | 'istri' | 'putrik' | 'putri' | 'bedul' | 'beduljas' | 'chairilt'
+  | 'jenghis' | 'kubilai' | 'ariq' | 'prajurit1' | 'prajurit2' | 'prajurit3' | 'samurai' | 'wijaya' | 'jawa1' | 'jawa2' | 'kediri' | 'zhu' | 'rebel1' | 'rebel2' | 'pejabat' | 'akhmat' | 'ivan'
+  | 'jagawana1' | 'jagawana2' | 'pemburu' | 'dokter' | 'menteri' | 'polisi'
+  | 'bedulg' | 'pacar' | 'satpam' | 'penjual'
+  | 'wancoy' | 'rico'
+  | 'ope' | 'ibu' | 'pakrt'
+  | 'wancoyk' | 'istriw' | 'anakw';
 export type View = 'front' | 'side' | 'back';
-type HairStyle = 'part' | 'bob' | 'bun' | 'slick' | 'kid' | 'wave';
-type HatKind = 'fedora' | 'cloche' | 'cap' | 'boater';
-type Outfit = 'suit' | 'vest' | 'overalls' | 'dress' | 'kid' | 'flight';
+type HairStyle = 'part' | 'bob' | 'bun' | 'slick' | 'kid' | 'wave' | 'mohawk' | 'gondrong' | 'long' | 'pompadour' | 'crop';
+type HatKind = 'fedora' | 'cloche' | 'cap' | 'boater' | 'khan' | 'helm' | 'blangkon' | 'straw' | 'fur' | 'band' | 'peci' | 'lamp';
+type Outfit = 'suit' | 'vest' | 'overalls' | 'dress' | 'kid' | 'flight' | 'flannel' | 'tee';
 export type Look = {
   skin: string; hair: string; hairStyle: HairStyle; hat?: HatKind; hatCol?: string; hatBand?: string;
   outfit: Outfit; main: string; second: string; accent: string; pants?: string; apron?: boolean; dots?: string; lace?: boolean;
-  glasses?: boolean; mustache?: boolean; bigArms?: boolean; scale?: number; headK?: number; wide?: number; shoe?: string;
+  glasses?: boolean; studs?: boolean; robe?: boolean; mustache?: boolean; beard?: boolean; pearls?: boolean; chain?: boolean; pick?: boolean; shades?: boolean; print?: 'punk' | 'bird' | 'cat' | 'band'; bigArms?: boolean; scale?: number; headK?: number; wide?: number; shoe?: string;
 };
 // 1930s Oklahoma cast, palette kept to the set's oranges / teals / creams
 export const LOOKS: Record<Who, Look> = {
@@ -60,6 +66,66 @@ export const LOOKS: Record<Who, Look> = {
   veteran: {skin: '#f0d0b2', hair: '#dedbe4', hairStyle: 'part', outfit: 'vest', main: '#7a8a5a', second: '#efe4cc', accent: '#8a5a32', pants: '#4a4a58', glasses: true, scale: 0.96, shoe: '#3a2620'},
   colleague: {skin: '#f8e6d6', hair: '#2a1f1a', hairStyle: 'bob', outfit: 'dress', main: '#4f6a8a', second: '#f4ead6', accent: '#2c3449', scale: 0.97, shoe: '#2a1d1a'},
   colleague2: {skin: '#e8c6a4', hair: '#2a2024', hairStyle: 'part', outfit: 'suit', main: '#3a3a48', second: '#e8eaf0', accent: '#d8b040', pants: '#2c2c36', shoe: '#1a1618'},
+  dimas: {skin: '#f0d2b6', hair: '#2a1f1a', hairStyle: 'slick', hat: 'boater', hatCol: '#f6d24a', hatBand: '#e2312b', outfit: 'vest', main: '#ff7a3d', second: '#fff4d6', accent: '#1fa5a0', pants: '#2f8fbf', shoe: '#c24a2a'},
+  sinta: {skin: '#fbeadb', hair: '#3a2218', hairStyle: 'wave', hat: 'cloche', hatCol: '#fff1d0', hatBand: '#ff5f8a', outfit: 'dress', main: '#ff5f8a', second: '#fff4d6', accent: '#1fa5a0', dots: '#ffe3ec', scale: 0.97, shoe: '#c24a2a'},
+  nelayan: {skin: '#d9a982', hair: '#d8d4cc', hairStyle: 'part', hat: 'boater', hatCol: '#d6b06a', hatBand: '#1f6fa0', outfit: 'overalls', main: '#2f7fb8', second: '#f4ead6', accent: '#f2b234', mustache: true, wide: 1.08, shoe: '#3a2620'},
+  turis: {skin: '#f4dcc6', hair: '#4a2a1e', hairStyle: 'part', hat: 'cap', hatCol: '#f2c21a', outfit: 'suit', main: '#f2c21a', second: '#f4ead6', accent: '#2c3449', pants: '#2c3449', glasses: true, shoe: '#2a1d1a'},
+  turis2: {skin: '#f8e6d6', hair: '#7a3b22', hairStyle: 'bob', hat: 'cloche', hatCol: '#e2312b', hatBand: '#ffffff', outfit: 'dress', main: '#e2312b', second: '#f4ead6', accent: '#2c3449', dots: '#ffd6d2', shoe: '#2a1d1a'},
+  chairilm: {skin: '#e6b994', hair: '#1e1612', hairStyle: 'part', hat: 'cap', hatCol: '#e2312b', outfit: 'vest', main: '#8a7a5a', second: '#f4ead6', accent: '#f2b234', pants: '#5a4a3a', scale: 0.95, shoe: '#3a2620'},
+  chairil: {skin: '#e6b994', hair: '#2a1f1a', hairStyle: 'slick', outfit: 'suit', main: '#1f4f8f', second: '#fff4d6', accent: '#f2b234', pants: '#1a2f55', mustache: true, wide: 1.1, shoe: '#16161c'},
+  istri: {skin: '#f4d6bc', hair: '#2a1a14', hairStyle: 'bun', outfit: 'dress', main: '#2fae7a', second: '#fff4d6', accent: '#f2b234', dots: '#c8f0d8', scale: 0.96, shoe: '#7a3b22'},
+  putrik: {skin: '#f4d6bc', hair: '#2a1a14', hairStyle: 'kid', outfit: 'dress', main: '#ff8a3d', second: '#fff4d6', accent: '#1fa5a0', dots: '#ffe0c2', scale: 0.62, headK: 1.12, shoe: '#c24a2a'},
+  putri: {skin: '#f4d6bc', hair: '#2a1a14', hairStyle: 'wave', outfit: 'dress', main: '#ff5f8a', second: '#fff4d6', accent: '#7a3bd0', dots: '#ffe3ec', scale: 0.97, shoe: '#7a3bd0'},
+  bedul: {skin: '#efcfae', hair: '#ff2f6f', hairStyle: 'mohawk', outfit: 'suit', main: '#26232e', second: '#e2312b', accent: '#e2312b', pants: '#2f4f8f', studs: true, shoe: '#16161c'},
+  beduljas: {skin: '#efcfae', hair: '#ff2f6f', hairStyle: 'mohawk', outfit: 'suit', main: '#7a3bd0', second: '#fff4d6', accent: '#f2b234', pants: '#3a2466', shoe: '#16161c'},
+  chairilt: {skin: '#e6b994', hair: '#d8d4dc', hairStyle: 'slick', outfit: 'suit', main: '#1f4f8f', second: '#fff4d6', accent: '#e2312b', pants: '#1a2f55', mustache: true, glasses: true, wide: 1.12, shoe: '#16161c'},
+  // "Runtuhnya Kekaisaran Mongol" cast (2026-12-04): khans in robes (deel) with fur-brim hats, soldiers in pointed helmets, Java, China, Russia
+  jenghis: {skin: '#e8b88f', hair: '#2a1f1a', hairStyle: 'part', hat: 'khan', hatCol: '#c8322a', hatBand: '#7a5232', outfit: 'dress', main: '#d8322a', second: '#ffd23a', accent: '#f2b234', robe: true, mustache: true, wide: 1.12, shoe: '#3a2620'},
+  kubilai: {skin: '#e8b88f', hair: '#2a1f1a', hairStyle: 'part', hat: 'khan', hatCol: '#2f5fbf', hatBand: '#7a5232', outfit: 'dress', main: '#2f6fd0', second: '#ffd23a', accent: '#e2312b', robe: true, mustache: true, wide: 1.06, shoe: '#3a2620'},
+  ariq: {skin: '#e8b88f', hair: '#2a1f1a', hairStyle: 'part', hat: 'khan', hatCol: '#2f9a5a', hatBand: '#7a5232', outfit: 'dress', main: '#2fae6a', second: '#fff4d6', accent: '#8a2a3a', robe: true, mustache: true, wide: 1.06, shoe: '#3a2620'},
+  prajurit1: {skin: '#e2b48e', hair: '#2a1f1a', hairStyle: 'part', hat: 'helm', hatCol: '#aab2c2', hatBand: '#7a4a2a', outfit: 'dress', main: '#a8683a', second: '#f2d8a0', accent: '#3a2620', robe: true, shoe: '#3a2620'},
+  prajurit2: {skin: '#e2b48e', hair: '#2a1f1a', hairStyle: 'part', hat: 'helm', hatCol: '#aab2c2', hatBand: '#7a4a2a', outfit: 'dress', main: '#1f8a8a', second: '#f2d8a0', accent: '#3a2620', robe: true, mustache: true, shoe: '#3a2620'},
+  prajurit3: {skin: '#e2b48e', hair: '#2a1f1a', hairStyle: 'part', hat: 'helm', hatCol: '#aab2c2', hatBand: '#7a4a2a', outfit: 'dress', main: '#9a2a3a', second: '#f2d8a0', accent: '#3a2620', robe: true, shoe: '#3a2620'},
+  samurai: {skin: '#f0d2b6', hair: '#1e1612', hairStyle: 'bun', outfit: 'dress', main: '#2a3f8a', second: '#e8e2d0', accent: '#c8322a', robe: true, shoe: '#2a1d1a'},
+  wijaya: {skin: '#d9a070', hair: '#1e1612', hairStyle: 'part', hat: 'blangkon', hatCol: '#6a3a1e', hatBand: '#f2b234', outfit: 'dress', main: '#8a4a1e', second: '#f4ead6', accent: '#c8322a', dots: '#f2c060', mustache: true, wide: 1.06, shoe: '#3a2620'},
+  jawa1: {skin: '#d9a070', hair: '#1e1612', hairStyle: 'part', hat: 'blangkon', hatCol: '#3a2a5a', hatBand: '#f2b234', outfit: 'vest', main: '#2f8a5a', second: '#f4ead6', accent: '#f2b234', pants: '#6a3a1e', shoe: '#3a2620'},
+  jawa2: {skin: '#d9a070', hair: '#1e1612', hairStyle: 'part', hat: 'blangkon', hatCol: '#6a3a1e', hatBand: '#ffd23a', outfit: 'vest', main: '#d85a2a', second: '#f4ead6', accent: '#2f6f4a', pants: '#3a2a5a', mustache: true, shoe: '#3a2620'},
+  kediri: {skin: '#d9a070', hair: '#1e1612', hairStyle: 'part', hat: 'blangkon', hatCol: '#2a1a3a', hatBand: '#d8c0f0', outfit: 'dress', main: '#6a3a9a', second: '#f4ead6', accent: '#2a1a3a', dots: '#d8c0f0', mustache: true, shoe: '#2a1d1a'},
+  zhu: {skin: '#e8c09a', hair: '#1e1612', hairStyle: 'part', hat: 'straw', hatCol: '#e8c070', hatBand: '#a8803a', outfit: 'vest', main: '#8a8a7a', second: '#f4ead6', accent: '#5a4a3a', pants: '#4a4a40', shoe: '#3a2620'},
+  rebel1: {skin: '#e8c09a', hair: '#1e1612', hairStyle: 'part', hat: 'band', hatCol: '#e2312b', outfit: 'vest', main: '#7a5a3a', second: '#f4ead6', accent: '#e2312b', pants: '#3a3a48', shoe: '#3a2620'},
+  rebel2: {skin: '#e8c09a', hair: '#1e1612', hairStyle: 'part', hat: 'band', hatCol: '#e2312b', outfit: 'vest', main: '#5a6a7a', second: '#f4ead6', accent: '#e2312b', pants: '#4a3a2c', mustache: true, shoe: '#3a2620'},
+  pejabat: {skin: '#e8b88f', hair: '#2a1f1a', hairStyle: 'part', hat: 'khan', hatCol: '#7a3bd0', hatBand: '#6a4a2e', outfit: 'dress', main: '#8a4ad0', second: '#ffd23a', accent: '#ffd23a', robe: true, mustache: true, wide: 1.1, shoe: '#3a2620'},
+  akhmat: {skin: '#e8b88f', hair: '#2a1f1a', hairStyle: 'part', hat: 'khan', hatCol: '#e86a2a', hatBand: '#6a4a2e', outfit: 'dress', main: '#ff8a3d', second: '#fff4d6', accent: '#7a2f1c', robe: true, mustache: true, wide: 1.08, shoe: '#3a2620'},
+  ivan: {skin: '#f2d4b8', hair: '#6a4a2a', hairStyle: 'part', hat: 'fur', hatCol: '#5a3a24', hatBand: '#e2312b', outfit: 'dress', main: '#c8102e', second: '#ffd23a', accent: '#ffd23a', robe: true, mustache: true, wide: 1.08, shoe: '#2a1d1a'},
+  // "Badak Jawa ke Alas Purwo" cast (2026-12-04): park rangers in olive uniforms + ranger hats, a night poacher with a head lamp,
+  // a wildlife vet in a white coat, an official in a black peci, a police officer in brown
+  jagawana1: {skin: '#d9a070', hair: '#1e1612', hairStyle: 'part', hat: 'fedora', hatCol: '#8a7a3a', hatBand: '#3a4a22', outfit: 'suit', main: '#5f7f3a', second: '#e8dcb0', accent: '#f2b234', pants: '#4a5a2a', mustache: true, shoe: '#3a2620'},
+  jagawana2: {skin: '#e2b48e', hair: '#2a1f1a', hairStyle: 'bob', hat: 'cap', hatCol: '#5f7f3a', outfit: 'suit', main: '#6f8f42', second: '#e8dcb0', accent: '#e86a2a', pants: '#4a5a2a', scale: 0.97, shoe: '#3a2620'},
+  pemburu: {skin: '#c8946a', hair: '#1e1612', hairStyle: 'part', hat: 'lamp', hatCol: '#2a2a30', hatBand: '#ffe066', outfit: 'vest', main: '#3a3a44', second: '#5a5a66', accent: '#8a2a2a', pants: '#2a2a32', mustache: true, shoe: '#1a1618'},
+  dokter: {skin: '#f0d2b6', hair: '#2a1f1a', hairStyle: 'bob', outfit: 'suit', main: '#f6f6f2', second: '#3fb8b0', accent: '#3fb8b0', pants: '#2f6f8a', glasses: true, shoe: '#2a1d1a'},
+  menteri: {skin: '#d9a070', hair: '#2a1f1a', hairStyle: 'part', hat: 'peci', hatCol: '#1e1a22', outfit: 'suit', main: '#b8482a', second: '#f4ead6', accent: '#ffd23a', pants: '#2c2c36', mustache: true, wide: 1.12, shoe: '#1a1618'},
+  polisi: {skin: '#d9a070', hair: '#1e1612', hairStyle: 'part', hat: 'cap', hatCol: '#6a4a2a', outfit: 'suit', main: '#8a6a3a', second: '#f4ead6', accent: '#ffd23a', pants: '#5a4024', shoe: '#1a1618'},
+  // "Bedul jemput pacar" cast (2026-12-07): Bedul (revised) clean-shaven with a slick rock'n'roll pompadour, black shades and a black punk-band tee; his girlfriend with
+  // long straight hair, an elegant pink dress, gold belt and pearls; the mansion guard; the pecel lele seller
+  bedulg: {skin: '#e8c09a', hair: '#1e1a26', hairStyle: 'pompadour', outfit: 'tee', main: '#2b2a33', second: '#9ef01a', accent: '#ff3d8b', pants: '#3a5f9a', shades: true, wide: 1.06, shoe: '#2a1d1a'},
+  pacar: {skin: '#f6dcc4', hair: '#1e1412', hairStyle: 'long', outfit: 'dress', main: '#ff5f96', second: '#ffe3ee', accent: '#f2c040', pearls: true, scale: 0.97, shoe: '#f2c040'},
+  satpam: {skin: '#d9a070', hair: '#1e1612', hairStyle: 'part', hat: 'cap', hatCol: '#1f2a4a', outfit: 'suit', main: '#eef0f6', second: '#d4d8e2', accent: '#1f2a4a', pants: '#1f2a4a', mustache: true, wide: 1.1, shoe: '#16161c'},
+  penjual: {skin: '#c8946a', hair: '#1e1612', hairStyle: 'part', hat: 'band', hatCol: '#ff8a3d', outfit: 'suit', main: '#2f9a5a', second: '#f4ead6', accent: '#f2b234', pants: '#3a3a48', apron: true, mustache: true, wide: 1.06, shoe: '#3a2620'},
+  // "Podcast nabung 15 juta" cast (2026-12-07): Wancoy (stocky, short bleached crop with faded dark sides, black tee with an original white
+  // pigeon-and-ribbon print, dark shorts) and Rico (purple cap, black tee with a small yellow cat badge, grey trousers). Gofar is played by 'bedulg'.
+  wancoy: {skin: '#d9a77c', hair: '#f2d06a', hairStyle: 'crop', outfit: 'tee', print: 'bird', main: '#26252c', second: '#f4f1ea', accent: '#f2b234', pants: '#3a3a42', wide: 1.16, bigArms: true, shoe: '#2a2a30'},
+  rico: {skin: '#c8915f', hair: '#1e1612', hairStyle: 'part', hat: 'cap', hatCol: '#7a5ae0', outfit: 'tee', print: 'cat', main: '#26252c', second: '#f4f1ea', accent: '#ffd23a', pants: '#8a8a96', scale: 0.98, shoe: '#f4f4f4'},
+  // "Ope mau nikah" cast (2026-12-08): Ope (abang-abangan: black shoulder-length mane, black shades, open red plaid flannel over a white tank,
+  // thick gold chain, thin mustache, a toothpick, faded jeans, flip-flops), the ibu in a teal daster, Pak RT in a peci + batik-orange shirt
+  ope: {skin: '#c99a6e', hair: '#17141c', hairStyle: 'gondrong', outfit: 'flannel', main: '#d8322a', second: '#f6f4ee', accent: '#f2c230', pants: '#4a74b0', shades: true, mustache: true, chain: true, pick: true, wide: 0.96, scale: 1.03, shoe: '#e8463a'},
+  ibu: {skin: '#e0b08a', hair: '#241a16', hairStyle: 'bun', outfit: 'dress', main: '#22a59a', second: '#fff1d6', accent: '#ff7a5a', dots: '#ffd8a0', wide: 1.12, scale: 0.97, shoe: '#e86a5a'},
+  pakrt: {skin: '#c8946a', hair: '#2a1f1a', hairStyle: 'part', hat: 'peci', hatCol: '#1e1a22', outfit: 'suit', main: '#e8862a', second: '#fff4d6', accent: '#7a2f1c', pants: '#3a3a48', mustache: true, glasses: true, wide: 1.1, shoe: '#3a2620'},
+  // "Ucus" cast (2026-12-08): Wancoy as he tells it on the podcast - face and build from the user's photo (round broad face, short black
+  // spiky crop, stocky), in a black band tee with an original guitar-and-lightning print (the user asked: no batik); his wife (office
+  // worker, purple dress, bob) and their little kid (teal striped shirt, yellow shorts)
+  wancoyk: {skin: '#e3b48a', hair: '#17141c', hairStyle: 'crop', outfit: 'tee', print: 'band', main: '#1f1e25', second: '#f4f1ea', accent: '#e8322a', pants: '#2a2a32', wide: 1.2, shoe: '#2a2a30'},
+  istriw: {skin: '#ecc8a6', hair: '#2a1a16', hairStyle: 'bob', outfit: 'dress', main: '#8a5ae0', second: '#fff4d6', accent: '#ffd23a', scale: 0.96, shoe: '#3a2a4a'},
+  anakw: {skin: '#ecc8a6', hair: '#1e1a22', hairStyle: 'kid', outfit: 'kid', main: '#3fc8b8', second: '#f2b234', accent: '#ff5f96', scale: 0.6, headK: 1.14, shoe: '#e8463a'},
 };
 
 // ---------- SHAPE language per character (see review_shape/SHAPE_GUIDE.md) ----------
@@ -89,6 +155,54 @@ export const SHAPES: Record<Who, Shape> = {   // FACES: all heads are balls now 
   veteran:    {w: 1.02, h: 0.96, jaw: 0.1, sq: 2.1, sk: 0.02, lean: 0.02, tilt: 0.0},        // soft, older
   colleague:  {w: 1.0, h: 0.98, jaw: -0.04, sq: 2.05, sk: -0.03, lean: 0.014, tilt: 0.0},    // round egg
   colleague2: {w: 1.02, h: 0.98, jaw: 0.06, sq: 2.3, sk: 0.02, lean: -0.01, tilt: 0.0},      // squarish
+  dimas:      {w: 1.0, h: 1.0, jaw: -0.03, sq: 2.2, sk: 0.04, lean: -0.02, tilt: -0.14},     // ball, beach hat askew
+  sinta:      {w: 1.0, h: 0.99, jaw: -0.06, sq: 2.0, sk: -0.03, lean: 0.018, tilt: 0.1},     // round egg, sun hat
+  nelayan:    {w: 1.04, h: 0.98, jaw: 0.1, sq: 2.3, sk: 0.02, lean: 0.01, tilt: -0.06},      // squarish old fisherman
+  turis:      {w: 1.02, h: 0.98, jaw: 0.04, sq: 2.15, sk: 0.03, lean: 0.0, tilt: -0.1},      // round, rain cap
+  turis2:     {w: 1.0, h: 0.98, jaw: -0.04, sq: 2.05, sk: -0.03, lean: -0.01, tilt: 0.14},   // round, rain hat
+  chairilm:   {w: 1.0, h: 1.0, jaw: 0.0, sq: 2.2, sk: 0.02, lean: 0.0, tilt: -0.12},      // young newspaper boy, cap askew
+  chairil:    {w: 1.06, h: 0.98, jaw: 0.1, sq: 2.35, sk: 0.02, lean: -0.01, tilt: 0.0},      // squarish boss
+  istri:      {w: 1.0, h: 0.99, jaw: -0.05, sq: 2.05, sk: -0.02, lean: 0.01, tilt: 0.0},     // round egg
+  putrik:     {w: 1.0, h: 1.0, jaw: -0.06, sq: 2.0, sk: 0.0, lean: 0.0, tilt: 0.0},          // little girl
+  putri:      {w: 1.0, h: 0.99, jaw: -0.06, sq: 2.0, sk: -0.03, lean: 0.018, tilt: 0.0},     // round egg
+  bedul:      {w: 0.98, h: 1.0, jaw: 0.02, sq: 2.2, sk: 0.03, lean: -0.02, tilt: 0.0},       // punk, mohawk
+  beduljas:   {w: 0.98, h: 1.0, jaw: 0.02, sq: 2.2, sk: 0.03, lean: -0.02, tilt: 0.0},       // same face, suit
+  chairilt:   {w: 1.06, h: 0.98, jaw: 0.1, sq: 2.35, sk: 0.02, lean: -0.01, tilt: 0.0},      // ten years older: grey hair, glasses
+  jenghis:    {w: 1.06, h: 0.97, jaw: 0.12, sq: 2.35, sk: 0.02, lean: -0.01, tilt: 0.0},      // great khan, square jaw
+  kubilai:    {w: 1.04, h: 0.98, jaw: 0.08, sq: 2.3, sk: 0.03, lean: 0.0, tilt: 0.06},       // brother 1
+  ariq:       {w: 1.02, h: 0.99, jaw: 0.04, sq: 2.2, sk: -0.03, lean: 0.0, tilt: -0.06},     // brother 2
+  prajurit1:  {w: 1.0, h: 1.0, jaw: 0.02, sq: 2.2, sk: 0.02, lean: 0.0, tilt: 0.0},          // soldiers
+  prajurit2:  {w: 1.03, h: 0.98, jaw: 0.1, sq: 2.35, sk: -0.02, lean: 0.0, tilt: 0.0},
+  prajurit3:  {w: 1.0, h: 0.99, jaw: -0.02, sq: 2.1, sk: 0.03, lean: 0.0, tilt: 0.0},
+  samurai:    {w: 1.0, h: 1.0, jaw: 0.04, sq: 2.25, sk: 0.02, lean: 0.0, tilt: 0.0},
+  wijaya:     {w: 1.03, h: 0.98, jaw: 0.06, sq: 2.3, sk: 0.02, lean: -0.01, tilt: 0.0},
+  jawa1:      {w: 1.0, h: 1.0, jaw: 0.0, sq: 2.2, sk: 0.03, lean: 0.0, tilt: 0.0},
+  jawa2:      {w: 1.02, h: 0.98, jaw: 0.06, sq: 2.3, sk: -0.02, lean: 0.0, tilt: 0.0},
+  kediri:     {w: 1.02, h: 0.98, jaw: 0.08, sq: 2.3, sk: 0.02, lean: 0.0, tilt: 0.0},
+  zhu:        {w: 1.0, h: 1.0, jaw: 0.0, sq: 2.2, sk: 0.02, lean: 0.0, tilt: -0.05},
+  rebel1:     {w: 1.0, h: 1.0, jaw: 0.02, sq: 2.2, sk: -0.02, lean: 0.0, tilt: 0.0},
+  rebel2:     {w: 1.03, h: 0.98, jaw: 0.08, sq: 2.3, sk: 0.02, lean: 0.0, tilt: 0.0},
+  pejabat:    {w: 1.05, h: 0.97, jaw: 0.12, sq: 2.3, sk: 0.02, lean: 0.01, tilt: 0.05},
+  akhmat:     {w: 1.04, h: 0.98, jaw: 0.1, sq: 2.3, sk: -0.02, lean: 0.0, tilt: -0.05},
+  ivan:       {w: 1.04, h: 0.98, jaw: 0.1, sq: 2.35, sk: 0.02, lean: 0.0, tilt: 0.0},
+  jagawana1:  {w: 1.03, h: 0.98, jaw: 0.08, sq: 2.3, sk: 0.02, lean: 0.0, tilt: 0.04},
+  jagawana2:  {w: 1.0, h: 1.0, jaw: -0.02, sq: 2.15, sk: -0.02, lean: 0.0, tilt: -0.04},
+  pemburu:    {w: 1.0, h: 1.0, jaw: 0.06, sq: 2.3, sk: 0.04, lean: 0.01, tilt: 0.0},
+  dokter:     {w: 1.0, h: 1.0, jaw: -0.02, sq: 2.15, sk: 0.02, lean: 0.0, tilt: 0.0},
+  menteri:    {w: 1.06, h: 0.97, jaw: 0.12, sq: 2.35, sk: 0.02, lean: -0.01, tilt: 0.0},
+  polisi:     {w: 1.02, h: 0.99, jaw: 0.06, sq: 2.3, sk: -0.02, lean: 0.0, tilt: 0.0},
+  bedulg:     {w: 1.02, h: 0.99, jaw: 0.06, sq: 2.3, sk: 0.02, lean: -0.01, tilt: 0.0},       // pompadour + shades
+  pacar:      {w: 0.99, h: 1.0, jaw: -0.07, sq: 2.0, sk: -0.02, lean: 0.012, tilt: 0.0},      // soft egg, long hair
+  satpam:     {w: 1.04, h: 0.98, jaw: 0.1, sq: 2.35, sk: 0.0, lean: 0.0, tilt: 0.0},          // square, upright guard
+  penjual:    {w: 1.03, h: 0.98, jaw: 0.08, sq: 2.3, sk: 0.03, lean: 0.01, tilt: -0.08},      // friendly seller, head band
+  wancoy:     {w: 1.07, h: 0.96, jaw: 0.12, sq: 2.2, sk: 0.0, lean: 0.0, tilt: 0.0},          // round, broad jaw, bleached crop
+  rico:       {w: 0.97, h: 1.02, jaw: 0.03, sq: 2.25, sk: 0.02, lean: 0.01, tilt: 0.05},     // oval, cap a bit askew
+  ope:        {w: 0.95, h: 1.03, jaw: 0.04, sq: 2.25, sk: 0.03, lean: -0.03, tilt: 0.0},       // lanky abang, cocky lean back
+  ibu:        {w: 1.05, h: 0.97, jaw: 0.0, sq: 2.1, sk: 0.0, lean: 0.01, tilt: 0.0},          // round ibu, bun
+  pakrt:      {w: 1.05, h: 0.97, jaw: 0.1, sq: 2.35, sk: 0.02, lean: -0.01, tilt: 0.0},       // Pak RT, peci + glasses
+  wancoyk:    {w: 1.09, h: 0.95, jaw: 0.14, sq: 2.15, sk: 0.0, lean: 0.0, tilt: 0.0},          // round broad face (user photo), black crop
+  istriw:     {w: 1.0, h: 1.0, jaw: -0.06, sq: 2.05, sk: -0.02, lean: 0.01, tilt: 0.0},       // soft egg, bob
+  anakw:      {w: 1.02, h: 0.98, jaw: -0.04, sq: 2.0, sk: 0.0, lean: 0.0, tilt: 0.05},        // little kid
 };
 type Pt = [number, number];
 /** filled brush stroke along a quadratic curve p0-c-p1 with width w0 -> wm (middle) -> w1 (pointed or blunt ends) */
@@ -348,6 +462,8 @@ export function sackFor(who: Who, view: View): Sack {
   const L = LOOKS[who], {wt, wb} = bodyDims(L, view), side = view === 'side', ln = view === 'front' ? SHAPES[who].lean : view === 'back' ? -SHAPES[who].lean : 0.012;
   const fr = side ? 0.1 : 0, bk = side ? 0.07 : 0;
   switch (L.outfit) {
+    case 'flannel':
+    case 'tee':
     case 'suit': return {t: wt / 2, m: wb / 2 * 1.04, my: 0.6, b: wb / 2 * 0.95, us: 0.2, ub: 0.07, hem: 0.006, lean: ln, fr, bk};
     case 'dress': return {t: wt / 2 * 0.88, m: wb / 2 * 0.98, my: 0.97, b: wb / 2, us: 0.24, ub: 0.03, hem: 0.016, lean: ln, fr: side ? 0.06 : 0, bk: side ? 0.05 : 0};
     case 'flight':
@@ -467,6 +583,127 @@ export function bodyTex(who: Who, view: View): PartTex {
         if (L.lace) { g.beginPath(); g.ellipse(cx + (side ? 0.03 : 0), top + 0.11, 0.022, 0.028, 0, 0, 7); fillInk(g, L.accent, 0.005); g.beginPath(); g.ellipse(cx + (side ? 0.03 : 0), top + 0.11, 0.011, 0.015, 0, 0, 7); g.fillStyle = '#fff6e0'; g.fill(); }
         else for (const y of [top + 0.13, top + 0.19, top + 0.25]) { g.beginPath(); g.arc(cx + (side ? 0.04 : 0), y, 0.009, 0, 7); fillInk(g, L.second, 0.004); }
       } else { g.beginPath(); g.ellipse(0, top + 0.02, 0.09, 0.04, 0, 0, Math.PI); fillInk(g, L.second, 0.006); }
+    } else if (L.outfit === 'flannel') {
+      // BEDUL: open plaid flannel (main + dark checks + light threads) over a dark tee (second), jeans (pants)
+      g.fillStyle = 'rgba(20,10,22,.34)';
+      for (let x = -0.33; x < 0.34; x += 0.075) g.fillRect(x, top - 0.1, 0.03, 0.8);
+      for (let y = top + 0.02; y < 0.05; y += 0.075) g.fillRect(-0.5, y, 1, 0.03);
+      for (let x = -0.3; x < 0.34; x += 0.075) lineP([[x, top - 0.1], [x, 0.2]], 0.0035, 'rgba(255,236,200,.4)');
+      for (let y = top + 0.055; y < 0.05; y += 0.075) lineP([[-0.5, y], [0.5, y]], 0.0035, 'rgba(255,236,200,.4)');
+      band(bot - 0.085, bot + 0.1, L.pants!);
+      lineP([[-0.5, bot - 0.062], [0.5, bot - 0.062]], 0.004, 'rgba(255,255,255,.22)');
+      if (back) { lineP([[-0.3, top + 0.1], [0.3, top + 0.1]], 0.005, 'rgba(36,23,38,.45)'); }
+      else {
+        const cx = side ? 0.085 : 0, hw = side ? 0.035 : 0.062, ex = side ? 0.04 : 0;
+        g.beginPath(); g.moveTo(cx - hw, top); g.lineTo(cx + hw + ex, top); g.lineTo(cx + hw + 0.014 + ex, bot - 0.085); g.lineTo(cx - hw - 0.014, bot - 0.085); g.closePath();
+        g.fillStyle = L.second; g.fill();
+        g.beginPath(); g.ellipse(cx + ex * 0.5, top + 0.004, side ? 0.032 : 0.05, 0.032, 0, 0, Math.PI); g.lineWidth = 0.006; g.strokeStyle = 'rgba(255,255,255,.28)'; g.stroke();
+        lineP([[cx - hw, top + 0.02], [cx - hw - 0.014, bot - 0.085]], thin); if (!side) lineP([[cx + hw, top + 0.02], [cx + hw + 0.014, bot - 0.085]], thin);
+        const flap = (s: number) => { g.beginPath(); g.moveTo(cx + s * (hw + 0.004), top + 0.004); g.lineTo(cx + s * (hw + 0.078), top); g.lineTo(cx + s * (hw + 0.028), top + 0.105); g.closePath(); fillInk(g, L.main, 0.006); };
+        flap(1); if (!side) flap(-1);
+        const pocket = (x: number) => { g.beginPath(); g.rect(x - 0.034, top + 0.17, 0.068, 0.07); g.lineWidth = 0.0055; g.strokeStyle = INK; g.stroke(); lineP([[x - 0.034, top + 0.192], [x + 0.034, top + 0.192]], 0.0045); };
+        if (side) pocket(0.02); else { pocket(-0.118); pocket(0.118); }
+      }
+    } else if (L.outfit === 'tee') {
+      // BEDUL (revised): plain black crew-neck tee with an original punk-band print (skull with a mohawk on a starburst, hand-cut
+      // "PUNK" letters on a black ribbon; second = mohawk colour, accent = starburst colour), jeans (pants)
+      band(bot - 0.085, bot + 0.1, L.pants!);
+      lineP([[-0.5, bot - 0.062], [0.5, bot - 0.062]], 0.004, 'rgba(255,255,255,.22)');
+      const cx = side ? 0.085 : 0;
+      g.beginPath(); g.ellipse(cx, top + 0.004, back ? 0.07 : side ? 0.042 : 0.066, back ? 0.022 : 0.036, 0, 0, Math.PI); g.lineWidth = 0.013; g.strokeStyle = '#45434f'; g.stroke();   // ribbed crew neck
+      g.beginPath(); g.ellipse(cx, top + 0.004, back ? 0.07 : side ? 0.042 : 0.066, back ? 0.022 : 0.036, 0, 0, Math.PI); g.lineWidth = 0.005; g.strokeStyle = 'rgba(20,12,22,.7)'; g.stroke();
+      if (back) lineP([[-0.3, top + 0.1], [0.3, top + 0.1]], 0.004, 'rgba(255,255,255,.06)');
+      else if ((L.print ?? 'punk') === 'punk') {
+        g.save(); g.translate(cx + (side ? 0.012 : 0), top + 0.215); g.scale(side ? 0.6 : 1, 1); rawInk++;
+        // starburst
+        g.beginPath();
+        for (let i = 0; i < 28; i++) { const a = -Math.PI / 2 + i * Math.PI / 14, r = i % 2 ? 0.062 : 0.086 + (i % 4 === 0 ? 0.008 : 0), x = Math.cos(a) * r, y = Math.sin(a) * r * 0.92; if (i) g.lineTo(x, y); else g.moveTo(x, y); }
+        g.closePath(); g.fillStyle = L.accent; g.fill(); g.lineWidth = 0.006; g.strokeStyle = '#141018'; g.stroke();
+        // mohawk (behind the skull)
+        g.beginPath(); g.moveTo(-0.024, -0.03);
+        for (const [x, y] of [[-0.027, -0.062], [-0.015, -0.046], [-0.012, -0.077], [-0.004, -0.048], [0, -0.086], [0.004, -0.048], [0.012, -0.077], [0.015, -0.046], [0.027, -0.062], [0.024, -0.03]]) g.lineTo(x, y);
+        g.closePath(); g.fillStyle = L.second; g.fill(); g.lineWidth = 0.0045; g.strokeStyle = '#141018'; g.stroke();
+        // skull: cranium + jaw, eye sockets, nose, teeth
+        g.beginPath(); g.arc(0, -0.008, 0.038, Math.PI * 0.78, Math.PI * 2.22); g.lineTo(0.025, 0.03); g.quadraticCurveTo(0.025, 0.047, 0.011, 0.047); g.lineTo(-0.011, 0.047); g.quadraticCurveTo(-0.025, 0.047, -0.025, 0.03); g.closePath();
+        g.fillStyle = '#f6f2e8'; g.fill(); g.lineWidth = 0.0045; g.strokeStyle = '#141018'; g.stroke();
+        g.fillStyle = '#141018'; for (const s of [-1, 1]) { g.beginPath(); g.ellipse(s * 0.015, -0.006, 0.0105, 0.0125, s * 0.3, 0, Math.PI * 2); g.fill(); }
+        g.beginPath(); g.moveTo(-0.0055, 0.018); g.lineTo(0.0055, 0.018); g.lineTo(0, 0.008); g.closePath(); g.fill();
+        g.lineWidth = 0.003; g.strokeStyle = '#141018'; g.beginPath(); g.moveTo(-0.02, 0.031); g.lineTo(0.02, 0.031); g.stroke();
+        for (const x of [-0.011, 0, 0.011]) { g.beginPath(); g.moveTo(x, 0.031); g.lineTo(x, 0.045); g.stroke(); }
+        // "PUNK": hand-cut letters on a slightly tilted black ribbon under the burst
+        g.save(); g.translate(0, 0.098); g.rotate(-0.07);
+        g.beginPath(); g.moveTo(-0.072, -0.02); g.lineTo(0.07, -0.022); g.lineTo(0.074, 0.019); g.lineTo(-0.069, 0.021); g.closePath(); g.fillStyle = '#141018'; g.fill();
+        const LW = 0.022, LH = 0.026, GAP = 0.0095, x0 = -(4 * LW + 3 * GAP) / 2, y0 = -LH / 2;
+        const LET: [number, number][][][] = [
+          [[[0, 1], [0, 0], [0.75, 0], [0.95, 0.25], [0.75, 0.5], [0, 0.5]]],
+          [[[0, 0], [0, 0.82], [0.2, 1], [0.8, 1], [1, 0.82], [1, 0]]],
+          [[[0, 1], [0, 0], [1, 1], [1, 0]]],
+          [[[0, 0], [0, 1]], [[1, 0], [0.05, 0.55], [1, 1]]]];
+        g.lineWidth = 0.0058; g.strokeStyle = '#f6f2e8';
+        LET.forEach((ls, k) => { const lx = x0 + k * (LW + GAP), jit = [0.06, -0.08, 0.05, -0.05][k];
+          for (const l of ls) { g.beginPath(); l.forEach(([u, v], i) => { const x = lx + u * LW + jit * v * LW * 0.3, y = y0 + v * LH + (k % 2 ? 0.0015 : -0.0015); if (i) g.lineTo(x, y); else g.moveTo(x, y); }); g.stroke(); } });
+        g.restore();
+        rawInk--; g.restore();
+      } else if (L.print === 'bird') {
+        // WANCOY: an original white chest print - a pigeon with spread wings over a blank ribbon banner and two stripes (no lettering)
+        g.save(); g.translate(cx + (side ? 0.012 : 0), top + 0.2); g.scale(side ? 0.6 : 1, 1); rawInk++;
+        const WH = L.second, DK = '#141018';
+        g.fillStyle = WH;
+        g.beginPath(); g.moveTo(0, -0.012);
+        g.quadraticCurveTo(-0.03, -0.052, -0.088, -0.054); g.lineTo(-0.072, -0.04); g.lineTo(-0.09, -0.033); g.lineTo(-0.07, -0.023); g.lineTo(-0.084, -0.012);
+        g.quadraticCurveTo(-0.036, -0.006, -0.012, 0.012); g.lineTo(0.012, 0.012);
+        g.quadraticCurveTo(0.036, -0.006, 0.084, -0.012); g.lineTo(0.07, -0.023); g.lineTo(0.09, -0.033); g.lineTo(0.072, -0.04); g.lineTo(0.088, -0.054);
+        g.quadraticCurveTo(0.03, -0.052, 0, -0.012); g.closePath(); g.fill();
+        g.beginPath(); g.ellipse(0, 0.004, 0.015, 0.025, 0, 0, Math.PI * 2); g.fill();
+        g.beginPath(); g.arc(0, -0.027, 0.012, 0, Math.PI * 2); g.fill();
+        g.beginPath(); g.moveTo(-0.009, 0.025); g.lineTo(0, 0.044); g.lineTo(0.009, 0.025); g.closePath(); g.fill();
+        g.fillStyle = DK; g.beginPath(); g.arc(0.004, -0.029, 0.003, 0, Math.PI * 2); g.fill();
+        g.fillStyle = L.accent; g.beginPath(); g.moveTo(0.01, -0.028); g.lineTo(0.021, -0.025); g.lineTo(0.01, -0.021); g.closePath(); g.fill();
+        g.fillStyle = WH; g.beginPath(); g.moveTo(-0.094, 0.05); g.quadraticCurveTo(0, 0.034, 0.094, 0.05); g.lineTo(0.094, 0.078); g.quadraticCurveTo(0, 0.062, -0.094, 0.078); g.closePath(); g.fill();
+        g.fillStyle = DK; for (const x of [-0.06, 0.06]) { g.beginPath(); g.arc(x, 0.062, 0.004, 0, Math.PI * 2); g.fill(); }
+        g.fillStyle = WH; g.fillRect(-0.062, 0.09, 0.124, 0.008); g.fillRect(-0.04, 0.104, 0.08, 0.005);
+        rawInk--; g.restore();
+      } else if (L.print === 'band') {
+        // WANCOY (Ucus): an original rock-band chest print, no lettering - a red ring badge, a cream electric guitar slashed by a yellow
+        // lightning bolt, two little stars, and a blank yellow ribbon with flame tips under it (main = shirt, second = guitar, accent = ring)
+        g.save(); g.translate(cx + (side ? 0.012 : 0), top + 0.2); g.scale(side ? 0.6 : 1, 1); rawInk++;
+        const DK = '#141018', YL = '#ffd23a';
+        // flame tips behind the badge
+        g.beginPath(); g.moveTo(-0.07, 0.03);
+        for (const [x, y] of [[-0.084, -0.02], [-0.058, 0.0], [-0.062, -0.05], [-0.036, -0.02], [-0.03, -0.072], [-0.008, -0.04], [0, -0.084], [0.008, -0.04], [0.03, -0.072], [0.036, -0.02], [0.062, -0.05], [0.058, 0.0], [0.084, -0.02], [0.07, 0.03]] as [number, number][]) g.lineTo(x, y);
+        g.closePath(); g.fillStyle = '#ff8a2a'; g.fill(); g.lineWidth = 0.004; g.strokeStyle = DK; g.stroke();
+        // ring badge
+        g.beginPath(); g.arc(0, 0.006, 0.064, 0, Math.PI * 2); g.fillStyle = L.accent; g.fill(); g.lineWidth = 0.005; g.strokeStyle = DK; g.stroke();
+        g.beginPath(); g.arc(0, 0.006, 0.05, 0, Math.PI * 2); g.fillStyle = '#18171d'; g.fill();
+        // guitar: double-cut body low-left, neck up to the right, small headstock
+        g.save(); g.translate(-0.014, 0.022); g.rotate(-0.72);
+        g.beginPath(); g.ellipse(0, 0.008, 0.024, 0.018, 0, 0, Math.PI * 2); g.ellipse(0, -0.012, 0.018, 0.014, 0, 0, Math.PI * 2); g.fillStyle = L.second; g.fill();
+        g.fillRect(-0.0045, -0.07, 0.009, 0.06); g.fillRect(-0.007, -0.086, 0.014, 0.018);
+        g.fillStyle = DK; g.beginPath(); g.arc(0, 0.004, 0.005, 0, Math.PI * 2); g.fill(); g.fillRect(-0.009, 0.012, 0.018, 0.003);
+        g.restore();
+        // lightning bolt across the guitar
+        g.beginPath(); g.moveTo(0.022, -0.048); g.lineTo(-0.012, 0.004); g.lineTo(0.006, 0.004); g.lineTo(-0.016, 0.058); g.lineTo(0.03, -0.006); g.lineTo(0.012, -0.006); g.lineTo(0.034, -0.048); g.closePath();
+        g.fillStyle = YL; g.fill(); g.lineWidth = 0.0035; g.strokeStyle = DK; g.stroke();
+        // two little stars
+        const star = (x: number, y: number, r: number) => { g.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.45 : r; g.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } g.closePath(); g.fillStyle = YL; g.fill(); };
+        star(-0.03, -0.022, 0.009); star(0.034, 0.032, 0.007);
+        // blank ribbon under the badge
+        g.beginPath(); g.moveTo(-0.088, 0.07); g.quadraticCurveTo(0, 0.056, 0.088, 0.07); g.lineTo(0.088, 0.094); g.quadraticCurveTo(0, 0.08, -0.088, 0.094); g.closePath();
+        g.fillStyle = YL; g.fill(); g.lineWidth = 0.004; g.strokeStyle = DK; g.stroke();
+        for (const x of [-0.098, 0.098]) { g.beginPath(); g.moveTo(x * 0.9, 0.072); g.lineTo(x * 1.12, 0.07); g.lineTo(x * 1.02, 0.082); g.lineTo(x * 1.12, 0.096); g.lineTo(x * 0.9, 0.092); g.closePath(); g.fillStyle = '#e8a81a'; g.fill(); g.stroke(); }
+        g.fillStyle = DK; for (const x of [-0.05, 0, 0.05]) { g.beginPath(); g.arc(x, 0.0805 - Math.abs(x) * 0.08, 0.0035, 0, Math.PI * 2); g.fill(); }
+        rawInk--; g.restore();
+      } else if (L.print === 'cat') {
+        // RICO: a small original yellow cat-face badge on the left chest (no lettering)
+        g.save(); g.translate(side ? cx + 0.03 : 0.075, top + 0.15); g.scale(side ? 0.6 : 1, 1); rawInk++;
+        const DK = '#141018';
+        g.beginPath(); g.moveTo(-0.03, 0.016); g.lineTo(-0.033, -0.03); g.lineTo(-0.013, -0.015); g.lineTo(0.013, -0.015); g.lineTo(0.033, -0.03); g.lineTo(0.03, 0.016);
+        g.quadraticCurveTo(0, 0.036, -0.03, 0.016); g.closePath(); g.fillStyle = L.accent; g.fill(); g.lineWidth = 0.004; g.strokeStyle = DK; g.stroke();
+        g.fillStyle = DK; for (const s of [-1, 1]) { g.beginPath(); g.ellipse(s * 0.012, -0.002, 0.005, 0.007, 0, 0, Math.PI * 2); g.fill(); }
+        g.fillStyle = '#ff7aa8'; g.beginPath(); g.moveTo(-0.004, 0.008); g.lineTo(0.004, 0.008); g.lineTo(0, 0.013); g.closePath(); g.fill();
+        g.lineWidth = 0.002; g.strokeStyle = DK; for (const s of [-1, 1]) for (const dy of [-0.003, 0.004]) { g.beginPath(); g.moveTo(s * 0.012, 0.011); g.lineTo(s * 0.03, 0.011 + dy); g.stroke(); }
+        rawInk--; g.restore();
+      }
     } else if (L.outfit === 'kid') {
       // striped shirt, shorts, suspenders
       for (let y = top + 0.04; y < -0.1; y += 0.07) { g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(-0.5, y, 1, 0.025); }
@@ -476,6 +713,25 @@ export function bodyTex(who: Who, view: View): PartTex {
       else if (side) sus(0.0, 0.07);
       else { sus(-0.1, -0.085); sus(0.1, 0.085); for (const x of [-0.085, 0.085]) { g.beginPath(); g.arc(x, -0.12, 0.012, 0, 7); fillInk(g, '#f2e3c0', 0.004); } }
     }
+    if (L.robe && !back) { // MONGOL: deel robe - a contrasting crossover trim from the shoulder to the sash
+      const x0 = side ? 0.03 : -0.14, x1 = side ? 0.13 : 0.13;
+      g.beginPath(); g.moveTo(x0 - 0.02, top + 0.01); g.lineTo(x0 + 0.03, top + 0.01); g.lineTo(x1 + 0.02, -0.215); g.lineTo(x1 - 0.035, -0.215); g.closePath(); fillInk(g, L.second, 0.005);
+    }
+    if (L.chain && !back) { // OPE: thick gold rope chain with a big round medallion, low on the chest
+      const cx = side ? 0.085 : 0, wx = side ? 0.05 : 0.088;
+      for (let i = 0; i <= 14; i++) { const a = Math.PI * (0.08 + 0.84 * i / 14); g.beginPath(); g.ellipse(cx + Math.cos(a) * wx, top + 0.02 + Math.sin(a) * 0.15, 0.011, 0.0075, a + 0.6, 0, 7); fillInk(g, i % 2 ? '#ffd84a' : '#e8a81a', 0.003); }
+      g.beginPath(); g.arc(cx, top + 0.19, 0.03, 0, 7); fillInk(g, '#ffd23a', 0.005); g.beginPath(); g.arc(cx, top + 0.19, 0.017, 0, 7); g.lineWidth = 0.004; g.strokeStyle = '#b8801a'; g.stroke();
+      g.beginPath(); g.ellipse(cx - 0.01, top + 0.18, 0.008, 0.005, -0.5, 0, 7); g.fillStyle = 'rgba(255,255,255,.8)'; g.fill();
+    }
+    if (L.pearls && !back) { // PACAR: pearl necklace over the collar
+      const cx = side ? 0.085 : 0, wx = side ? 0.055 : 0.095;
+      for (let i = 0; i <= 10; i++) { const a = Math.PI * (0.1 + 0.8 * i / 10); g.beginPath(); g.arc(cx + Math.cos(a) * wx, top + 0.022 + Math.sin(a) * 0.088, 0.0105, 0, 7); fillInk(g, '#fffaf0', 0.0035); }
+      g.beginPath(); g.arc(cx, top + 0.122, 0.016, 0, 7); fillInk(g, L.accent, 0.004);
+    }
+    if (L.studs && !back) { // punk jacket: silver studs on the lapels and shoulders
+      for (const [x, y] of [[-0.2, top + 0.05], [-0.15, top + 0.09], [-0.11, top + 0.14], [0.11, top + 0.14], [0.15, top + 0.09], [0.2, top + 0.05], [-0.18, -0.2], [0.18, -0.2], [-0.24, top + 0.2], [0.24, top + 0.2]])
+        { g.beginPath(); g.moveTo(x - 0.016, y + 0.012); g.lineTo(x, y - 0.02); g.lineTo(x + 0.016, y + 0.012); g.closePath(); fillInk(g, '#d8dde6', 0.004); }
+    }
     g.restore();
     celBand(g, P, 0.035, -0.02);
     g.beginPath(); P(); inkS(g);
@@ -483,6 +739,35 @@ export function bodyTex(who: Who, view: View): PartTex {
 }
 
 // ---------- head (anchor = head centre); hair painted into the head texture ----------
+/** BEDUL / PACAR: long styles hang below the jaw ('gondrong' = shoulder-length mane, 'long' = long straight hair) */
+const LONGH = (L: Look) => L.hairStyle === 'gondrong' || L.hairStyle === 'long';
+const hairLen = (L: Look) => L.hairStyle === 'long' ? 1.45 : 1.12;
+/** BEDUL: full beard (front / side): a U band from the sideburns round the chin, the mouth area kept clear; over the face, under the hair */
+function beardPaint(g: G, L: Look, rx: number, ry: number, view: View, P: () => void) {
+  const B = () => {
+    if (view === 'side') {
+      g.moveTo(-rx * 0.06, -ry * 0.12); g.quadraticCurveTo(rx * 0.18, ry * 0.08, rx * 0.3, ry * 0.3);
+      g.quadraticCurveTo(rx * 0.34, ry * 0.64, rx * 0.62, ry * 0.65); g.quadraticCurveTo(rx * 0.95, ry * 0.66, rx * 1.4, ry * 0.48);
+      g.lineTo(rx * 1.4, ry * 1.6); g.lineTo(-rx * 1.4, ry * 1.6); g.lineTo(-rx * 1.4, -ry * 0.12);
+    } else {
+      g.moveTo(-rx * 1.3, -ry * 0.14); g.lineTo(-rx * 0.82, -ry * 0.06);
+      g.quadraticCurveTo(-rx * 0.6, ry * 0.12, -rx * 0.34, ry * 0.24);
+      g.quadraticCurveTo(-rx * 0.3, ry * 0.64, 0, ry * 0.67);
+      g.quadraticCurveTo(rx * 0.3, ry * 0.64, rx * 0.34, ry * 0.24);
+      g.quadraticCurveTo(rx * 0.6, ry * 0.12, rx * 0.82, -ry * 0.06); g.lineTo(rx * 1.3, -ry * 0.14);
+      g.lineTo(rx * 1.3, ry * 1.6); g.lineTo(-rx * 1.3, ry * 1.6);
+    }
+    g.closePath();
+  };
+  g.save(); g.beginPath(); P(); g.clip();
+  g.beginPath(); B(); g.fillStyle = L.hair; g.fill();
+  g.beginPath(); B(); g.lineWidth = 0.0075; g.strokeStyle = INK; g.stroke();
+  const HL = 'rgba(255,255,255,.2)';
+  if (view === 'side') for (const [x, y] of [[0.1, 0.55], [0.3, 0.8], [0.55, 0.85], [0.8, 0.78]]) brush(g, [rx * x, ry * (y - 0.12)], [rx * (x + 0.04), ry * y], [rx * (x - 0.02), ry * (y + 0.1)], 0.002, 0.006, 0.001, HL);
+  else for (const x of [-0.62, -0.36, -0.12, 0.12, 0.36, 0.62]) { const d = Math.abs(x) * 0.3; brush(g, [rx * x, ry * (0.7 - d)], [rx * x * 1.05, ry * (0.84 - d)], [rx * x * 0.95, ry * (0.96 - d)], 0.002, 0.006, 0.001, HL); }
+  g.restore();
+  g.beginPath(); P(); inkS(g);
+}
 function hairFront(g: G, L: Look, rx: number, ry: number) {
   const st = L.hairStyle, col = L.hair;
   g.beginPath(); hairFront2(g, L, rx, ry); g.fillStyle = col; g.fill();
@@ -495,6 +780,23 @@ function hairFront(g: G, L: Look, rx: number, ry: number) {
   if (st === 'slick') { g.beginPath(); g.moveTo(-rx * 0.5, -ry * 0.85); g.quadraticCurveTo(0, -ry * 1.05, rx * 0.5, -ry * 0.88); g.lineWidth = 0.012; g.strokeStyle = 'rgba(255,255,255,.35)'; g.stroke(); }
   if (st === 'bob' || st === 'wave' || st === 'bun') { brush(g, [rx * 0.22, -ry * 0.82], [-rx * 0.35, -ry * 0.75], [-rx * 0.85, -ry * 0.2], 0.002, 0.008, 0.001, SC); brush(g, [rx * 0.32, -ry * 0.8], [rx * 0.8, -ry * 0.7], [rx * 0.98, -ry * 0.15], 0.002, 0.007, 0.001, SC); }
   if (st === 'wave') { g.lineWidth = 0.007; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(s * rx * 1.05, -ry * 0.1); g.quadraticCurveTo(s * rx * 0.92, ry * 0.05, s * rx * 1.08, ry * 0.2); g.quadraticCurveTo(s * rx * 1.2, ry * 0.32, s * rx * 1.0, ry * 0.45); g.stroke(); } }
+  if (st === 'gondrong') { for (const s of [-1, 1]) { brush(g, [s * rx * 0.08, -ry * 0.82], [s * rx * 0.72, -ry * 0.62], [s * rx * 0.96, ry * 0.4], 0.002, 0.008, 0.001, SC); brush(g, [s * rx * 0.25, -ry * 0.92], [s * rx * 1.0, -ry * 0.72], [s * rx * 1.1, ry * 0.3], 0.002, 0.007, 0.001, SC); brush(g, [s * rx * 0.9, ry * 0.3], [s * rx * 0.96, ry * 0.75], [s * rx * 0.92, ry * 1.0], 0.002, 0.006, 0.001, SC); }
+    brush(g, [-rx * 0.55, -ry * 0.82], [-rx * 0.25, -ry * 0.98], [-rx * 0.05, -ry * 0.9], 0.003, 0.012, 0.002, 'rgba(255,255,255,.25)'); }
+  if (st === 'long') { brush(g, [rx * 0.2, -ry * 0.8], [-rx * 0.3, -ry * 0.62], [-rx * 0.7, -ry * 0.25], 0.002, 0.008, 0.001, SC); brush(g, [rx * 0.3, -ry * 0.78], [rx * 0.8, -ry * 0.62], [rx * 0.96, ry * 0.1], 0.002, 0.007, 0.001, SC);
+    for (const s of [-1, 1]) { brush(g, [s * rx * 0.96, ry * 0.0], [s * rx * 1.02, ry * 0.7], [s * rx * 0.9, ry * 1.3], 0.002, 0.007, 0.001, SC); brush(g, [s * rx * 1.1, -ry * 0.2], [s * rx * 1.16, ry * 0.5], [s * rx * 0.98, ry * 1.2], 0.002, 0.006, 0.001, SC); }
+    brush(g, [-rx * 0.62, -ry * 0.78], [-rx * 0.2, -ry * 1.0], [rx * 0.1, -ry * 0.98], 0.003, 0.014, 0.002, 'rgba(255,255,255,.28)'); }
+  if (st === 'pompadour') {   // the rolled wave of the quiff, comb lines swept up and back, broad glossy shine ("klimis")
+    brush(g, [-rx * 0.78, -ry * 0.66], [-rx * 0.05, -ry * 1.5], [rx * 0.86, -ry * 0.98], 0.002, 0.011, 0.001, SC);
+    brush(g, [-rx * 0.9, -ry * 0.42], [-rx * 0.8, -ry * 1.05], [-rx * 0.3, -ry * 1.36], 0.002, 0.007, 0.001, SC);
+    brush(g, [rx * 0.5, -ry * 0.7], [rx * 0.9, -ry * 0.82], [rx * 0.92, -ry * 1.1], 0.002, 0.007, 0.001, SC);
+    brush(g, [-rx * 0.52, -ry * 1.24], [-rx * 0.05, -ry * 1.56], [rx * 0.55, -ry * 1.44], 0.003, 0.022, 0.003, 'rgba(255,255,255,.6)');
+    brush(g, [-rx * 0.58, -ry * 0.86], [-rx * 0.2, -ry * 1.16], [rx * 0.3, -ry * 1.12], 0.002, 0.012, 0.002, 'rgba(255,255,255,.36)');
+    brush(g, [-rx * 0.95, -ry * 0.08], [-rx * 1.0, -ry * 0.4], [-rx * 0.88, -ry * 0.7], 0.002, 0.007, 0.001, 'rgba(255,255,255,.32)');
+    brush(g, [rx * 0.95, -ry * 0.08], [rx * 1.0, -ry * 0.4], [rx * 0.88, -ry * 0.7], 0.002, 0.006, 0.001, 'rgba(255,255,255,.22)'); }
+  if (st === 'crop') {   // short upward flicks + a bleached shine, darker roots at the parting
+    for (const x of [-0.6, -0.34, -0.08, 0.18, 0.44, 0.66]) brush(g, [rx * x, -ry * 0.62], [rx * (x + 0.03), -ry * 0.82], [rx * (x + 0.07), -ry * 1.0], 0.002, 0.007, 0.001, SC);
+    brush(g, [-rx * 0.5, -ry * 0.92], [-rx * 0.1, -ry * 1.1], [rx * 0.4, -ry * 0.98], 0.003, 0.016, 0.002, 'rgba(255,255,255,.5)');
+    brush(g, [-rx * 0.2, -ry * 0.66], [-rx * 0.05, -ry * 0.78], [rx * 0.12, -ry * 0.7], 0.002, 0.008, 0.001, 'rgba(120,80,30,.45)'); }
   if (st === 'kid') { for (const [x, a] of [[-0.3, -0.5], [0.0, 0], [0.32, 0.5]]) { g.save(); g.translate(rx * x, -ry * 1.04); g.rotate(a); g.beginPath(); g.moveTo(-0.025, 0.02); g.lineTo(0.0, -0.05); g.lineTo(0.025, 0.02); g.closePath(); fillInk(g, col, 0.009); g.restore(); } }
 }
 // path-only twin of hairFront (for the cel band + outline)
@@ -507,6 +809,46 @@ function hairFront2(g: G, L: Look, rx: number, ry: number) {
     g.quadraticCurveTo(rx * 0.84, -ry * 0.05, rx * 0.6, -ry * 0.48); g.lineTo(rx * 0.28, -ry * 0.74);   // SHAPE: side part notch + swept bang
     g.quadraticCurveTo(-rx * 0.1, -ry * 0.36, -rx * 0.68, -ry * 0.28); g.quadraticCurveTo(-rx * 0.86, -ry * 0.05, -rx * 0.8, ry * 0.46);
     g.quadraticCurveTo(-rx * 0.98, ry * 0.6, -rx * 1.24, ry * 0.66); g.lineTo(-rx * 1.14, ry * 0.5);
+  } else if (st === 'gondrong') {
+    // BEDUL: shoulder-length mane, middle part: two curtains frame the face and fall past the jaw into the beard
+    const lb = 1.12;
+    g.moveTo(-rx * 1.06, ry * lb); g.quadraticCurveTo(-rx * 1.26, ry * 0.45, -rx * 1.1, -ry * 0.16);
+    g.ellipse(0, -ry * 0.08, rx * 1.1, ry * 1.06, 0, Math.PI * 1.03, Math.PI * 1.97);
+    g.quadraticCurveTo(rx * 1.26, ry * 0.45, rx * 1.06, ry * lb);
+    g.lineTo(rx * 0.94, ry * (lb - 0.12)); g.lineTo(rx * 0.86, ry * (lb - 0.02)); g.lineTo(rx * 0.8, ry * (lb - 0.16));
+    g.quadraticCurveTo(rx * 0.84, ry * 0.4, rx * 0.8, ry * 0.05); g.quadraticCurveTo(rx * 0.72, -ry * 0.38, rx * 0.34, -ry * 0.56);
+    g.quadraticCurveTo(rx * 0.1, -ry * 0.66, 0, -ry * 0.86); g.quadraticCurveTo(-rx * 0.1, -ry * 0.66, -rx * 0.34, -ry * 0.56);
+    g.quadraticCurveTo(-rx * 0.72, -ry * 0.38, -rx * 0.8, ry * 0.05); g.quadraticCurveTo(-rx * 0.84, ry * 0.4, -rx * 0.8, ry * (lb - 0.16));
+    g.lineTo(-rx * 0.86, ry * (lb - 0.02)); g.lineTo(-rx * 0.94, ry * (lb - 0.12)); g.lineTo(-rx * 1.06, ry * lb);
+  } else if (st === 'long') {
+    // PACAR: long straight hair over the shoulders, side part with a swept fringe
+    const lb = 1.45;
+    g.moveTo(-rx * 0.98, ry * lb); g.quadraticCurveTo(-rx * 1.3, ry * 0.45, -rx * 1.1, -ry * 0.16);
+    g.ellipse(0, -ry * 0.08, rx * 1.1, ry * 1.06, 0, Math.PI * 1.03, Math.PI * 1.97);
+    g.quadraticCurveTo(rx * 1.3, ry * 0.45, rx * 0.98, ry * lb);
+    g.lineTo(rx * 0.88, ry * (lb - 0.1)); g.lineTo(rx * 0.8, ry * (lb - 0.02)); g.lineTo(rx * 0.72, ry * (lb - 0.13));
+    g.quadraticCurveTo(rx * 0.82, ry * 0.5, rx * 0.8, ry * 0.02); g.quadraticCurveTo(rx * 0.7, -ry * 0.42, rx * 0.36, -ry * 0.62);
+    g.lineTo(rx * 0.24, -ry * 0.86);
+    g.quadraticCurveTo(rx * 0.0, -ry * 0.5, -rx * 0.56, -ry * 0.3); g.quadraticCurveTo(-rx * 0.8, -ry * 0.18, -rx * 0.8, ry * 0.12);
+    g.quadraticCurveTo(-rx * 0.82, ry * 0.6, -rx * 0.72, ry * (lb - 0.13));
+    g.lineTo(-rx * 0.8, ry * (lb - 0.02)); g.lineTo(-rx * 0.88, ry * (lb - 0.1)); g.lineTo(-rx * 0.98, ry * lb);
+  } else if (st === 'pompadour') {
+    // BEDUL (revised): slick rock'n'roll pompadour - sides combed tight to the head, a tall quiff rolled up and over, peaking front-centre
+    g.moveTo(-rx * 0.99, ry * 0.02); g.lineTo(-rx * 1.02, -ry * 0.14);
+    g.quadraticCurveTo(-rx * 1.07, -ry * 0.5, -rx * 0.92, -ry * 0.8);
+    g.bezierCurveTo(-rx * 0.86, -ry * 1.26, -rx * 0.26, -ry * 1.66, rx * 0.3, -ry * 1.58);
+    g.bezierCurveTo(rx * 0.86, -ry * 1.5, rx * 1.1, -ry * 1.16, rx * 0.93, -ry * 0.88);
+    g.quadraticCurveTo(rx * 1.07, -ry * 0.5, rx * 0.99, ry * 0.02);
+    g.lineTo(rx * 0.86, -ry * 0.18); g.quadraticCurveTo(rx * 0.84, -ry * 0.5, rx * 0.6, -ry * 0.64);
+    g.quadraticCurveTo(rx * 0.2, -ry * 0.78, -rx * 0.3, -ry * 0.66);
+    g.quadraticCurveTo(-rx * 0.8, -ry * 0.52, -rx * 0.86, -ry * 0.18); g.lineTo(-rx * 0.99, ry * 0.02);
+  } else if (st === 'crop') {
+    // WANCOY: short bleached crop - a textured top with small tufts and a jagged fringe; the sides are faded short (stubble painted in headTex)
+    g.moveTo(-rx * 0.98, -ry * 0.3); g.quadraticCurveTo(-rx * 1.06, -ry * 0.62, -rx * 0.88, -ry * 0.86);
+    for (const [x, y] of [[-0.72, -1.02], [-0.56, -1.0], [-0.46, -1.15], [-0.28, -1.07], [-0.12, -1.21], [0.04, -1.09], [0.22, -1.2], [0.36, -1.05], [0.54, -1.1], [0.7, -0.99]] as [number, number][]) g.lineTo(rx * x, ry * y);
+    g.lineTo(rx * 0.88, -ry * 0.86); g.quadraticCurveTo(rx * 1.06, -ry * 0.62, rx * 0.98, -ry * 0.3);
+    for (const [x, y] of [[0.8, -0.42], [0.62, -0.5], [0.46, -0.44], [0.3, -0.56], [0.12, -0.49], [-0.04, -0.6], [-0.2, -0.51], [-0.36, -0.6], [-0.52, -0.5], [-0.7, -0.53], [-0.84, -0.42]] as [number, number][]) g.lineTo(rx * x, ry * y);
+    g.lineTo(-rx * 0.98, -ry * 0.3);
   } else if (st === 'bun') {
     g.moveTo(-rx * 1.0, -ry * 0.02); g.ellipse(0, -ry * 0.06, rx * 1.04, ry * 1.0, 0, Math.PI * 1.0, Math.PI * 2.0);
     g.quadraticCurveTo(rx * 0.95, -ry * 0.5, rx * 0.45, -ry * 0.55); g.quadraticCurveTo(rx * 0.12, -ry * 0.6, 0, -ry * 0.78);
@@ -530,19 +872,33 @@ function hairFront2(g: G, L: Look, rx: number, ry: number) {
 function hairSideBack(g: G, L: Look, rx: number, ry: number, view: View) {
   const P = () => {
     if (view === 'back') {
-      if (L.hairStyle === 'bob' || L.hairStyle === 'wave') { g.moveTo(-rx * 1.14, ry * 0.5); g.ellipse(0, -ry * 0.08, rx * 1.12, ry * 1.04, 0, Math.PI * 0.85, Math.PI * 2.15); g.lineTo(rx * 0.5, ry * 0.42); g.lineTo(0, ry * 0.56); g.lineTo(-rx * 0.5, ry * 0.42); g.closePath(); }
+      if (LONGH(L)) { const lb = hairLen(L); g.moveTo(-rx * 1.02, ry * lb); g.quadraticCurveTo(-rx * 1.28, ry * 0.45, -rx * 1.1, -ry * 0.12);
+        g.ellipse(0, -ry * 0.08, rx * 1.1, ry * 1.05, 0, Math.PI * 1.01, Math.PI * 1.99); g.quadraticCurveTo(rx * 1.28, ry * 0.45, rx * 1.02, ry * lb);
+        for (let i = 1; i < 8; i++) g.lineTo(rx * (1.02 - 2.04 * i / 8), ry * (lb - (i % 2 ? 0.1 : 0) + 0.03 * Math.sin(i * 1.7))); }
+      else if (L.hairStyle === 'bob' || L.hairStyle === 'wave') { g.moveTo(-rx * 1.14, ry * 0.5); g.ellipse(0, -ry * 0.08, rx * 1.12, ry * 1.04, 0, Math.PI * 0.85, Math.PI * 2.15); g.lineTo(rx * 0.5, ry * 0.42); g.lineTo(0, ry * 0.56); g.lineTo(-rx * 0.5, ry * 0.42); g.closePath(); }
       else { // FACES: ref back of head = white ball under a dark hair CAP: lower edge at ear height with a pointed nape, crown whorl
         const lo = L.hat ? 0.36 : 0.4;   // rounded hairline below the equator, short point at the nape (no up-notch -> no "mask")
-        g.moveTo(-rx * 1.0, ry * lo); g.ellipse(0, -ry * 0.04, rx * 1.04, ry * 1.0, 0, Math.PI * 0.97, Math.PI * 2.03);
+        const pq = L.hairStyle === 'pompadour'; g.moveTo(-rx * 1.0, ry * lo); g.ellipse(0, -ry * (pq ? 0.18 : 0.04), rx * 1.04, ry * (pq ? 1.2 : 1.0), 0, Math.PI * 0.97, Math.PI * 2.03);
         g.quadraticCurveTo(rx * 0.6, ry * (lo + 0.24), rx * 0.12, ry * (lo + 0.3)); g.lineTo(0, ry * (lo + 0.38)); g.lineTo(-rx * 0.12, ry * (lo + 0.3));
         g.quadraticCurveTo(-rx * 0.6, ry * (lo + 0.24), -rx * 1.0, ry * lo); }
+    } else if (L.hairStyle === 'pompadour') {   // BEDUL (revised): the quiff juts up and forward over the forehead; short slicked back and sides
+      g.moveTo(rx * 0.66, -ry * 0.66);
+      g.quadraticCurveTo(rx * 0.25, -ry * 0.42, -rx * 0.08, -ry * 0.22);
+      g.quadraticCurveTo(-rx * 0.26, ry * 0.05, -rx * 0.42, ry * 0.5); g.lineTo(-rx * 0.86, ry * 0.52); g.quadraticCurveTo(-rx * 1.04, ry * 0.3, -rx * 1.08, -ry * 0.05);
+      g.bezierCurveTo(-rx * 1.12, -ry * 0.75, -rx * 0.62, -ry * 1.22, -rx * 0.05, -ry * 1.3);
+      g.bezierCurveTo(rx * 0.45, -ry * 1.5, rx * 1.05, -ry * 1.45, rx * 1.2, -ry * 1.08);
+      g.quadraticCurveTo(rx * 1.27, -ry * 0.8, rx * 1.0, -ry * 0.73); g.quadraticCurveTo(rx * 0.84, -ry * 0.7, rx * 0.66, -ry * 0.66);
     } else {
       const long = L.hairStyle === 'bob' || L.hairStyle === 'wave';
       g.moveTo(rx * 0.55, -ry * 0.82);
       g.quadraticCurveTo(rx * 0.1, -ry * 0.45, -rx * 0.12, -ry * 0.2);
-      g.quadraticCurveTo(-rx * 0.3, long ? ry * 0.3 : ry * 0.05, long ? -rx * 0.3 : -rx * 0.45, long ? ry * 0.7 : ry * 0.6);
+      if (LONGH(L)) { const lb = hairLen(L);   // covers the ear, falls behind the jaw
+        g.quadraticCurveTo(rx * 0.06, ry * 0.2, rx * 0.02, ry * 0.62); g.quadraticCurveTo(-rx * 0.02, ry * (lb * 0.8), -rx * 0.12, ry * lb);
+        g.lineTo(-rx * 0.3, ry * (lb - 0.1)); g.lineTo(-rx * 0.48, ry * lb); g.lineTo(-rx * 0.66, ry * (lb - 0.12)); g.lineTo(-rx * 0.82, ry * (lb - 0.06));
+        g.quadraticCurveTo(-rx * 1.24, ry * (lb * 0.45), -rx * 1.07, 0); }
+      else { g.quadraticCurveTo(-rx * 0.3, long ? ry * 0.3 : ry * 0.05, long ? -rx * 0.3 : -rx * 0.45, long ? ry * 0.7 : ry * 0.6);
       if (long) g.quadraticCurveTo(-rx * 1.1, ry * 0.75, -rx * 1.07, 0);
-      else { g.lineTo(-rx * 0.86, ry * 0.56); g.quadraticCurveTo(-rx * 1.02, ry * 0.3, -rx * 1.07, 0); }   // SHAPE: pointed nape
+      else { g.lineTo(-rx * 0.86, ry * 0.56); g.quadraticCurveTo(-rx * 1.02, ry * 0.3, -rx * 1.07, 0); } }   // SHAPE: pointed nape
       g.ellipse(0, -ry * 0.04, rx * 1.07, ry * 1.04, 0, Math.PI, Math.PI * 1.72);
       g.lineTo(rx * 0.9, -ry * 0.6); g.quadraticCurveTo(rx * 0.7, -ry * 0.72, rx * 0.55, -ry * 0.82);   // SHAPE: forelock tip
     }
@@ -550,12 +906,40 @@ function hairSideBack(g: G, L: Look, rx: number, ry: number, view: View) {
   };
   g.beginPath(); P(); g.fillStyle = L.hair; g.fill(); celBand(g, P, 0.03, 0.02, '#c9bccc'); g.beginPath(); P(); inkS(g);
   g.lineWidth = 0.0055; g.strokeStyle = 'rgba(36,23,38,.5)';
+  if (LONGH(L)) { const lb = hairLen(L); for (const x of view === 'back' ? [-0.6, -0.2, 0.2, 0.6] : [-0.35, -0.75]) brush(g, [rx * x, ry * 0.1], [rx * x * 1.08, ry * (lb * 0.6)], [rx * x * 1.02, ry * (lb - 0.12)], 0.002, 0.007, 0.001, 'rgba(36,23,38,.45)'); }
+  if (L.hairStyle === 'pompadour' && view === 'side') { brush(g, [rx * 0.95, -ry * 0.8], [rx * 0.4, -ry * 1.28], [-rx * 0.55, -ry * 1.08], 0.002, 0.009, 0.001, 'rgba(36,23,38,.55)');
+    brush(g, [rx * 0.92, -ry * 1.16], [rx * 0.3, -ry * 1.4], [-rx * 0.38, -ry * 1.22], 0.003, 0.015, 0.002, 'rgba(255,255,255,.5)');
+    brush(g, [-rx * 0.3, -ry * 0.1], [-rx * 0.6, -ry * 0.6], [-rx * 0.5, -ry * 1.0], 0.002, 0.006, 0.001, 'rgba(255,255,255,.28)'); }
   if (view === 'back') { brush(g, [rx * 0.05, -ry * 0.75], [-rx * 0.2, -ry * 0.55], [-rx * 0.1, -ry * 0.3], 0.002, 0.008, 0.001, 'rgba(255,255,255,.22)'); return; }   // FACES: parting/whorl highlight
   g.beginPath(); g.moveTo(-rx * 0.2, -ry * 0.8); g.quadraticCurveTo(-rx * 0.7, -ry * 0.6, -rx * 0.8, -ry * 0.1); g.stroke();
 }
+/** punk mohawk: shaved sides (faint stubble) + a tall spiked crest (front/back: narrow fan, side: a row of spikes along the crown) */
+function mohawk(g: G, L: Look, rx: number, ry: number, view: View) {
+  g.save(); g.globalAlpha = 0.16; g.beginPath(); g.ellipse(0, -ry * 0.04, rx * 1.0, ry * 0.98, 0, Math.PI * 1.02, Math.PI * 1.98); g.closePath(); g.fillStyle = L.hair; g.fill(); g.restore();
+  g.beginPath();
+  if (view === 'side') {
+    const n = 6, a0 = Math.PI * 1.18, a1 = Math.PI * 1.86;
+    for (let i = 0; i <= n; i++) {
+      const a = a0 + (a1 - a0) * (i / n), bx = Math.cos(a) * rx * 0.98, by = Math.sin(a) * ry * 0.98;
+      if (i === 0) g.moveTo(bx, by + ry * 0.06);
+      if (i < n) { const am = a0 + (a1 - a0) * ((i + 0.5) / n), len = 0.55 + 0.25 * Math.sin(Math.PI * (i + 0.5) / n);
+        g.lineTo(Math.cos(am) * rx * (0.98 + len * 0.55), Math.sin(am) * ry * (0.98 + len)); }
+      g.lineTo(bx, by);
+    }
+    g.quadraticCurveTo(0, -ry * 0.82, Math.cos(a0) * rx * 0.98, Math.sin(a0) * ry * 0.98 + ry * 0.06);
+  } else {
+    const tips: [number, number][] = [[-0.3, -1.42], [-0.16, -1.72], [0.0, -1.86], [0.16, -1.72], [0.3, -1.42]];
+    g.moveTo(-rx * 0.26, -ry * 0.82);
+    tips.forEach(([x, y], i) => { g.lineTo(rx * x, ry * y); if (i < tips.length - 1) g.lineTo(rx * (x + 0.08), -ry * (1.12 + 0.06 * Math.sin(i))); });
+    g.lineTo(rx * 0.26, -ry * 0.82); g.quadraticCurveTo(0, -ry * 0.94, -rx * 0.26, -ry * 0.82);
+  }
+  g.closePath(); g.fillStyle = L.hair; g.fill(); g.lineWidth = OUT; g.strokeStyle = INK; g.stroke();
+  g.lineWidth = 0.006; g.strokeStyle = 'rgba(255,255,255,.35)';
+  if (view !== 'side') for (const x of [-0.1, 0.06]) { g.beginPath(); g.moveTo(rx * x, -ry * 1.0); g.lineTo(rx * x * 1.6, -ry * 1.45); g.stroke(); }
+}
 export function headTex(who: Who, view: View): PartTex {
-  const L = LOOKS[who], k = L.headK ?? 1, rx = SK.RX * k, ry = SK.RY * k;
-  return mk(`head:${who}:${view}`, rx * 2.8, ry * 3.0, rx * 1.4, ry * 1.6, 1150, (g) => {
+  const L = LOOKS[who], k = L.headK ?? 1, rx = SK.RX * k, ry = SK.RY * k, mh = L.hairStyle === 'mohawk' ? 0.5 : L.hairStyle === 'pompadour' ? 0.15 : 0;
+  return mk(`head:${who}:${view}`, rx * 2.8, ry * (3.0 + mh + (L.hairStyle === 'long' ? 0.3 : 0)), rx * 1.4, ry * (1.6 + mh), 1150, (g) => {
     // hair behind the head (bun, bob volume)
     if (L.hairStyle === 'bun') { const bx = view === 'side' ? -rx * 0.75 : 0, by = view === 'side' ? -ry * 0.75 : -ry * 1.02; g.beginPath(); g.arc(bx, by, 0.075 * k, 0, 7); fillInk(g, L.hair);
       g.beginPath(); g.arc(bx, by, 0.045 * k, 0.5, 2.6); g.lineWidth = 0.005; g.strokeStyle = 'rgba(36,23,38,.5)'; g.stroke(); }
@@ -564,10 +948,16 @@ export function headTex(who: Who, view: View): PartTex {
     g.beginPath(); P(); g.fillStyle = FACE; g.fill();   // FACES: near-white ball for everybody
     celBand(g, P, 0.03, -0.035, '#ebe7ee');               // FACES: barely-there cel band (ref faces stay white)
     g.beginPath(); P(); inkS(g);
-    if (view === 'front') hairFront(g, L, rx, ry);
+    if (L.beard && view !== 'back') beardPaint(g, L, rx, ry, view, P);
+    if (L.hairStyle === 'crop' && view !== 'back') {   // WANCOY: faded short sides under the bleached top (dark stubble, clipped to the head)
+      g.save(); g.beginPath(); P(); g.clip(); g.globalAlpha = 0.3; g.fillStyle = '#3a2c22';
+      const sides = view === 'side' ? [-1] : [-1, 1];
+      for (const s of sides) { g.beginPath(); g.ellipse(s * rx * (view === 'side' ? 0.55 : 1.0), -ry * 0.26, rx * (view === 'side' ? 0.6 : 0.36), ry * 0.42, 0, 0, Math.PI * 2); g.fill(); }
+      g.restore(); }
+    if (L.hairStyle === 'mohawk') mohawk(g, L, rx, ry, view); else if (view === 'front') hairFront(g, L, rx, ry);
     else hairSideBack(g, L, rx, ry, view);
-    if (view === 'side') { g.beginPath(); ell(g, -rx * 0.18, ry * 0.12, 0.03 * k, 0.042 * k); fillInk(g, L.skin, 0.009); g.beginPath(); g.arc(-rx * 0.18, ry * 0.12, 0.016 * k, -1.2, 1.2); g.lineWidth = 0.005; g.stroke(); }
-    if (view === 'back' && L.hairStyle !== 'bob' && L.hairStyle !== 'wave') for (const sx of [-1, 1]) { g.beginPath(); ell(g, sx * rx * 1.0, ry * 0.12, 0.028 * k, 0.04 * k); fillInk(g, FACE, 0.009); }   // FACES: ears = "back of the head" cue
+    if (view === 'side' && !LONGH(L)) { g.beginPath(); ell(g, -rx * 0.18, ry * 0.12, 0.03 * k, 0.042 * k); fillInk(g, L.skin, 0.009); g.beginPath(); g.arc(-rx * 0.18, ry * 0.12, 0.016 * k, -1.2, 1.2); g.lineWidth = 0.005; g.stroke(); }
+    if (view === 'back' && L.hairStyle !== 'bob' && L.hairStyle !== 'wave' && !LONGH(L)) for (const sx of [-1, 1]) { g.beginPath(); ell(g, sx * rx * 1.0, ry * 0.12, 0.028 * k, 0.04 * k); fillInk(g, FACE, 0.009); }   // FACES: ears = "back of the head" cue
     if (view === 'back') { g.beginPath(); g.moveTo(-0.05, ry * 0.86); g.quadraticCurveTo(0, ry * 0.68, 0.05, ry * 0.75); g.lineWidth = 0.005; g.strokeStyle = 'rgba(36,23,38,.4)'; g.stroke(); }
   });
 }
@@ -631,13 +1021,82 @@ export function hatTex(who: Who, view: View): PartTex | null {
       if (sd) { g.moveTo(rx * 0.2, by + 0.015); g.lineTo(rx * 1.5, by + 0.07); g.quadraticCurveTo(rx * 1.0, by + 0.075, rx * 0.25, by + 0.05); g.closePath(); }
       else { g.moveTo(-rx * 0.8, by + 0.02); g.quadraticCurveTo(0, by - 0.005, rx * 0.8, by + 0.02); g.lineTo(rx * 0.66, by + 0.06); g.quadraticCurveTo(0, by + 0.09, -rx * 0.66, by + 0.06); g.closePath(); }
       fillInk(g, col);
+    } else if (L.hat === 'khan') {
+      // MONGOL khan hat: domed coloured crown, gold knob + red tassel, thick fur brim
+      const C = () => { g.moveTo(-rx * 0.84, by); g.bezierCurveTo(-rx * 0.88, by - 0.27, rx * 0.88, by - 0.27, rx * 0.84, by); g.closePath(); };
+      inkUnder(g, C, 0.6); g.beginPath(); C(); g.fillStyle = col; g.fill(); celBand(g, C, 0.04, 0.0, '#c8bccf'); g.beginPath(); C(); inkS(g);
+      for (const a of [-0.45, 0, 0.45]) brush(g, [a * rx * 0.3, by - 0.19], [a * rx * 0.75, by - 0.12], [a * rx * 0.95, by - 0.05], 0.002, 0.006, 0.001, 'rgba(36,23,38,.35)');
+      brush(g, [0, by - 0.2], [0.05 + sd * 0.02, by - 0.17], [0.075 + sd * 0.03, by - 0.1], 0.006, 0.022, 0.004, '#e2312b');
+      g.beginPath(); g.arc(0, by - 0.215, 0.028, 0, 7); fillInk(g, '#ffd23a', 0.006);
+      const F = () => { g.moveTo(-rx * 1.1, by + 0.03); g.quadraticCurveTo(-rx * 1.16, by - 0.07, -rx * 0.9, by - 0.065); g.quadraticCurveTo(0, by - 0.09, rx * 0.9, by - 0.065);
+        g.quadraticCurveTo(rx * 1.16, by - 0.07, rx * 1.1, by + 0.03); g.quadraticCurveTo(0, by + 0.065, -rx * 1.1, by + 0.03); g.closePath(); };
+      inkUnder(g, F, 0.6); g.beginPath(); F(); g.fillStyle = band; g.fill();
+      g.save(); g.beginPath(); F(); g.clip(); g.lineWidth = 0.005; g.strokeStyle = 'rgba(255,240,210,.35)'; for (let x = -rx * 1.1; x < rx * 1.1; x += 0.03) { g.beginPath(); g.moveTo(x, by + 0.04); g.lineTo(x + 0.012, by - 0.06); g.stroke(); } g.restore();
+      g.beginPath(); F(); inkS(g);
+    } else if (L.hat === 'helm') {
+      // MONGOL soldier helmet: pointed steel cone, leather band, spike with a red tuft, leather neck flaps
+      const flap = (x: number) => { g.beginPath(); g.moveTo(x - 0.035, by); g.lineTo(x + 0.035, by); g.lineTo(x + 0.03, by + 0.2); g.quadraticCurveTo(x, by + 0.22, x - 0.03, by + 0.2); g.closePath(); fillInk(g, band, 0.006); };
+      if (sd) flap(-rx * 0.86); else { flap(-rx * 0.96); flap(rx * 0.96); }
+      const C = () => { g.moveTo(-rx * 0.9, by + 0.01); g.quadraticCurveTo(-rx * 0.86, by - 0.16, 0, by - 0.27); g.quadraticCurveTo(rx * 0.86, by - 0.16, rx * 0.9, by + 0.01); g.closePath(); };
+      g.beginPath(); g.moveTo(0, by - 0.25); g.lineTo(0, by - 0.33); g.lineWidth = 0.014; g.strokeStyle = INK; g.stroke(); g.lineWidth = 0.008; g.strokeStyle = '#d8dde6'; g.stroke();
+      brush(g, [0, by - 0.33], [-0.03, by - 0.37], [-0.07, by - 0.35], 0.012, 0.03, 0.006, '#e2312b');
+      inkUnder(g, C, 0.6); g.beginPath(); C(); g.fillStyle = col; g.fill(); celBand(g, C, 0.04, 0.0, '#b8b4c8');
+      g.save(); g.beginPath(); C(); g.clip(); g.fillStyle = band; g.fillRect(-rx, by - 0.045, rx * 2, 0.06); g.fillStyle = 'rgba(255,255,255,.45)'; g.fillRect(-rx * 0.35, by - 0.2, 0.02, 0.14); g.restore();
+      g.beginPath(); C(); inkS(g);
+      for (const x of [-0.6, -0.2, 0.2, 0.6]) { g.beginPath(); g.arc(x * rx, by - 0.015, 0.009, 0, 7); fillInk(g, '#ffd23a', 0.003); }
+    } else if (L.hat === 'blangkon') {
+      // JAVA blangkon: fitted batik head cloth, folds over the forehead, knot bump (mondolan) at the back
+      const C = () => { g.moveTo(-rx * 1.0, by + 0.07); g.bezierCurveTo(-rx * 1.06, by - 0.2, rx * 1.06, by - 0.2, rx * 1.0, by + 0.07); g.quadraticCurveTo(0, by + 0.02, -rx * 1.0, by + 0.07); g.closePath(); };
+      if (sd || view === 'back') { g.beginPath(); ell(g, sd ? -rx * 0.92 : 0, by + 0.04, 0.06, 0.05); fillInk(g, col); }
+      inkUnder(g, C, 0.6); g.beginPath(); C(); g.fillStyle = col; g.fill();
+      g.save(); g.beginPath(); C(); g.clip(); g.fillStyle = band; for (let y = by - 0.15; y < by + 0.08; y += 0.04) for (let x = -rx; x < rx; x += 0.045) { g.beginPath(); g.arc(x + (Math.round(y * 50) % 2) * 0.022, y, 0.008, 0, 7); g.fill(); }
+      g.strokeStyle = band; g.lineWidth = 0.006; g.beginPath(); g.moveTo(-rx * 0.95, by + 0.035); g.quadraticCurveTo(0, by - 0.01, rx * 0.95, by + 0.035); g.stroke(); g.restore();
+      celBand(g, C, 0.04, 0.0, '#c8bccf'); g.beginPath(); C(); inkS(g);
+      if (!sd && view !== 'back') { brush(g, [-rx * 0.5, by + 0.04], [-rx * 0.2, by - 0.0], [0, by - 0.05], 0.002, 0.007, 0.001); brush(g, [rx * 0.5, by + 0.04], [rx * 0.2, by - 0.0], [0, by - 0.05], 0.002, 0.007, 0.001); }
+    } else if (L.hat === 'straw') {
+      // CHINA peasant: wide conical straw hat (caping) with radial weave
+      const C = () => { g.moveTo(-rx * 1.55, by + 0.03); g.lineTo(0, by - 0.2); g.lineTo(rx * 1.55, by + 0.03); g.quadraticCurveTo(0, by + 0.08, -rx * 1.55, by + 0.03); g.closePath(); };
+      inkUnder(g, C, 0.6); g.beginPath(); C(); g.fillStyle = col; g.fill();
+      g.save(); g.beginPath(); C(); g.clip(); g.lineWidth = 0.005; g.strokeStyle = band; for (let k = -6; k <= 6; k++) { g.beginPath(); g.moveTo(0, by - 0.2); g.lineTo(k * rx * 0.26, by + 0.08); g.stroke(); }
+      g.beginPath(); g.moveTo(-rx * 0.8, by - 0.09); g.lineTo(rx * 0.8, by - 0.09); g.stroke(); g.restore();
+      celBand(g, C, 0.04, 0.0, '#c8bccf'); g.beginPath(); C(); inkS(g);
+    } else if (L.hat === 'fur') {
+      // RUSSIA: tall fur hat with a red velvet top
+      const C = () => { g.moveTo(-rx * 0.96, by + 0.05); g.lineTo(-rx * 0.92, by - 0.2); g.quadraticCurveTo(0, by - 0.27, rx * 0.92, by - 0.2); g.lineTo(rx * 0.96, by + 0.05); g.quadraticCurveTo(0, by + 0.09, -rx * 0.96, by + 0.05); g.closePath(); };
+      g.beginPath(); ell(g, 0, by - 0.22, rx * 0.7, 0.05); fillInk(g, band);
+      inkUnder(g, C, 0.6); g.beginPath(); C(); g.fillStyle = col; g.fill();
+      g.save(); g.beginPath(); C(); g.clip(); g.lineWidth = 0.006; g.strokeStyle = 'rgba(255,230,200,.3)'; for (let y = by - 0.22; y < by + 0.08; y += 0.035) for (let x = -rx; x < rx; x += 0.04) { g.beginPath(); g.moveTo(x, y); g.lineTo(x + 0.01, y - 0.02); g.stroke(); } g.restore();
+      celBand(g, C, 0.045, 0.0, '#c8bccf'); g.beginPath(); C(); inkS(g);
+    } else if (L.hat === 'band') {
+      // red rebel headband with two flying tails
+      const C = () => { g.moveTo(-rx * 1.0, by + 0.02); g.quadraticCurveTo(0, by - 0.03, rx * 1.0, by + 0.02); g.lineTo(rx * 1.0, by + 0.08); g.quadraticCurveTo(0, by + 0.03, -rx * 1.0, by + 0.08); g.closePath(); };
+      const tx = sd ? -rx * 0.95 : rx * 0.95;
+      brush(g, [tx, by + 0.05], [tx + (sd ? -0.08 : 0.08), by + 0.02], [tx + (sd ? -0.15 : 0.15), by + 0.1], 0.03, 0.035, 0.012, col);
+      brush(g, [tx, by + 0.06], [tx + (sd ? -0.07 : 0.07), by + 0.1], [tx + (sd ? -0.12 : 0.12), by + 0.17], 0.03, 0.03, 0.01, col);
+      inkUnder(g, C, 0.5); g.beginPath(); C(); g.fillStyle = col; g.fill(); g.beginPath(); C(); inkS(g);
+    } else if (L.hat === 'peci') {
+      // INDONESIA: black velvet peci (songkok), flat-topped oval drum with a soft sheen
+      const C = () => { g.moveTo(-rx * 0.9, by + 0.04); g.lineTo(-rx * 0.84, by - 0.13); g.quadraticCurveTo(0, by - 0.17, rx * 0.84, by - 0.13); g.lineTo(rx * 0.9, by + 0.04); g.quadraticCurveTo(0, by + 0.0, -rx * 0.9, by + 0.04); g.closePath(); };
+      inkUnder(g, C, 0.6); g.beginPath(); C(); g.fillStyle = col; g.fill();
+      g.save(); g.beginPath(); C(); g.clip(); g.fillStyle = 'rgba(255,255,255,.16)'; g.fillRect(-rx * 0.6, by - 0.14, rx * 0.35, 0.16); g.restore();
+      g.beginPath(); C(); inkS(g);
+    } else if (L.hat === 'lamp') {
+      // night poacher: dark knit beanie with a head lamp on an elastic band
+      const C = () => { g.moveTo(-rx * 1.0, by + 0.05); g.bezierCurveTo(-rx * 1.05, by - 0.22, rx * 1.05, by - 0.22, rx * 1.0, by + 0.05); g.quadraticCurveTo(0, by + 0.02, -rx * 1.0, by + 0.05); g.closePath(); };
+      inkUnder(g, C, 0.6); g.beginPath(); C(); g.fillStyle = col; g.fill();
+      g.save(); g.beginPath(); C(); g.clip(); g.lineWidth = 0.005; g.strokeStyle = 'rgba(255,255,255,.12)'; for (let x = -rx; x < rx; x += 0.025) { g.beginPath(); g.moveTo(x, by - 0.2); g.lineTo(x, by + 0.06); g.stroke(); }
+      g.fillStyle = '#3a3a40'; g.fillRect(-rx, by - 0.01, rx * 2, 0.035); g.restore();
+      g.beginPath(); C(); inkS(g);
+      const lx = sd ? rx * 0.72 : 0;
+      g.beginPath(); g.rect(lx - 0.045, by - 0.035, 0.09, 0.06); fillInk(g, '#4a4a52', 0.006);
+      g.beginPath(); g.arc(lx + (sd ? 0.02 : 0), by - 0.005, 0.022, 0, 7); fillInk(g, band, 0.005);
     }
   });
 }
 
 // ---------- face layers (shared by everybody; anchor = their own centre) ----------
 export type Expr = 'neutral' | 'happy' | 'fake' | 'sad' | 'smirk' | 'worried' | 'surprised' | 'closed' | 'wink' | 'angry' | 'smug' | 'tired' | 'proud'
-  | 'rage' | 'grin' | 'shock';   // FACES: peak-only expressions (teeth grid / big open mouth) - the defaults are small asymmetric mouths
+  | 'rage' | 'grin' | 'shock' | 'lol';   // FACES: peak-only expressions (teeth grid / big open mouth) - the defaults are small asymmetric mouths
 type EyeK = 'dot' | 'happy' | 'wide' | 'half' | 'closed' | 'wink' | 'tired' | 'blink' | 'lid';
 type BrowK = 'flat' | 'up' | 'high' | 'worried' | 'angry' | 'smirk';
 export type MouthK = 'line' | 'smile' | 'grin' | 'teeth' | 'frown' | 'smirk' | 'o' | 'wavy' | 'pant' | 'grit';
@@ -648,6 +1107,7 @@ export const EXPR: Record<Expr, {e: EyeK; b: BrowK; m: MouthK}> = {
   surprised: {e: 'wide', b: 'high', m: 'o'}, closed: {e: 'closed', b: 'flat', m: 'smile'}, wink: {e: 'wink', b: 'smirk', m: 'smirk'},
   angry: {e: 'lid', b: 'angry', m: 'frown'}, smug: {e: 'half', b: 'smirk', m: 'smile'}, tired: {e: 'tired', b: 'worried', m: 'pant'}, proud: {e: 'lid', b: 'up', m: 'smirk'},
   rage: {e: 'dot', b: 'angry', m: 'grit'}, grin: {e: 'wide', b: 'up', m: 'grin'}, shock: {e: 'wide', b: 'high', m: 'teeth'},
+  lol: {e: 'happy', b: 'up', m: 'grin'},   // PODCAST: laughing out loud - happy arc eyes + wide open grin
 };
 export type Vis = 'M' | 'A' | 'E' | 'O';
 const EX = 0.075;   // eye half spacing
@@ -745,6 +1205,24 @@ export function accTex(who: Who): PartTex {
     g.fillStyle = 'rgba(232,110,100,.14)'; for (const s of [-1, 1]) { g.beginPath(); ell(g, s * 0.128, 0.058, 0.03, 0.018); g.fill(); }
     if (L.mustache) { const P = () => { g.moveTo(0, 0.045); g.bezierCurveTo(-0.02, 0.03, -0.065, 0.03, -0.07, 0.065); g.quadraticCurveTo(-0.035, 0.062, 0, 0.07); g.quadraticCurveTo(0.035, 0.062, 0.07, 0.065); g.bezierCurveTo(0.065, 0.03, 0.02, 0.03, 0, 0.045); g.closePath(); };
       g.beginPath(); P(); fillInk(g, L.hair === '#dedbe4' ? '#bfbac6' : L.hair, 0.007); }
+    if (L.pick) { // OPE: a wooden toothpick from the right mouth corner, tilted up (cool-guy quirk)
+      g.beginPath(); g.moveTo(0.028, 0.113); g.lineTo(0.112, 0.094); g.lineCap = 'round'; g.lineWidth = 0.0125; g.strokeStyle = INK; g.stroke();
+      g.lineWidth = 0.0062; g.strokeStyle = '#f2d8a0'; g.stroke(); g.lineCap = 'butt'; }
+    if (L.shades) { // BEDUL (revised): black rock'n'roll shades - opaque dark lenses hide the eyes, brows stay above; glints from the upper right
+      rawInk++;
+      const lens = (s: number) => { const X = (u: number) => s * (EX + u * s);   // u > 0 = toward the outer edge of that lens
+        g.moveTo(X(-0.055), -0.034); g.lineTo(X(0.062), -0.038);
+        g.quadraticCurveTo(X(0.068), 0.002, X(0.049), 0.033); g.quadraticCurveTo(X(0.006), 0.055, X(-0.034), 0.041); g.quadraticCurveTo(X(-0.059), 0.029, X(-0.055), -0.034); g.closePath(); };
+      for (const s of [-1, 1]) {
+        g.beginPath(); lens(s); const gr = g.createLinearGradient(0, -0.038, 0, 0.054); gr.addColorStop(0, '#0f0d13'); gr.addColorStop(1, '#3b3548'); g.fillStyle = gr; g.fill();
+        g.lineWidth = 0.0095; g.strokeStyle = INK; g.stroke();
+        g.beginPath(); g.moveTo(s * EX + 0.012, -0.02); g.lineTo(s * EX + 0.03, -0.006); g.lineWidth = 0.0068; g.strokeStyle = 'rgba(255,255,255,.85)'; g.stroke();
+        g.beginPath(); g.arc(s * EX - 0.002, -0.019, 0.0042, 0, Math.PI * 2); g.fillStyle = 'rgba(255,255,255,.85)'; g.fill();
+        g.beginPath(); g.moveTo(s * (EX + 0.062), -0.036); g.lineTo(s * 0.172, -0.026); g.lineWidth = 0.0085; g.strokeStyle = INK; g.stroke();   // temple arm
+      }
+      g.beginPath(); g.moveTo(-EX + 0.055, -0.03); g.quadraticCurveTo(0, -0.042, EX - 0.055, -0.03); g.lineWidth = 0.0105; g.strokeStyle = INK; g.stroke();   // bridge
+      rawInk--;
+    }
     if (L.glasses) { for (const s of [-1, 1]) { g.beginPath(); g.arc(s * EX, 0.006, 0.043, 0, 7); g.lineWidth = 0.0075; g.strokeStyle = INK; g.stroke(); g.fillStyle = 'rgba(255,255,255,.12)'; g.fill(); }
       g.beginPath(); g.moveTo(-EX + 0.043, 0.001); g.quadraticCurveTo(0, -0.011, EX - 0.043, 0.001); g.lineWidth = 0.0065; g.stroke(); }
   });
