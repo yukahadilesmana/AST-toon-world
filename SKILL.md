@@ -13,7 +13,8 @@ description: >-
   framing with code, shows a storyboard of real frames, and renders only after the user's OK. Free and local
   (three.js + Remotion, whisper, ffmpeg). Use for "/ast-toon-world", "toon world reel", "ball-head cartoon
   short", "animated story short like the astronaut / prison / samurai reference videos", or when the user gives
-  a topic, script, voice-over or reference video and wants this look.
+  a topic, script, voice-over or reference video and wants this look. Also makes the TikTok cover / thumbnail
+  for a reel ("buatkan thumbnail", "cover TikTok"): always several options, fitted to the 3:4 profile grid.
 ---
 
 # Toon-world story reels
@@ -54,6 +55,8 @@ Copy `references/start_questions.md` (story, voice language, caption language, l
 
 Optional live editing at any time: `treel.py preview PROJECT` (Remotion Studio in the browser; edit `PROJECT/story`, not the engine copy).
 
+| 8 | **Cover (thumbnail)**, when the user asks for one (offer it once after the render): see "TikTok cover" below. | pick one |
+
 **VideoHub** (if MCP `videohub` exists, e.g. AST_BTS): after a render, `hub_project({project:"<PROJECT>/renders"})` + `hub_register_version`, then stop and ask the user to leave notes on the frames and press "Send to Claude". Fix notes in `story/`, storyboard again, render the next version only when they ask. It never replaces the storyboard OK.
 **Music** (AST_BTS rule: always a low bed from his Epidemic Sound library): set `plan.json` → `music.file` (+ `bed_db`, default −26); `render` loops it under the voice and ducks it while he speaks.
 
@@ -62,11 +65,34 @@ Read `engine/CODE_README.md` once. The story is 5 small files; the engine does t
 - `timeline.ts`: **generated** by `treel.py timeline`. Never edit by hand.
 - `stage.ts`: `stage(f)`: per beat (`switch (s.name)`), who stands where, what they do (`seq(lf, [[frame, act, expr], …])`), gaze. Time things to words with `WF('beat', i)` (local frame of word index i, works for Hindi) or `W('beat', 'word')` (English words only). Import `WF` from `../../engine/core/clock`.
 - `takes.ts`: one continuous camera take per beat: `K(time, subject, size, az, el, fov, {push, move})`. Use `WT(i)` (real seconds of word i) to push in on a key word. Rules: `references/kit/03_CAMERA_GRAMMAR.md` (travel instead of cutting, push-ins on the key word, new framing every ~2–3 s).
-- `set.tsx`: which world kits and props render (`SetBefore` / `SetAfter`). Leave the `AUDIO` line alone; `treel.py` fills it.
+- `set.tsx`: which world kits and props render (`SetBefore` / `SetAfter`). Leave the `AUDIO` line alone; `treel.py` fills it. Optional `Overlay` (2D UI drawn over the frame, after the captions: a LIVE badge, chat, a watermark) gets `cover: true` during `treel.py cover`: hide chat and watermark then, and keep any badge inside the 3:4 tile (y ≥ 290 px @1080).
 - `look.ts`: time of day per second (`day` / `golden` / `indoor` / `workshop`), interior lamp, `MOOD(f)` night-blue 0..1 (use it for sad / lonely beats, then back to warm).
 - `solids.ts`: boxes of the set for the logic/framing checkers; any gate waiver needs a reason the user accepted.
 
 Cast: the characters in `library/characters/CHARACTERS.md` (28 so far) (ids in `engine/src/engine/chars/charparts.ts` → LOOKS/SHAPES). A new character = copy an entry, change hat/hair/outfit/colours, add the id to `Who`, in **both** `chars/` and `chars_full/charparts.ts`. Rules: `references/kit/04_SHAPE_GUIDE.md`.
+
+## TikTok cover (thumbnail)
+The user picks the cover from **options**: always make **at least 2** (different moments, framings or title lines), never just one.
+The profile grid crops a 9:16 cover to **3:4** (1080×1440, y 240–1680 at 1080×1920) and puts the view count over the bottom-left of that tile, so:
+- **Safe band y 290–1520** (px @1080×1920): the **whole head** (hair included), the title, the banner and the handle all sit inside it. Nothing that matters above 290 or below 1520.
+- Title: 2 short lines in caps (the hook of the voice, in the caption language), one key line in yellow, plus a tilted banner (the twist / question) and the user's own `@handle` (from `plan.json` → `handle`). Never the reference channel's name.
+- Frame: a moment with a clear face and expression; no captions (cover mode hides them), no shake / flash.
+
+Steps:
+1. Add the options to `plan.json` → `covers`:
+   ```json
+   "handle": "@yourhandle",
+   "covers": [
+     {"name": "live", "t": 4.5, "cam": {"subject": "streamer", "size": "MCU", "az": 0, "el": 2, "fov": 38, "sy": -0.15},
+      "lines": [{"text": "COWOK GAK BISA"}, {"text": "MOVE ON", "color": "yellow"}], "banner": {"text": "CUMA GAK PEDE?!"}},
+     {"name": "kuasain", "t": 19.9, "cam": {"subject": "streamerCool", "size": "MS", "sy": -0.12},
+      "lines": [{"text": "LUPAIN MANTAN"}, {"text": "KUASAIN DUNIA", "color": "yellow"}], "banner": {"text": "MOVE ON DONG, BRO!"}}
+   ]
+   ```
+   `t` = real seconds of the frame. `cam` (optional) is a cover-only camera key at that moment: the video's own framing is usually too tight for the grid, so use a looser `size` and a negative `sy` (moves the subject down, e.g. −0.12 to −0.18) for headroom. Line `size` (px @1080) is optional; long lines shrink to fit. Optional: `banner.color` (`red` default, `yellow`, any CSS colour), `bottom` (bottom of the text block, default 1520), `tilt`, `shade: false`.
+2. `treel.py cover PROJECT --bare` (optional): the frames without text in `work/cover/`, to choose `t` / `cam`.
+3. `treel.py cover PROJECT` → `renders/cover/<slug>_cover_<name>_vN.jpg` (1080×1920, never overwritten) + `work/cover/cover_check.png`: each cover full (yellow box = grid tile) and the tile as the grid shows it (green lines = safe band, dark box = view count). **Look at the check sheet**: if any head, title or handle leaves the yellow box or crosses a green line, fix `cam.sy` / `cam.size` / line `size` and run it again.
+4. Show the user **all** options plus the check sheet; they pick. On TikTok: Edit cover → Upload → the chosen JPG.
 
 ## Colour and light (house look, every reel, with or without a reference)
 Always bright and colourful, never pale or grey:

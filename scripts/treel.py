@@ -17,6 +17,10 @@
                                                        + brightness / colour numbers, compared with the reference if there is one
   python scripts/treel.py reference PROJECT VIDEO      study a reference video (look only): contact sheets every 1 s, its colour
                                                        palette, brightness / saturation / cut numbers -> work/reference/ + plan.json
+  python scripts/treel.py cover PROJECT [--bare] [--only NAME ...] [--look lite|full]
+                                                       TikTok covers (thumbnails) from plan.json "covers": one full-size still per option,
+                                                       no captions, title block in the 3:4 profile-grid safe zone -> renders/cover/
+                                                       + work/cover/cover_check.png (--bare: the frames without text, to pick the framing)
 
 PROJECT/story/ is the source of truth. Every engine step first copies it to ENGINE/src/videos/<slug>/ and the voice to
 ENGINE/public/<slug>/voice.wav (the story files import the engine by relative path, so they must sit inside it).
@@ -509,6 +513,95 @@ def cmd_reference(a):
 
 
 # ---------------------------------------------------------------- main
+# ---------------------------------------------------------------- TikTok cover (thumbnail)
+# The profile grid crops a 9:16 cover to 3:4 (y 240..1680 at 1080x1920) and lays the view count over the bottom of that tile.
+# Faces, title and handle stay in the SAFE band (same numbers as engine/src/engine/render/cover.tsx).
+GRID_TOP, GRID_BOT, SAFE_TOP, SAFE_BOT = 240, 1680, 290, 1520
+COVER_TAKE = """
+// ---- treel.py cover: temporary engine copy only, never in PROJECT/story ----
+import {{K as __coverK}} from '../../engine/camera/takes_api';
+{{ const c = {spec};
+  KICKS.length = 0; WHIPS.length = 0; FLASHES.length = 0;   // a still: no shake, no flash
+  if (c.cam) {{ const at = c.t - 1 / 30, m = c.cam;          // a cover-only camera key just before the frame (e.g. looser framing + sy for headroom)
+    const key = __coverK(at, m.subject, m.size ?? 'MCU', m.az ?? 0, m.el ?? 3, m.fov ?? 38, {{push: 1, sx: m.sx ?? 0, sy: m.sy ?? 0, track: 0}});
+    let i = TAKES.findIndex((tk) => tk.keys[0].at > at); if (i < 0) i = TAKES.length;
+    TAKES.splice(i, 0, {{name: 'cover', keys: [key]}}); }} }}
+"""
+
+
+def cover_check(files, out):
+    """contact sheet: each cover full (yellow box = grid tile) + the 3:4 tile as the grid shows it
+    (green lines = safe band, dark box bottom-left = where TikTok puts the view count)"""
+    sc = 3   # 1080x1440 tile -> 360x480
+    parts, chains = [], []
+    for i, _ in enumerate(files):
+        chains.append(f'[{i}]split[a{i}][b{i}];'
+                      f'[a{i}]scale=270:480,drawbox=x=0:y={GRID_TOP // 4}:w=270:h={(GRID_BOT - GRID_TOP) // 4}:color=yellow:t=3,pad=280:490:5:5:white[f{i}];'
+                      f'[b{i}]crop=1080:{GRID_BOT - GRID_TOP}:0:{GRID_TOP},scale=360:480,'
+                      f'drawbox=x=0:y={(SAFE_TOP - GRID_TOP) // sc}:w=360:h=3:color=0x00ff78:t=fill,'
+                      f'drawbox=x=0:y={(SAFE_BOT - GRID_TOP) // sc}:w=360:h=3:color=0x00ff78:t=fill,'
+                      f'drawbox=x=0:y={(SAFE_BOT - GRID_TOP) // sc + 6}:w=130:h=40:color=black@0.5:t=fill,'
+                      f'drawbox=x=0:y=0:w=360:h=480:color=yellow:t=3,pad=370:490:5:5:white[c{i}];')
+        parts += [f'[f{i}]', f'[c{i}]']
+    fc = ''.join(chains) + ''.join(parts) + (f'hstack=inputs={len(parts)}' if len(parts) > 1 else 'null')
+    args = ['ffmpeg', '-v', 'error', '-y']
+    for f in files:
+        args += ['-i', str(f)]
+    subprocess.run(args + ['-filter_complex', fc, '-frames:v', '1', str(out)], check=True)
+
+
+def cmd_cover(a):
+    P, plan = proj(a.project); need_engine()
+    covers = [c for c in plan.get('covers') or [] if not a.only or c['name'] in a.only]
+    if not covers:
+        sys.exit('no covers in plan.json: add "covers": [...] with at least 2 options (SKILL.md "TikTok cover")')
+    slug = sync(P, plan)
+    look = a.look or plan.get('light', 'lite')
+    W = P / 'work' / 'cover'; W.mkdir(parents=True, exist_ok=True)
+    R = P / 'renders' / 'cover'
+    tmp = f'{slug}__cover'; TD = ENG / 'src' / 'videos' / tmp
+    outs = []
+    try:
+        for c in covers:
+            spec = dict(c)
+            if a.bare:
+                spec = {'name': c['name'], 't': c['t'], 'shade': False}
+            elif plan.get('handle') and 'handle' not in spec:
+                spec['handle'] = plan['handle']
+            if TD.exists():
+                shutil.rmtree(TD)
+            shutil.copytree(ENG / 'src' / 'videos' / slug, TD)
+            tk = TD / 'takes.ts'
+            tk.write_text(tk.read_text(encoding='utf-8') + COVER_TAKE.format(spec=json.dumps({'t': c['t'], 'cam': c.get('cam')})), encoding='utf-8')
+            sd = W / f'_tmp_{c["name"]}'
+            if sd.exists():
+                shutil.rmtree(sd)
+            run([str(Path(node_dir()[0]) / 'node'), 'stills.mjs', tmp, str(sd), str(int(round(c['t'] * 30))), look, '1'], cwd=ENG,
+                extra={'TOON_PROPS': json.dumps({'cover': spec}, ensure_ascii=False)})
+            png = next(sd.glob('f*.png'))
+            if a.bare:
+                dst = W / f'bare_{c["name"]}.png'
+                shutil.move(str(png), dst)
+            else:
+                R.mkdir(parents=True, exist_ok=True)
+                n = 1
+                while (R / f'{slug}_cover_{c["name"]}_v{n}.jpg').exists():   # never overwrite a version
+                    n += 1
+                dst = R / f'{slug}_cover_{c["name"]}_v{n}.jpg'
+                subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(png), '-q:v', '2', str(dst)], check=True)
+            shutil.rmtree(sd)
+            outs.append(dst)
+    finally:
+        if TD.exists():
+            shutil.rmtree(TD)
+    chk = W / ('bare_check.png' if a.bare else 'cover_check.png')
+    cover_check(outs, chk)
+    print('\n'.join(f'cover: {o}' for o in outs))
+    print(f'check: {chk}\nLook at the check sheet: in every right-hand tile the whole head, the title and the handle must be inside the yellow box '
+          f'and between the green lines (the dark box is the view count). Fix with cam.sy / cam.size or the title size, then run cover again.'
+          + ('' if a.bare else '\nShow the user ALL options and the check sheet, and let them pick.'))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sp = ap.add_subparsers(dest='cmd', required=True)
@@ -521,6 +614,7 @@ def main():
     s = sp.add_parser('render'); s.add_argument('project'); s.add_argument('--look', choices=['lite', 'full']); s.add_argument('--size', choices=['full', 'preview'], default='full'); s.set_defaults(fn=cmd_render)
     s = sp.add_parser('sheets'); s.add_argument('project'); s.add_argument('video'); s.set_defaults(fn=cmd_sheets)
     s = sp.add_parser('reference'); s.add_argument('project'); s.add_argument('video'); s.set_defaults(fn=cmd_reference)
+    s = sp.add_parser('cover'); s.add_argument('project'); s.add_argument('--only', nargs='+'); s.add_argument('--bare', action='store_true'); s.add_argument('--look', choices=['lite', 'full']); s.set_defaults(fn=cmd_cover)
     a = ap.parse_args(); a.fn(a)
 
 

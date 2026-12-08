@@ -256,6 +256,13 @@ python3 scripts/treel.py reference "$R" "/path/to/reference.mp4"
 ```
 This makes contact sheets (a frame every 0.5 s) in `R/work/sheets/`. Look at all of them before posting.
 
+### 3.10 TikTok cover (thumbnail)
+Add 2 or more options to `plan.json` → `covers` (frame time, optional looser camera, title lines, banner) and your `handle`, see SKILL.md "TikTok cover". Then:
+```bash
+python3 scripts/treel.py cover "$R"
+```
+Each option becomes `R/renders/cover/<slug>_cover_<name>_v1.jpg` (1080×1920). `R/work/cover/cover_check.png` shows every cover the way the TikTok profile grid crops it (3:4): the head, the title and your @handle must stay inside the yellow box and between the green lines. `--bare` renders the frames without text first, to choose the moment and framing.
+
 ### Command list
 | Command | Does |
 |---|---|
@@ -269,6 +276,8 @@ This makes contact sheets (a frame every 0.5 s) in `R/work/sheets/`. Look at all
 | `approve R` | lock the current storyboard |
 | `render R [--look] [--size full\|preview]` | final MP4 (+ music bed) |
 | `sheets R VIDEO` | contact sheets of the whole video |
+| `reference R VIDEO` | study a reference video's look |
+| `cover R [--bare] [--only NAME]` | TikTok covers (thumbnails), fitted to the 3:4 grid |
 
 ---
 
