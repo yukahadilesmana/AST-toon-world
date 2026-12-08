@@ -18,6 +18,9 @@ import {setFaceLight, sunOffset} from '../chars/faceLight';   // engine v2: face
 import {WORDS, CAPS, CAP_TEXT} from '@story/timeline';
 import {INTERIOR} from '@story/look';
 import {AUDIO, SetBefore, SetAfter, useSetData} from '@story/set';
+import * as STORY_SET from '@story/set';
+/** optional story overlay (2D, above the captions: live-stream UI, watermark ...): export const Overlay from the story's set.tsx */
+const StoryOverlay = (STORY_SET as Record<string, unknown>)['Over' + 'lay'] as undefined | React.FC<{f: number; rt: number; width: number; height: number}>;
 import {moodAt} from '../kits/grocery/store';
 export {TOTAL};
 const plane = new THREE.PlaneGeometry(1, 1);
@@ -202,6 +205,7 @@ const Inner: React.FC<{f: number; rt: number; width: number; height: number}> = 
       </div>
       {fl > 0 && <AbsoluteFill style={{backgroundColor: '#fff', opacity: fl}} />}
       <Caption f={f} width={width} height={height} />
+      {StoryOverlay && <StoryOverlay f={f} rt={rt} width={width} height={height} />}
     </AbsoluteFill>
   );
 };

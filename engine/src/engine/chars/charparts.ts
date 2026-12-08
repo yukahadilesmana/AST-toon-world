@@ -31,7 +31,8 @@ export type Who = 'goldman' | 'woman' | 'man' | 'grandma' | 'youngman' | 'youngw
   | 'bedulg' | 'pacar' | 'satpam' | 'penjual'
   | 'wancoy' | 'rico'
   | 'ope' | 'ibu' | 'pakrt'
-  | 'wancoyk' | 'istriw' | 'anakw';
+  | 'wancoyk' | 'istriw' | 'anakw'
+  | 'streamer' | 'streamerCool' | 'streamerSma' | 'amanda' | 'starM1' | 'starM2' | 'starW1' | 'starW2';
 export type View = 'front' | 'side' | 'back';
 type HairStyle = 'part' | 'bob' | 'bun' | 'slick' | 'kid' | 'wave' | 'mohawk' | 'gondrong' | 'long' | 'pompadour' | 'crop';
 type HatKind = 'fedora' | 'cloche' | 'cap' | 'boater' | 'khan' | 'helm' | 'blangkon' | 'straw' | 'fur' | 'band' | 'peci' | 'lamp';
@@ -40,6 +41,9 @@ export type Look = {
   skin: string; hair: string; hairStyle: HairStyle; hat?: HatKind; hatCol?: string; hatBand?: string;
   outfit: Outfit; main: string; second: string; accent: string; pants?: string; apron?: boolean; dots?: string; lace?: boolean;
   glasses?: boolean; studs?: boolean; robe?: boolean; mustache?: boolean; beard?: boolean; pearls?: boolean; chain?: boolean; pick?: boolean; shades?: boolean; print?: 'punk' | 'bird' | 'cat' | 'band'; bigArms?: boolean; scale?: number; headK?: number; wide?: number; shoe?: string;
+  /** R-moveon extras: square black frames, wrist watch colour, suit buttons / pocket square / pinstripe / shirt-cuff colours,
+   *  shiny shoes, a skirt colour under a dress blouse (school uniform) */
+  sqGlasses?: boolean; watch?: string; btn?: string; pocket?: string; pin?: string; cuff?: string; shine?: boolean; skirt?: string;
 };
 // 1930s Oklahoma cast, palette kept to the set's oranges / teals / creams
 export const LOOKS: Record<Who, Look> = {
@@ -66,6 +70,16 @@ export const LOOKS: Record<Who, Look> = {
   veteran: {skin: '#f0d0b2', hair: '#dedbe4', hairStyle: 'part', outfit: 'vest', main: '#7a8a5a', second: '#efe4cc', accent: '#8a5a32', pants: '#4a4a58', glasses: true, scale: 0.96, shoe: '#3a2620'},
   colleague: {skin: '#f8e6d6', hair: '#2a1f1a', hairStyle: 'bob', outfit: 'dress', main: '#4f6a8a', second: '#f4ead6', accent: '#2c3449', scale: 0.97, shoe: '#2a1d1a'},
   colleague2: {skin: '#e8c6a4', hair: '#2a2024', hairStyle: 'part', outfit: 'suit', main: '#3a3a48', second: '#e8eaf0', accent: '#d8b040', pants: '#2c2c36', shoe: '#1a1618'},
+  // R-moveon (livestream reel): the streamer in an expensive suit (gold watch, gold buttons + pocket square, white cuffs, shiny shoes),
+  // his sunglasses look for the city montage, his SMA flashback self (white shirt, grey trousers + tie) and the generic red-carpet stars
+  streamer: {skin: '#f0cfae', hair: '#16120f', hairStyle: 'part', outfit: 'suit', main: '#1d1f2b', second: '#f8f4ea', accent: '#8e1f3a', pants: '#191a24', sqGlasses: true, watch: '#e6b84a', btn: '#e6b84a', pocket: '#e6b84a', pin: 'rgba(255,255,255,.07)', cuff: '#f8f4ea', shine: true, shoe: '#120f16'},
+  streamerCool: {skin: '#f0cfae', hair: '#16120f', hairStyle: 'part', outfit: 'suit', main: '#1d1f2b', second: '#f8f4ea', accent: '#8e1f3a', pants: '#191a24', shades: true, watch: '#e6b84a', btn: '#e6b84a', pocket: '#e6b84a', pin: 'rgba(255,255,255,.07)', cuff: '#f8f4ea', shine: true, shoe: '#120f16'},
+  streamerSma: {skin: '#f0cfae', hair: '#16120f', hairStyle: 'part', outfit: 'suit', main: '#f7f5ef', second: '#f7f5ef', accent: '#8a8e98', pants: '#8a8e98', sqGlasses: true, btn: '#ffffff', pocket: '#f7f5ef', scale: 0.96, shoe: '#1a1618'},
+  amanda: {skin: '#f8e2cc', hair: '#2a1812', hairStyle: 'wave', outfit: 'dress', main: '#f7f5ef', second: '#f7f5ef', accent: '#8a8e98', skirt: '#8a8e98', scale: 0.95, shoe: '#1a1618'},
+  starM1: {skin: '#f2d6bd', hair: '#e2b85e', hairStyle: 'slick', outfit: 'suit', main: '#f3efe4', second: '#1a1a22', accent: '#d4a838', pants: '#f3efe4', shades: true, btn: '#d4a838', pocket: '#d4a838', shine: true, shoe: '#f3efe4'},
+  starM2: {skin: '#e6c09c', hair: '#5a3a22', hairStyle: 'part', outfit: 'suit', main: '#7a2440', second: '#f8f4ea', accent: '#14141a', pants: '#1a1a22', shades: true, btn: '#e6b84a', pocket: '#f8f4ea', shine: true, shoe: '#120f16'},
+  starW1: {skin: '#f8e6d6', hair: '#3a2418', hairStyle: 'wave', outfit: 'dress', main: '#d8346a', second: '#ffd9e6', accent: '#e6b84a', shades: true, scale: 0.97, shoe: '#e6b84a'},
+  starW2: {skin: '#f2d4b8', hair: '#141016', hairStyle: 'bob', outfit: 'dress', main: '#2fa79a', second: '#e6fff8', accent: '#e6b84a', dots: '#bff0e8', shades: true, scale: 0.97, shoe: '#e6b84a'},
   dimas: {skin: '#f0d2b6', hair: '#2a1f1a', hairStyle: 'slick', hat: 'boater', hatCol: '#f6d24a', hatBand: '#e2312b', outfit: 'vest', main: '#ff7a3d', second: '#fff4d6', accent: '#1fa5a0', pants: '#2f8fbf', shoe: '#c24a2a'},
   sinta: {skin: '#fbeadb', hair: '#3a2218', hairStyle: 'wave', hat: 'cloche', hatCol: '#fff1d0', hatBand: '#ff5f8a', outfit: 'dress', main: '#ff5f8a', second: '#fff4d6', accent: '#1fa5a0', dots: '#ffe3ec', scale: 0.97, shoe: '#c24a2a'},
   nelayan: {skin: '#d9a982', hair: '#d8d4cc', hairStyle: 'part', hat: 'boater', hatCol: '#d6b06a', hatBand: '#1f6fa0', outfit: 'overalls', main: '#2f7fb8', second: '#f4ead6', accent: '#f2b234', mustache: true, wide: 1.08, shoe: '#3a2620'},
@@ -155,6 +169,14 @@ export const SHAPES: Record<Who, Shape> = {   // FACES: all heads are balls now 
   veteran:    {w: 1.02, h: 0.96, jaw: 0.1, sq: 2.1, sk: 0.02, lean: 0.02, tilt: 0.0},        // soft, older
   colleague:  {w: 1.0, h: 0.98, jaw: -0.04, sq: 2.05, sk: -0.03, lean: 0.014, tilt: 0.0},    // round egg
   colleague2: {w: 1.02, h: 0.98, jaw: 0.06, sq: 2.3, sk: 0.02, lean: -0.01, tilt: 0.0},      // squarish
+  streamer:     {w: 1.02, h: 0.98, jaw: 0.04, sq: 2.25, sk: 0.02, lean: -0.01, tilt: 0.0},    // round, confident
+  streamerCool: {w: 1.02, h: 0.98, jaw: 0.04, sq: 2.25, sk: 0.02, lean: -0.01, tilt: 0.0},
+  streamerSma:  {w: 1.01, h: 0.99, jaw: 0.0, sq: 2.2, sk: 0.02, lean: 0.0, tilt: 0.0},         // a bit younger / softer
+  amanda:       {w: 1.0, h: 0.98, jaw: -0.06, sq: 2.0, sk: -0.03, lean: 0.012, tilt: 0.0},    // round egg
+  starM1:       {w: 1.02, h: 0.98, jaw: 0.1, sq: 2.35, sk: 0.03, lean: -0.015, tilt: 0.0},    // square jaw, star
+  starM2:       {w: 1.03, h: 0.97, jaw: 0.12, sq: 2.4, sk: -0.02, lean: 0.01, tilt: 0.0},
+  starW1:       {w: 1.0, h: 0.98, jaw: -0.06, sq: 2.0, sk: 0.03, lean: -0.014, tilt: 0.0},
+  starW2:       {w: 1.0, h: 0.98, jaw: -0.05, sq: 2.05, sk: -0.03, lean: 0.014, tilt: 0.0},
   dimas:      {w: 1.0, h: 1.0, jaw: -0.03, sq: 2.2, sk: 0.04, lean: -0.02, tilt: -0.14},     // ball, beach hat askew
   sinta:      {w: 1.0, h: 0.99, jaw: -0.06, sq: 2.0, sk: -0.03, lean: 0.018, tilt: 0.1},     // round egg, sun hat
   nelayan:    {w: 1.04, h: 0.98, jaw: 0.1, sq: 2.3, sk: 0.02, lean: 0.01, tilt: -0.06},      // squarish old fisherman
@@ -484,6 +506,7 @@ export function bodyTex(who: Who, view: View): PartTex {
     const thin = 0.0075;
     const lineP = (pts: [number, number][], w = thin, col = INK) => { g.beginPath(); g.moveTo(...pts[0]); for (const p of pts.slice(1)) g.lineTo(...p); g.lineWidth = w; g.strokeStyle = col; g.stroke(); };
     const band = (y0: number, y1: number, col: string) => { g.fillStyle = col; g.fillRect(-0.5, y0, 1, y1 - y0); lineP([[-0.5, y0], [0.5, y0]]); };
+    if (L.pin && L.outfit === 'suit') { g.strokeStyle = L.pin; g.lineWidth = 0.0035; for (let x = -0.33; x <= 0.33; x += 0.03) { g.beginPath(); g.moveTo(x, top); g.lineTo(x, bot); g.stroke(); } }   // R-moveon pinstripe
     if (L.outfit === 'suit') {
       band(bot - 0.085, bot + 0.1, L.pants!);
       if (!side && !back) lineP([[0, bot - 0.08], [0, bot]], 0.005, 'rgba(36,23,38,.5)');
@@ -508,9 +531,9 @@ export function bodyTex(who: Who, view: View): PartTex {
         lineP([[tx - 0.018, top + 0.12], [tx + 0.022, top + 0.1]], 0.006, 'rgba(255,255,255,.35)');
         // lapels + opening + buttons
         lineP([[cx - vw, top + 0.015], [cx - 0.02, top + 0.22]], thin); if (!side) lineP([[cx + vw, top + 0.015], [cx + 0.02, top + 0.22]], thin);
-        if (!side) { lineP([[0, top + 0.21], [0, L.apron ? -0.22 : bot - 0.085]], 0.005, 'rgba(36,23,38,.55)'); for (const y of [top + 0.27, top + 0.36]) { g.beginPath(); g.arc(0.012, y, 0.011, 0, 7); fillInk(g, '#d9c9a8', 0.004); } }
-        else for (const y of [top + 0.27, top + 0.36]) { g.beginPath(); g.arc(0.115, y, 0.01, 0, 7); fillInk(g, '#d9c9a8', 0.004); }
-        if (!side) { g.beginPath(); g.moveTo(-0.13, top + 0.16); g.lineTo(-0.095, top + 0.13); g.lineTo(-0.08, top + 0.16); g.closePath(); fillInk(g, '#f4ead6', 0.004); lineP([[-0.14, top + 0.163], [-0.07, top + 0.163]], 0.005); }
+        if (!side) { lineP([[0, top + 0.21], [0, L.apron ? -0.22 : bot - 0.085]], 0.005, 'rgba(36,23,38,.55)'); for (const y of [top + 0.27, top + 0.36]) { g.beginPath(); g.arc(0.012, y, 0.011, 0, 7); fillInk(g, L.btn ?? '#d9c9a8', 0.004); } }
+        else for (const y of [top + 0.27, top + 0.36]) { g.beginPath(); g.arc(0.115, y, 0.01, 0, 7); fillInk(g, L.btn ?? '#d9c9a8', 0.004); }
+        if (!side) { g.beginPath(); g.moveTo(-0.13, top + 0.16); g.lineTo(-0.095, top + 0.13); g.lineTo(-0.08, top + 0.16); g.closePath(); fillInk(g, L.pocket ?? '#f4ead6', 0.004); lineP([[-0.14, top + 0.163], [-0.07, top + 0.163]], 0.005); }
       }
     } else if (L.outfit === 'vest') {
       // cream shirt, mustard sweater vest, bow tie, trousers
@@ -566,6 +589,7 @@ export function bodyTex(who: Who, view: View): PartTex {
         g.beginPath(); g.rect(-0.5, top + 0.33, 1, 0.012); g.fillStyle = 'rgba(255,255,255,.18)'; g.fill();
       }
     } else if (L.outfit === 'dress') {
+      if (L.skirt) { g.fillStyle = L.skirt; g.fillRect(-0.5, -0.2, 1, 0.5); }   // R-moveon: blouse + skirt (school uniform)
       if (L.dots) { g.fillStyle = L.dots; let r = 0; for (let y = top + 0.03; y < bot; y += 0.055, r++) for (let x = -0.33 + (r % 2) * 0.0325; x < 0.34; x += 0.065) { g.beginPath(); g.arc(x, y, 0.0085, 0, 7); g.fill(); } }
       // belt
       g.fillStyle = L.accent; g.fillRect(-0.5, -0.215, 1, 0.032); lineP([[-0.5, -0.215], [0.5, -0.215]], 0.006); lineP([[-0.5, -0.183], [0.5, -0.183]], 0.006);
@@ -1225,6 +1249,31 @@ export function accTex(who: Who): PartTex {
     }
     if (L.glasses) { for (const s of [-1, 1]) { g.beginPath(); g.arc(s * EX, 0.006, 0.043, 0, 7); g.lineWidth = 0.0075; g.strokeStyle = INK; g.stroke(); g.fillStyle = 'rgba(255,255,255,.12)'; g.fill(); }
       g.beginPath(); g.moveTo(-EX + 0.043, 0.001); g.quadraticCurveTo(0, -0.011, EX - 0.043, 0.001); g.lineWidth = 0.0065; g.stroke(); }
+    if (L.sqGlasses) { rawInk++; for (const s of [-1, 1]) { g.beginPath(); g.roundRect(s * EX - 0.05, -0.03, 0.1, 0.07, 0.016); g.fillStyle = 'rgba(255,255,255,.14)'; g.fill(); g.lineWidth = 0.013; g.strokeStyle = INK; g.stroke(); }
+      g.beginPath(); g.moveTo(-EX + 0.05, -0.006); g.lineTo(EX - 0.05, -0.006); g.lineWidth = 0.01; g.strokeStyle = INK; g.stroke(); rawInk--; }   // R-moveon: thick black square frames
+  });
+}
+/** R-moveon: wrist watch strapped round a stick forearm (anchor = band centre): metal band + round face with a glint */
+export function watchTex(col: string): PartTex {
+  return mk(`watch:${col}`, 0.09, 0.07, 0.045, 0.035, 1400, (g) => {
+    g.beginPath(); g.roundRect(-0.024, -0.011, 0.048, 0.022, 0.006); fillInk(g, col, 0.005);
+    g.beginPath(); g.arc(0.004, 0, 0.019, 0, 7); fillInk(g, col, 0.005);
+    g.beginPath(); g.arc(0.004, 0, 0.012, 0, 7); g.fillStyle = '#1b2440'; g.fill();
+    g.strokeStyle = '#f6e7b4'; g.lineWidth = 0.0025; g.beginPath(); g.moveTo(0.004, 0); g.lineTo(0.004, -0.008); g.moveTo(0.004, 0); g.lineTo(0.01, 0.003); g.stroke();
+    g.beginPath(); g.arc(-0.002, -0.008, 0.004, 0, 7); g.fillStyle = 'rgba(255,255,255,.85)'; g.fill();
+  });
+}
+/** R-moveon: shirt cuff peeking out at the wrist (anchor = cuff centre) */
+export function cuffTex(col: string): PartTex {
+  return mk(`cuff:${col}`, 0.07, 0.05, 0.035, 0.025, 1400, (g) => { g.beginPath(); g.roundRect(-0.021, -0.01, 0.042, 0.02, 0.005); fillInk(g, col, 0.005);
+    g.beginPath(); g.arc(0.012, 0, 0.004, 0, 7); g.fillStyle = '#e6b84a'; g.fill(); });
+}
+/** R-moveon: patent-leather glint on a shoe (anchor = the foot pivot, same frame as footTex) */
+export function shineTex(view: View): PartTex {
+  return mk(`shine:${view}`, 0.2, 0.08, 0.08, 0.03, 1400, (g) => {
+    g.fillStyle = 'rgba(255,255,255,.8)';
+    if (view === 'side') { g.beginPath(); g.ellipse(0.055, 0.009, 0.018, 0.004, -0.25, 0, 7); g.fill(); g.beginPath(); g.arc(0.08, 0.012, 0.003, 0, 7); g.fill(); }
+    else { g.beginPath(); g.ellipse(-0.012, 0.012, 0.012, 0.004, -0.4, 0, 7); g.fill(); }
   });
 }
 // ---------- props ----------
