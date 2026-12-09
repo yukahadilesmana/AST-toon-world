@@ -8,7 +8,7 @@ import {CART_K, SK, LOOKS, FACE, Who, View, Expr, Vis, HandK, EXPR, PartTex, Ink
 
 type V3 = [number, number, number];
 export type ActName = 'idle' | 'walk' | 'talk' | 'push' | 'point' | 'cross' | 'flex' | 'shrug' | 'slump' | 'bounce' | 'cheer' | 'tired' | 'tiredWalk'
-  | 'wink' | 'lookSide' | 'think' | 'present' | 'proud' | 'eureka' | 'pull' | 'wave' | 'run' | 'cycle' | 'squat' | 'lift' | 'tug' | 'stop' | 'salute' | 'ears' | 'drive' | 'laugh' | 'ngakak' | 'comb' | 'nod' | 'swag' | 'knock' | 'give';
+  | 'wink' | 'lookSide' | 'think' | 'present' | 'proud' | 'eureka' | 'pull' | 'wave' | 'run' | 'cycle' | 'squat' | 'lift' | 'tug' | 'stop' | 'salute' | 'ears' | 'drive' | 'laugh' | 'ngakak' | 'comb' | 'nod' | 'swag' | 'knock' | 'give' | 'facepalm' | 'slap';
 export type PersonP = {
   who: Who; p: V3; act?: ActName; expr?: Expr;
   from?: {act: ActName; expr?: Expr}; k?: number;     // cross-fade from a previous action (k: 0 = from, 1 = act)
@@ -276,6 +276,23 @@ const ACTS: Record<ActName, (c: Ctx) => Pose> = {
     p.aR = blendArm(p.aR, [0.95 - 0.7 * slap, 0.7 + 0.5 * slap, 0], e); p.hR = 'open';
     return p;
   },
+  // ---- USTADZ (ustad_berantem, 2026-12-09) ----
+  facepalm: (c) => {   // laughing helplessly behind both hands: palms over the face, head bowed, shoulders shaking
+    const p = idle(c), e = backOut(c.lf / 7), b = Math.abs(Math.sin(c.f * 0.6 + c.s)), ty = SK.NECK + SK.HC - 0.03;
+    p.aR = blendArm(p.aR, armIK(0.1, ty, -1), e); p.aL = blendArm(p.aL, armIK(0.1, ty, -1), e); p.hL = p.hR = 'open';
+    p.lookY = 0.02 * e; p.hd = 0.05 * Math.sin(c.f * 0.2 + c.s); p.tsy = 0.98 + 0.03 * b; p.sh = 0.02 * b; p.hy = -0.01 * e + 0.008 * b; p.brow = 0.014;
+    return p;
+  },
+  slap: (c) => {   // comic slap fight: wind up, swing the open hand at the partner's face, recoil when the partner swings (dir -1 = half a cycle later)
+    const p = idle(c), P = 16, ph = ((c.lf / P) + (c.dir < 0 ? 0.5 : 0)) % 1, e = sm(c.lf / 4);
+    const swing = ph < 0.22 ? sm(ph / 0.22) : ph < 0.4 ? 1 - sm((ph - 0.22) / 0.18) : 0;     // my strike
+    const hit = ph >= 0.5 && ph < 0.75 ? Math.sin(((ph - 0.5) / 0.25) * Math.PI) : 0;          // the partner's strike lands on me
+    if (c.view === 'side') { p.aR = blendArm(p.aR, armIK(0.05 + 0.33 * swing, 0.52 + 0.14 * (1 - swing), -1, 'side'), e); p.lean = (0.08 * swing - 0.12 * hit) * e; }
+    else { p.aR = blendArm(p.aR, [1.9 - 0.7 * swing, 0.5 + 0.3 * swing, 0], e); p.tilt = 0.08 * hit; }
+    p.aL = blendArm(p.aL, [0.5, 0.9, 0], e); p.hR = 'open'; p.hL = 'fist';
+    p.hd = (-0.22 * hit + 0.05 * swing) * e; p.x = -0.02 * hit; p.brow = 0.02;
+    return p;
+  },
   // ---- OPE (Ope mau nikah, 2026-12-08) ----
   comb: (c) => {   // cool guy slicks his mane back: right hand sweeps from the temple over the top of the head, left hand on the hip, chin up
     const p = idle(c), e = backOut(c.lf / 7), u = 0.5 - 0.5 * Math.cos(Math.min(1, c.lf / 22) * Math.PI), hy = SK.NECK + SK.HC;
@@ -473,7 +490,7 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
   }
   if (view !== 'side' && c.dir === undefined) dir = 1;
   const p = computePose(c, f, view, dir, cam);
-  const side = view === 'side', back = view === 'back', sg = side ? 1 : -1, Z = ZT[view];
+  const side = view === 'side', back = view === 'back', sg = side ? 1 : -1, Z = c.act === 'facepalm' && view === 'front' ? {...ZT.front, aL: 0.06, aR: 0.066} : ZT[view];   // USTADZ: hands over the face are drawn in front of the head
   // ---- textures (cached)
   const thigh = limbTex('leg', SK.T), shin = limbTex('shin', SK.S),   /* SHAPE: tapered lower segments */ foot = footTex(side ? 'side' : 'front', L.shoe ?? '#2a1d1a', L.outfit === 'dress');
   const ua = limbTex(big ? 'bigU' : 'arm', SK.UA, FACE), fa = limbTex(big ? 'bigF' : 'fore', SK.FA, FACE);

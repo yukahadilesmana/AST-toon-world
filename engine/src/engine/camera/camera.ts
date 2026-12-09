@@ -21,8 +21,8 @@ export {TAKES, PROPS, KICKS, WHIPS, FLASHES, oldF, realOf, span, shotEndReal, T}
 const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 const UPW = V(0, 1, 0);
 
-const HAT_TOP: Record<string, number> = {fedora: 0.34, boater: 0.3, cloche: 0.33, cap: 0.29, khan: 0.39, helm: 0.48, blangkon: 0.3, straw: 0.35, fur: 0.42, band: 0.27, peci: 0.3, lamp: 0.33};
-const HAT_W: Record<string, number> = {fedora: 1.4, boater: 1.32, cloche: 1.2, cap: 1.15, khan: 1.16, helm: 1.1, blangkon: 1.06, straw: 1.55, fur: 1.0, band: 1.3, peci: 1.0, lamp: 1.08};
+const HAT_TOP: Record<string, number> = {fedora: 0.34, boater: 0.3, cloche: 0.33, cap: 0.29, khan: 0.39, helm: 0.48, blangkon: 0.3, straw: 0.35, fur: 0.42, band: 0.27, peci: 0.3, lamp: 0.33, kopiah: 0.31, turban: 0.41};
+const HAT_W: Record<string, number> = {fedora: 1.4, boater: 1.32, cloche: 1.2, cap: 1.15, khan: 1.16, helm: 1.1, blangkon: 1.06, straw: 1.55, fur: 1.0, band: 1.3, peci: 1.0, lamp: 1.08, kopiah: 1.0, turban: 1.2};
 export type CharPts = {head: THREE.Vector3; top: THREE.Vector3; chin: THREE.Vector3; cheekL: THREE.Vector3; cheekR: THREE.Vector3; eyes: THREE.Vector3; mouth: THREE.Vector3;
   shoulders: THREE.Vector3; hips: THREE.Vector3; feet: THREE.Vector3; footL: THREE.Vector3; footR: THREE.Vector3; handL: THREE.Vector3; handR: THREE.Vector3; basket?: THREE.Vector3; rx: number};
 /** same view / facing logic as Character in rig.tsx */

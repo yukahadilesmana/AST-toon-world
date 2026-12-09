@@ -32,11 +32,12 @@ export type Who = 'goldman' | 'woman' | 'man' | 'grandma' | 'youngman' | 'youngw
   | 'wancoy' | 'rico'
   | 'ope' | 'ibu' | 'pakrt'
   | 'wancoyk' | 'istriw' | 'anakw'
-  | 'streamer' | 'streamerCool' | 'streamerSma' | 'amanda' | 'starM1' | 'starM2' | 'starW1' | 'starW2';
+  | 'streamer' | 'streamerCool' | 'streamerSma' | 'amanda' | 'starM1' | 'starM2' | 'starW1' | 'starW2'
+  | 'ustA' | 'ustB' | 'ustC' | 'ustD' | 'ustX';
 export type View = 'front' | 'side' | 'back';
 type HairStyle = 'part' | 'bob' | 'bun' | 'slick' | 'kid' | 'wave' | 'mohawk' | 'gondrong' | 'long' | 'pompadour' | 'crop';
-type HatKind = 'fedora' | 'cloche' | 'cap' | 'boater' | 'khan' | 'helm' | 'blangkon' | 'straw' | 'fur' | 'band' | 'peci' | 'lamp';
-type Outfit = 'suit' | 'vest' | 'overalls' | 'dress' | 'kid' | 'flight' | 'flannel' | 'tee';
+type HatKind = 'fedora' | 'cloche' | 'cap' | 'boater' | 'khan' | 'helm' | 'blangkon' | 'straw' | 'fur' | 'band' | 'peci' | 'lamp' | 'kopiah' | 'turban';
+type Outfit = 'suit' | 'vest' | 'overalls' | 'dress' | 'kid' | 'flight' | 'flannel' | 'tee' | 'koko';
 export type Look = {
   skin: string; hair: string; hairStyle: HairStyle; hat?: HatKind; hatCol?: string; hatBand?: string;
   outfit: Outfit; main: string; second: string; accent: string; pants?: string; apron?: boolean; dots?: string; lace?: boolean;
@@ -44,6 +45,8 @@ export type Look = {
   /** R-moveon extras: square black frames, wrist watch colour, suit buttons / pocket square / pinstripe / shirt-cuff colours,
    *  shiny shoes, a skirt colour under a dress blouse (school uniform) */
   sqGlasses?: boolean; watch?: string; btn?: string; pocket?: string; pin?: string; cuff?: string; shine?: boolean; skirt?: string;
+  /** USTADZ: koko embroidery colour, sarung check colour (the trouser band becomes a checked sarung), thin chinstrap beard + goatee */
+  embro?: string; sarung?: string; goatee?: boolean;
 };
 // 1930s Oklahoma cast, palette kept to the set's oranges / teals / creams
 export const LOOKS: Record<Who, Look> = {
@@ -80,6 +83,12 @@ export const LOOKS: Record<Who, Look> = {
   starM2: {skin: '#e6c09c', hair: '#5a3a22', hairStyle: 'part', outfit: 'suit', main: '#7a2440', second: '#f8f4ea', accent: '#14141a', pants: '#1a1a22', shades: true, btn: '#e6b84a', pocket: '#f8f4ea', shine: true, shoe: '#120f16'},
   starW1: {skin: '#f8e6d6', hair: '#3a2418', hairStyle: 'wave', outfit: 'dress', main: '#d8346a', second: '#ffd9e6', accent: '#e6b84a', shades: true, scale: 0.97, shoe: '#e6b84a'},
   starW2: {skin: '#f2d4b8', hair: '#141016', hairStyle: 'bob', outfit: 'dress', main: '#2fa79a', second: '#e6fff8', accent: '#e6b84a', dots: '#bff0e8', shades: true, scale: 0.97, shoe: '#e6b84a'},
+  // USTADZ (ustad_berantem, 2026-12-09): four hosts of a religious talk podcast, all in white koko, + a generic ustadz for the told story
+  ustA: {skin: '#c8915f', hair: '#1e1612', hairStyle: 'part', hat: 'kopiah', hatCol: '#fbfaf6', hatBand: '#d8d6d0', outfit: 'koko', main: '#f7f5ef', second: '#e4dfd2', accent: '#26242c', pants: '#ece8de', goatee: true, mustache: true, shoe: '#2a2420'},
+  ustB: {skin: '#e0b088', hair: '#1e1612', hairStyle: 'part', hat: 'peci', hatCol: '#1e1a22', outfit: 'koko', main: '#fbf8f0', second: '#efe2c0', accent: '#e8d6a8', embro: '#c89a3a', pants: '#e6e0d4', wide: 1.24, shoe: '#2a2420'},
+  ustC: {skin: '#c8915f', hair: '#1e1612', hairStyle: 'part', hat: 'turban', hatCol: '#f6f4ee', hatBand: '#8a8a98', outfit: 'koko', main: '#f4f2ec', second: '#dedad0', accent: '#c4beb2', pants: '#f4f2ec', wide: 0.98, shoe: '#5a4636'},
+  ustD: {skin: '#b88058', hair: '#1e1612', hairStyle: 'part', hat: 'peci', hatCol: '#1e1a22', outfit: 'koko', main: '#ecebf0', second: '#d6d4de', accent: '#3a3a44', pants: '#26242c', sarung: '#f2f0ea', glasses: true, wide: 0.96, shoe: '#2a2420'},
+  ustX: {skin: '#c8946a', hair: '#1e1612', hairStyle: 'part', hat: 'kopiah', hatCol: '#fbfaf6', hatBand: '#d8d6d0', outfit: 'koko', main: '#2f9a6a', second: '#f4e6b8', accent: '#f4e6b8', embro: '#f2c94c', pants: '#3a3a48', beard: true, wide: 1.08, shoe: '#2a2420'},
   dimas: {skin: '#f0d2b6', hair: '#2a1f1a', hairStyle: 'slick', hat: 'boater', hatCol: '#f6d24a', hatBand: '#e2312b', outfit: 'vest', main: '#ff7a3d', second: '#fff4d6', accent: '#1fa5a0', pants: '#2f8fbf', shoe: '#c24a2a'},
   sinta: {skin: '#fbeadb', hair: '#3a2218', hairStyle: 'wave', hat: 'cloche', hatCol: '#fff1d0', hatBand: '#ff5f8a', outfit: 'dress', main: '#ff5f8a', second: '#fff4d6', accent: '#1fa5a0', dots: '#ffe3ec', scale: 0.97, shoe: '#c24a2a'},
   nelayan: {skin: '#d9a982', hair: '#d8d4cc', hairStyle: 'part', hat: 'boater', hatCol: '#d6b06a', hatBand: '#1f6fa0', outfit: 'overalls', main: '#2f7fb8', second: '#f4ead6', accent: '#f2b234', mustache: true, wide: 1.08, shoe: '#3a2620'},
@@ -177,6 +186,11 @@ export const SHAPES: Record<Who, Shape> = {   // FACES: all heads are balls now 
   starM2:       {w: 1.03, h: 0.97, jaw: 0.12, sq: 2.4, sk: -0.02, lean: 0.01, tilt: 0.0},
   starW1:       {w: 1.0, h: 0.98, jaw: -0.06, sq: 2.0, sk: 0.03, lean: -0.014, tilt: 0.0},
   starW2:       {w: 1.0, h: 0.98, jaw: -0.05, sq: 2.05, sk: -0.03, lean: 0.014, tilt: 0.0},
+  ustA:         {w: 1.0, h: 0.98, jaw: 0.04, sq: 2.25, sk: 0.0, lean: 0.0, tilt: 0.0},          // narrator: white kopiah, thin beard + goatee
+  ustB:         {w: 1.1, h: 0.95, jaw: 0.14, sq: 2.35, sk: 0.0, lean: 0.0, tilt: 0.0},          // big round face, black peci
+  ustC:         {w: 0.97, h: 1.0, jaw: 0.0, sq: 2.2, sk: 0.0, lean: 0.01, tilt: 0.0},           // turban (imamah)
+  ustD:         {w: 0.96, h: 1.02, jaw: -0.02, sq: 2.2, sk: 0.02, lean: -0.01, tilt: 0.0},      // slim, black peci + glasses
+  ustX:         {w: 1.04, h: 0.97, jaw: 0.08, sq: 2.3, sk: 0.0, lean: 0.0, tilt: 0.0},          // the ustadz of the told story (green koko, full beard)
   dimas:      {w: 1.0, h: 1.0, jaw: -0.03, sq: 2.2, sk: 0.04, lean: -0.02, tilt: -0.14},     // ball, beach hat askew
   sinta:      {w: 1.0, h: 0.99, jaw: -0.06, sq: 2.0, sk: -0.03, lean: 0.018, tilt: 0.1},     // round egg, sun hat
   nelayan:    {w: 1.04, h: 0.98, jaw: 0.1, sq: 2.3, sk: 0.02, lean: 0.01, tilt: -0.06},      // squarish old fisherman
@@ -527,6 +541,7 @@ export function sackFor(who: Who, view: View): Sack {
   switch (L.outfit) {
     case 'flannel':
     case 'tee':
+    case 'koko':
     case 'suit': return {t: wt / 2, m: wb / 2 * 1.04, my: 0.6, b: wb / 2 * 0.95, us: 0.2, ub: 0.07, hem: 0.006, lean: ln, fr, bk};
     case 'dress': return {t: wt / 2 * 0.88, m: wb / 2 * 0.98, my: 0.97, b: wb / 2, us: 0.24, ub: 0.03, hem: 0.016, lean: ln, fr: side ? 0.06 : 0, bk: side ? 0.05 : 0};
     case 'flight':
@@ -778,6 +793,31 @@ export function bodyTex(who: Who, view: View): PartTex {
       else if (side) sus(0.0, 0.07);
       else { sus(-0.1, -0.085); sus(0.1, 0.085); for (const x of [-0.085, 0.085]) { g.beginPath(); g.arc(x, -0.12, 0.012, 0, 7); fillInk(g, '#f2e3c0', 0.004); } }
     }
+    if (L.outfit === 'koko') {   // USTADZ: baju koko - stand (mandarin) collar, button placket, optional embroidery; trousers, a checked sarung, or a long gamis (pants = main)
+      const cx = side ? 0.085 : 0, hem = bot - 0.085;
+      if (L.pants !== L.main) {
+        band(hem, bot + 0.1, L.pants!);
+        if (L.sarung) { g.save(); g.beginPath(); g.rect(-0.5, hem, 1, 0.2); g.clip(); g.fillStyle = L.sarung;
+          for (let x = -0.5; x < 0.5; x += 0.06) g.fillRect(x, hem, 0.024, 0.2); g.globalAlpha = 0.55; for (let y = hem + 0.012; y < bot + 0.1; y += 0.045) g.fillRect(-0.5, y, 1, 0.018); g.restore();
+          lineP([[-0.5, hem], [0.5, hem]]); }
+      } else for (const x of [-0.14, 0.14]) lineP([[x * 0.7, top + 0.32], [x, bot]], 0.004, 'rgba(36,23,38,.22)');   // gamis folds
+      if (back) { g.beginPath(); g.ellipse(0, top + 0.012, 0.085, 0.034, 0, 0, Math.PI); g.lineWidth = 0.022; g.strokeStyle = L.second; g.stroke(); g.lineWidth = 0.005; g.strokeStyle = INK; g.stroke(); }
+      else {
+        // stand collar: a band round the neck
+        g.beginPath(); g.ellipse(cx, top + 0.006, side ? 0.05 : 0.082, side ? 0.034 : 0.04, 0, 0, Math.PI); g.lineWidth = 0.024; g.strokeStyle = INK; g.stroke(); g.lineWidth = 0.016; g.strokeStyle = L.second; g.stroke();
+        // placket + buttons
+        const px = cx + (side ? 0.03 : 0);
+        g.beginPath(); g.rect(px - 0.02, top + 0.035, 0.04, 0.24); fillInk(g, L.second, 0.005);
+        for (const y of [top + 0.07, top + 0.13, top + 0.19, top + 0.25]) { g.beginPath(); g.arc(px, y, 0.0095, 0, 7); fillInk(g, L.accent, 0.0035); }
+        if (L.embro) {   // embroidered panels either side of the placket (small diamonds + a stitched border)
+          for (const s of side ? [1] : [-1, 1]) { const ex = px + s * 0.05;
+            lineP([[ex - 0.022, top + 0.04], [ex - 0.022, top + 0.33]], 0.0035, L.embro); lineP([[ex + 0.022, top + 0.04], [ex + 0.022, top + 0.33]], 0.0035, L.embro);
+            for (let y = top + 0.06; y < top + 0.33; y += 0.04) { g.beginPath(); g.moveTo(ex, y - 0.015); g.lineTo(ex + 0.014, y); g.lineTo(ex, y + 0.015); g.lineTo(ex - 0.014, y); g.closePath(); g.fillStyle = L.embro; g.fill(); } }
+        }
+        if (!side) { g.beginPath(); g.rect(-0.15, top + 0.14, 0.06, 0.006); g.fillStyle = 'rgba(36,23,38,.45)'; g.fill(); }   // chest pocket slit
+      }
+      if (L.pants !== L.main) lineP([[-0.5, hem - 0.002], [0.5, hem - 0.002]], 0.006);
+    }
     if (L.robe && !back) { // MONGOL: deel robe - a contrasting crossover trim from the shoulder to the sash
       const x0 = side ? 0.03 : -0.14, x1 = side ? 0.13 : 0.13;
       g.beginPath(); g.moveTo(x0 - 0.02, top + 0.01); g.lineTo(x0 + 0.03, top + 0.01); g.lineTo(x1 + 0.02, -0.215); g.lineTo(x1 - 0.035, -0.215); g.closePath(); fillInk(g, L.second, 0.005);
@@ -832,6 +872,15 @@ function beardPaint(g: G, L: Look, rx: number, ry: number, view: View, P: () => 
   else for (const x of [-0.62, -0.36, -0.12, 0.12, 0.36, 0.62]) { const d = Math.abs(x) * 0.3; brush(g, [rx * x, ry * (0.7 - d)], [rx * x * 1.05, ry * (0.84 - d)], [rx * x * 0.95, ry * (0.96 - d)], 0.002, 0.006, 0.001, HL); }
   g.restore();
   g.beginPath(); P(); inkS(g);
+}
+/** USTADZ: thin chinstrap beard along the jaw + a small goatee tuft (front / side), clipped to the head */
+function goateePaint(g: G, L: Look, rx: number, ry: number, view: View, P: () => void) {
+  g.save(); g.beginPath(); P(); g.clip(); g.lineCap = 'round'; g.strokeStyle = L.hair; g.fillStyle = L.hair;
+  if (view === 'side') { g.beginPath(); g.moveTo(-rx * 0.12, -ry * 0.06); g.quadraticCurveTo(rx * 0.12, ry * 0.86, rx * 0.72, ry * 0.76); g.lineWidth = 0.02; g.stroke();
+    g.beginPath(); ell(g, rx * 0.6, ry * 0.86, rx * 0.15, ry * 0.15); g.fill(); }
+  else { g.beginPath(); g.moveTo(-rx * 0.95, -ry * 0.04); g.quadraticCurveTo(-rx * 0.74, ry * 0.78, 0, ry * 0.93); g.quadraticCurveTo(rx * 0.74, ry * 0.78, rx * 0.95, -ry * 0.04); g.lineWidth = 0.02; g.stroke();
+    g.beginPath(); ell(g, 0, ry * 0.88, rx * 0.19, ry * 0.16); g.fill(); }
+  g.restore(); g.beginPath(); P(); inkS(g);
 }
 function hairFront(g: G, L: Look, rx: number, ry: number) {
   const st = L.hairStyle, col = L.hair;
@@ -1019,6 +1068,7 @@ export function headTex(who: Who, view: View): PartTex {
       g.fillStyle = FACE_SH.col; g.fill(); g.restore(); }   // SHADE v10: hat-brim shadow across the forehead
     g.beginPath(); P(); inkS(g);
     if (L.beard && view !== 'back') beardPaint(g, L, rx, ry, view, P);
+    if (L.goatee && view !== 'back') goateePaint(g, L, rx, ry, view, P);
     if (L.hairStyle === 'crop' && view !== 'back') {   // WANCOY: faded short sides under the bleached top (dark stubble, clipped to the head)
       g.save(); g.beginPath(); P(); g.clip(); g.globalAlpha = 0.3; g.fillStyle = '#3a2c22';
       const sides = view === 'side' ? [-1] : [-1, 1];
@@ -1151,6 +1201,29 @@ export function hatTex(who: Who, view: View): PartTex | null {
       const C = () => { g.moveTo(-rx * 0.9, by + 0.04); g.lineTo(-rx * 0.84, by - 0.13); g.quadraticCurveTo(0, by - 0.17, rx * 0.84, by - 0.13); g.lineTo(rx * 0.9, by + 0.04); g.quadraticCurveTo(0, by + 0.0, -rx * 0.9, by + 0.04); g.closePath(); };
       inkUnder(g, C, 0.6); g.beginPath(); C(); g.fillStyle = col; g.fill();
       g.save(); g.beginPath(); C(); g.clip(); g.fillStyle = 'rgba(255,255,255,.16)'; g.fillRect(-rx * 0.6, by - 0.14, rx * 0.35, 0.16); g.restore();
+      g.beginPath(); C(); inkS(g);
+    } else if (L.hat === 'kopiah') {
+      // USTADZ: white knitted haji cap (kopiah) - a soft dome hugging the top of the head, rows of knit holes, a ribbed rim
+      const C = () => { g.moveTo(-rx * 0.94, by + 0.045); g.bezierCurveTo(-rx * 0.96, by - 0.2, rx * 0.96, by - 0.2, rx * 0.94, by + 0.045); g.quadraticCurveTo(0, by + 0.01, -rx * 0.94, by + 0.045); g.closePath(); };
+      inkUnder(g, C, 0.6); g.beginPath(); C(); g.fillStyle = col; g.fill();
+      g.save(); g.beginPath(); C(); g.clip();
+      g.fillStyle = band; for (let r = 0; r < 4; r++) { const y = by - 0.11 + r * 0.035; for (let x = -rx + (r % 2) * 0.018; x < rx; x += 0.036) { g.beginPath(); ell(g, x, y, 0.0075, 0.0055); g.fill(); } }
+      g.fillStyle = 'rgba(36,23,38,.10)'; g.fillRect(-rx, by + 0.0, rx * 2, 0.05);
+      g.lineWidth = 0.004; g.strokeStyle = band; for (let x = -rx; x < rx; x += 0.02) { g.beginPath(); g.moveTo(x, by + 0.005); g.lineTo(x, by + 0.045); g.stroke(); }
+      g.restore();
+      g.beginPath(); C(); inkS(g);
+    } else if (L.hat === 'turban') {
+      // USTADZ: wrapped turban (imamah) - a broad soft crown of crossing wraps, a printed pattern in the band colour, a short tail at the side
+      const C = () => { g.moveTo(-rx * 1.04, by + 0.06); g.bezierCurveTo(-rx * 1.16, by - 0.12, -rx * 0.7, by - 0.27, 0, by - 0.26); g.bezierCurveTo(rx * 0.7, by - 0.27, rx * 1.16, by - 0.12, rx * 1.04, by + 0.06);
+        g.quadraticCurveTo(0, by + 0.02, -rx * 1.04, by + 0.06); g.closePath(); };
+      const tx = sd ? -rx * 0.95 : rx * 0.98;
+      g.beginPath(); g.moveTo(tx - 0.03, by + 0.02); g.quadraticCurveTo(tx + 0.03, by + 0.12, tx + 0.0, by + 0.2); g.lineTo(tx + 0.05, by + 0.19); g.quadraticCurveTo(tx + 0.06, by + 0.1, tx + 0.03, by + 0.0); g.closePath(); fillInk(g, col);
+      inkUnder(g, C, 0.6); g.beginPath(); C(); g.fillStyle = col; g.fill();
+      g.save(); g.beginPath(); C(); g.clip();
+      g.fillStyle = band; for (let r = 0; r < 7; r++) for (let x = -rx * 1.1 + (r % 2) * 0.025; x < rx * 1.1; x += 0.05) { g.beginPath(); g.moveTo(x, by - 0.22 + r * 0.04 - 0.01); g.lineTo(x + 0.01, by - 0.22 + r * 0.04); g.lineTo(x, by - 0.22 + r * 0.04 + 0.01); g.lineTo(x - 0.01, by - 0.22 + r * 0.04); g.closePath(); g.fill(); }
+      g.lineWidth = 0.007; g.strokeStyle = 'rgba(36,23,38,.55)';
+      for (const [a, b, c] of [[-1.0, -0.02, 0.9], [-0.9, -0.1, 1.0], [-1.0, -0.17, 0.6]]) { g.beginPath(); g.moveTo(rx * a, by + (b + 0.08) * 0.9); g.quadraticCurveTo(0, by + b - 0.08, rx * c, by + b - 0.03); g.stroke(); }
+      g.restore();
       g.beginPath(); C(); inkS(g);
     } else if (L.hat === 'lamp') {
       // night poacher: dark knit beanie with a head lamp on an elastic band
