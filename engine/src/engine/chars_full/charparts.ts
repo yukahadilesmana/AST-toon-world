@@ -95,7 +95,7 @@ export const LOOKS: Record<Who, Look> = {
   // luxury suit (purple jacket, gold watch / buttons / pocket square, white cuffs, shiny shoes).
   amran: {skin: '#b47c52', hair: '#141012', hairStyle: 'part', hat: 'peci', hatCol: '#17151c', outfit: 'suit', main: '#1c1e27', second: '#f8f6f0', accent: '#c8202f', pants: '#1a1b22', btn: '#2a2c36', pocket: '#f8f6f0', cuff: '#f8f6f0', shine: true, wide: 1.16, shoe: '#120f16'},
   sugiono: {skin: '#e0b48c', hair: '#141012', hairStyle: 'crop', outfit: 'suit', main: '#1d2a48', second: '#f8f6f0', accent: '#3f78c8', pants: '#18223a', btn: '#2a3656', pocket: '#f8f6f0', cuff: '#f8f6f0', shine: true, wide: 1.0, shoe: '#120f16'},
-  bedulvip: {skin: '#efcfae', hair: '#ff2f6f', hairStyle: 'mohawk', outfit: 'suit', main: '#7a3bd0', second: '#fff4d6', accent: '#f2b234', pants: '#3a2466', watch: '#f2c94c', btn: '#f2c94c', pocket: '#f2c94c', pin: 'rgba(255,255,255,.08)', cuff: '#fff4d6', shine: true, shoe: '#16161c'},
+  bedulvip: {skin: '#e8c09a', hair: '#1e1a26', hairStyle: 'pompadour', outfit: 'suit', main: '#17161d', second: '#e9b82e', accent: '#f2c230', pants: '#141319', shades: true, wide: 1.06, watch: '#f2c94c', btn: '#f2c94c', pocket: '#f2c94c', pin: 'rgba(255,255,255,.06)', cuff: '#f2c94c', shine: true, shoe: '#0f0e13'},
   dimas: {skin: '#f0d2b6', hair: '#2a1f1a', hairStyle: 'slick', hat: 'boater', hatCol: '#f6d24a', hatBand: '#e2312b', outfit: 'vest', main: '#ff7a3d', second: '#fff4d6', accent: '#1fa5a0', pants: '#2f8fbf', shoe: '#c24a2a'},
   sinta: {skin: '#fbeadb', hair: '#3a2218', hairStyle: 'wave', hat: 'cloche', hatCol: '#fff1d0', hatBand: '#ff5f8a', outfit: 'dress', main: '#ff5f8a', second: '#fff4d6', accent: '#1fa5a0', dots: '#ffe3ec', scale: 0.97, shoe: '#c24a2a'},
   nelayan: {skin: '#d9a982', hair: '#d8d4cc', hairStyle: 'part', hat: 'boater', hatCol: '#d6b06a', hatBand: '#1f6fa0', outfit: 'overalls', main: '#2f7fb8', second: '#f4ead6', accent: '#f2b234', mustache: true, wide: 1.08, shoe: '#3a2620'},
@@ -200,7 +200,7 @@ export const SHAPES: Record<Who, Shape> = {   // FACES: all heads are balls now 
   ustX:         {w: 1.04, h: 0.97, jaw: 0.08, sq: 2.3, sk: 0.0, lean: 0.0, tilt: 0.0},          // the ustadz of the told story (green koko, full beard)
   amran:        {w: 1.08, h: 0.96, jaw: 0.12, sq: 2.3, sk: 0.0, lean: 0.0, tilt: 0.0},          // fuller round face under the peci
   sugiono:      {w: 0.98, h: 1.02, jaw: 0.04, sq: 2.25, sk: 0.01, lean: 0.0, tilt: 0.0},        // leaner face, neat side part
-  bedulvip:     {w: 0.98, h: 1.0, jaw: 0.02, sq: 2.2, sk: 0.03, lean: -0.02, tilt: 0.0},       // Bedul (suit), same face
+  bedulvip:     {w: 1.02, h: 0.99, jaw: 0.06, sq: 2.3, sk: 0.02, lean: -0.01, tilt: 0.0},       // Bedul (suit), same face
   dimas:      {w: 1.0, h: 1.0, jaw: -0.03, sq: 2.2, sk: 0.04, lean: -0.02, tilt: -0.14},     // ball, beach hat askew
   sinta:      {w: 1.0, h: 0.99, jaw: -0.06, sq: 2.0, sk: -0.03, lean: 0.018, tilt: 0.1},     // round egg, sun hat
   nelayan:    {w: 1.04, h: 0.98, jaw: 0.1, sq: 2.3, sk: 0.02, lean: 0.01, tilt: -0.06},      // squarish old fisherman
