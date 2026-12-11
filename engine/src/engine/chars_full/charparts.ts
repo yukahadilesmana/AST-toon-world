@@ -33,7 +33,8 @@ export type Who = 'goldman' | 'woman' | 'man' | 'grandma' | 'youngman' | 'youngw
   | 'ope' | 'ibu' | 'pakrt'
   | 'wancoyk' | 'istriw' | 'anakw'
   | 'streamer' | 'streamerCool' | 'streamerSma' | 'amanda' | 'starM1' | 'starM2' | 'starW1' | 'starW2'
-  | 'ustA' | 'ustB' | 'ustC' | 'ustD' | 'ustX';
+  | 'ustA' | 'ustB' | 'ustC' | 'ustD' | 'ustX'
+  | 'amran' | 'sugiono' | 'bedulvip';
 export type View = 'front' | 'side' | 'back';
 type HairStyle = 'part' | 'bob' | 'bun' | 'slick' | 'kid' | 'wave' | 'mohawk' | 'gondrong' | 'long' | 'pompadour' | 'crop';
 type HatKind = 'fedora' | 'cloche' | 'cap' | 'boater' | 'khan' | 'helm' | 'blangkon' | 'straw' | 'fur' | 'band' | 'peci' | 'lamp' | 'kopiah' | 'turban';
@@ -89,6 +90,12 @@ export const LOOKS: Record<Who, Look> = {
   ustC: {skin: '#c8915f', hair: '#1e1612', hairStyle: 'part', hat: 'turban', hatCol: '#f6f4ee', hatBand: '#8a8a98', outfit: 'koko', main: '#f4f2ec', second: '#dedad0', accent: '#c4beb2', pants: '#f4f2ec', wide: 0.98, shoe: '#5a4636'},
   ustD: {skin: '#b88058', hair: '#1e1612', hairStyle: 'part', hat: 'peci', hatCol: '#1e1a22', outfit: 'koko', main: '#ecebf0', second: '#d6d4de', accent: '#3a3a44', pants: '#26242c', sarung: '#f2f0ea', glasses: true, wide: 0.96, shoe: '#2a2420'},
   ustX: {skin: '#c8946a', hair: '#1e1612', hairStyle: 'part', hat: 'kopiah', hatCol: '#fbfaf6', hatBand: '#d8d6d0', outfit: 'koko', main: '#2f9a6a', second: '#f4e6b8', accent: '#f4e6b8', embro: '#f2c94c', pants: '#3a3a48', beard: true, wide: 1.08, shoe: '#2a2420'},
+  // WAPRES poster (2026-12-11): the two MPR vice-president candidates as stick figures (formal MPR dress: dark suit, white shirt, tie;
+  // No. 1 with the black peci and a fuller, wider face; No. 2 bare-headed with a neat side part, navy suit), and Bedul in his
+  // luxury suit (purple jacket, gold watch / buttons / pocket square, white cuffs, shiny shoes).
+  amran: {skin: '#b47c52', hair: '#141012', hairStyle: 'part', hat: 'peci', hatCol: '#17151c', outfit: 'suit', main: '#1c1e27', second: '#f8f6f0', accent: '#c8202f', pants: '#1a1b22', btn: '#2a2c36', pocket: '#f8f6f0', cuff: '#f8f6f0', shine: true, wide: 1.16, shoe: '#120f16'},
+  sugiono: {skin: '#e0b48c', hair: '#141012', hairStyle: 'crop', outfit: 'suit', main: '#1d2a48', second: '#f8f6f0', accent: '#3f78c8', pants: '#18223a', btn: '#2a3656', pocket: '#f8f6f0', cuff: '#f8f6f0', shine: true, wide: 1.0, shoe: '#120f16'},
+  bedulvip: {skin: '#efcfae', hair: '#ff2f6f', hairStyle: 'mohawk', outfit: 'suit', main: '#7a3bd0', second: '#fff4d6', accent: '#f2b234', pants: '#3a2466', watch: '#f2c94c', btn: '#f2c94c', pocket: '#f2c94c', pin: 'rgba(255,255,255,.08)', cuff: '#fff4d6', shine: true, shoe: '#16161c'},
   dimas: {skin: '#f0d2b6', hair: '#2a1f1a', hairStyle: 'slick', hat: 'boater', hatCol: '#f6d24a', hatBand: '#e2312b', outfit: 'vest', main: '#ff7a3d', second: '#fff4d6', accent: '#1fa5a0', pants: '#2f8fbf', shoe: '#c24a2a'},
   sinta: {skin: '#fbeadb', hair: '#3a2218', hairStyle: 'wave', hat: 'cloche', hatCol: '#fff1d0', hatBand: '#ff5f8a', outfit: 'dress', main: '#ff5f8a', second: '#fff4d6', accent: '#1fa5a0', dots: '#ffe3ec', scale: 0.97, shoe: '#c24a2a'},
   nelayan: {skin: '#d9a982', hair: '#d8d4cc', hairStyle: 'part', hat: 'boater', hatCol: '#d6b06a', hatBand: '#1f6fa0', outfit: 'overalls', main: '#2f7fb8', second: '#f4ead6', accent: '#f2b234', mustache: true, wide: 1.08, shoe: '#3a2620'},
@@ -191,6 +198,9 @@ export const SHAPES: Record<Who, Shape> = {   // FACES: all heads are balls now 
   ustC:         {w: 0.97, h: 1.0, jaw: 0.0, sq: 2.2, sk: 0.0, lean: 0.01, tilt: 0.0},           // turban (imamah)
   ustD:         {w: 0.96, h: 1.02, jaw: -0.02, sq: 2.2, sk: 0.02, lean: -0.01, tilt: 0.0},      // slim, black peci + glasses
   ustX:         {w: 1.04, h: 0.97, jaw: 0.08, sq: 2.3, sk: 0.0, lean: 0.0, tilt: 0.0},          // the ustadz of the told story (green koko, full beard)
+  amran:        {w: 1.08, h: 0.96, jaw: 0.12, sq: 2.3, sk: 0.0, lean: 0.0, tilt: 0.0},          // fuller round face under the peci
+  sugiono:      {w: 0.98, h: 1.02, jaw: 0.04, sq: 2.25, sk: 0.01, lean: 0.0, tilt: 0.0},        // leaner face, neat side part
+  bedulvip:     {w: 0.98, h: 1.0, jaw: 0.02, sq: 2.2, sk: 0.03, lean: -0.02, tilt: 0.0},       // Bedul (suit), same face
   dimas:      {w: 1.0, h: 1.0, jaw: -0.03, sq: 2.2, sk: 0.04, lean: -0.02, tilt: -0.14},     // ball, beach hat askew
   sinta:      {w: 1.0, h: 0.99, jaw: -0.06, sq: 2.0, sk: -0.03, lean: 0.018, tilt: 0.1},     // round egg, sun hat
   nelayan:    {w: 1.04, h: 0.98, jaw: 0.1, sq: 2.3, sk: 0.02, lean: 0.01, tilt: -0.06},      // squarish old fisherman
