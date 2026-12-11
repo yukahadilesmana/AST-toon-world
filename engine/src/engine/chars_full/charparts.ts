@@ -34,10 +34,11 @@ export type Who = 'goldman' | 'woman' | 'man' | 'grandma' | 'youngman' | 'youngw
   | 'wancoyk' | 'istriw' | 'anakw'
   | 'streamer' | 'streamerCool' | 'streamerSma' | 'amanda' | 'starM1' | 'starM2' | 'starW1' | 'starW2'
   | 'ustA' | 'ustB' | 'ustC' | 'ustD' | 'ustX'
-  | 'amran' | 'sugiono' | 'bedulvip';
+  | 'amran' | 'sugiono' | 'bedulvip'
+  | 'liftman' | 'liftgirl' | 'tuxman' | 'sequin';
 export type View = 'front' | 'side' | 'back';
 type HairStyle = 'part' | 'bob' | 'bun' | 'slick' | 'kid' | 'wave' | 'mohawk' | 'gondrong' | 'long' | 'pompadour' | 'crop';
-type HatKind = 'fedora' | 'cloche' | 'cap' | 'boater' | 'khan' | 'helm' | 'blangkon' | 'straw' | 'fur' | 'band' | 'peci' | 'lamp' | 'kopiah' | 'turban';
+type HatKind = 'fedora' | 'cloche' | 'cap' | 'boater' | 'khan' | 'helm' | 'blangkon' | 'straw' | 'fur' | 'band' | 'peci' | 'lamp' | 'kopiah' | 'turban' | 'phones' | 'aband';
 type Outfit = 'suit' | 'vest' | 'overalls' | 'dress' | 'kid' | 'flight' | 'flannel' | 'tee' | 'koko';
 export type Look = {
   skin: string; hair: string; hairStyle: HairStyle; hat?: HatKind; hatCol?: string; hatBand?: string;
@@ -95,6 +96,11 @@ export const LOOKS: Record<Who, Look> = {
   // luxury suit (purple jacket, gold watch / buttons / pocket square, white cuffs, shiny shoes).
   amran: {skin: '#b47c52', hair: '#141012', hairStyle: 'part', hat: 'peci', hatCol: '#17151c', outfit: 'suit', main: '#1c1e27', second: '#f8f6f0', accent: '#c8202f', pants: '#1a1b22', btn: '#2a2c36', pocket: '#f8f6f0', cuff: '#f8f6f0', shine: true, wide: 1.16, shoe: '#120f16'},
   sugiono: {skin: '#e0b48c', hair: '#141012', hairStyle: 'crop', outfit: 'suit', main: '#1d2a48', second: '#f8f6f0', accent: '#3f78c8', pants: '#18223a', btn: '#2a3656', pocket: '#f8f6f0', cuff: '#f8f6f0', shine: true, wide: 1.0, shoe: '#120f16'},
+  // HILANG_BEAT (two-photo beat edit): elevator pair (headphones + cardigan / headband + white blouse) and the black-tie pair
+  liftman: {skin: '#f0d2b4', hair: '#4a2c1e', hairStyle: 'crop', hat: 'phones', hatCol: '#26232b', outfit: 'suit', main: '#9c958c', second: '#f4f2ec', accent: '#c8505a', pants: '#6a6660', btn: '#7a746c', shoe: '#2a1d1a'},
+  liftgirl: {skin: '#f8e2cc', hair: '#2a1a14', hairStyle: 'long', hat: 'aband', hatCol: '#8fb8e0', outfit: 'dress', main: '#f7f5ef', second: '#f7f5ef', accent: '#d8d4cc', scale: 0.95, shoe: '#2a1d1a'},
+  tuxman: {skin: '#e3b48a', hair: '#141012', hairStyle: 'pompadour', outfit: 'suit', main: '#18171d', second: '#f8f6f0', accent: '#141318', pants: '#16151b', sqGlasses: true, btn: '#2a2930', pocket: '#18171d', cuff: '#f8f6f0', wide: 1.06, shoe: '#0f0e13'},
+  sequin: {skin: '#f0caa6', hair: '#1e1612', hairStyle: 'long', outfit: 'dress', main: '#b8ae9e', second: '#d8cfbe', accent: '#8a8072', dots: '#f4ecd8', scale: 0.93, shoe: '#2a1d1a'},
   bedulvip: {skin: '#e8c09a', hair: '#1e1a26', hairStyle: 'pompadour', outfit: 'suit', main: '#17161d', second: '#e9b82e', accent: '#f2c230', pants: '#141319', shades: true, wide: 1.06, watch: '#f2c94c', btn: '#f2c94c', pocket: '#f2c94c', pin: 'rgba(255,255,255,.06)', cuff: '#f2c94c', shine: true, shoe: '#0f0e13'},
   dimas: {skin: '#f0d2b6', hair: '#2a1f1a', hairStyle: 'slick', hat: 'boater', hatCol: '#f6d24a', hatBand: '#e2312b', outfit: 'vest', main: '#ff7a3d', second: '#fff4d6', accent: '#1fa5a0', pants: '#2f8fbf', shoe: '#c24a2a'},
   sinta: {skin: '#fbeadb', hair: '#3a2218', hairStyle: 'wave', hat: 'cloche', hatCol: '#fff1d0', hatBand: '#ff5f8a', outfit: 'dress', main: '#ff5f8a', second: '#fff4d6', accent: '#1fa5a0', dots: '#ffe3ec', scale: 0.97, shoe: '#c24a2a'},
@@ -200,6 +206,10 @@ export const SHAPES: Record<Who, Shape> = {   // FACES: all heads are balls now 
   ustX:         {w: 1.04, h: 0.97, jaw: 0.08, sq: 2.3, sk: 0.0, lean: 0.0, tilt: 0.0},          // the ustadz of the told story (green koko, full beard)
   amran:        {w: 1.08, h: 0.96, jaw: 0.12, sq: 2.3, sk: 0.0, lean: 0.0, tilt: 0.0},          // fuller round face under the peci
   sugiono:      {w: 0.98, h: 1.02, jaw: 0.04, sq: 2.25, sk: 0.01, lean: 0.0, tilt: 0.0},        // leaner face, neat side part
+  liftman:      {w: 0.96, h: 1.04, jaw: 0.06, sq: 2.25, sk: 0.02, lean: 0.0, tilt: 0.04},
+  liftgirl:     {w: 0.96, h: 1.0, jaw: 0.02, sq: 2.2, sk: 0.0, lean: 0.0, tilt: -0.05},
+  tuxman:       {w: 1.04, h: 0.98, jaw: 0.08, sq: 2.3, sk: 0.01, lean: 0.0, tilt: 0.0},
+  sequin:       {w: 0.98, h: 1.0, jaw: 0.02, sq: 2.2, sk: 0.0, lean: 0.0, tilt: -0.1},
   bedulvip:     {w: 1.02, h: 0.99, jaw: 0.06, sq: 2.3, sk: 0.02, lean: -0.01, tilt: 0.0},       // Bedul (suit), same face
   dimas:      {w: 1.0, h: 1.0, jaw: -0.03, sq: 2.2, sk: 0.04, lean: -0.02, tilt: -0.14},     // ball, beach hat askew
   sinta:      {w: 1.0, h: 0.99, jaw: -0.06, sq: 2.0, sk: -0.03, lean: 0.018, tilt: 0.1},     // round egg, sun hat
@@ -1206,6 +1216,18 @@ export function hatTex(who: Who, view: View): PartTex | null {
       brush(g, [tx, by + 0.05], [tx + (sd ? -0.08 : 0.08), by + 0.02], [tx + (sd ? -0.15 : 0.15), by + 0.1], 0.03, 0.035, 0.012, col);
       brush(g, [tx, by + 0.06], [tx + (sd ? -0.07 : 0.07), by + 0.1], [tx + (sd ? -0.12 : 0.12), by + 0.17], 0.03, 0.03, 0.01, col);
       inkUnder(g, C, 0.5); g.beginPath(); C(); g.fillStyle = col; g.fill(); g.beginPath(); C(); inkS(g);
+    } else if (L.hat === 'phones') {
+      // HILANG_BEAT: over-ear headphones - a padded band arching over the hair, round ear cups (front: both sides, side: one at the ear)
+      const cup = (cx: number) => { rawInk++;
+        g.beginPath(); g.roundRect(cx - 0.042, -0.05, 0.084, 0.115, 0.03); g.fillStyle = col; g.fill(); g.lineWidth = 0.011; g.strokeStyle = INK; g.stroke();
+        g.beginPath(); g.roundRect(cx - 0.02, -0.03, 0.03, 0.07, 0.012); g.fillStyle = 'rgba(255,255,255,.18)'; g.fill(); rawInk--; };
+      if (sd) { brush(g, [-rx * 0.15, -0.03], [-rx * 0.05, -ry * 2.45], [rx * 0.35, -ry * 0.95], 0.03, 0.03, 0.03, col); cup(-rx * 0.15); }
+      else { brush(g, [-rx * 1.02, -0.03], [0, -ry * 2.45], [rx * 1.02, -0.03], 0.03, 0.03, 0.03, col); cup(-rx * 1.02); cup(rx * 1.02); }
+    } else if (L.hat === 'aband') {
+      // HILANG_BEAT: thin pastel alice band across the crown, a white stripe along it
+      if (sd) { brush(g, [-rx * 0.2, -ry * 0.25], [rx * 0.1, -ry * 2.2], [rx * 0.55, -ry * 0.85], 0.022, 0.024, 0.02, col); }
+      else { brush(g, [-rx * 1.02, -ry * 0.2], [0, -ry * 2.15], [rx * 1.02, -ry * 0.2], 0.022, 0.024, 0.022, col);
+        g.beginPath(); g.moveTo(-rx * 0.85, -ry * 0.62); g.quadraticCurveTo(0, -ry * 1.52, rx * 0.85, -ry * 0.62); g.lineWidth = 0.005; g.strokeStyle = 'rgba(255,255,255,.85)'; g.stroke(); }
     } else if (L.hat === 'peci') {
       // INDONESIA: black velvet peci (songkok), flat-topped oval drum with a soft sheen
       const C = () => { g.moveTo(-rx * 0.9, by + 0.04); g.lineTo(-rx * 0.84, by - 0.13); g.quadraticCurveTo(0, by - 0.17, rx * 0.84, by - 0.13); g.lineTo(rx * 0.9, by + 0.04); g.quadraticCurveTo(0, by + 0.0, -rx * 0.9, by + 0.04); g.closePath(); };
