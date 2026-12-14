@@ -35,20 +35,23 @@ export type Who = 'goldman' | 'woman' | 'man' | 'grandma' | 'youngman' | 'youngw
   | 'streamer' | 'streamerCool' | 'streamerSma' | 'amanda' | 'starM1' | 'starM2' | 'starW1' | 'starW2'
   | 'ustA' | 'ustB' | 'ustC' | 'ustD' | 'ustX'
   | 'amran' | 'sugiono' | 'bedulvip'
-  | 'liftman' | 'liftgirl' | 'tuxman' | 'sequin';
+  | 'liftman' | 'liftgirl' | 'tuxman' | 'sequin'
+  | 'golfA' | 'golfB' | 'caturA' | 'caturB' | 'kebet' | 'rahib';
 export type View = 'front' | 'side' | 'back';
 type HairStyle = 'part' | 'bob' | 'bun' | 'slick' | 'kid' | 'wave' | 'mohawk' | 'gondrong' | 'long' | 'pompadour' | 'crop';
-type HatKind = 'fedora' | 'cloche' | 'cap' | 'boater' | 'khan' | 'helm' | 'blangkon' | 'straw' | 'fur' | 'band' | 'peci' | 'lamp' | 'kopiah' | 'turban' | 'phones' | 'aband';
+type HatKind = 'fedora' | 'cloche' | 'cap' | 'boater' | 'khan' | 'helm' | 'blangkon' | 'straw' | 'fur' | 'band' | 'peci' | 'lamp' | 'kopiah' | 'turban' | 'phones' | 'aband' | 'hood';
 type Outfit = 'suit' | 'vest' | 'overalls' | 'dress' | 'kid' | 'flight' | 'flannel' | 'tee' | 'koko';
 export type Look = {
   skin: string; hair: string; hairStyle: HairStyle; hat?: HatKind; hatCol?: string; hatBand?: string;
   outfit: Outfit; main: string; second: string; accent: string; pants?: string; apron?: boolean; dots?: string; lace?: boolean;
-  glasses?: boolean; studs?: boolean; robe?: boolean; mustache?: boolean; beard?: boolean; pearls?: boolean; chain?: boolean; pick?: boolean; shades?: boolean; print?: 'punk' | 'bird' | 'cat' | 'band'; bigArms?: boolean; scale?: number; headK?: number; wide?: number; shoe?: string;
+  glasses?: boolean; studs?: boolean; robe?: boolean; mustache?: boolean; beard?: boolean; pearls?: boolean; chain?: boolean; pick?: boolean; shades?: boolean; print?: 'punk' | 'bird' | 'cat' | 'band' | 'none'; bigArms?: boolean; scale?: number; headK?: number; wide?: number; shoe?: string;
   /** R-moveon extras: square black frames, wrist watch colour, suit buttons / pocket square / pinstripe / shirt-cuff colours,
    *  shiny shoes, a skirt colour under a dress blouse (school uniform) */
   sqGlasses?: boolean; watch?: string; btn?: string; pocket?: string; pin?: string; cuff?: string; shine?: boolean; skirt?: string;
   /** USTADZ: koko embroidery colour, sarung check colour (the trouser band becomes a checked sarung), thin chinstrap beard + goatee */
   embro?: string; sarung?: string; goatee?: boolean;
+  /** KEBET: horizontal shirt stripes (colour), and the shirt rolled up over the belly (bapak-bapak "ngebetin baju") */
+  stripes?: string; kebet?: boolean;
 };
 // 1930s Oklahoma cast, palette kept to the set's oranges / teals / creams
 export const LOOKS: Record<Who, Look> = {
@@ -101,6 +104,14 @@ export const LOOKS: Record<Who, Look> = {
   liftgirl: {skin: '#f8e2cc', hair: '#2a1a14', hairStyle: 'long', hat: 'aband', hatCol: '#8fb8e0', outfit: 'dress', main: '#f7f5ef', second: '#f7f5ef', accent: '#d8d4cc', scale: 0.95, shoe: '#2a1d1a'},
   tuxman: {skin: '#e3b48a', hair: '#141012', hairStyle: 'pompadour', outfit: 'suit', main: '#18171d', second: '#f8f6f0', accent: '#141318', pants: '#16151b', sqGlasses: true, btn: '#2a2930', pocket: '#18171d', cuff: '#f8f6f0', wide: 1.06, shoe: '#0f0e13'},
   sequin: {skin: '#f0caa6', hair: '#1e1612', hairStyle: 'long', outfit: 'dress', main: '#b8ae9e', second: '#d8cfbe', accent: '#8a8072', dots: '#f4ecd8', scale: 0.93, shoe: '#2a1d1a'},
+  // KEBET (bapak-bapak ngebetin baju): two rich golfers (polo + white cap), two bapak-bapak playing chess at the crossroads
+  // (white singlet + checked sarung / batik shirt), the bapak with his faded red striped shirt rolled up over his belly, a hooded robed figure
+  golfA: {skin: '#f0cfae', hair: '#c8c6cc', hairStyle: 'part', hat: 'cap', hatCol: '#fbfaf6', outfit: 'tee', print: 'none', main: '#2fb0a0', second: '#2fb0a0', accent: '#fbfaf6', pants: '#f2ead6', mustache: true, watch: '#f2c94c', wide: 1.12, shoe: '#fbfaf6'},
+  golfB: {skin: '#e8c09a', hair: '#1e1612', hairStyle: 'slick', hat: 'cap', hatCol: '#1f3a6a', outfit: 'tee', print: 'none', main: '#f2c94c', second: '#f2c94c', accent: '#1f3a6a', pants: '#26324e', shades: true, watch: '#e6e6ee', shoe: '#fbfaf6'},
+  caturA: {skin: '#c8915f', hair: '#2a2024', hairStyle: 'part', hat: 'peci', hatCol: '#1e1a22', outfit: 'tee', print: 'none', main: '#f6f4ee', second: '#f6f4ee', accent: '#f6f4ee', pants: '#2f6f73', sarung: '#1f4a50', mustache: true, wide: 1.06, shoe: '#5a3a22'},
+  caturB: {skin: '#b88058', hair: '#dedbe4', hairStyle: 'part', outfit: 'koko', main: '#3a7ac8', second: '#f2c94c', accent: '#f2c94c', embro: '#f2c94c', pants: '#8a3a2a', sarung: '#5a1a12', glasses: true, shoe: '#5a3a22'},
+  kebet: {skin: '#f4e8dc', hair: '#1e1612', hairStyle: 'crop', outfit: 'tee', print: 'none', main: '#d98a84', second: '#d98a84', accent: '#d98a84', stripes: '#f2dcd2', kebet: true, pants: '#3a3a48', sarung: '#262430', mustache: true, wide: 1.32, shoe: '#5a3a22'},
+  rahib: {skin: '#f4ece4', hair: '#dedbe4', hairStyle: 'part', hat: 'hood', hatCol: '#5a3e2c', outfit: 'dress', main: '#5a3e2c', second: '#c8a878', accent: '#c8a878', robe: true, wide: 1.04, shoe: '#2a1d1a'},
   bedulvip: {skin: '#e8c09a', hair: '#1e1a26', hairStyle: 'pompadour', outfit: 'suit', main: '#17161d', second: '#e9b82e', accent: '#f2c230', pants: '#141319', shades: true, wide: 1.06, watch: '#f2c94c', btn: '#f2c94c', pocket: '#f2c94c', pin: 'rgba(255,255,255,.06)', cuff: '#f2c94c', shine: true, shoe: '#0f0e13'},
   dimas: {skin: '#f0d2b6', hair: '#2a1f1a', hairStyle: 'slick', hat: 'boater', hatCol: '#f6d24a', hatBand: '#e2312b', outfit: 'vest', main: '#ff7a3d', second: '#fff4d6', accent: '#1fa5a0', pants: '#2f8fbf', shoe: '#c24a2a'},
   sinta: {skin: '#fbeadb', hair: '#3a2218', hairStyle: 'wave', hat: 'cloche', hatCol: '#fff1d0', hatBand: '#ff5f8a', outfit: 'dress', main: '#ff5f8a', second: '#fff4d6', accent: '#1fa5a0', dots: '#ffe3ec', scale: 0.97, shoe: '#c24a2a'},
@@ -210,6 +221,12 @@ export const SHAPES: Record<Who, Shape> = {   // FACES: all heads are balls now 
   liftgirl:     {w: 0.96, h: 1.0, jaw: 0.02, sq: 2.2, sk: 0.0, lean: 0.0, tilt: -0.05},
   tuxman:       {w: 1.04, h: 0.98, jaw: 0.08, sq: 2.3, sk: 0.01, lean: 0.0, tilt: 0.0},
   sequin:       {w: 0.98, h: 1.0, jaw: 0.02, sq: 2.2, sk: 0.0, lean: 0.0, tilt: -0.1},
+  golfA:        {w: 1.06, h: 0.98, jaw: 0.1, sq: 2.3, sk: 0.0, lean: 0.0, tilt: 0.0},
+  golfB:        {w: 1.0, h: 1.0, jaw: 0.06, sq: 2.25, sk: 0.01, lean: 0.0, tilt: 0.0},
+  caturA:       {w: 1.02, h: 0.98, jaw: 0.08, sq: 2.25, sk: 0.0, lean: 0.0, tilt: 0.03},
+  caturB:       {w: 0.98, h: 1.02, jaw: 0.02, sq: 2.2, sk: 0.0, lean: 0.0, tilt: -0.03},
+  kebet:        {w: 1.08, h: 0.96, jaw: 0.14, sq: 2.35, sk: 0.0, lean: 0.0, tilt: 0.0},
+  rahib:        {w: 0.98, h: 1.0, jaw: 0.04, sq: 2.2, sk: 0.0, lean: 0.0, tilt: 0.0},
   bedulvip:     {w: 1.02, h: 0.99, jaw: 0.06, sq: 2.3, sk: 0.02, lean: -0.01, tilt: 0.0},       // Bedul (suit), same face
   dimas:      {w: 1.0, h: 1.0, jaw: -0.03, sq: 2.2, sk: 0.04, lean: -0.02, tilt: -0.14},     // ball, beach hat askew
   sinta:      {w: 1.0, h: 0.99, jaw: -0.06, sq: 2.0, sk: -0.03, lean: 0.018, tilt: 0.1},     // round egg, sun hat
@@ -538,6 +555,7 @@ export function bodyTex(who: Who, view: View): PartTex {
     const side = view === 'side', back = view === 'back', fx = side ? 1 : 0; // fx: details shift to the front edge in side view
     g.beginPath(); P(); g.fillStyle = L.main; g.fill();
     g.save(); g.beginPath(); P(); g.clip();
+    if (L.stripes) { g.fillStyle = L.stripes; for (let y = top + 0.035; y < bot; y += 0.052) g.fillRect(-0.5, y, 1, 0.02); }   // KEBET: faded horizontal stripes
     const thin = 0.0075;
     const lineP = (pts: [number, number][], w = thin, col = INK) => { g.beginPath(); g.moveTo(...pts[0]); for (const p of pts.slice(1)) g.lineTo(...p); g.lineWidth = w; g.strokeStyle = col; g.stroke(); };
     const band = (y0: number, y1: number, col: string) => { g.fillStyle = col; g.fillRect(-0.5, y0, 1, y1 - y0); lineP([[-0.5, y0], [0.5, y0]]); };
@@ -796,6 +814,16 @@ export function bodyTex(who: Who, view: View): PartTex {
         if (!side) { g.beginPath(); g.rect(-0.15, top + 0.14, 0.06, 0.006); g.fillStyle = 'rgba(36,23,38,.45)'; g.fill(); }   // chest pocket slit
       }
       if (L.pants !== L.main) lineP([[-0.5, hem - 0.002], [0.5, hem - 0.002]], 0.006);
+    }
+    if (L.kebet && !back) {   // KEBET: the shirt rolled up to the chest, a round bare belly with a navel over the sarung
+      const hem = bot - 0.085, ry = top + (hem - top) * 0.42, cx = side ? 0.06 : 0;
+      g.beginPath(); g.rect(-0.5, ry, 1, hem - ry); g.fillStyle = L.skin; g.fill();
+      g.beginPath(); g.ellipse(cx + (side ? 0.05 : 0), (ry + hem) / 2 + 0.01, side ? 0.12 : 0.2, (hem - ry) * 0.42, 0, 0, 7); g.fillStyle = 'rgba(255,240,220,.28)'; g.fill();   // belly sheen
+      g.beginPath(); g.ellipse(cx + (side ? 0.1 : 0), (ry + hem) / 2 + 0.025, 0.011, 0.016, 0, 0, 7); g.fillStyle = 'rgba(90,40,20,.7)'; g.fill();   // navel
+      g.beginPath(); g.moveTo(-0.5, ry + 0.006); g.bezierCurveTo(-0.2, ry + 0.03, 0.2, ry - 0.012, 0.5, ry + 0.012); g.lineTo(0.5, ry - 0.035); g.bezierCurveTo(0.2, ry - 0.055, -0.2, ry - 0.02, -0.5, ry - 0.04); g.closePath();
+      g.fillStyle = L.main; g.fill(); g.lineWidth = thin; g.strokeStyle = INK; g.stroke();   // the rolled fabric
+      for (const x of [-0.24, -0.1, 0.05, 0.19]) lineP([[x, ry - 0.03], [x + 0.025, ry + 0.012]], 0.004, 'rgba(36,23,38,.45)');
+      lineP([[-0.5, hem], [0.5, hem]], thin);
     }
     if (L.robe && !back) { // MONGOL: deel robe - a contrasting crossover trim from the shoulder to the sash
       const x0 = side ? 0.03 : -0.14, x1 = side ? 0.13 : 0.13;
@@ -1180,6 +1208,16 @@ export function hatTex(who: Who, view: View): PartTex | null {
       if (sd) { brush(g, [-rx * 0.2, -ry * 0.25], [rx * 0.1, -ry * 2.2], [rx * 0.55, -ry * 0.85], 0.022, 0.024, 0.02, col); }
       else { brush(g, [-rx * 1.02, -ry * 0.2], [0, -ry * 2.15], [rx * 1.02, -ry * 0.2], 0.022, 0.024, 0.022, col);
         g.beginPath(); g.moveTo(-rx * 0.85, -ry * 0.62); g.quadraticCurveTo(0, -ry * 1.52, rx * 0.85, -ry * 0.62); g.lineWidth = 0.005; g.strokeStyle = 'rgba(255,255,255,.85)'; g.stroke(); }
+    } else if (L.hat === 'hood') {
+      // KEBET: a deep monk's hood - a big cloth cowl round the head with an oval opening for the face (front), a peak at the back (side)
+      rawInk++;
+      const fy = 0.03, ox = sd ? -0.02 : 0, sn = sd ? 1 : 0;
+      g.beginPath(); g.ellipse(ox - sn * 0.02, -0.01, rx * 1.28, ry * 1.32, 0, 0, Math.PI * 2);
+      if (sd) { g.moveTo(-rx * 0.6, -ry * 1.1); g.quadraticCurveTo(-rx * 1.6, -ry * 0.6, -rx * 1.25, ry * 0.4); }
+      g.ellipse(ox + sn * rx * 0.28, fy, rx * (sd ? 0.62 : 0.8), ry * 0.86, 0, 0, Math.PI * 2, true);
+      g.fillStyle = col; g.fill('evenodd'); g.lineWidth = 0.012; g.strokeStyle = INK; g.stroke();
+      g.beginPath(); g.ellipse(ox + sn * rx * 0.28, fy, rx * (sd ? 0.62 : 0.8), ry * 0.86, 0, Math.PI * 1.05, Math.PI * 1.95); g.lineWidth = 0.03; g.strokeStyle = 'rgba(20,10,8,.45)'; g.stroke();   // shadow under the brim
+      rawInk--;
     } else if (L.hat === 'peci') {
       // INDONESIA: black velvet peci (songkok), flat-topped oval drum with a soft sheen
       const C = () => { g.moveTo(-rx * 0.9, by + 0.04); g.lineTo(-rx * 0.84, by - 0.13); g.quadraticCurveTo(0, by - 0.17, rx * 0.84, by - 0.13); g.lineTo(rx * 0.9, by + 0.04); g.quadraticCurveTo(0, by + 0.0, -rx * 0.9, by + 0.04); g.closePath(); };

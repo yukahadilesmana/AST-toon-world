@@ -11,6 +11,11 @@
 //                          the JADWAL KHOTIB JUMAT board, palms, a painted sky backdrop (nobody fights inside: the scuffle is out on the street)
 //   PETA    (x 74..86)     a giant paper map of Jakarta lying on a desk (a giant pencil and mug beside it): SETIABUDI -> PULOGADUNG,
 //                          a dotted route drawn as he walks (st.route 0..1), two map pins popping up (st.pinA / st.pinB)
+//   GOLF    (x 96..114)    open air (added for "Bapak-bapak ngebetin baju", 2026-12-14): a striped green fairway, a putting green with a red
+//                          flag, a sand bunker, round trees, a white golf cart, a golf bag, a painted sky backdrop
+//   PRAPATAN (x 116..134)  a street corner in the sun: asphalt with a zebra crossing, a traffic light, a turquoise warung with a red
+//                          shutter + sign, a wooden pos ronda with a chess board (st.chess), a mango tree, a gutter and a curb
+//   LORONG  (x 138..148)   a dim stone hall lit by candles: grey stone blocks, an arched window, iron candle stands, a wooden bench
 //   FX      camera-facing comic cards usable in any room (see FxKind)
 // Ground y = 0, back walls at -z, the camera side is +z. All story state comes in MajelisState (pure function of the frame).
 import React, {useMemo} from 'react';
@@ -20,8 +25,9 @@ import type {V3} from '../../core/clock';
 import {cv, tx, INK, FONT, rrect, fitFont, outlined, ink, note, drawTag, drawBurst, drawText, drawQ, drawTear, drawStar, drawSweat, drawGlow, drawLeaf, drawOnAir,
   Bill, Box, Cyl, Plane, Plant} from '../studio/studio';
 
-export type MRoom = 'studio' | 'penjara' | 'travel' | 'masjid' | 'peta';
-export type FxKind = 'q' | 'hah' | 'wk' | 'ha' | 'plak' | 'buk' | 'miliar' | 'kasus' | 'twist' | 'tag' | 'hmm' | 'jauh' | 'tear' | 'sweat' | 'star' | 'dust' | 'khilaf';
+export type MRoom = 'studio' | 'penjara' | 'travel' | 'masjid' | 'peta' | 'golf' | 'prapatan' | 'lorong';
+export type FxKind = 'q' | 'hah' | 'wk' | 'ha' | 'plak' | 'buk' | 'miliar' | 'kasus' | 'twist' | 'tag' | 'hmm' | 'jauh' | 'tear' | 'sweat' | 'star' | 'dust' | 'khilaf'
+  | 'kartu' | 'jangan' | 'kebet' | 'pucat' | 'gerah' | 'ctar' | 'davinci' | 'golfc' | 'relasi' | 'perempatan' | 'kaya';
 export type MFx = {kind: FxKind; p: V3; k: number; s?: number; rz?: number};
 export type MajelisState = {room: MRoom; door: number; cash: number; route: number; pinA: number; pinB: number; fx: MFx[]};
 export const MAJELIS0 = (room: MRoom): MajelisState => ({room, door: 1, cash: 0, route: 0, pinA: 0, pinB: 0, fx: []});
@@ -44,6 +50,13 @@ export const COUNTER = {x0: 37.9, x1: 40.1, z0: -0.62, z1: -0.22, h: 0.72};
 export const GATE_X = 60;
 export const BOARD: V3 = [61.95, 0, -0.85];
 export const MAP = {x0: 75, x1: 85, z0: -3.6, z1: 3.4};
+/** golf: the hosts' spot on the fairway, the flag on the green */
+export const GOLF_FLAG: V3 = [106.4, 0, -4.2];
+/** prapatan: the pos ronda platform (seat height 0.45) and where the kebet bapak stands */
+export const RONDA = {x0: 122.6, x1: 125.4, z0: -1.55, z1: -0.55, h: 0.45};
+export const CATUR_A: V3 = [123.25, 0, -0.95], CATUR_B: V3 = [124.75, 0, -0.95], KEBET_P: V3 = [126.6, 0, 0.15];
+export const LORONG: RoomBox = {x0: 138, x1: 148, z0: -2.4, z1: 6, h: 3.6};
+export const RAHIB_P: V3 = [143, 0, -0.5];
 /** the route on the map (world x, z): Setiabudi (front left) -> Pulogadung (back right) */
 export const ROUTE: [number, number][] = [[77.7, 1.35], [78.7, 0.95], [79.55, 0.25], [80.4, -0.05], [81.25, -0.55], [82.1, -1.05]];
 export function routeAt(u: number): V3 {
@@ -198,6 +211,42 @@ function drawDesk() { const [c, g] = cv(512, 512); const cols = ['#b8743a', '#a8
     for (let i = 0; i < 6; i++) { const y = r * 128 + 10 + rnd() * 108; g.beginPath(); g.moveTo(0, y); g.bezierCurveTo(170, y + 8, 340, y - 8, 512, y + 2); g.stroke(); } g.fillStyle = 'rgba(50,25,10,.6)'; g.fillRect(0, r * 128, 512, 4); }
   return c; }
 
+// golf
+function drawFairway() { const [c, g] = cv(512, 512); for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? '#5cc85a' : '#4cb44e'; g.fillRect(0, i * 64, 512, 64); }
+  for (let k = 0; k < 900; k++) { g.fillStyle = rnd() > 0.5 ? 'rgba(20,90,30,.16)' : 'rgba(220,255,180,.14)'; g.fillRect(rnd() * 512, rnd() * 512, 2, 5); } return c; }
+function drawSand() { const [c, g] = cv(256, 256); g.fillStyle = '#f2dc9a'; g.fillRect(0, 0, 256, 256); for (let k = 0; k < 600; k++) { g.fillStyle = rnd() > 0.5 ? 'rgba(180,140,60,.25)' : 'rgba(255,250,220,.4)'; g.beginPath(); g.arc(rnd() * 256, rnd() * 256, 1 + rnd() * 2, 0, 7); g.fill(); } return c; }
+function drawFlag() { const [c, g] = cv(256, 160); g.clearRect(0, 0, 256, 160); g.beginPath(); g.moveTo(6, 6); g.quadraticCurveTo(130, 30, 250, 70); g.quadraticCurveTo(130, 110, 6, 150); g.closePath(); g.fillStyle = '#e2312b'; g.fill(); ink(g, 9);
+  outlined(g, '9', 90, 80, 64, '#ffffff', INK, 0.2); return c; }
+// prapatan
+function drawAsphalt() { const [c, g] = cv(512, 512); g.fillStyle = '#4a4a58'; g.fillRect(0, 0, 512, 512);
+  for (let k = 0; k < 1400; k++) { g.fillStyle = rnd() > 0.5 ? 'rgba(0,0,0,.16)' : 'rgba(255,255,255,.08)'; g.fillRect(rnd() * 512, rnd() * 512, 2, 2); }
+  g.fillStyle = '#f6f2e6'; for (let x = 20; x < 512; x += 64) g.fillRect(x, 200, 36, 112);   // zebra crossing
+  g.fillStyle = '#ffd23a'; for (let x = 0; x < 512; x += 96) { g.fillRect(x, 92, 54, 10); g.fillRect(x, 410, 54, 10); }   // lane dashes
+  return c; }
+function drawWarung() { const [c, g] = cv(1024, 512); g.fillStyle = '#1fb0a8'; g.fillRect(0, 0, 1024, 512);
+  g.fillStyle = '#18968f'; for (let y = 0; y < 512; y += 40) g.fillRect(0, y, 1024, 4);
+  // red rolling shutter (left), open counter with snacks (right)
+  g.fillStyle = '#d8322a'; g.fillRect(70, 170, 380, 342); g.fillStyle = '#b8261f'; for (let y = 178; y < 512; y += 18) g.fillRect(70, y, 380, 6); g.lineWidth = 8; g.strokeStyle = INK; g.strokeRect(70, 170, 380, 342);
+  g.fillStyle = '#3a2a22'; g.fillRect(540, 170, 420, 342); g.fillStyle = '#fff4d6'; g.fillRect(540, 330, 420, 30);
+  const cols = ['#ffd23a', '#e2312b', '#2f6fd0', '#2faa5a', '#ff8a2a', '#7a5ae0'];
+  for (let r = 0; r < 3; r++) for (let i = 0; i < 9; i++) { g.fillStyle = cols[(i + r * 2) % cols.length]; rrect(g, 556 + i * 44, 186 + r * 46, 34, 40, 6); g.fill(); ink(g, 3); }
+  for (let i = 0; i < 7; i++) { g.fillStyle = cols[(i + 3) % cols.length]; g.fillRect(560 + i * 56, 380, 6, 70); g.beginPath(); g.moveTo(548 + i * 56, 450); g.lineTo(578 + i * 56, 450); g.lineTo(563 + i * 56, 500); g.closePath(); g.fill(); }   // hanging sachets
+  g.lineWidth = 8; g.strokeStyle = INK; g.strokeRect(540, 170, 420, 342);
+  rrect(g, 120, 40, 780, 100, 18); g.fillStyle = '#ffd23a'; g.fill(); ink(g, 9); outlined(g, 'WARUNG BU EDAH', 510, 92, fitFont(g, 'WARUNG BU EDAH', 74, 720), '#e2312b', '#fffaf0', 0.12);
+  return c; }
+function drawChess() { const [c, g] = cv(256, 256); for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) { g.fillStyle = (i + j) % 2 ? '#3a2a22' : '#f2dcae'; g.fillRect(i * 32, j * 32, 32, 32); }
+  g.lineWidth = 10; g.strokeStyle = '#8a4a26'; g.strokeRect(0, 0, 256, 256); return c; }
+function drawRondaSign() { const [c, g] = cv(512, 128); rrect(g, 4, 4, 504, 120, 16); g.fillStyle = '#fffaf0'; g.fill(); ink(g, 8); outlined(g, 'POS RONDA RT 05', 256, 66, fitFont(g, 'POS RONDA RT 05', 64, 470), '#1f6fa0', '#fffaf0', 0.05); return c; }
+// lorong
+function drawStone() { const [c, g] = cv(512, 512); g.fillStyle = '#4a4650'; g.fillRect(0, 0, 512, 512);
+  for (let r = 0; r < 8; r++) for (let k = -1; k < 4; k++) { const x = k * 170 + (r % 2) * 85, y = r * 64, sh = 0.55 + rnd() * 0.35;
+    g.fillStyle = `rgb(${Math.round(150 * sh)},${Math.round(142 * sh)},${Math.round(150 * sh)})`; g.fillRect(x + 4, y + 4, 162, 56);
+    g.fillStyle = 'rgba(255,240,220,.1)'; g.fillRect(x + 4, y + 4, 162, 6); }
+  return c; }
+function drawArch() { const [c, g] = cv(256, 400); g.clearRect(0, 0, 256, 400); g.beginPath(); g.moveTo(20, 400); g.lineTo(20, 130); g.quadraticCurveTo(20, 10, 128, 10); g.quadraticCurveTo(236, 10, 236, 130); g.lineTo(236, 400); g.closePath();
+  const v = g.createLinearGradient(0, 0, 0, 400); v.addColorStop(0, '#9fc8ff'); v.addColorStop(1, '#3a5a9a'); g.fillStyle = v; g.fill(); ink(g, 14);
+  g.strokeStyle = '#2a2630'; g.lineWidth = 10; g.beginPath(); g.moveTo(128, 14); g.lineTo(128, 400); g.moveTo(20, 200); g.lineTo(236, 200); g.stroke(); return c; }
+
 // ---------- FX cards ----------
 function drawMiliar() { const [c, g] = cv(760, 560); g.clearRect(0, 0, 760, 560);
   for (let s = 0; s < 3; s++) for (let i = 0; i < 6; i++) { const x = 150 + s * 230, y = 500 - i * 30; rrect(g, x - 100, y - 30, 200, 42, 8); g.fillStyle = i % 2 ? '#e8505a' : '#f06a72'; g.fill(); ink(g, 6); g.fillStyle = 'rgba(255,255,255,.5)'; g.fillRect(x - 12, y - 30, 24, 42); }
@@ -219,6 +268,20 @@ function drawDust() { const [c, g] = cv(512, 340); g.clearRect(0, 0, 512, 340);
   g.strokeStyle = INK; g.lineWidth = 8; g.lineCap = 'round'; for (const [x, y] of [[200, 150], [300, 200], [170, 250]]) { g.beginPath(); g.arc(x, y, 22, 0.3, 4.5); g.stroke(); }
   g.fillStyle = '#ffd23a'; for (const [x, y] of [[60, 120], [470, 140], [400, 60]]) { g.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 12 : 30; g.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); } g.closePath(); g.fill(); ink(g, 5); }
   return c; }
+function drawKartu() { const [c, g] = cv(720, 420); g.clearRect(0, 0, 720, 420); g.save(); g.translate(360, 210); g.rotate(-0.08);
+  rrect(g, -300, -150, 600, 300, 22); g.fillStyle = '#fffaf0'; g.fill(); ink(g, 12); g.fillStyle = '#1f6fa0'; g.fillRect(-296, -146, 70, 292);
+  outlined(g, 'KARTU NAMA', 30, -78, fitFont(g, 'KARTU NAMA', 84, 470), '#e2312b', '#fffaf0', 0.04);
+  for (const [y, w] of [[10, 380], [56, 300], [98, 340]]) { rrect(g, -190, y, w, 22, 10); g.fillStyle = '#c8c4bc'; g.fill(); }
+  g.restore(); return c; }
+function drawJangan() { const [c, g] = cv(640, 520); g.clearRect(0, 0, 640, 520); g.lineCap = 'round';
+  for (const [w, col] of [[110, INK], [80, '#e2312b']] as [number, string][]) { g.lineWidth = w; g.strokeStyle = col; g.beginPath(); g.moveTo(170, 60); g.lineTo(470, 340); g.moveTo(470, 60); g.lineTo(170, 340); g.stroke(); }
+  outlined(g, 'JANGAN!', 320, 450, fitFont(g, 'JANGAN!', 120, 600), '#ffffff', INK, 0.2); return c; }
+function drawKebet() { const [c, g] = cv(900, 560); g.clearRect(0, 0, 900, 560);
+  g.beginPath(); const n = 16; for (let i = 0; i <= n * 2; i++) { const a = (i / (n * 2)) * Math.PI * 2, r = i % 2 ? 0.7 : 0.98; g.lineTo(450 + Math.cos(a) * r * 430, 280 + Math.sin(a) * r * 265); }
+  g.closePath(); g.fillStyle = '#ffe066'; g.fill(); ink(g, 12);
+  g.save(); g.translate(450, 280); g.rotate(-0.06); rrect(g, -380, 20, 760, 140, 26); g.fillStyle = '#e2312b'; g.fill(); ink(g, 10);
+  outlined(g, 'NGEBETIN', 0, -70, fitFont(g, 'NGEBETIN', 150, 640), '#ffffff', INK, 0.2);
+  outlined(g, 'BAJU GINI!', 0, 92, fitFont(g, 'BAJU GINI!', 104, 700), '#ffe066', INK, 0.18); g.restore(); return c; }
 const CARD: Record<Exclude<FxKind, 'star'>, {w: number; draw: () => HTMLCanvasElement; nd?: number}> = {
   q: {w: 0.26, draw: drawQ, nd: 0.3}, hah: {w: 0.9, draw: () => drawBurst('HAH?!', '#e2312b', '#ffffff', '#ffe066')},
   wk: {w: 0.9, draw: () => drawBurst('WKWKWK', '#ffffff', INK, '#ff5f96')}, ha: {w: 0.9, draw: () => drawBurst('HAHAHA', '#ffd23a', INK, '#7a5ae0')},
@@ -227,6 +290,11 @@ const CARD: Record<Exclude<FxKind, 'star'>, {w: number; draw: () => HTMLCanvasEl
   tag: {w: 0.95, draw: () => drawTag('KHOTIB JUMAT', '#1f8a5a', '#ffffff')}, hmm: {w: 0.62, draw: () => drawText('HMM...?', '#ffd23a', 640, 220)},
   jauh: {w: 0.85, draw: () => drawBurst('JAUH!', '#ffffff', INK, '#ff8a2a')}, khilaf: {w: 0.9, draw: () => drawText('KHILAF...', '#7fd2ff', 760, 240)},
   tear: {w: 0.07, draw: drawTear, nd: 0.45}, sweat: {w: 0.07, draw: drawSweat, nd: 0.45}, dust: {w: 1.1, draw: drawDust},
+  kartu: {w: 0.9, draw: drawKartu}, jangan: {w: 0.75, draw: drawJangan}, kebet: {w: 1.5, draw: drawKebet},
+  pucat: {w: 0.95, draw: () => drawTag('MERAH PUCAT', '#d98a84', '#ffffff')}, gerah: {w: 0.8, draw: () => drawBurst('GERAH!', '#ffffff', INK, '#ff8a2a')},
+  ctar: {w: 0.7, draw: () => drawBurst('CTAR!', '#ffffff', INK, '#e2312b')}, davinci: {w: 1.25, draw: () => drawText('DA VINCI CODE?!', '#ffd23a', 900, 240)},
+  golfc: {w: 0.9, draw: () => drawBurst('MAIN GOLF!', '#ffffff', INK, '#2faa5a')}, relasi: {w: 0.85, draw: () => drawText('RELASI', '#7fd2ff', 640, 220)},
+  perempatan: {w: 1.05, draw: () => drawTag('BAPAK-BAPAK PEREMPATAN', '#1f6fa0', '#ffffff')}, kaya: {w: 0.9, draw: () => drawBurst('ORANG KAYA!', '#ffd23a', INK, '#2f6fd0')},
 };
 
 export type MajelisMats = ReturnType<typeof makeMats>;
@@ -269,6 +337,18 @@ function makeMats() {
     // peta
     map: toon({map: clamp(drawMap())}), desk: toon({map: tx(drawDesk(), 4, 4)}), dash: toon({color: '#e2312b'}), pinA: toon({color: '#e2312b'}), pinB: toon({color: '#2faa5a'}), pinHead: toon({color: '#fffaf0'}),
     pencil: toon({color: '#ffd23a'}), pencilWood: toon({color: '#f2c890'}), lead: toon({color: '#2a2630'}), eraser: toon({color: '#ff8fb8'}), ferrule: toon({color: '#c8ccd6'}), mug: toon({color: '#2f6fd0'}), mugIn: toon({color: '#4a2a1a'}),
+    // golf
+    fairway: toon({map: tx(drawFairway(), 6, 6)}), putting: toon({color: '#7ad86a'}), sand: toon({map: tx(drawSand(), 2, 2)}), hole: toon({color: '#1a1a1e'}),
+    flag: basic({map: clamp(drawFlag()), alphaTest: 0.4, side: THREE.DoubleSide}), pole: toon({color: '#fbfaf6'}), treeTop: toon({color: '#2f9a4a'}), treeTop2: toon({color: '#46b85a'}),
+    cart: toon({color: '#fbfaf6'}), cartRoof: toon({color: '#2fb0a0'}), tyre: toon({color: '#26242c'}), bag: toon({color: '#e2312b'}), club: toon({color: '#c8ccd6'}), ball: toon({color: '#ffffff'}),
+    // prapatan
+    asphalt: toon({map: tx(drawAsphalt(), 4, 2)}), sidewalk: toon({map: tx(drawChecker('#e8d8b8', '#d8c4a0'), 20, 3)}), warung: toon({map: clamp(drawWarung())}), roofTile: toon({color: '#c8502a'}),
+    ronda: toon({map: tx(drawPlanks(['#b8743a', '#a8662e', '#c27e40']), 1, 1)}), rondaPost: toon({color: '#7a4a26'}), rondaRoof: toon({color: '#2f6fd0'}), rondaSign: basic({map: clamp(drawRondaSign())}),
+    chess: toon({map: clamp(drawChess())}), pieceW: toon({color: '#fff6e0'}), pieceB: toon({color: '#2a2630'}), tlBox: toon({color: '#2a2a32'}),
+    tlRed: basic({color: '#ff3a3a'}), tlOff: toon({color: '#3a3a42'}), tlGreen: basic({color: '#3aff7a'}), coffee: toon({color: '#fffaf0'}), coffeeIn: toon({color: '#4a2a1a'}),
+    // lorong
+    stone: toon({map: tx(drawStone(), 5, 2)}), stoneFloor: toon({map: tx(drawStone(), 6, 4)}), archWin: basic({map: clamp(drawArch()), alphaTest: 0.4}), iron: toon({color: '#2a2630'}),
+    candle: toon({color: '#f6ecd2'}), flame: basic({color: '#ffd23a'}), candleGlow: add('#ffb84a', 0.85), bench: toon({color: '#6a4228'}),
     fx, fxAspect,
   };
 }
@@ -472,6 +552,81 @@ const Peta: React.FC<{m: MajelisMats; st: MajelisState}> = ({m, st}) => {
   </>);
 };
 
+
+// ---------- GOLF ----------
+const Tree: React.FC<{m: MajelisMats; p: V3; s?: number}> = ({m, p, s = 1}) => (<group position={p} scale={s}>
+  <Cyl p={[0, 0.8, 0]} r={0.14} rr={0.18} h={1.6} m={m.trunk} seg={8} />
+  <mesh position={[0, 2.1, 0]} material={m.treeTop} castShadow><sphereGeometry args={[0.95, 14, 10]} /></mesh>
+  <mesh position={[0.45, 2.5, 0.3]} material={m.treeTop2} castShadow><sphereGeometry args={[0.6, 12, 8]} /></mesh></group>);
+const Golf: React.FC<{m: MajelisMats}> = ({m}) => (<>
+  <mesh position={[105, 7, -22]} material={m.sky}><planeGeometry args={[90, 28]} /></mesh>
+  <Plane p={[105, 0, -6]} s={[60, 40]} m={m.fairway} r={FLOOR} />
+  <mesh position={[GOLF_FLAG[0], 0.006, GOLF_FLAG[2]]} rotation={FLOOR} material={m.putting}><circleGeometry args={[2.4, 40]} /></mesh>
+  <mesh position={[GOLF_FLAG[0], 0.01, GOLF_FLAG[2]]} rotation={FLOOR} material={m.hole}><circleGeometry args={[0.09, 20]} /></mesh>
+  <Cyl p={[GOLF_FLAG[0], 1.1, GOLF_FLAG[2]]} r={0.025} h={2.2} m={m.pole} seg={8} />
+  <mesh position={[GOLF_FLAG[0] + 0.33, 1.95, GOLF_FLAG[2]]} material={m.flag}><planeGeometry args={[0.66, 0.42]} /></mesh>
+  <mesh position={[101.6, 0.008, -2.6]} rotation={FLOOR} scale={[1.6, 0.9, 1]} material={m.sand}><circleGeometry args={[1, 32]} /></mesh>
+  <Tree m={m} p={[98.6, 0, -5.5]} s={1.1} /><Tree m={m} p={[100.6, 0, -8]} /><Tree m={m} p={[110.8, 0, -6.2]} s={1.2} /><Tree m={m} p={[113, 0, -3.5]} s={0.9} />
+  {/* golf cart + a golf bag + a ball on its tee */}
+  <group position={[109.2, 0, -1.6]} rotation={[0, -0.35, 0]}>
+    <Box p={[0, 0.55, 0]} s={[1.5, 0.5, 0.95]} m={m.cart} /><Box p={[-0.2, 0.9, 0]} s={[0.5, 0.35, 0.9]} m={m.cartRoof} />
+    {[[-0.7, -0.45], [-0.7, 0.45], [0.55, -0.45], [0.55, 0.45]].map(([x, z], i) => <Cyl key={i} p={[x, 1.25, z]} r={0.025} h={1.3} m={m.pole} seg={6} />)}
+    <Box p={[-0.05, 1.92, 0]} s={[1.6, 0.08, 1.05]} m={m.cartRoof} />
+    {[[-0.5, -0.5], [-0.5, 0.5], [0.5, -0.5], [0.5, 0.5]].map(([x, z], i) => <mesh key={i} position={[x, 0.2, z]} rotation={[Math.PI / 2, 0, 0]} material={m.tyre} castShadow><cylinderGeometry args={[0.2, 0.2, 0.14, 14]} /></mesh>)}</group>
+  <group position={[107.6, 0, -0.9]} rotation={[0, 0, -0.18]}>
+    <Cyl p={[0, 0.45, 0]} r={0.17} h={0.9} m={m.bag} seg={12} />
+    {[-0.07, 0, 0.07].map((x, i) => <Cyl key={i} p={[x, 1.05, (i - 1) * 0.04]} r={0.018} h={0.4} m={m.club} seg={6} />)}</group>
+  <mesh position={[103.9, 0.05, 0.55]} material={m.ball} castShadow><sphereGeometry args={[0.045, 12, 10]} /></mesh>
+</>);
+
+// ---------- PRAPATAN ----------
+const Prapatan: React.FC<{m: MajelisMats; f: number}> = ({m, f}) => {
+  const R = RONDA, cx = (R.x0 + R.x1) / 2, cz = (R.z0 + R.z1) / 2, red = Math.floor(f / 90) % 2 === 0;
+  return (<>
+    <mesh position={[125, 7, -20]} material={m.sky}><planeGeometry args={[80, 26]} /></mesh>
+    <Plane p={[125, 0, 4]} s={[50, 12]} m={m.asphalt} r={FLOOR} />
+    <Plane p={[125, 0.06, -1.8]} s={[50, 3.6]} m={m.sidewalk} r={FLOOR} />
+    <Box p={[125, 0.03, 0.02]} s={[50, 0.12, 0.2]} m={m.curb} />
+    {/* the warung + its roof */}
+    <Box p={[124.5, 1.6, -4.2]} s={[9.2, 3.2, 1.2]} m={m.wallW} />
+    <mesh position={[124.5, 1.6, -3.59]} material={m.warung}><planeGeometry args={[9, 3.2]} /></mesh>
+    <mesh position={[124.5, 3.45, -3.4]} rotation={[0.45, 0, 0]} material={m.roofTile} castShadow><planeGeometry args={[9.8, 1.4]} /></mesh>
+    <Box p={[133, 2.2, -5]} s={[5, 4.4, 1.2]} m={m.coral} /><Box p={[116.2, 2.6, -5]} s={[5, 5.2, 1.2]} m={m.dome} />
+    {/* pos ronda: plank platform on posts, a blue roof, its sign; a chess board with pieces and two glasses of coffee */}
+    <Box p={[cx, R.h - 0.03, cz]} s={[R.x1 - R.x0, 0.06, R.z1 - R.z0]} m={m.ronda} />
+    {[[R.x0 + 0.08, R.z0 + 0.08], [R.x1 - 0.08, R.z0 + 0.08], [R.x0 + 0.08, R.z1 - 0.08], [R.x1 - 0.08, R.z1 - 0.08]].map(([x, z], i) => <Box key={i} p={[x, 1.2, z]} s={[0.1, 2.4, 0.1]} m={m.rondaPost} />)}
+    <mesh position={[cx, 2.5, cz]} rotation={[-Math.PI / 2 + 0.12, 0, 0]} material={m.rondaRoof} castShadow><planeGeometry args={[3.2, 1.5]} /></mesh>
+    <mesh position={[cx, 2.25, R.z1 + 0.02]} material={m.rondaSign}><planeGeometry args={[1.6, 0.4]} /></mesh>
+    <group position={[cx, R.h, cz - 0.05]}>
+      <Box p={[0, 0.02, 0]} s={[0.5, 0.04, 0.5]} m={m.chess} />
+      {Array.from({length: 10}, (_, i) => <Cyl key={i} p={[-0.2 + (i % 5) * 0.1, 0.09, i < 5 ? 0.18 : -0.18]} r={0.025} rr={0.035} h={0.1} m={i < 5 ? m.pieceW : m.pieceB} seg={8} />)}
+      {[[0.1, 0.05, 1], [-0.1, -0.05, 0]].map(([x, z, w], i) => <Cyl key={'k' + i} p={[x, 0.11, z]} r={0.03} rr={0.04} h={0.14} m={w ? m.pieceW : m.pieceB} seg={8} />)}
+      {[-0.42, 0.42].map((x) => <group key={x} position={[x, 0, 0.1]}><Cyl p={[0, 0.006, 0]} r={0.06} h={0.012} m={m.saucer} /><Cyl p={[0, 0.05, 0]} r={0.035} h={0.08} m={m.coffeeIn} /></group>)}</group>
+    {/* traffic light on the corner */}
+    <group position={[128.4, 0, -0.35]}>
+      <Cyl p={[0, 1.4, 0]} r={0.05} h={2.8} m={m.tlBox} seg={8} />
+      <Box p={[0, 2.95, 0]} s={[0.3, 0.8, 0.24]} m={m.tlBox} />
+      {[0.25, 0, -0.25].map((y, i) => <mesh key={i} position={[0, 2.95 + y, 0.125]} material={i === 0 && red ? m.tlRed : i === 2 && !red ? m.tlGreen : m.tlOff}><circleGeometry args={[0.09, 16]} /></mesh>)}</group>
+    <Tree m={m} p={[120.4, 0, -2.4]} s={1.1} />
+  </>);
+};
+
+// ---------- LORONG ----------
+const Candle: React.FC<{m: MajelisMats; p: V3; f: number}> = ({m, p, f}) => { const fl = 0.85 + 0.15 * Math.sin(f * 0.7 + p[0] * 3);
+  return (<group position={p}>
+    <Cyl p={[0, 0.6, 0]} r={0.03} h={1.2} m={m.iron} seg={6} /><Cyl p={[0, 1.22, 0]} r={0.12} rr={0.06} h={0.05} m={m.iron} seg={10} />
+    <Cyl p={[0, 1.33, 0]} r={0.035} h={0.18} m={m.candle} seg={10} />
+    <mesh position={[0, 1.46, 0.01]} scale={[0.035, 0.07 * fl, 1]} material={m.flame}><circleGeometry args={[1, 10]} /></mesh>
+    <mesh position={[0, 1.44, 0.03]} material={m.candleGlow} scale={[0.9 * fl, 0.9 * fl, 1]}><planeGeometry args={[1, 1]} /></mesh></group>); };
+const Lorong: React.FC<{m: MajelisMats; f: number}> = ({m, f}) => { const r = LORONG;
+  return (<>
+    <Shell r={r} wall={m.stone} floor={m.stoneFloor} ceil={m.dark} m={m} />
+    <mesh position={[143, 2.1, r.z0 + 0.02]} material={m.archWin}><planeGeometry args={[1.1, 1.72]} /></mesh>
+    <mesh position={[143, 0.008, -1.2]} rotation={[-Math.PI / 2, 0, 0]} material={m.sunPatch} scale={[0.6, 0.4, 1]}><planeGeometry args={[1.4, 2.4]} /></mesh>
+    <Candle m={m} p={[141.4, 0, -1.6]} f={f} /><Candle m={m} p={[144.6, 0, -1.6]} f={f} /><Candle m={m} p={[139.6, 0, -1.9]} f={f} /><Candle m={m} p={[146.4, 0, -1.9]} f={f} />
+    <Box p={[145.6, 0.22, -1.9]} s={[1.6, 0.06, 0.4]} m={m.bench} />{[145.0, 146.2].map((x) => <Box key={x} p={[x, 0.1, -1.9]} s={[0.06, 0.2, 0.36]} m={m.bench} />)}
+  </>); };
+
 /** the current room (only one is drawn per frame) */
 export const MajelisSet: React.FC<{m: MajelisMats; f: number; st: MajelisState}> = ({m, f, st}) => (<>
   {st.room === 'studio' && <Studio m={m} f={f} />}
@@ -479,6 +634,9 @@ export const MajelisSet: React.FC<{m: MajelisMats; f: number; st: MajelisState}>
   {st.room === 'travel' && <Travel m={m} st={st} />}
   {st.room === 'masjid' && <Masjid m={m} />}
   {st.room === 'peta' && <Peta m={m} st={st} />}
+  {st.room === 'golf' && <Golf m={m} />}
+  {st.room === 'prapatan' && <Prapatan m={m} f={f} />}
+  {st.room === 'lorong' && <Lorong m={m} f={f} />}
 </>);
 /** comic cards (camera-facing, depth-tested, in open air in front of the set) */
 export const MajelisFx: React.FC<{m: MajelisMats; st: MajelisState; cam: THREE.Vector3}> = ({m, st, cam}) => (<>
@@ -498,6 +656,11 @@ export const MajelisLights: React.FC<{room: MRoom}> = ({room}) => (<>
   {room === 'penjara' && <>
     <pointLight position={[20.4, 2.2, -1.2]} intensity={7} distance={5} decay={1.4} color={'#ffd890'} />
     <pointLight position={[18.6, 1.5, 2.2]} intensity={7} distance={6} decay={1.4} color={'#dfe8ff'} />
+  </>}
+  {room === 'lorong' && <>
+    <pointLight position={[141.4, 1.6, -1.3]} intensity={6} distance={5} decay={1.4} color={'#ffb85a'} />
+    <pointLight position={[144.6, 1.6, -1.3]} intensity={6} distance={5} decay={1.4} color={'#ffb85a'} />
+    <pointLight position={[143, 1.8, 2.4]} intensity={5} distance={7} decay={1.4} color={'#b8c8ff'} />
   </>}
   {room === 'travel' && <>
     <pointLight position={[39, 2.5, 1.4]} intensity={9} distance={7} decay={1.4} color={'#fff4e0'} />
@@ -520,6 +683,8 @@ export function majelisSolids(): B[] {
     [55.8, 64.2, 0, 4.2, -7.7, -4.7, 'mosque'], [65.2, 66.0, 0, 8, -5.6, -4.8, 'minaret'],
     [53.5, 58.7, 0, 1.35, -1.62, -1.38, 'fence left'], [61.3, 66.5, 0, 1.35, -1.62, -1.38, 'fence right'],
     [BOARD[0] - 0.56, BOARD[0] + 0.56, 0.95, 1.9, BOARD[2] - 0.08, BOARD[2] + 0.02, 'khotib board'],
-    [75.6, 76.8, 0, 1.4, -5.2, -4.0, 'giant mug']];
+    [75.6, 76.8, 0, 1.4, -5.2, -4.0, 'giant mug'],
+    [108.3, 110.1, 0, 2.0, -2.3, -0.9, 'golf cart'], [119.9, 129.1, 0, 3.2, -4.8, -3.6, 'warung'], [RONDA.x0, RONDA.x1, 0, RONDA.h, RONDA.z0, RONDA.z1, 'pos ronda'],
+    ...shellBoxes(LORONG, 'lorong')];
 }
 export const majelisLogicSolids = (): B[] => majelisSolids().filter((b) => !b[6].includes('ceiling'));
