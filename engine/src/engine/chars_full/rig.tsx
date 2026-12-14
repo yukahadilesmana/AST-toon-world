@@ -5,11 +5,11 @@
 import React from 'react';
 import * as THREE from 'three';
 import {faceMaterial, type FaceDims} from './faceLight';   // FACE-AGENT
-import {CART_K, SHAPES, SK, LOOKS, FACE, Who, View, Expr, Vis, HandK, EXPR, PartTex, InkFill, limbTex, handTex, footTex, bodyTex, headTex, hatTex, eyesTex, browsTex, mouthTex, accTex, basketTex, sweatTex, watchTex, cuffTex, shineTex, setInkFlip} from './charparts';   // LINE-AGENT: setInkFlip
+import {CART_K, SHAPES, SK, LOOKS, FACE, Who, View, Expr, Vis, HandK, EXPR, PartTex, InkFill, limbTex, handTex, footTex, bodyTex, headTex, hatTex, eyesTex, browsTex, mouthTex, accTex, basketTex, clothTex, sweatTex, watchTex, cuffTex, shineTex, setInkFlip} from './charparts';   // LINE-AGENT: setInkFlip
 
 type V3 = [number, number, number];
 export type ActName = 'idle' | 'walk' | 'talk' | 'push' | 'point' | 'cross' | 'flex' | 'shrug' | 'slump' | 'bounce' | 'cheer' | 'tired' | 'tiredWalk'
-  | 'wink' | 'lookSide' | 'think' | 'present' | 'proud' | 'eureka' | 'pull' | 'wave' | 'run' | 'cycle' | 'squat' | 'lift' | 'tug' | 'stop' | 'salute' | 'ears' | 'drive' | 'laugh' | 'ngakak' | 'comb' | 'nod' | 'swag' | 'knock' | 'give' | 'facepalm' | 'slap';
+  | 'wink' | 'lookSide' | 'think' | 'present' | 'proud' | 'eureka' | 'pull' | 'wave' | 'run' | 'cycle' | 'squat' | 'lift' | 'tug' | 'stop' | 'salute' | 'ears' | 'drive' | 'laugh' | 'ngakak' | 'comb' | 'nod' | 'swag' | 'knock' | 'give' | 'facepalm' | 'slap' | 'kebet';
 export type PersonP = {
   who: Who; p: V3; act?: ActName; expr?: Expr;
   from?: {act: ActName; expr?: Expr}; k?: number;     // cross-fade from a previous action (k: 0 = from, 1 = act)
@@ -57,11 +57,11 @@ export type Pose = {
   x: number; y: number; sq: number; lean: number; tilt: number; tsy: number; sh: number;
   hd: number; hy: number; turn: number; look: number; lookY: number; brow: number; hat: number;
   aL: Arm; aR: Arm; lL: Leg; lR: Leg; stL: number; stR: number; hL: HandK; hR: HandK;
-  expr: Expr; vis: Vis; blink: boolean; sweat: number; swing: number;
+  expr: Expr; vis: Vis; blink: boolean; sweat: number; swing: number; clothA: number;
 };
-const NUM: (keyof Pose)[] = ['x', 'y', 'sq', 'lean', 'tilt', 'tsy', 'sh', 'hd', 'hy', 'turn', 'look', 'lookY', 'brow', 'hat', 'stL', 'stR', 'sweat', 'swing'];
+const NUM: (keyof Pose)[] = ['x', 'y', 'sq', 'lean', 'tilt', 'tsy', 'sh', 'hd', 'hy', 'turn', 'look', 'lookY', 'brow', 'hat', 'stL', 'stR', 'sweat', 'swing', 'clothA'];
 const base = (): Pose => ({x: 0, y: 0, sq: 1, lean: 0, tilt: 0, tsy: 1, sh: 0, hd: 0, hy: 0, turn: 0, look: 0, lookY: 0, brow: 0, hat: 0,
-  aL: [0.08, 0.06, 0], aR: [0.08, 0.06, 0], lL: [0.03, 0, 0, 0], lR: [0.03, 0, 0, 0], stL: 1, stR: 1, hL: 'fist', hR: 'fist', expr: 'neutral', vis: 'M', blink: false, sweat: 0, swing: 0});
+  aL: [0.08, 0.06, 0], aR: [0.08, 0.06, 0], lL: [0.03, 0, 0, 0], lR: [0.03, 0, 0, 0], stL: 1, stR: 1, hL: 'fist', hR: 'fist', expr: 'neutral', vis: 'M', blink: false, sweat: 0, swing: 0, clothA: 0});
 function blend(a: Pose, b: Pose, k: number): Pose {
   const o = {...(k < 0.5 ? a : b)} as Pose;
   for (const n of NUM) (o as any)[n] = lerp(a[n] as number, b[n] as number, k);
@@ -294,6 +294,19 @@ const ACTS: Record<ActName, (c: Ctx) => Pose> = {
     p.hd = (-0.22 * hit + 0.05 * swing) * e; p.x = -0.02 * hit; p.brow = 0.02;
     return p;
   },
+  kebet: (c) => {   // BAPAK KEBET: shirtless, whipping his own shirt against his belly to cool off - the hand rises over the shoulder
+    // (the shirt trails up behind it), snaps down onto the belly, the shirt wraps across it and flops; the body jolts on each hit
+    const p = idle(c), P = 15, ph = (c.lf / P) % 1, e = sm(c.lf / 5);
+    const up = armIK(0.24, SK.SY + 0.3, -1), hit = armIK(0.02, 0.19, -1);
+    let k: number, a: number;
+    if (ph < 0.5) { k = sm(ph / 0.5); a = -0.5 + 3.0 * k; }
+    else if (ph < 0.64) { const u = (ph - 0.5) / 0.14; k = 1 - u * u; a = 2.5 - 1.0 * u; }
+    else { const u = (ph - 0.64) / 0.36; k = 0; a = -0.9 + 0.4 * u + 0.25 * Math.sin(u * 14) * (1 - u); }
+    const imp = ph >= 0.62 && ph < 0.8 ? Math.sin(((ph - 0.62) / 0.18) * Math.PI) : 0;
+    p.aR = blendArm(p.aR, blendArm(hit, up, k), e); p.hR = 'fist'; p.aL = HIP_HAND; p.hL = 'fist'; p.clothA = a * e;
+    p.tsy = 1 + 0.035 * imp; p.sq = 1 - 0.03 * imp; p.hd = 0.05 * imp; p.tilt = -0.03 * imp; p.brow = 0.01;
+    return p;
+  },
   // ---- OPE (Ope mau nikah, 2026-12-08) ----
   comb: (c) => {   // cool guy slicks his mane back: right hand sweeps from the temple over the top of the head, left hand on the hip, chin up
     const p = idle(c), e = backOut(c.lf / 7), u = 0.5 - 0.5 * Math.cos(Math.min(1, c.lf / 22) * Math.PI), hy = SK.NECK + SK.HC;
@@ -522,7 +535,7 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
         <group position={[0, -SK.S, 0]} rotation={[0, 0, -s * (l[0] + l[1]) + s * l[2]]}><IF t={foot} far={far} z={0.0002} />{L.shine && <Part p={shineTex(side ? 'side' : 'front')} far={far} z={0.004} />}</group>
       </group>
     </group>);
-  const arm = (a: Arm, s: number, x: number, z: number, far: boolean, st: number, hand: HandK, basket: boolean, watch = false) => {
+  const arm = (a: Arm, s: number, x: number, z: number, far: boolean, st: number, hand: HandK, basket: boolean, watch = false, cloth = false) => {
     const ht = handTex(hand, big, FACE), comp = -(torsoRot + s * (a[0] + a[1] + a[2]));
     return (
       <group position={[x, SK.SY * p.tsy + p.sh, z]} rotation={[0, 0, s * a[0]]}>
@@ -534,6 +547,7 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
           <group position={[0, -SK.FA * st, 0]} rotation={[0, 0, s * a[2]]}>
             <IF t={ht} far={far} z={0.0004} />
             {basket && <group rotation={[0, 0, comp + p.swing]}><Part p={basketTex()} z={-0.0012} far={far} /></group>}
+            {cloth && L.held && <group rotation={[0, 0, comp + p.clothA]}><Part p={clothTex(L.held[0], L.held[1])} z={-0.0008} far={far} /></group>}
           </group>
         </group>
       </group>);
@@ -552,7 +566,7 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
           <group position={[p.x, 0, 0]} rotation={[0, 0, torsoRot]}>
             <Part p={bodyTex(c.who, view)} z={Z.body} sy={p.tsy} />
             {arm(p.aL, sg, shx[0], Z.aL, side, p.stL, p.hL, false)}
-            {arm(p.aR, 1, shx[1], Z.aR, false, p.stR, p.hR, !!c.basket, true)}
+            {arm(p.aR, 1, shx[1], Z.aR, false, p.stR, p.hR, !!c.basket, true, !!L.held && !back)}
             <group position={[0, SK.NECK * p.tsy + p.sh * 0.6 + p.hy, Z.head]} rotation={[0, 0, p.hd]}>
               <group position={[0, SK.HC * hk, 0]}>
                 <Part p={headTex(c.who, view)} />

@@ -51,7 +51,7 @@ export type Look = {
   /** USTADZ: koko embroidery colour, sarung check colour (the trouser band becomes a checked sarung), thin chinstrap beard + goatee */
   embro?: string; sarung?: string; goatee?: boolean;
   /** KEBET: horizontal shirt stripes (colour), and the shirt rolled up over the belly (bapak-bapak "ngebetin baju") */
-  stripes?: string; kebet?: boolean;
+  stripes?: string; kebet?: boolean; bare?: boolean; held?: [string, string];
 };
 // 1930s Oklahoma cast, palette kept to the set's oranges / teals / creams
 export const LOOKS: Record<Who, Look> = {
@@ -110,7 +110,7 @@ export const LOOKS: Record<Who, Look> = {
   golfB: {skin: '#e8c09a', hair: '#1e1612', hairStyle: 'slick', hat: 'cap', hatCol: '#1f3a6a', outfit: 'tee', print: 'none', main: '#f2c94c', second: '#f2c94c', accent: '#1f3a6a', pants: '#26324e', shades: true, watch: '#e6e6ee', shoe: '#fbfaf6'},
   caturA: {skin: '#c8915f', hair: '#2a2024', hairStyle: 'part', hat: 'peci', hatCol: '#1e1a22', outfit: 'tee', print: 'none', main: '#f6f4ee', second: '#f6f4ee', accent: '#f6f4ee', pants: '#2f6f73', sarung: '#1f4a50', mustache: true, wide: 1.06, shoe: '#5a3a22'},
   caturB: {skin: '#b88058', hair: '#dedbe4', hairStyle: 'part', outfit: 'koko', main: '#3a7ac8', second: '#f2c94c', accent: '#f2c94c', embro: '#f2c94c', pants: '#8a3a2a', sarung: '#5a1a12', glasses: true, shoe: '#5a3a22'},
-  kebet: {skin: '#f4e8dc', hair: '#1e1612', hairStyle: 'crop', outfit: 'tee', print: 'none', main: '#d98a84', second: '#d98a84', accent: '#d98a84', stripes: '#f2dcd2', kebet: true, pants: '#3a3a48', sarung: '#262430', mustache: true, wide: 1.32, shoe: '#5a3a22'},
+  kebet: {skin: '#f4e8dc', hair: '#1e1612', hairStyle: 'crop', outfit: 'tee', print: 'none', main: '#f4e8dc', second: '#f4e8dc', accent: '#f4e8dc', kebet: true, bare: true, held: ['#d98a84', '#f2dcd2'], pants: '#3a3a48', sarung: '#262430', mustache: true, wide: 1.32, shoe: '#5a3a22'},
   rahib: {skin: '#f4ece4', hair: '#dedbe4', hairStyle: 'part', hat: 'hood', hatCol: '#5a3e2c', outfit: 'dress', main: '#5a3e2c', second: '#c8a878', accent: '#c8a878', robe: true, wide: 1.04, shoe: '#2a1d1a'},
   bedulvip: {skin: '#e8c09a', hair: '#1e1a26', hairStyle: 'pompadour', outfit: 'suit', main: '#17161d', second: '#e9b82e', accent: '#f2c230', pants: '#141319', shades: true, wide: 1.06, watch: '#f2c94c', btn: '#f2c94c', pocket: '#f2c94c', pin: 'rgba(255,255,255,.06)', cuff: '#f2c94c', shine: true, shoe: '#0f0e13'},
   dimas: {skin: '#f0d2b6', hair: '#2a1f1a', hairStyle: 'slick', hat: 'boater', hatCol: '#f6d24a', hatBand: '#e2312b', outfit: 'vest', main: '#ff7a3d', second: '#fff4d6', accent: '#1fa5a0', pants: '#2f8fbf', shoe: '#c24a2a'},
@@ -816,13 +816,18 @@ export function bodyTex(who: Who, view: View): PartTex {
       if (L.pants !== L.main) lineP([[-0.5, hem - 0.002], [0.5, hem - 0.002]], 0.006);
     }
     if (L.kebet && !back) {   // KEBET: the shirt rolled up to the chest, a round bare belly with a navel over the sarung
-      const hem = bot - 0.085, ry = top + (hem - top) * 0.42, cx = side ? 0.06 : 0;
+      const hem = bot - 0.085, ry = L.bare ? top - 0.2 : top + (hem - top) * 0.42, cx = side ? 0.06 : 0;
       g.beginPath(); g.rect(-0.5, ry, 1, hem - ry); g.fillStyle = L.skin; g.fill();
       g.beginPath(); g.ellipse(cx + (side ? 0.05 : 0), (ry + hem) / 2 + 0.01, side ? 0.12 : 0.2, (hem - ry) * 0.42, 0, 0, 7); g.fillStyle = 'rgba(255,240,220,.28)'; g.fill();   // belly sheen
       g.beginPath(); g.ellipse(cx + (side ? 0.1 : 0), (ry + hem) / 2 + 0.025, 0.011, 0.016, 0, 0, 7); g.fillStyle = 'rgba(90,40,20,.7)'; g.fill();   // navel
+      if (L.bare) {   // no shirt at all: a soft chest line and two nipples over the bare torso
+        if (!side) { for (const x of [-0.1, 0.1]) { g.beginPath(); g.arc(x, top + 0.13, 0.011, 0, 7); g.fillStyle = 'rgba(150,80,60,.75)'; g.fill(); }
+          g.beginPath(); g.moveTo(-0.17, top + 0.17); g.quadraticCurveTo(-0.08, top + 0.2, 0, top + 0.16); g.quadraticCurveTo(0.08, top + 0.2, 0.17, top + 0.17); g.lineWidth = 0.005; g.strokeStyle = 'rgba(36,23,38,.3)'; g.stroke(); }
+      } else {
       g.beginPath(); g.moveTo(-0.5, ry + 0.006); g.bezierCurveTo(-0.2, ry + 0.03, 0.2, ry - 0.012, 0.5, ry + 0.012); g.lineTo(0.5, ry - 0.035); g.bezierCurveTo(0.2, ry - 0.055, -0.2, ry - 0.02, -0.5, ry - 0.04); g.closePath();
       g.fillStyle = L.main; g.fill(); g.lineWidth = thin; g.strokeStyle = INK; g.stroke();   // the rolled fabric
       for (const x of [-0.24, -0.1, 0.05, 0.19]) lineP([[x, ry - 0.03], [x + 0.025, ry + 0.012]], 0.004, 'rgba(36,23,38,.45)');
+      }
       lineP([[-0.5, hem], [0.5, hem]], thin);
     }
     if (L.robe && !back) { // MONGOL: deel robe - a contrasting crossover trim from the shoulder to the sash
@@ -1421,6 +1426,22 @@ export function shineTex(view: View): PartTex {
 }
 // ---------- props ----------
 /** wicker basket hanging from the hand (anchor = top of the handle) */
+/** KEBET: a faded striped t-shirt held by one corner of its hem, hanging (and swung) from the hand; anchor = the grip */
+export function clothTex(main: string, stripe: string): PartTex {
+  return mk('cloth' + main + stripe, 0.36, 0.52, 0.18, 0.03, 900, (g) => {
+    const S = () => { g.moveTo(-0.025, 0.0); g.quadraticCurveTo(-0.09, 0.1, -0.12, 0.24); g.lineTo(-0.17, 0.3); g.lineTo(-0.13, 0.37); g.lineTo(-0.1, 0.35);
+      g.quadraticCurveTo(-0.1, 0.42, -0.08, 0.47); g.quadraticCurveTo(-0.02, 0.43, 0.03, 0.46); g.quadraticCurveTo(0.07, 0.49, 0.11, 0.45);
+      g.lineTo(0.15, 0.4); g.lineTo(0.12, 0.33); g.quadraticCurveTo(0.12, 0.17, 0.03, 0.0); g.closePath(); };
+    g.beginPath(); S(); g.fillStyle = main; g.fill();
+    g.save(); g.beginPath(); S(); g.clip(); g.fillStyle = stripe;
+    for (let y = 0.04; y < 0.5; y += 0.055) { g.beginPath(); g.moveTo(-0.2, y); g.quadraticCurveTo(0, y + 0.02, 0.2, y - 0.01); g.lineTo(0.2, y + 0.016); g.quadraticCurveTo(0, y + 0.04, -0.2, y + 0.018); g.closePath(); g.fill(); }
+    g.lineWidth = 0.005; g.strokeStyle = 'rgba(36,23,38,.35)';
+    for (const [x0, x1] of [[-0.01, -0.05], [0.02, 0.06], [-0.04, -0.02]]) { g.beginPath(); g.moveTo(x0, 0.03); g.quadraticCurveTo((x0 + x1) / 2 + 0.02, 0.2, x1, 0.38); g.stroke(); }
+    g.restore();
+    g.beginPath(); g.ellipse(0.0, 0.46, 0.04, 0.012, 0, 0, Math.PI * 2); g.fillStyle = 'rgba(36,23,38,.5)'; g.fill();   // the neck hole
+    g.beginPath(); S(); inkS(g, 0.01);
+  });
+}
 export function basketTex(): PartTex {
   return mk('basket', 0.4, 0.36, 0.2, 0.03, 900, (g) => {
     g.beginPath(); g.arc(0, 0.13, 0.12, Math.PI * 1.05, Math.PI * 1.95); g.lineWidth = 0.026; g.strokeStyle = INK; g.stroke(); g.lineWidth = 0.012; g.strokeStyle = '#a8703a'; g.stroke();
