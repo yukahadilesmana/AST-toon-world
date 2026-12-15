@@ -9,7 +9,7 @@ import {CART_K, SHAPES, SK, LOOKS, FACE, Who, View, Expr, Vis, HandK, EXPR, Part
 
 type V3 = [number, number, number];
 export type ActName = 'idle' | 'walk' | 'talk' | 'push' | 'point' | 'cross' | 'flex' | 'shrug' | 'slump' | 'bounce' | 'cheer' | 'tired' | 'tiredWalk'
-  | 'wink' | 'lookSide' | 'think' | 'present' | 'proud' | 'eureka' | 'pull' | 'wave' | 'run' | 'cycle' | 'squat' | 'lift' | 'tug' | 'stop' | 'salute' | 'ears' | 'drive' | 'laugh' | 'ngakak' | 'comb' | 'nod' | 'swag' | 'knock' | 'give' | 'facepalm' | 'slap' | 'kebet';
+  | 'wink' | 'lookSide' | 'think' | 'present' | 'proud' | 'eureka' | 'pull' | 'wave' | 'run' | 'cycle' | 'squat' | 'lift' | 'tug' | 'stop' | 'salute' | 'ears' | 'drive' | 'laugh' | 'ngakak' | 'comb' | 'nod' | 'swag' | 'knock' | 'give' | 'facepalm' | 'slap' | 'kebet' | 'azan';
 export type PersonP = {
   who: Who; p: V3; act?: ActName; expr?: Expr;
   from?: {act: ActName; expr?: Expr}; k?: number;     // cross-fade from a previous action (k: 0 = from, 1 = act)
@@ -18,6 +18,8 @@ export type PersonP = {
   basket?: boolean; sweat?: boolean; pointUp?: boolean;
   /** seated on a chair (front: thighs foreshortened; side: thighs forward), hip at ~0.5 m */
   sit?: boolean;
+  /** lying on the floor on one side, facing the camera (0 standing .. 1 flat); lieDir 1 = head to the left of frame, -1 = right */
+  lie?: number; lieDir?: 1 | -1;
   /** background extra (culled far from camera) / sitting inside a car (checker: exempt from person-car overlap) */
   bg?: boolean; inCar?: boolean;
   /** cart held with both hands: world cart centre p, yaw ry (handle at local x=-0.3), scale sc, id = index in carts[], k = grip weight 0..1 */
@@ -294,6 +296,13 @@ const ACTS: Record<ActName, (c: Ctx) => Pose> = {
     p.hd = (-0.22 * hit + 0.05 * swing) * e; p.x = -0.02 * hit; p.brow = 0.02;
     return p;
   },
+  azan: (c) => {   // WANCOY AZAN: calling the azan - right palm cupped behind the ear, left hand open at the chest, chin up, a slow sway
+    const p = idle(c), e = backOut(c.lf / 7), w = Math.sin(c.t * 1.6 + c.s), ty = SK.NECK + SK.HC - 0.02;
+    p.aR = blendArm(p.aR, armIK(0.29, ty, -1), e); p.hR = 'open';
+    p.aL = blendArm(p.aL, armIK(0.06, 0.2, 1), e); p.hL = 'open';
+    p.hd = -0.07 + 0.03 * w; p.lookY = 0.018; p.tsy = 1.03; p.tilt = 0.015 * w; p.brow = 0.012;
+    return p;
+  },
   kebet: (c) => {   // BAPAK KEBET: shirtless, whipping his own shirt against his belly to cool off - the hand rises over the shoulder
     // (the shirt trails up behind it), snaps down onto the belly, the shirt wraps across it and flops; the body jolts on each hit
     const p = idle(c), P = 15, ph = (c.lf / P) % 1, e = sm(c.lf / 5);
@@ -559,7 +568,7 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
   const el = (   // LINE-AGENT: built while setInkFlip(dir) is active, then reset
     <group position={c.p} rotation={[0, yaw, 0]}>
       <mesh geometry={blobGeo} material={blobMat} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.006, 0]} scale={[0.27 * S, 0.15 * S, 1]} />
-      <group scale={[dir * S / Math.sqrt(p.sq), S * p.sq, S]}>
+      <group rotation={[0, 0, (c.lie ?? 0) * (c.lieDir ?? 1) * Math.PI / 2]} position={[0, (c.lie ?? 0) * 0.27 * S, 0]}><group scale={[dir * S / Math.sqrt(p.sq), S * p.sq, S]}>
         <group position={[0, hipY, 0]}>
           {leg(p.lL, sg, hipx[0], Z.lL, side)}
           {leg(p.lR, 1, hipx[1], Z.lR, false)}
@@ -583,7 +592,7 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
             </group>
           </group>
         </group>
-      </group>
+      </group></group>
     </group>
   );
   setInkFlip(1);   // LINE-AGENT

@@ -36,7 +36,8 @@ export type Who = 'goldman' | 'woman' | 'man' | 'grandma' | 'youngman' | 'youngw
   | 'ustA' | 'ustB' | 'ustC' | 'ustD' | 'ustX'
   | 'amran' | 'sugiono' | 'bedulvip'
   | 'liftman' | 'liftgirl' | 'tuxman' | 'sequin'
-  | 'golfA' | 'golfB' | 'caturA' | 'caturB' | 'kebet' | 'rahib';
+  | 'golfA' | 'golfB' | 'caturA' | 'caturB' | 'kebet' | 'rahib'
+  | 'wancoysma' | 'bedulsma' | 'pakguru';
 export type View = 'front' | 'side' | 'back';
 type HairStyle = 'part' | 'bob' | 'bun' | 'slick' | 'kid' | 'wave' | 'mohawk' | 'gondrong' | 'long' | 'pompadour' | 'crop';
 type HatKind = 'fedora' | 'cloche' | 'cap' | 'boater' | 'khan' | 'helm' | 'blangkon' | 'straw' | 'fur' | 'band' | 'peci' | 'lamp' | 'kopiah' | 'turban' | 'phones' | 'aband' | 'hood';
@@ -112,6 +113,11 @@ export const LOOKS: Record<Who, Look> = {
   caturB: {skin: '#b88058', hair: '#dedbe4', hairStyle: 'part', outfit: 'koko', main: '#3a7ac8', second: '#f2c94c', accent: '#f2c94c', embro: '#f2c94c', pants: '#8a3a2a', sarung: '#5a1a12', glasses: true, shoe: '#5a3a22'},
   kebet: {skin: '#f4e8dc', hair: '#1e1612', hairStyle: 'crop', outfit: 'tee', print: 'none', main: '#f4e8dc', second: '#f4e8dc', accent: '#f4e8dc', kebet: true, bare: true, held: ['#d98a84', '#f2dcd2'], pants: '#3a3a48', sarung: '#262430', mustache: true, wide: 1.32, shoe: '#5a3a22'},
   rahib: {skin: '#f4ece4', hair: '#dedbe4', hairStyle: 'part', hat: 'hood', hatCol: '#5a3e2c', outfit: 'dress', main: '#5a3e2c', second: '#c8a878', accent: '#c8a878', robe: true, wide: 1.04, shoe: '#2a1d1a'},
+  // WANCOY AZAN (2026-12-15): Wancoy and Bedul in an Indonesian high-school uniform (white shirt, grey trousers, yellow OSIS badge),
+  // a khaki civil-servant teacher with a black peci
+  wancoysma: {skin: '#e3b48a', hair: '#17141c', hairStyle: 'crop', outfit: 'suit', main: '#f8f7f2', second: '#f8f7f2', accent: '#8e939e', pants: '#7f848f', btn: '#ffffff', pocket: '#f2b234', wide: 1.2, shoe: '#1a1618'},
+  bedulsma: {skin: '#e8c09a', hair: '#1e1a26', hairStyle: 'pompadour', outfit: 'suit', main: '#f8f7f2', second: '#f8f7f2', accent: '#8e939e', pants: '#7f848f', btn: '#ffffff', pocket: '#f2b234', shades: true, wide: 1.04, shoe: '#1a1618'},
+  pakguru: {skin: '#c99468', hair: '#1e1612', hairStyle: 'part', hat: 'peci', hatCol: '#1e1a22', outfit: 'suit', main: '#b99a62', second: '#d8c08a', accent: '#6a5432', pants: '#3a3a44', btn: '#e8c84a', pocket: '#6a5432', glasses: true, mustache: true, wide: 1.12, shoe: '#1a1618'},
   bedulvip: {skin: '#e8c09a', hair: '#1e1a26', hairStyle: 'pompadour', outfit: 'suit', main: '#17161d', second: '#e9b82e', accent: '#f2c230', pants: '#141319', shades: true, wide: 1.06, watch: '#f2c94c', btn: '#f2c94c', pocket: '#f2c94c', pin: 'rgba(255,255,255,.06)', cuff: '#f2c94c', shine: true, shoe: '#0f0e13'},
   dimas: {skin: '#f0d2b6', hair: '#2a1f1a', hairStyle: 'slick', hat: 'boater', hatCol: '#f6d24a', hatBand: '#e2312b', outfit: 'vest', main: '#ff7a3d', second: '#fff4d6', accent: '#1fa5a0', pants: '#2f8fbf', shoe: '#c24a2a'},
   sinta: {skin: '#fbeadb', hair: '#3a2218', hairStyle: 'wave', hat: 'cloche', hatCol: '#fff1d0', hatBand: '#ff5f8a', outfit: 'dress', main: '#ff5f8a', second: '#fff4d6', accent: '#1fa5a0', dots: '#ffe3ec', scale: 0.97, shoe: '#c24a2a'},
@@ -227,6 +233,9 @@ export const SHAPES: Record<Who, Shape> = {   // FACES: all heads are balls now 
   caturB:       {w: 0.98, h: 1.02, jaw: 0.02, sq: 2.2, sk: 0.0, lean: 0.0, tilt: -0.03},
   kebet:        {w: 1.08, h: 0.96, jaw: 0.14, sq: 2.35, sk: 0.0, lean: 0.0, tilt: 0.0},
   rahib:        {w: 0.98, h: 1.0, jaw: 0.04, sq: 2.2, sk: 0.0, lean: 0.0, tilt: 0.0},
+  wancoysma:  {w: 1.09, h: 0.95, jaw: 0.14, sq: 2.15, sk: 0.0, lean: 0.0, tilt: 0.0},          // Wancoy, SMA
+  bedulsma:   {w: 1.02, h: 0.99, jaw: 0.06, sq: 2.3, sk: 0.02, lean: -0.01, tilt: 0.0},       // Bedul, SMA
+  pakguru:    {w: 1.06, h: 0.97, jaw: 0.1, sq: 2.25, sk: 0.0, lean: 0.0, tilt: 0.0},          // teacher
   bedulvip:     {w: 1.02, h: 0.99, jaw: 0.06, sq: 2.3, sk: 0.02, lean: -0.01, tilt: 0.0},       // Bedul (suit), same face
   dimas:      {w: 1.0, h: 1.0, jaw: -0.03, sq: 2.2, sk: 0.04, lean: -0.02, tilt: -0.14},     // ball, beach hat askew
   sinta:      {w: 1.0, h: 0.99, jaw: -0.06, sq: 2.0, sk: -0.03, lean: 0.018, tilt: 0.1},     // round egg, sun hat
