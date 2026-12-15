@@ -257,7 +257,7 @@ const Koridor: React.FC<{m: SekolahMats}> = ({m}) => { const K = KORIDOR, wz = K
     <Box p={[0, 0.03, K.postZ + 0.32]} s={[16.4, 0.12, 0.16]} m={m.curb} />
     {/* the classroom block: four bays, the roof slab above */}
     {m.bays.map((b, i) => <mesh key={i} position={[-6 + i * 4, 1.5, wz]} material={b}><planeGeometry args={[4, 3]} /></mesh>)}
-    <Box p={[0, 1.5, wz - 0.3]} s={[16.4, 3.0, 0.6]} m={m.white} />
+    <Box p={[0, 1.5, wz - 0.34]} s={[16.4, 3.0, 0.6]} m={m.white} />
     <mesh position={[0, 2.9, wz + 0.4]} rotation={[0, 0, 0]} material={m.shade}><planeGeometry args={[16, 0.25]} /></mesh>
     {/* the overhang: teal underside, an orange fascia with the school banner, white posts on red bases */}
     <mesh position={[0, K.roofY, (wz + K.postZ) / 2]} rotation={[Math.PI / 2, 0, 0]} material={m.overhang}><planeGeometry args={[16.4, K.postZ - wz + 0.4]} /></mesh>
@@ -280,7 +280,7 @@ const Musholla: React.FC<{m: SekolahMats; st: SekolahState; f: number}> = ({m, s
   const fanA = st.fan * 0.5 + f * 0.25;
   return (<>
     <Shell r={r} wall={m.lattice} side={m.sideWall} floor={m.carpet} ceil={m.ceil} m={m} />
-    <mesh position={[20, 0.55, r.z0 + 0.01]} material={m.wainscot}><planeGeometry args={[r.x1 - r.x0, 1.1]} /></mesh>
+    <mesh position={[20, 0.55, r.z0 + 0.03]} material={m.wainscot}><planeGeometry args={[r.x1 - r.x0, 1.1]} /></mesh>
     <Box p={[20, 1.12, r.z0 + 0.03]} s={[r.x1 - r.x0, 0.06, 0.06]} m={m.gold} />
     {/* mihrab + its sign */}
     <mesh position={[MIHRAB[0], 1.25, r.z0 + 0.03]} material={m.mihrab}><planeGeometry args={[1.43, 2.5]} /></mesh>
@@ -318,11 +318,11 @@ const Halaman: React.FC<{m: SekolahMats; st: SekolahState; f: number}> = ({m, st
     <Plane p={[36.4, 0.01, 2]} s={[4, 8]} m={m.grass} r={FLOOR} /><Plane p={[51.8, 0.01, 2]} s={[4, 8]} m={m.grass} r={FLOOR} />
     {/* the school block behind */}
     <Box p={[44, 3.2, -12.5]} s={[28, 6.4, 2]} m={m.white} />
-    <mesh position={[44, 3.0, -11.49]} material={m.school}><planeGeometry args={[28, 6]} /></mesh>
+    <mesh position={[44, 3.0, -11.42]} material={m.school}><planeGeometry args={[28, 6]} /></mesh>
     <mesh position={[44, 6.9, -12.2]} rotation={[-0.35, 0, 0]} material={m.schoolRoof}><planeGeometry args={[28.6, 2.6]} /></mesh>
     {/* the musholla: white walls, a green pyramid roof, a gold dome + crescent, the front with its door */}
     <Box p={[cx, B.h / 2, cz]} s={[B.x1 - B.x0, B.h, B.z1 - B.z0]} m={m.mushWall} />
-    <mesh position={[cx, B.h / 2, B.z1 + 0.01]} material={m.mushFront}><planeGeometry args={[B.x1 - B.x0, B.h]} /></mesh>
+    <mesh position={[cx, B.h / 2, B.z1 + 0.05]} material={m.mushFront}><planeGeometry args={[B.x1 - B.x0, B.h]} /></mesh>
     <mesh position={[cx, B.h + 0.85, cz]} rotation={[0, Math.PI / 4, 0]} material={m.green} castShadow><coneGeometry args={[(B.x1 - B.x0) * 0.78, 1.7, 4]} /></mesh>
     <mesh position={[cx, B.h + 1.85, cz]} material={m.dome} castShadow><sphereGeometry args={[0.32, 16, 12, 0, Math.PI * 2, 0, Math.PI / 2]} /></mesh>
     <Cyl p={[cx, B.h + 2.3, cz]} r={0.02} h={0.5} m={m.dome} seg={6} />
@@ -345,8 +345,8 @@ const Halaman: React.FC<{m: SekolahMats; st: SekolahState; f: number}> = ({m, st
 const Perpus: React.FC<{m: SekolahMats; st: SekolahState}> = ({m, st}) => { const r = PERPUS, T = P_TABLE, tx0 = (T.x0 + T.x1) / 2, tz = (T.z0 + T.z1) / 2;
   return (<>
     <Shell r={r} wall={m.purple} floor={m.pFloor} ceil={m.ceil} m={m} />
-    <mesh position={[62, 1.25, r.z0 + 0.02]} material={m.shelfWall}><planeGeometry args={[7.6, 2.5]} /></mesh>
-    <mesh position={[62, 2.83, r.z0 + 0.03]} material={m.pSign}><planeGeometry args={[2.4, 0.48]} /></mesh>
+    <mesh position={[62, 1.25, r.z0 + 0.03]} material={m.shelfWall}><planeGeometry args={[7.6, 2.5]} /></mesh>
+    <mesh position={[62, 2.83, r.z0 + 0.06]} material={m.pSign}><planeGeometry args={[2.4, 0.48]} /></mesh>
     <mesh position={[r.x0 + 0.02, 2.0, 0.4]} rotation={[0, Math.PI / 2, 0]} material={m.tenang}><planeGeometry args={[1.5, 0.39]} /></mesh>
     {/* the long table, stools, books, the big standing book (st.book raises it in front of the reader's face) */}
     <Box p={[tx0, T.h - 0.025, tz]} s={[T.x1 - T.x0, 0.05, T.z1 - T.z0]} m={m.table} />
