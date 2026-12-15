@@ -37,10 +37,10 @@ export type Who = 'goldman' | 'woman' | 'man' | 'grandma' | 'youngman' | 'youngw
   | 'amran' | 'sugiono' | 'bedulvip'
   | 'liftman' | 'liftgirl' | 'tuxman' | 'sequin'
   | 'golfA' | 'golfB' | 'caturA' | 'caturB' | 'kebet' | 'rahib'
-  | 'wancoysma' | 'bedulsma' | 'pakguru';
+  | 'wancoysma' | 'bedulsma' | 'pakguru' | 'nyomansma';
 export type View = 'front' | 'side' | 'back';
 type HairStyle = 'part' | 'bob' | 'bun' | 'slick' | 'kid' | 'wave' | 'mohawk' | 'gondrong' | 'long' | 'pompadour' | 'crop';
-type HatKind = 'fedora' | 'cloche' | 'cap' | 'boater' | 'khan' | 'helm' | 'blangkon' | 'straw' | 'fur' | 'band' | 'peci' | 'lamp' | 'kopiah' | 'turban' | 'phones' | 'aband' | 'hood';
+type HatKind = 'fedora' | 'cloche' | 'cap' | 'boater' | 'khan' | 'helm' | 'blangkon' | 'straw' | 'fur' | 'band' | 'peci' | 'lamp' | 'kopiah' | 'turban' | 'phones' | 'aband' | 'hood' | 'udeng';
 type Outfit = 'suit' | 'vest' | 'overalls' | 'dress' | 'kid' | 'flight' | 'flannel' | 'tee' | 'koko';
 export type Look = {
   skin: string; hair: string; hairStyle: HairStyle; hat?: HatKind; hatCol?: string; hatBand?: string;
@@ -117,6 +117,7 @@ export const LOOKS: Record<Who, Look> = {
   // a khaki civil-servant teacher with a black peci
   wancoysma: {skin: '#e3b48a', hair: '#17141c', hairStyle: 'crop', outfit: 'suit', main: '#f8f7f2', second: '#f8f7f2', accent: '#8e939e', pants: '#7f848f', btn: '#ffffff', pocket: '#f2b234', wide: 1.2, shoe: '#1a1618'},
   bedulsma: {skin: '#e8c09a', hair: '#1e1a26', hairStyle: 'pompadour', outfit: 'suit', main: '#f8f7f2', second: '#f8f7f2', accent: '#8e939e', pants: '#7f848f', btn: '#ffffff', pocket: '#f2b234', shades: true, wide: 1.04, shoe: '#1a1618'},
+  nyomansma: {skin: '#c98d5e', hair: '#17141c', hairStyle: 'part', hat: 'udeng', hatCol: '#8a4a22', hatBand: '#f2c94c', outfit: 'suit', main: '#f8f7f2', second: '#f8f7f2', accent: '#8e939e', pants: '#7f848f', btn: '#ffffff', pocket: '#f2b234', glasses: true, wide: 1.0, shoe: '#1a1618'},
   pakguru: {skin: '#c99468', hair: '#1e1612', hairStyle: 'part', hat: 'peci', hatCol: '#1e1a22', outfit: 'suit', main: '#b99a62', second: '#d8c08a', accent: '#6a5432', pants: '#3a3a44', btn: '#e8c84a', pocket: '#6a5432', glasses: true, mustache: true, wide: 1.12, shoe: '#1a1618'},
   bedulvip: {skin: '#e8c09a', hair: '#1e1a26', hairStyle: 'pompadour', outfit: 'suit', main: '#17161d', second: '#e9b82e', accent: '#f2c230', pants: '#141319', shades: true, wide: 1.06, watch: '#f2c94c', btn: '#f2c94c', pocket: '#f2c94c', pin: 'rgba(255,255,255,.06)', cuff: '#f2c94c', shine: true, shoe: '#0f0e13'},
   dimas: {skin: '#f0d2b6', hair: '#2a1f1a', hairStyle: 'slick', hat: 'boater', hatCol: '#f6d24a', hatBand: '#e2312b', outfit: 'vest', main: '#ff7a3d', second: '#fff4d6', accent: '#1fa5a0', pants: '#2f8fbf', shoe: '#c24a2a'},
@@ -235,6 +236,7 @@ export const SHAPES: Record<Who, Shape> = {   // FACES: all heads are balls now 
   rahib:        {w: 0.98, h: 1.0, jaw: 0.04, sq: 2.2, sk: 0.0, lean: 0.0, tilt: 0.0},
   wancoysma:  {w: 1.09, h: 0.95, jaw: 0.14, sq: 2.15, sk: 0.0, lean: 0.0, tilt: 0.0},          // Wancoy, SMA
   bedulsma:   {w: 1.02, h: 0.99, jaw: 0.06, sq: 2.3, sk: 0.02, lean: -0.01, tilt: 0.0},       // Bedul, SMA
+  nyomansma:  {w: 0.98, h: 1.03, jaw: 0.08, sq: 2.35, sk: -0.01, lean: 0.0, tilt: 0.0},       // Nyoman, SMA (Bali udeng)
   pakguru:    {w: 1.06, h: 0.97, jaw: 0.1, sq: 2.25, sk: 0.0, lean: 0.0, tilt: 0.0},          // teacher
   bedulvip:     {w: 1.02, h: 0.99, jaw: 0.06, sq: 2.3, sk: 0.02, lean: -0.01, tilt: 0.0},       // Bedul (suit), same face
   dimas:      {w: 1.0, h: 1.0, jaw: -0.03, sq: 2.2, sk: 0.04, lean: -0.02, tilt: -0.14},     // ball, beach hat askew
@@ -1228,6 +1230,23 @@ export function hatTex(who: Who, view: View): PartTex | null {
       g.save(); g.beginPath(); C(); g.clip(); g.fillStyle = band; g.fillRect(-rx, by - 0.045, rx * 2, 0.06); g.fillStyle = 'rgba(255,255,255,.45)'; g.fillRect(-rx * 0.35, by - 0.2, 0.02, 0.14); g.restore();
       g.beginPath(); C(); inkS(g);
       for (const x of [-0.6, -0.2, 0.2, 0.6]) { g.beginPath(); g.arc(x * rx, by - 0.015, 0.009, 0, 7); fillInk(g, '#ffd23a', 0.003); }
+    } else if (L.hat === 'udeng') {
+      // BALI udeng: batik head cloth wrapped round the forehead (hair shows on top), a tall pointed fold (jengger) rising at the front,
+      // short knotted tails at the back
+      const C = () => { g.moveTo(-rx * 1.02, by - 0.01); g.quadraticCurveTo(0, by - 0.075, rx * 1.02, by - 0.01); g.lineTo(rx * 1.0, by + 0.075); g.quadraticCurveTo(0, by + 0.025, -rx * 1.0, by + 0.075); g.closePath(); };
+      const fx = sd ? rx * 0.62 : rx * 0.12;
+      const J = () => { g.moveTo(fx - 0.06, by - 0.03); g.quadraticCurveTo(fx - 0.035, by - 0.16, fx + 0.035, by - 0.235); g.quadraticCurveTo(fx + 0.02, by - 0.13, fx + 0.06, by - 0.03); g.closePath(); };
+      if (sd || view === 'back') { const tx = sd ? -rx * 0.95 : 0;
+        brush(g, [tx, by + 0.03], [tx + (sd ? -0.05 : -0.04), by + 0.06], [tx + (sd ? -0.09 : -0.06), by + 0.13], 0.026, 0.03, 0.01, col);
+        brush(g, [tx, by + 0.04], [tx + (sd ? -0.02 : 0.04), by + 0.08], [tx + (sd ? -0.04 : 0.06), by + 0.14], 0.024, 0.028, 0.01, col); }
+      const pat = (P: () => void) => { g.save(); g.beginPath(); P(); g.clip(); g.fillStyle = band;
+        for (let y = by - 0.24; y < by + 0.09; y += 0.032) for (let x = -rx * 1.1; x < rx * 1.1; x += 0.04) { g.beginPath(); g.arc(x + (Math.round(y * 60) % 2) * 0.02, y, 0.007, 0, 7); g.fill(); }
+        g.restore(); };
+      inkUnder(g, C, 0.6); g.beginPath(); C(); g.fillStyle = col; g.fill(); pat(C); celBand(g, C, 0.035, 0.0, '#c8bccf'); g.beginPath(); C(); inkS(g);
+      if (view !== 'back') { inkUnder(g, J, 0.6); g.beginPath(); J(); g.fillStyle = col; g.fill(); pat(J);
+        g.save(); g.beginPath(); J(); g.clip(); g.fillStyle = 'rgba(255,255,255,.18)'; g.fillRect(fx - 0.06, by - 0.25, 0.04, 0.25); g.restore();
+        g.beginPath(); J(); inkS(g);
+        g.beginPath(); g.moveTo(fx - 0.045, by + 0.0); g.quadraticCurveTo(fx, by + 0.03, fx + 0.05, by + 0.0); g.lineWidth = 0.005; g.strokeStyle = 'rgba(36,23,38,.45)'; g.stroke(); }
     } else if (L.hat === 'blangkon') {
       // JAVA blangkon: fitted batik head cloth, folds over the forehead, knot bump (mondolan) at the back
       const C = () => { g.moveTo(-rx * 1.0, by + 0.07); g.bezierCurveTo(-rx * 1.06, by - 0.2, rx * 1.06, by - 0.2, rx * 1.0, by + 0.07); g.quadraticCurveTo(0, by + 0.02, -rx * 1.0, by + 0.07); g.closePath(); };
