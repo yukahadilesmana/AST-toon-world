@@ -23,6 +23,7 @@ import * as STORY_SET from '@story/set';
 /** optional story overlay (2D, above the captions: live-stream UI, watermark ...): export const Overlay from the story's set.tsx */
 const StoryOverlay = (STORY_SET as Record<string, unknown>)['Over' + 'lay'] as undefined | React.FC<{f: number; rt: number; width: number; height: number; cover?: boolean}>;
 import {moodAt} from '../kits/grocery/store';
+import {ZAudit} from './zaudit';
 export {TOTAL};
 const plane = new THREE.PlaneGeometry(1, 1);
 
@@ -202,6 +203,7 @@ const Inner: React.FC<{f: number; rt: number; width: number; height: number}> = 
         {st.people.map((p, i) => (!p.bg || Math.abs(p.p[0] - cam.x) < 32) && <Character key={i} c={p} f={f} cam={cam} vel={vel[i]} />)}
         <SetAfter d={d} f={f} st={st} cam={cam} vel={vel} tod={tod} />
         <FX f={f} people={st.people} carts={st.carts} cam={cam} />
+        {X('zaudit') && <ZAudit f={f} />}
         <Post k={k} focus={cc.focus} cInf={cc.cInf} tod={tod} anchor={cc.anchor} />
       </ThreeCanvas>
       </div>

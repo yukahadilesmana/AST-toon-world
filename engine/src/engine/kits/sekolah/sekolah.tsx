@@ -280,16 +280,16 @@ const Musholla: React.FC<{m: SekolahMats; st: SekolahState; f: number}> = ({m, s
   const fanA = st.fan * 0.5 + f * 0.25;
   return (<>
     <Shell r={r} wall={m.lattice} side={m.sideWall} floor={m.carpet} ceil={m.ceil} m={m} />
-    <mesh position={[20, 0.55, r.z0 + 0.03]} material={m.wainscot}><planeGeometry args={[r.x1 - r.x0, 1.1]} /></mesh>
+    <mesh position={[20, 0.55, r.z0 + 0.02]} material={m.wainscot}><planeGeometry args={[r.x1 - r.x0, 1.1]} /></mesh>
     <Box p={[20, 1.12, r.z0 + 0.03]} s={[r.x1 - r.x0, 0.06, 0.06]} m={m.gold} />
     {/* mihrab + its sign */}
-    <mesh position={[MIHRAB[0], 1.25, r.z0 + 0.03]} material={m.mihrab}><planeGeometry args={[1.43, 2.5]} /></mesh>
-    <mesh position={[MIHRAB[0], 2.82, r.z0 + 0.03]} material={m.mushSign}><planeGeometry args={[2.3, 0.46]} /></mesh>
+    <mesh position={[MIHRAB[0], 1.25, r.z0 + 0.045]} material={m.mihrab}><planeGeometry args={[1.43, 2.5]} /></mesh>
+    <mesh position={[MIHRAB[0], 2.82, r.z0 + 0.045]} material={m.mushSign}><planeGeometry args={[2.3, 0.46]} /></mesh>
     {/* wall clock (hands move with st.clock) and the prayer times board */}
     <group position={CLOCK}>
       <mesh position={[0, 0, 0.02]} material={m.clockFace}><planeGeometry args={[0.8, 0.8]} /></mesh>
       <mesh position={[0, 0, 0.035]} rotation={[0, 0, ha]} material={m.hand}><planeGeometry args={[0.035, 0.38]} /></mesh>
-      <mesh position={[0, 0, 0.04]} rotation={[0, 0, ma]} material={m.hand}><planeGeometry args={[0.024, 0.56]} /></mesh>
+      <mesh position={[0, 0, 0.05]} rotation={[0, 0, ma]} material={m.hand}><planeGeometry args={[0.024, 0.56]} /></mesh>
     </group>
     <mesh position={JADWAL} material={m.jadwal}><planeGeometry args={[0.86, 1.08]} /></mesh>
     {/* the mic on its stand + a small amplifier with a cable */}
@@ -298,12 +298,12 @@ const Musholla: React.FC<{m: SekolahMats; st: SekolahState; f: number}> = ({m, s
       <Cyl p={[0, 0.55, 0]} r={0.012} h={1.1} m={m.chrome} seg={8} />
       <group position={[0, 1.12, -0.04]} rotation={[-0.9, 0, 0]}><Cyl p={[0, 0, 0]} r={0.02} rr={0.026} h={0.12} m={m.mic} seg={10} />
         <mesh position={[0, 0.08, 0]} material={m.micHead}><sphereGeometry args={[0.038, 12, 10]} /></mesh></group></group>
-    <Box p={[21.5, 0.22, -2.3]} s={[0.5, 0.44, 0.3]} m={m.amp} /><mesh position={[21.5, 0.24, -2.149]} material={m.ampFace}><circleGeometry args={[0.13, 20]} /></mesh>
+    <Box p={[21.5, 0.22, -2.3]} s={[0.5, 0.44, 0.3]} m={m.amp} /><mesh position={[21.5, 0.24, -2.135]} material={m.ampFace}><circleGeometry args={[0.13, 20]} /></mesh>
     {/* Quran shelf, windows with sun patches, the ceiling fan */}
     <Box p={[23.3, 0.5, -2.35]} s={[1.0, 1.0, 0.4]} m={m.shelf} />
     {[0.32, 0.74].map((y) => <mesh key={y} position={[23.3, y, -2.14]} material={m.books}><planeGeometry args={[0.9, 0.24]} /></mesh>)}
     {[-0.6, 2.4].map((z) => <group key={z}><mesh position={[r.x0 + 0.02, 1.75, z]} rotation={[0, Math.PI / 2, 0]} material={m.window}><planeGeometry args={[1.1, 1.2]} /></mesh>
-      <Box p={[r.x0 + 0.03, 1.75, z]} s={[0.05, 1.3, 0.08]} m={m.frame} /><Box p={[r.x0 + 0.03, 1.75, z]} s={[0.05, 0.08, 1.2]} m={m.frame} />
+      <Box p={[r.x0 + 0.03, 1.75, z]} s={[0.05, 1.3, 0.08]} m={m.frame} /><Box p={[r.x0 + 0.03, 1.75, z]} s={[0.044, 0.08, 1.2]} m={m.frame} />
       <mesh position={[r.x0 + 1.4, 0.01, z + 0.3]} rotation={FLOOR} material={m.sunPatch}><planeGeometry args={[1.6, 1.0]} /></mesh></group>)}
     <group position={[20, 3.0, 0.6]}><Cyl p={[0, 0.08, 0]} r={0.012} h={0.16} m={m.metal} seg={6} /><Cyl p={[0, -0.02, 0]} r={0.09} h={0.08} m={m.fan} seg={12} />
       <group rotation={[0, fanA, 0]}>{[0, 1, 2].map((i) => <Box key={i} p={[Math.cos(i * 2.09) * 0.42, -0.04, Math.sin(i * 2.09) * 0.42]} s={[0.72, 0.012, 0.14]} r={[0, -i * 2.09, 0]} m={m.fan} cast={false} />)}</group></group>
@@ -350,14 +350,14 @@ const Perpus: React.FC<{m: SekolahMats; st: SekolahState}> = ({m, st}) => { cons
     <mesh position={[r.x0 + 0.02, 2.0, 0.4]} rotation={[0, Math.PI / 2, 0]} material={m.tenang}><planeGeometry args={[1.5, 0.39]} /></mesh>
     {/* the long table, stools, books, the big standing book (st.book raises it in front of the reader's face) */}
     <Box p={[tx0, T.h - 0.025, tz]} s={[T.x1 - T.x0, 0.05, T.z1 - T.z0]} m={m.table} />
-    <Box p={[tx0, T.h - 0.07, T.z1 - 0.02]} s={[T.x1 - T.x0, 0.06, 0.04]} m={m.tableEdge} />
+    <Box p={[tx0, T.h - 0.07, T.z1 - 0.015]} s={[T.x1 - T.x0 + 0.012, 0.06, 0.05]} m={m.tableEdge} />
     {[[T.x0 + 0.1, T.z0 + 0.1], [T.x1 - 0.1, T.z0 + 0.1], [T.x0 + 0.1, T.z1 - 0.1], [T.x1 - 0.1, T.z1 - 0.1]].map(([x, z], i) => <Box key={i} p={[x, T.h / 2 - 0.03, z]} s={[0.06, T.h - 0.05, 0.06]} m={m.tableEdge} />)}
     {[61.3, 62.7].map((x) => <Box key={x} p={[x, T.h + 0.04, tz + 0.1]} s={[0.32, 0.08, 0.24]} m={m.bookCover} />)}
     <group position={[tx0, T.h + 0.01 + st.book * 0.22, tz - 0.12]}>
       {[-1, 1].map((d) => <group key={d} rotation={[0, d * 0.42, 0]}>
-        <mesh position={[d * 0.16, 0.21, 0]} material={m.bookCover} castShadow><boxGeometry args={[0.32, 0.42, 0.02]} /></mesh>
-        <mesh position={[d * 0.15, 0.21, -0.014]} material={m.bookPage}><boxGeometry args={[0.3, 0.4, 0.01]} /></mesh>
-        <mesh position={[d * 0.16, 0.21, 0.0115]} material={m.bookTitle}><planeGeometry args={[0.3, 0.4]} /></mesh></group>)}</group>
+        <mesh position={[d * 0.16, 0.21 + (d > 0 ? 0.003 : 0), 0]} material={m.bookCover} castShadow><boxGeometry args={[0.32, 0.42, 0.02]} /></mesh>
+        <mesh position={[d * 0.15, 0.21 + (d > 0 ? 0.003 : 0), -0.014]} material={m.bookPage}><boxGeometry args={[0.3, 0.4, 0.01]} /></mesh>
+        <mesh position={[d * 0.16, 0.21 + (d > 0 ? 0.003 : 0), 0.014]} material={m.bookTitle}><planeGeometry args={[0.3, 0.4]} /></mesh></group>)}</group>
     <Cyl p={[P_SEAT[0], 0.22, P_SEAT[2] - 0.1]} r={0.2} h={0.44} m={m.stool} seg={14} />
     {/* globe on a teal cabinet, a plant */}
     <Box p={[59.0, 0.45, -1.9]} s={[0.9, 0.9, 0.5]} m={m.cabinet} />
