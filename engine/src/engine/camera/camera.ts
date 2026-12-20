@@ -62,7 +62,8 @@ export function charPts(c: PersonP, f: number, cam: THREE.Vector3, vel?: THREE.V
   };
   const hR = arm(p.aR, 1, shx[1], p.stR), hL = arm(p.aL, sg, shx[0], p.stL);
   const right = V(Math.cos(yaw), 0, -Math.sin(yaw)), sx = dir * S / Math.sqrt(p.sq), sy = S * p.sq;
-  const W = (q: [number, number]) => V(c.p[0], c.p[1], c.p[2]).addScaledVector(right, q[0] * sx).add(V(0, q[1] * sy, 0));
+  const la = (c.lie ?? 0) * (c.lieDir ?? 1) * Math.PI / 2, lc = Math.cos(la), ls = Math.sin(la), ly = (c.lie ?? 0) * 0.27 * S;   // the rig's lie group: tilt in the card plane + lift
+  const W = (q: [number, number]) => { const x = q[0] * sx, y = q[1] * sy; return V(c.p[0], c.p[1], c.p[2]).addScaledVector(right, x * lc - y * ls).add(V(0, x * ls + y * lc + ly, 0)); };
   return {
     head: W(head), top: W(hp(0, topL)), chin: W(hp(0, -ry - 0.01)), cheekL: W(hp(-wHalf, 0)), cheekR: W(hp(wHalf, 0)),
     eyes: W(hp(turn * 0.12 * hk, 0.01)), mouth: W(hp(turn * 0.12 * hk, -0.105 * hk)),
@@ -272,7 +273,7 @@ export function camAt(rt: number): Cam {
   const {tk, j, moving, u} = takeState(rt), s = tk.ks[j].s;
   const n = moving ? (s.smooth ?? 5) : Math.min(s.smooth ?? 5, (j + 1 < tk.ks.length && tk.ks[j + 1].s.move === 'whip') ? 2 : 5);
   let p = V(0, 0, 0), fwd = V(0, 0, 0), fovS = 0, anchor = V(0, 0, 0), ws = 0;
-  for (let q = -n; q <= n; q++) { const t = cl(rt + q / 30, tk.t0, tk.t1 - 1 / 30), w = n + 1 - Math.abs(q), z = solvedAt(t);
+  for (let q = -n; q <= n; q++) { const t = cl(rt + q / 30, tk.t0, tk.t1 - 1.5 / 30), w = n + 1 - Math.abs(q), z = solvedAt(t);   // 1.5 frames: float error at t1 - 1/30 can land in the next beat's staging (another room)
     p.addScaledVector(z.p, w); fwd.addScaledVector(z.fwd, w); fovS += z.fov * w; anchor.addScaledVector(z.anchor, w); ws += w; }
   p.multiplyScalar(1 / ws); fwd.normalize(); anchor.multiplyScalar(1 / ws);
   const F = {fov: fovS / ws, anchor};

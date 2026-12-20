@@ -51,6 +51,8 @@ export type Look = {
   sqGlasses?: boolean; watch?: string; btn?: string; pocket?: string; pin?: string; cuff?: string; shine?: boolean; skirt?: string;
   /** USTADZ: koko embroidery colour, sarung check colour (the trouser band becomes a checked sarung), thin chinstrap beard + goatee */
   embro?: string; sarung?: string; goatee?: boolean;
+  /** KAKATUA: the sarung lap when sitting cross-legged on the floor (PersonP.sila): base colour, pattern colour, pattern kind */
+  lap?: [string, string, 'ikat' | 'bold' | 'plain'];
   /** KEBET: horizontal shirt stripes (colour), and the shirt rolled up over the belly (bapak-bapak "ngebetin baju") */
   stripes?: string; kebet?: boolean; bare?: boolean; held?: [string, string];
 };
@@ -90,10 +92,10 @@ export const LOOKS: Record<Who, Look> = {
   starW1: {skin: '#f8e6d6', hair: '#3a2418', hairStyle: 'wave', outfit: 'dress', main: '#d8346a', second: '#ffd9e6', accent: '#e6b84a', shades: true, scale: 0.97, shoe: '#e6b84a'},
   starW2: {skin: '#f2d4b8', hair: '#141016', hairStyle: 'bob', outfit: 'dress', main: '#2fa79a', second: '#e6fff8', accent: '#e6b84a', dots: '#bff0e8', shades: true, scale: 0.97, shoe: '#e6b84a'},
   // USTADZ (ustad_berantem, 2026-12-09): four hosts of a religious talk podcast, all in white koko, + a generic ustadz for the told story
-  ustA: {skin: '#c8915f', hair: '#1e1612', hairStyle: 'part', hat: 'kopiah', hatCol: '#fbfaf6', hatBand: '#d8d6d0', outfit: 'koko', main: '#f7f5ef', second: '#e4dfd2', accent: '#26242c', pants: '#ece8de', goatee: true, mustache: true, shoe: '#2a2420'},
-  ustB: {skin: '#e0b088', hair: '#1e1612', hairStyle: 'part', hat: 'peci', hatCol: '#1e1a22', outfit: 'koko', main: '#fbf8f0', second: '#efe2c0', accent: '#e8d6a8', embro: '#c89a3a', pants: '#e6e0d4', wide: 1.24, shoe: '#2a2420'},
-  ustC: {skin: '#c8915f', hair: '#1e1612', hairStyle: 'part', hat: 'turban', hatCol: '#f6f4ee', hatBand: '#8a8a98', outfit: 'koko', main: '#f4f2ec', second: '#dedad0', accent: '#c4beb2', pants: '#f4f2ec', wide: 0.98, shoe: '#5a4636'},
-  ustD: {skin: '#b88058', hair: '#1e1612', hairStyle: 'part', hat: 'peci', hatCol: '#1e1a22', outfit: 'koko', main: '#ecebf0', second: '#d6d4de', accent: '#3a3a44', pants: '#26242c', sarung: '#f2f0ea', glasses: true, wide: 0.96, shoe: '#2a2420'},
+  ustA: {skin: '#c8915f', hair: '#1e1612', hairStyle: 'part', hat: 'kopiah', hatCol: '#fbfaf6', hatBand: '#d8d6d0', outfit: 'koko', main: '#f7f5ef', second: '#e4dfd2', accent: '#26242c', pants: '#ece8de', goatee: true, mustache: true, shoe: '#2a2420', lap: ['#f6f4ee', '#dcd7cc', 'plain']},
+  ustB: {skin: '#e0b088', hair: '#1e1612', hairStyle: 'part', hat: 'peci', hatCol: '#1e1a22', outfit: 'koko', main: '#fbf8f0', second: '#efe2c0', accent: '#e8d6a8', embro: '#c89a3a', pants: '#e6e0d4', wide: 1.24, shoe: '#2a2420', lap: ['#8f9db4', '#eef1f6', 'ikat']},
+  ustC: {skin: '#c8915f', hair: '#1e1612', hairStyle: 'part', hat: 'turban', hatCol: '#f6f4ee', hatBand: '#8a8a98', outfit: 'koko', main: '#f4f2ec', second: '#dedad0', accent: '#c4beb2', pants: '#f4f2ec', wide: 0.98, shoe: '#5a4636', lap: ['#f4f2ec', '#d8d3c8', 'plain']},
+  ustD: {skin: '#b88058', hair: '#1e1612', hairStyle: 'part', hat: 'peci', hatCol: '#1e1a22', outfit: 'koko', main: '#ecebf0', second: '#d6d4de', accent: '#3a3a44', pants: '#26242c', sarung: '#f2f0ea', glasses: true, wide: 0.96, shoe: '#2a2420', lap: ['#f4f2ec', '#1e1c22', 'bold']},
   ustX: {skin: '#c8946a', hair: '#1e1612', hairStyle: 'part', hat: 'kopiah', hatCol: '#fbfaf6', hatBand: '#d8d6d0', outfit: 'koko', main: '#2f9a6a', second: '#f4e6b8', accent: '#f4e6b8', embro: '#f2c94c', pants: '#3a3a48', beard: true, wide: 1.08, shoe: '#2a2420'},
   // WAPRES poster (2026-12-11): the two MPR vice-president candidates as stick figures (formal MPR dress: dark suit, white shirt, tie;
   // No. 1 with the black peci and a fuller, wider face; No. 2 bare-headed with a neat side part, navy suit), and Bedul in his
@@ -1454,6 +1456,37 @@ export function shineTex(view: View): PartTex {
 }
 // ---------- props ----------
 /** wicker basket hanging from the hand (anchor = top of the handle) */
+/** KAKATUA (2026-12-20): the lap of a man sitting cross-legged (bersila) on the floor in a sarung: knees out wide, the cloth over the
+ *  crossed shins, two bare soles peeking out in front. Anchor = top centre (at the hips); drawn in front of the body hem. */
+export function lapTex(who: Who): PartTex {
+  const L = LOOKS[who], [base, pat, kind] = L.lap ?? [L.sarung ?? L.pants, L.pants, 'plain'];
+  return mk(`lap:${who}`, 0.74, 0.22, 0.37, 0.02, 900, (g) => {
+    const P = () => { g.moveTo(-0.16, 0); g.bezierCurveTo(-0.24, 0.0, -0.33, 0.05, -0.335, 0.1); g.bezierCurveTo(-0.34, 0.15, -0.3, 0.18, -0.24, 0.185);
+      g.quadraticCurveTo(0, 0.2, 0.24, 0.185); g.bezierCurveTo(0.3, 0.18, 0.34, 0.15, 0.335, 0.1); g.bezierCurveTo(0.33, 0.05, 0.24, 0.0, 0.16, 0); g.closePath(); };
+    g.beginPath(); P(); g.fillStyle = base; g.fill();
+    g.save(); g.beginPath(); P(); g.clip();
+    if (kind === 'ikat') {   // rows of soft diamonds + dashes (tenun ikat)
+      g.fillStyle = pat;
+      for (let r = 0; r < 6; r++) for (let i = -9; i <= 9; i++) { const x = i * 0.042 + (r % 2) * 0.021, y = 0.012 + r * 0.034;
+        g.beginPath(); g.moveTo(x, y - 0.012); g.lineTo(x + 0.014, y); g.lineTo(x, y + 0.012); g.lineTo(x - 0.014, y); g.closePath(); g.fill(); }
+      g.strokeStyle = pat; g.lineWidth = 0.004; for (let y = 0.029; y < 0.2; y += 0.034) { g.setLineDash([0.012, 0.01]); g.beginPath(); g.moveTo(-0.36, y); g.lineTo(0.36, y); g.stroke(); } g.setLineDash([]);
+    } else if (kind === 'bold') {   // big black-and-white batik: zigzag bands and round motifs
+      g.fillStyle = pat;
+      for (let b = 0; b < 3; b++) { const y0 = 0.02 + b * 0.065; g.beginPath(); g.moveTo(-0.36, y0);
+        for (let x = -0.36; x <= 0.36; x += 0.05) { g.lineTo(x + 0.025, y0 + 0.028); g.lineTo(x + 0.05, y0); } g.lineTo(0.36, y0 + 0.012); g.lineTo(-0.36, y0 + 0.012); g.closePath(); g.fill(); }
+      for (let i = -3; i <= 3; i++) { const x = i * 0.1, y = 0.115 + (i % 2) * 0.03; g.beginPath(); g.arc(x, y, 0.024, 0, 7); g.fill();
+        g.beginPath(); g.arc(x, y, 0.011, 0, 7); g.fillStyle = base; g.fill(); g.fillStyle = pat; }
+    } else {   // plain cloth: a few soft folds
+      g.strokeStyle = pat; g.lineWidth = 0.006;
+      for (const [x0, x1] of [[-0.2, -0.12], [0.2, 0.12], [-0.05, 0.02]]) { g.beginPath(); g.moveTo(x0, 0.05); g.quadraticCurveTo((x0 + x1) / 2, 0.12, x1, 0.17); g.stroke(); }
+    }
+    g.restore();
+    celBand(g, P, 0.03, -0.012);
+    g.beginPath(); P(); inkS(g, 0.009);
+    for (const s of [-1, 1]) { g.beginPath(); g.ellipse(s * 0.06, 0.178, 0.034, 0.016, s * 0.25, 0, 7); fillInk(g, L.skin, 0.007);   // bare soles
+      g.beginPath(); g.moveTo(s * 0.035, 0.172); g.lineTo(s * 0.045, 0.184); g.lineWidth = 0.004; g.strokeStyle = 'rgba(36,23,38,.45)'; g.stroke(); }
+  });
+}
 /** KEBET: a faded striped t-shirt held by one corner of its hem, hanging (and swung) from the hand; anchor = the grip */
 export function clothTex(main: string, stripe: string): PartTex {
   return mk('cloth' + main + stripe, 0.36, 0.52, 0.18, 0.03, 900, (g) => {
