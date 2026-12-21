@@ -9,7 +9,8 @@ import {CART_K, SHAPES, SK, LOOKS, FACE, Who, View, Expr, Vis, HandK, EXPR, Part
 
 type V3 = [number, number, number];
 export type ActName = 'idle' | 'walk' | 'talk' | 'push' | 'point' | 'cross' | 'flex' | 'shrug' | 'slump' | 'bounce' | 'cheer' | 'tired' | 'tiredWalk'
-  | 'wink' | 'lookSide' | 'think' | 'present' | 'proud' | 'eureka' | 'pull' | 'wave' | 'run' | 'cycle' | 'squat' | 'lift' | 'tug' | 'stop' | 'salute' | 'ears' | 'drive' | 'laugh' | 'ngakak' | 'comb' | 'nod' | 'swag' | 'knock' | 'give' | 'facepalm' | 'slap' | 'kebet' | 'azan';
+  | 'wink' | 'lookSide' | 'think' | 'present' | 'proud' | 'eureka' | 'pull' | 'wave' | 'run' | 'cycle' | 'squat' | 'lift' | 'tug' | 'stop' | 'salute' | 'ears' | 'drive' | 'laugh' | 'ngakak' | 'comb' | 'nod' | 'swag' | 'knock' | 'give' | 'facepalm' | 'slap' | 'kebet' | 'azan'
+  | 'pusing' | 'ketik' | 'banting' | 'ngecat' | 'usir' | 'gebuk';
 export type PersonP = {
   who: Who; p: V3; act?: ActName; expr?: Expr;
   from?: {act: ActName; expr?: Expr}; k?: number;     // cross-fade from a previous action (k: 0 = from, 1 = act)
@@ -323,6 +324,45 @@ const ACTS: Record<ActName, (c: Ctx) => Pose> = {
     const p = idle(c), e = backOut(c.lf / 7), u = 0.5 - 0.5 * Math.cos(Math.min(1, c.lf / 22) * Math.PI), hy = SK.NECK + SK.HC;
     p.aR = blendArm(p.aR, armIK(0.25 - 0.12 * u, hy + SK.RY * (0.25 + 0.8 * u), -1), e); p.hR = 'open'; p.aL = HIP_HAND;
     p.hd = -0.08 * e + 0.015 * Math.sin(c.t * 1.4); p.tsy = 1.025; p.lookY = -0.004; p.turn = 0.1; p.lL = [0.07, 0, 0, 0]; p.lR = [0.05, 0, 0, 0];
+    return p;
+  },
+  // ---- KERJAAN SOMBONG (2026-12-21) ----
+  pusing: (c) => {   // laughing in disbelief with both hands on the (big) head, rocking
+    const p = idle(c), e = backOut(c.lf / 7), b = Math.abs(Math.sin(c.f * 0.55 + c.s)), r = Math.sin(c.f * 0.16 + c.s), ty = SK.NECK + SK.HC + 0.065;
+    p.aR = blendArm(p.aR, armIK(0.24, ty, -1), e); p.aL = blendArm(p.aL, armIK(0.24, ty, -1), e); p.hL = p.hR = 'open';
+    p.tsy = 1 + 0.03 * b; p.sh = 0.02 * b; p.hy = 0.01 * b; p.hd = 0.1 * r * e; p.tilt = 0.05 * r * e; p.brow = 0.016;
+    return p;
+  },
+  ketik: (c) => {   // "ngetik pakai sarung tinju": both fists pounding an imaginary keyboard in turn
+    const p = idle(c), e = backOut(c.lf / 6), ph = c.f * 0.85 + c.s, uL = pos(Math.sin(ph)), uR = pos(Math.sin(ph + Math.PI));
+    p.aL = blendArm(p.aL, armIK(0.11, 0.2 + 0.08 * uL, 1), e); p.aR = blendArm(p.aR, armIK(0.11, 0.2 + 0.08 * uR, 1), e); p.hL = p.hR = 'fist';
+    p.tsy = 1 - 0.01 * (uL + uR); p.hd = 0.04 * Math.sin(ph * 0.5); p.brow = 0.012;
+    return p;
+  },
+  banting: (c) => {   // slaps something down in front ("set!", "tak!"): the hand rises, slams down at lf 8 and stays there
+    const p = idle(c), up = sm(c.lf / 5), dn = sm((c.lf - 5) / 3), hit = Math.max(0, 1 - Math.abs(c.lf - 8) / 3);
+    p.aR = blendArm(p.aR, armIK(0.24, 0.12 + 0.4 * up - 0.52 * dn, 1), sm(c.lf / 3)); p.hR = 'open';
+    p.lean = 0.05 * dn; p.hd = 0.04 * hit; p.tsy = 1 - 0.02 * hit; p.brow = 0.012;
+    return p;
+  },
+  ngecat: (c) => {   // "ngecat es batu": short brush strokes with the right fist, the left hand holds the thing being painted
+    const p = idle(c), e = backOut(c.lf / 6), st = Math.sin(c.f * 0.7 + c.s);
+    p.aR = blendArm(p.aR, armIK(0.2, 0.36 + 0.1 * st, 1), e); p.hR = 'fist';
+    p.aL = blendArm(p.aL, armIK(0.16, 0.28, 1), e); p.hL = 'open';
+    p.hd = 0.05 + 0.02 * st; p.look = 0.2;
+    return p;
+  },
+  usir: (c) => {   // "ngusir ombak": shooing something away, both palms flicking out and down
+    const p = idle(c), e = backOut(c.lf / 5), fl = pos(Math.sin(c.f * 0.8 + c.s));
+    p.aL = blendArm(p.aL, armIK(0.3 + 0.06 * fl, 0.16 + 0.05 * fl, 1), e); p.aR = blendArm(p.aR, armIK(0.3 + 0.06 * fl, 0.16 + 0.05 * fl, 1), e); p.hL = p.hR = 'open';
+    p.lean = 0.04 * fl; p.hd = 0.05 * Math.sin(c.f * 0.4); p.brow = 0.012;
+    return p;
+  },
+  gebuk: (c) => {   // "gebukin sapi": both fists raised beside the head, brought down hard in front every 18 frames (first blow at lf 9)
+    const p = idle(c), e = sm(c.lf / 5), q = (c.lf + 6) % 18, u = q < 12 ? sm(q / 12) : 1 - sm((q - 12) / 3), hit = q >= 15 ? 1 : 0;
+    const a = armIK(0.12 + 0.18 * u, 0.06 + 0.6 * u, 1);
+    p.aR = blendArm(p.aR, a, e); p.aL = blendArm(p.aL, a, e); p.hL = p.hR = 'fist';
+    p.lean = 0.06 * hit; p.tsy = 1 - 0.025 * hit; p.hd = 0.03 * hit; p.brow = 0.02;
     return p;
   },
   nod: (c) => {   // "iya iya iya": quick eager nods, palms a little open
