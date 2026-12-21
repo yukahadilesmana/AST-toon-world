@@ -49,7 +49,6 @@ All share one style: white ball head (#fdf9f6), dot eyes, line mouth, thin dark 
 | 43 | `ustC` | Host C | adult man | white turban with a grey pattern (`turban`), long white gamis (koko with pants = main) | oval, slim (0.98) |
 | 44 | `ustD` | Host D, the one who asks | adult man | black peci, round glasses, light-grey koko, black-and-white checked sarung (`sarung`) | slim (0.96), darker skin |
 | 45 | `ustX` | A generic ustadz in a told story (travel boss, prisoner) | adult man | white kopiah, green koko with gold embroidery, full black beard | round, wide (1.08) |
-
 | 46 | `topi` | Podcast host (black-curtain studio): the one with the cap | adult man | green cap, glasses, black tee, over-ear headphones (`phones`) | round chubby face, wide (1.16) |
 | 47 | `pencerita` | Podcast storyteller | adult man | long hair (`gondrong`), square glasses, mustache, black tee, headphones | slim oval face |
 | 48 | `pencs` | The storyteller in his own told story (no headphones) | adult man | as `pencerita` without headphones | slim oval face |
