@@ -79,6 +79,13 @@ Reference code: `code/src/engine/kits/`. All sets are low-poly 3D with flat toon
 - Comic cards live in the story's 2D Overlay (knock counters, TOK! bursts, salam balloons, DIIZINKAN stamp, a hijab sketch, a waiting clock, KAKATUA?!, WKWKWK, KOK ORANG?!).
 - Light: `indoor` for both rooms (warm key in the studio, a lamp inside the door). Checkers: `bertamuSolids()` / `bertamuLogicSolids()`. Camera notes: studio WS from az 0, el ~6; the house front reads from the guests' side (az 14..40) so the knocks are in profile; the bird reads best MS / MCU from az ~10.
 
+## Nongkrong: black-curtain podcast desk + Taman Suropati (`kits/nongkrong/nongkrong.tsx`, made for "Monyet truk", 2026-12-21)
+- **Studio** (STUDIO x -4.2..4.2, ceiling 4.4 so high wides fit): pleated near-black purple-tinted curtains with magenta (left) and teal (right) colour washes and a warm pool behind the hosts, honey planks, two glowing LED tubes in the back corners. A long light-ash desk (TABLE h 0.52) with a wooden front panel, a small fern in a white pot in the middle, water glasses, white mugs, phones. Four black swivel chairs; SEATS (left to right, `sit: true`) packed 0.87 m apart so a 9:16 wide still reads (frame the row with sy ~ -0.3, el 8).
+- **Taman Suropati** (TAMAN x 26..58, open air, `day`): warm grey brick paving under huge shady rain trees (trunk forking into a cloud of canopy balls), lawns, the dark carved stone TAMAN SUROPATI sign on a flower planter, red / yellow flower beds, slim park lamps with globe tops, stone cube seats, a round fountain, a pendopo, white Menteng houses with red roofs behind the trees. A blue skate kicker (KICKER) and a stone ledge (LEDGE) make it the skaters' hangout.
+- Story props (NongkrongState): `carts` (GerobakP: a pushcart with a glass snack box, striped awning, wheels and handles on its left; sign 0 TAHU GEJROT, 1 CILOK, 2 BATAGOR; stand the seller BESIDE it, the glass box hides anyone behind it) and `boards` (skateboards; a rider stands at p y 0.09 on top, waive the FLOOR gate for those takes).
+- Rooms follow real time in the story (`room.ts`: `roomAt(t)`), so a told cutaway can start mid-beat; make every camera key its own take (keys inside one take travel, they never cut). The interior flag is a getter on NOW.room.
+- Checkers: `nongkrongSolids()` / `nongkrongLogicSolids()`.
+
 ## Palette (base, flat — not the premium light/grade)
 | use | colours |
 |---|---|

@@ -37,7 +37,8 @@ export type Who = 'goldman' | 'woman' | 'man' | 'grandma' | 'youngman' | 'youngw
   | 'amran' | 'sugiono' | 'bedulvip'
   | 'liftman' | 'liftgirl' | 'tuxman' | 'sequin'
   | 'golfA' | 'golfB' | 'caturA' | 'caturB' | 'kebet' | 'rahib'
-  | 'wancoysma' | 'bedulsma' | 'pakguru' | 'nyomansma';
+  | 'wancoysma' | 'bedulsma' | 'pakguru' | 'nyomansma'
+  | 'topi' | 'pencerita' | 'kopiahm' | 'dimoy' | 'koboy' | 'wancoyh' | 'pencs';
 export type View = 'front' | 'side' | 'back';
 type HairStyle = 'part' | 'bob' | 'bun' | 'slick' | 'kid' | 'wave' | 'mohawk' | 'gondrong' | 'long' | 'pompadour' | 'crop';
 type HatKind = 'fedora' | 'cloche' | 'cap' | 'boater' | 'khan' | 'helm' | 'blangkon' | 'straw' | 'fur' | 'band' | 'peci' | 'lamp' | 'kopiah' | 'turban' | 'phones' | 'aband' | 'hood' | 'udeng';
@@ -55,6 +56,8 @@ export type Look = {
   lap?: [string, string, 'ikat' | 'bold' | 'plain'];
   /** KEBET: horizontal shirt stripes (colour), and the shirt rolled up over the belly (bapak-bapak "ngebetin baju") */
   stripes?: string; kebet?: boolean; bare?: boolean; held?: [string, string];
+  /** MONYET: over-ear headphones (colour) drawn over any hat */
+  phones?: string;
 };
 // 1930s Oklahoma cast, palette kept to the set's oranges / teals / creams
 export const LOOKS: Record<Who, Look> = {
@@ -120,6 +123,14 @@ export const LOOKS: Record<Who, Look> = {
   wancoysma: {skin: '#e3b48a', hair: '#17141c', hairStyle: 'crop', outfit: 'suit', main: '#f8f7f2', second: '#f8f7f2', accent: '#8e939e', pants: '#7f848f', btn: '#ffffff', pocket: '#f2b234', wide: 1.2, shoe: '#1a1618'},
   bedulsma: {skin: '#e8c09a', hair: '#1e1a26', hairStyle: 'pompadour', outfit: 'suit', main: '#f8f7f2', second: '#f8f7f2', accent: '#8e939e', pants: '#7f848f', btn: '#ffffff', pocket: '#f2b234', shades: true, wide: 1.04, shoe: '#1a1618'},
   nyomansma: {skin: '#c98d5e', hair: '#17141c', hairStyle: 'part', hat: 'udeng', hatCol: '#8a4a22', hatBand: '#f2c94c', outfit: 'suit', main: '#f8f7f2', second: '#f8f7f2', accent: '#8e939e', pants: '#7f848f', btn: '#ffffff', pocket: '#f2b234', glasses: true, wide: 1.0, shoe: '#1a1618'},
+  // MONYET TRUK (podcast at a wooden table, black curtains; told story: Surapati skate spot, tahu gejrot) - hosts wear headphones (phones)
+  topi: {skin: '#d9a57a', hair: '#1e1612', hairStyle: 'crop', hat: 'cap', hatCol: '#2f8a5a', outfit: 'tee', print: 'none', main: '#25242b', second: '#f4f1ea', accent: '#f4f1ea', pants: '#2a2a32', glasses: true, phones: '#2a2830', wide: 1.16, shoe: '#2a2a30'},
+  pencerita: {skin: '#c98e60', hair: '#141018', hairStyle: 'gondrong', outfit: 'tee', print: 'none', main: '#1e1d24', second: '#f4f1ea', accent: '#e8e4da', pants: '#2a2a32', sqGlasses: true, mustache: true, phones: '#2a2830', wide: 1.0, shoe: '#2a2a30'},
+  kopiahm: {skin: '#b98258', hair: '#141018', hairStyle: 'part', hat: 'kopiah', hatCol: '#fbfaf6', hatBand: '#d8d6d0', outfit: 'koko', main: '#8e2632', second: '#741d28', accent: '#f2e6d0', pants: '#2a2a32', beard: true, mustache: true, wide: 1.08, shoe: '#2a2420'},
+  dimoy: {skin: '#e3b48a', hair: '#17141c', hairStyle: 'kid', outfit: 'tee', print: 'none', main: '#2fb3a6', second: '#f4f1ea', accent: '#ffd23a', pants: '#3a3a48', scale: 0.9, headK: 1.05, wide: 1.08, shoe: '#e8463a'},
+  koboy: {skin: '#d2a074', hair: '#3a2418', hairStyle: 'part', hat: 'fedora', hatCol: '#c8904e', hatBand: '#5a3418', outfit: 'flannel', main: '#2f6fb0', second: '#f6f4ee', accent: '#ffd23a', pants: '#3a5a8a', mustache: true, wide: 1.02, shoe: '#6a3a1e'},
+  wancoyh: {skin: '#e3b48a', hair: '#17141c', hairStyle: 'crop', outfit: 'tee', print: 'band', main: '#1f1e25', second: '#f4f1ea', accent: '#e8322a', pants: '#2a2a32', phones: '#2a2830', wide: 1.2, shoe: '#2a2a30'},   // wancoyk in the studio, with headphones
+  pencs: {skin: '#c98e60', hair: '#141018', hairStyle: 'gondrong', outfit: 'tee', print: 'none', main: '#1e1d24', second: '#f4f1ea', accent: '#e8e4da', pants: '#2a2a32', sqGlasses: true, mustache: true, wide: 1.0, shoe: '#2a2a30'},
   pakguru: {skin: '#c99468', hair: '#1e1612', hairStyle: 'part', hat: 'peci', hatCol: '#1e1a22', outfit: 'suit', main: '#b99a62', second: '#d8c08a', accent: '#6a5432', pants: '#3a3a44', btn: '#e8c84a', pocket: '#6a5432', glasses: true, mustache: true, wide: 1.12, shoe: '#1a1618'},
   bedulvip: {skin: '#e8c09a', hair: '#1e1a26', hairStyle: 'pompadour', outfit: 'suit', main: '#17161d', second: '#e9b82e', accent: '#f2c230', pants: '#141319', shades: true, wide: 1.06, watch: '#f2c94c', btn: '#f2c94c', pocket: '#f2c94c', pin: 'rgba(255,255,255,.06)', cuff: '#f2c94c', shine: true, shoe: '#0f0e13'},
   dimas: {skin: '#f0d2b6', hair: '#2a1f1a', hairStyle: 'slick', hat: 'boater', hatCol: '#f6d24a', hatBand: '#e2312b', outfit: 'vest', main: '#ff7a3d', second: '#fff4d6', accent: '#1fa5a0', pants: '#2f8fbf', shoe: '#c24a2a'},
@@ -239,6 +250,13 @@ export const SHAPES: Record<Who, Shape> = {   // FACES: all heads are balls now 
   wancoysma:  {w: 1.09, h: 0.95, jaw: 0.14, sq: 2.15, sk: 0.0, lean: 0.0, tilt: 0.0},          // Wancoy, SMA
   bedulsma:   {w: 1.02, h: 0.99, jaw: 0.06, sq: 2.3, sk: 0.02, lean: -0.01, tilt: 0.0},       // Bedul, SMA
   nyomansma:  {w: 0.98, h: 1.03, jaw: 0.08, sq: 2.35, sk: -0.01, lean: 0.0, tilt: 0.0},       // Nyoman, SMA (Bali udeng)
+  topi:       {w: 1.07, h: 0.96, jaw: 0.12, sq: 2.15, sk: 0.0, lean: 0.0, tilt: 0.0},           // round chubby face, green cap
+  pencerita:  {w: 0.96, h: 1.03, jaw: 0.05, sq: 2.3, sk: 0.02, lean: -0.02, tilt: 0.0},        // the storyteller: long hair, square glasses
+  kopiahm:    {w: 1.02, h: 1.0, jaw: 0.1, sq: 2.3, sk: 0.0, lean: 0.0, tilt: 0.0},             // white kopiah, full beard
+  dimoy:      {w: 1.06, h: 0.96, jaw: 0.1, sq: 2.15, sk: 0.0, lean: 0.0, tilt: 0.0},           // Wancoy's little brother: Wancoy's round face, younger
+  koboy:      {w: 0.97, h: 1.02, jaw: 0.06, sq: 2.3, sk: 0.02, lean: -0.02, tilt: 0.03},       // "si Koboy": cowboy hat, blue flannel
+  wancoyh:    {w: 1.09, h: 0.95, jaw: 0.14, sq: 2.15, sk: 0.0, lean: 0.0, tilt: 0.0},          // round broad face (user photo), black crop
+  pencs:      {w: 0.96, h: 1.03, jaw: 0.05, sq: 2.3, sk: 0.02, lean: -0.02, tilt: 0.0},        // the storyteller: long hair, square glasses
   pakguru:    {w: 1.06, h: 0.97, jaw: 0.1, sq: 2.25, sk: 0.0, lean: 0.0, tilt: 0.0},          // teacher
   bedulvip:     {w: 1.02, h: 0.99, jaw: 0.06, sq: 2.3, sk: 0.02, lean: -0.01, tilt: 0.0},       // Bedul (suit), same face
   dimas:      {w: 1.0, h: 1.0, jaw: -0.03, sq: 2.2, sk: 0.04, lean: -0.02, tilt: -0.14},     // ball, beach hat askew
@@ -1151,7 +1169,7 @@ export function headTex(who: Who, view: View): PartTex {
 }
 /** hats: anchor = head centre (same frame as the head texture) */
 export function hatTex(who: Who, view: View): PartTex | null {
-  const L = LOOKS[who]; if (!L.hat) return null;
+  const L = LOOKS[who]; if (!L.hat && !L.phones) return null;
   const k = L.headK ?? 1, rx = SK.RX * k, ry = SK.RY * k, col = L.hatCol!, band = L.hatBand ?? INK, by0 = -ry * 0.58;
   const sd = view === 'side' ? 1 : 0;
   // SHAPE: hats sit askew (front: per-character tilt; side: brim snapped down at the front), brims are lenses with pointed,
@@ -1340,6 +1358,14 @@ export function hatTex(who: Who, view: View): PartTex | null {
       const lx = sd ? rx * 0.72 : 0;
       g.beginPath(); g.rect(lx - 0.045, by - 0.035, 0.09, 0.06); fillInk(g, '#4a4a52', 0.006);
       g.beginPath(); g.arc(lx + (sd ? 0.02 : 0), by - 0.005, 0.022, 0, 7); fillInk(g, band, 0.005);
+    }
+    if (L.phones) {   // MONYET: podcast over-ear headphones worn OVER the hat / hair (same cups as hat 'phones', band arches higher over a hat)
+      const pc = L.phones, top = L.hat ? -ry * 2.8 : -ry * 2.45;
+      const cup = (cx: number) => { rawInk++;
+        g.beginPath(); g.roundRect(cx - 0.044, -0.05, 0.088, 0.12, 0.03); g.fillStyle = pc; g.fill(); g.lineWidth = 0.011; g.strokeStyle = INK; g.stroke();
+        g.beginPath(); g.roundRect(cx - 0.02, -0.03, 0.03, 0.07, 0.012); g.fillStyle = 'rgba(255,255,255,.18)'; g.fill(); rawInk--; };
+      if (sd) { brush(g, [-rx * 0.15, -0.03], [-rx * 0.05, top], [rx * 0.35, -ry * 0.95], 0.03, 0.03, 0.03, pc); cup(-rx * 0.15); }
+      else { brush(g, [-rx * 1.04, -0.03], [0, top], [rx * 1.04, -0.03], 0.03, 0.03, 0.03, pc); cup(-rx * 1.04); cup(rx * 1.04); }
     }
   });
 }

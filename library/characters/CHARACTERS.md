@@ -50,8 +50,16 @@ All share one style: white ball head (#fdf9f6), dot eyes, line mouth, thin dark 
 | 44 | `ustD` | Host D, the one who asks | adult man | black peci, round glasses, light-grey koko, black-and-white checked sarung (`sarung`) | slim (0.96), darker skin |
 | 45 | `ustX` | A generic ustadz in a told story (travel boss, prisoner) | adult man | white kopiah, green koko with gold embroidery, full black beard | round, wide (1.08) |
 
+| 46 | `topi` | Podcast host (black-curtain studio): the one with the cap | adult man | green cap, glasses, black tee, over-ear headphones (`phones`) | round chubby face, wide (1.16) |
+| 47 | `pencerita` | Podcast storyteller | adult man | long hair (`gondrong`), square glasses, mustache, black tee, headphones | slim oval face |
+| 48 | `pencs` | The storyteller in his own told story (no headphones) | adult man | as `pencerita` without headphones | slim oval face |
+| 49 | `kopiahm` | Podcast host at the end of the desk | adult man | white kopiah, full beard + mustache, maroon koko | round, wide (1.08) |
+| 50 | `wancoyh` | `wancoyk` in the studio, with headphones | adult man | black crop, skull-band tee, headphones | round broad face, wide (1.2) |
+| 51 | `dimoy` | Wancoy's little brother (told story) | teen boy | spiky `kid` hair, teal tee, red sneakers | Wancoy's round face, smaller (0.9) |
+| 52 | `koboy` | "Si Koboy", the crew's big brother (told story) | adult man | tan cowboy hat (`fedora` + band), blue flannel, jeans, mustache, brown boots | oval, slightly tilted |
+
 ## Make your own
-Copy any entry in LOOKS/SHAPES and change: hat (fedora/cloche/cap/boater/peci/kopiah/turban…), hairStyle (part/bob/bun/slick/kid/wave/mohawk/gondrong/long/pompadour/crop), outfit (suit/vest/overalls/dress/kid/flight/flannel/tee/koko: stand collar + placket, `embro` panels, `sarung` checks, pants = main for a long gamis), tee print (punk/bird/cat/band, all original), main/second/accent colours, glasses, shades (black sunglasses), mustache, beard, pearls, apron, dots, scale (kids ~0.65), wide (big men ~1.1–1.2). Add the new id to the `Who` type.
+Copy any entry in LOOKS/SHAPES and change: hat (fedora/cloche/cap/boater/peci/kopiah/turban…), hairStyle (part/bob/bun/slick/kid/wave/mohawk/gondrong/long/pompadour/crop), outfit (suit/vest/overalls/dress/kid/flight/flannel/tee/koko: stand collar + placket, `embro` panels, `sarung` checks, pants = main for a long gamis), tee print (punk/bird/cat/band, all original), main/second/accent colours, glasses, shades (black sunglasses), `phones` (over-ear headphones in any colour, drawn over any hat or hair), mustache, beard, pearls, apron, dots, scale (kids ~0.65), wide (big men ~1.1–1.2). Add the new id to the `Who` type.
 
 Expressions (`Expr` in charparts.ts): neutral, happy, fake, sad, smirk, worried, surprised, closed, wink, angry, smug, tired, proud, rage, grin, shock, lol (big open laugh) — plus talking mouth shapes.
 
