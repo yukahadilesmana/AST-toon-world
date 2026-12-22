@@ -6,9 +6,11 @@ import {getInputProps} from 'remotion';
 import type {GradeParams} from './ink';
 import {patchToon, type ColourOpts} from './premium';
 import {TOD} from '@story/look';
+import * as STORY_LOOK from '@story/look';
 
-/** A/B switch for look experiments: render with --props='{"exp":"noink+nobloom"}'. X('noink') is true for that render only. */
-const _exp = (() => { try { return String((getInputProps() as any)?.exp ?? ''); } catch { return ''; } })().split('+');
+/** A/B switch for look experiments: render with --props='{"exp":"noink+nobloom"}'. X('noink') is true for that render only.
+ *  A story can also set its own always-on flags: `export const EXP = 'nolens+nobloom'` in its look.ts (HAJI BOLOT: no blur at all). */
+const _exp = (() => { let e = ''; try { e = String((getInputProps() as any)?.exp ?? ''); } catch { e = ''; } const st = String((STORY_LOOK as any).EXP ?? ''); return [e, st].filter(Boolean).join('+'); })().split('+');
 export const X = (k: string) => _exp.includes(k);
 export const XV = (k: string, def: number) => { const e = _exp.find((s) => s.startsWith(k + '=')); return e ? +e.slice(k.length + 1) : def; };
 

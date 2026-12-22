@@ -5,12 +5,12 @@
 import React from 'react';
 import * as THREE from 'three';
 import {faceMaterial, type FaceDims} from './faceLight';   // FACE-AGENT
-import {CART_K, SHAPES, SK, LOOKS, FACE, Who, View, Expr, Vis, HandK, EXPR, PartTex, InkFill, limbTex, handTex, footTex, bodyTex, headTex, hatTex, eyesTex, browsTex, mouthTex, accTex, basketTex, clothTex, lapTex, sweatTex, watchTex, cuffTex, shineTex, setInkFlip} from './charparts';   // LINE-AGENT: setInkFlip
+import {CART_K, SHAPES, SK, LOOKS, FACE, Who, View, Expr, Vis, HandK, EXPR, PartTex, InkFill, limbTex, handTex, footTex, bodyTex, headTex, hatTex, eyesTex, browsTex, mouthTex, accTex, basketTex, clothTex, lapTex, sweatTex, micTex, phoneTex, watchTex, cuffTex, shineTex, setInkFlip} from './charparts';   // LINE-AGENT: setInkFlip
 
 type V3 = [number, number, number];
 export type ActName = 'idle' | 'walk' | 'talk' | 'push' | 'point' | 'cross' | 'flex' | 'shrug' | 'slump' | 'bounce' | 'cheer' | 'tired' | 'tiredWalk'
   | 'wink' | 'lookSide' | 'think' | 'present' | 'proud' | 'eureka' | 'pull' | 'wave' | 'run' | 'cycle' | 'squat' | 'lift' | 'tug' | 'stop' | 'salute' | 'ears' | 'drive' | 'laugh' | 'ngakak' | 'comb' | 'nod' | 'swag' | 'knock' | 'give' | 'facepalm' | 'slap' | 'kebet' | 'azan'
-  | 'pusing' | 'ketik' | 'banting' | 'ngecat' | 'usir' | 'gebuk';
+  | 'pusing' | 'ketik' | 'banting' | 'ngecat' | 'usir' | 'gebuk' | 'baca';
 export type PersonP = {
   who: Who; p: V3; act?: ActName; expr?: Expr;
   from?: {act: ActName; expr?: Expr}; k?: number;     // cross-fade from a previous action (k: 0 = from, 1 = act)
@@ -30,6 +30,8 @@ export type PersonP = {
   /** FACES: gaze target - a world point (scene partner's position / prop) or 'cam' (addressing the viewer). Drives pupils, a 3/4 face
    *  turn (features slide 10-20 % HW toward it) and a head roll. Explicit `look` / `turn` still win. */
   gaze?: V3 | 'cam';
+  /** HAJI BOLOT: a hand mic / a phone held upright in the right (r) or left (l) fist */
+  inHand?: {r?: 'mic' | 'phone'; l?: 'mic' | 'phone'};
 };
 /** pick the action for a local frame from a list of [startFrame, act, expr]; cross-fades over `fade` frames */
 export function seq(lf: number, list: [number, ActName, Expr?][], fade = 6): Pick<PersonP, 'act' | 'expr' | 'from' | 'k' | 'lf'> {
@@ -227,6 +229,12 @@ const ACTS: Record<ActName, (c: Ctx) => Pose> = {
     const p = idle(c), e = sm(c.lf / 8);
     p.aR = blendArm(p.aR, armIK(0.04, SK.NECK + SK.HC - SK.RY * 0.92, 1), e); p.aL = blendArm(p.aL, armIK(-0.13, 0.17, 1), e);
     p.hd = 0.09 + 0.025 * Math.sin(c.f * 0.15); p.look = 0.7; p.lookY = 0.012; p.turn = 0.12;
+    return p;
+  },
+  baca: (c) => {   // HAJI BOLOT: reads a phone held up at the chest in the left fist (right hand steadies it), head bowed to the screen
+    const p = idle(c), e = sm(c.lf / 7);
+    p.aL = blendArm(p.aL, armIK(0.075, 0.2, 1), e); p.aR = blendArm(p.aR, armIK(0.02, 0.12, 1), e); p.hL = p.hR = 'fist';
+    p.hd = 0.05 + 0.015 * Math.sin(c.f * 0.11); p.lookY = -0.016; p.look = 0.1;
     return p;
   },
   present: (c) => {
@@ -572,8 +580,8 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
   const side = view === 'side', back = view === 'back', sg = side ? 1 : -1, Z = c.act === 'facepalm' && view === 'front' ? {...ZT.front, aL: 0.06, aR: 0.066} : ZT[view];   // USTADZ: hands over the face are drawn in front of the head
   setInkFlip(dir);   // LINE-AGENT: mirrored rigs (dir < 0) get textures whose heavy ink side stays at the screen lower-right
   // ---- textures (cached)
-  const thigh = limbTex('leg', SK.T), shin = limbTex('shin', SK.S),   /* SHAPE: tapered lower segments */ foot = footTex(side ? 'side' : 'front', L.shoe ?? '#2a1d1a', L.outfit === 'dress');
-  const ua = limbTex(big ? 'bigU' : 'arm', SK.UA, FACE), fa = limbTex(big ? 'bigF' : 'fore', SK.FA, FACE);
+  const thigh = limbTex('leg', SK.T, undefined, L.limbs), shin = limbTex('shin', SK.S, undefined, L.limbs),   /* SHAPE: tapered lower segments */ foot = footTex(side ? 'side' : 'front', L.shoe ?? '#2a1d1a', L.outfit === 'dress');
+  const ua = limbTex(big ? 'bigU' : 'arm', SK.UA, FACE, L.limbs), fa = limbTex(big ? 'bigF' : 'fore', SK.FA, FACE, L.limbs);
   const ex = EXPR[p.expr], eyeK = p.blink && ex.e !== 'closed' && ex.e !== 'happy' ? (ex.e === 'wink' ? 'wink' : 'blink') : ex.e;
   // ---- ground solve: the lower foot stays on the floor
   const drop = (l: Leg) => SK.T * (1 - l[3]) * Math.cos(l[0]) + SK.S * Math.cos(l[0] + l[1]) + SK.FH;
@@ -587,8 +595,8 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
         <group position={[0, -SK.S, 0]} rotation={[0, 0, -s * (l[0] + l[1]) + s * l[2]]}><IF t={foot} far={far} z={0.0002} />{L.shine && <Part p={shineTex(side ? 'side' : 'front')} far={far} z={0.004} />}</group>
       </group>
     </group>);
-  const arm = (a: Arm, s: number, x: number, z: number, far: boolean, st: number, hand: HandK, basket: boolean, watch = false, cloth = false) => {
-    const ht = handTex(hand, big, FACE), comp = -(torsoRot + s * (a[0] + a[1] + a[2]));
+  const arm = (a: Arm, s: number, x: number, z: number, far: boolean, st: number, hand: HandK, basket: boolean, watch = false, cloth = false, held?: 'mic' | 'phone') => {
+    const ht = handTex(hand, big, FACE, L.limbs), comp = -(torsoRot + s * (a[0] + a[1] + a[2]));
     return (
       <group position={[x, SK.SY * p.tsy + p.sh, z]} rotation={[0, 0, s * a[0]]}>
         <IF t={ua} sy={st} far={far} />
@@ -598,6 +606,7 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
           {watch && L.watch && <Part p={watchTex(L.watch)} y={-SK.FA * st * (L.cuff ? 0.78 : 0.86)} far={far} z={0.004} />}
           <group position={[0, -SK.FA * st, 0]} rotation={[0, 0, s * a[2]]}>
             <IF t={ht} far={far} z={0.0004} />
+            {held && <group rotation={[0, 0, comp]}><Part p={held === 'mic' ? micTex() : phoneTex()} y={held === 'mic' ? 0.03 : 0.04} z={held === 'phone' ? 0.003 : -0.0012} far={far} /></group>}
             {basket && <group rotation={[0, 0, comp + p.swing]}><Part p={basketTex()} z={-0.0012} far={far} /></group>}
             {cloth && L.held && <group rotation={[0, 0, comp + p.clothA]}><Part p={clothTex(L.held[0], L.held[1])} z={-0.0008} far={far} /></group>}
           </group>
@@ -618,8 +627,8 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
           {c.sila && !side && <Part p={lapTex(c.who)} y={0.035} z={Z.body + 0.004} sx={L.wide ?? 1} />}
           <group position={[p.x, 0, 0]} rotation={[0, 0, torsoRot]}>
             <Part p={bodyTex(c.who, view)} z={Z.body} sy={p.tsy} />
-            {arm(p.aL, sg, shx[0], Z.aL, side, p.stL, p.hL, false)}
-            {arm(p.aR, 1, shx[1], Z.aR, false, p.stR, p.hR, !!c.basket, true, !!L.held && !back)}
+            {arm(p.aL, sg, shx[0], Z.aL, side, p.stL, p.hL, false, false, false, c.inHand?.l)}
+            {arm(p.aR, 1, shx[1], Z.aR, false, p.stR, p.hR, !!c.basket, true, !!L.held && !back, c.inHand?.r)}
             <group position={[0, SK.NECK * p.tsy + p.sh * 0.6 + p.hy, Z.head]} rotation={[0, 0, p.hd]}>
               <group position={[0, SK.HC * hk, 0]}>
                 <Part p={headTex(c.who, view)} />

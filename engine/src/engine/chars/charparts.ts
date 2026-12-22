@@ -38,7 +38,8 @@ export type Who = 'goldman' | 'woman' | 'man' | 'grandma' | 'youngman' | 'youngw
   | 'liftman' | 'liftgirl' | 'tuxman' | 'sequin'
   | 'golfA' | 'golfB' | 'caturA' | 'caturB' | 'kebet' | 'rahib'
   | 'wancoysma' | 'bedulsma' | 'pakguru' | 'nyomansma'
-  | 'topi' | 'pencerita' | 'kopiahm' | 'dimoy' | 'koboy' | 'wancoyh' | 'pencs';
+  | 'topi' | 'pencerita' | 'kopiahm' | 'dimoy' | 'koboy' | 'wancoyh' | 'pencs'
+  | 'radit' | 'awwe' | 'pican' | 'bolot' | 'penemu';
 export type View = 'front' | 'side' | 'back';
 type HairStyle = 'part' | 'bob' | 'bun' | 'slick' | 'kid' | 'wave' | 'mohawk' | 'gondrong' | 'long' | 'pompadour' | 'crop';
 type HatKind = 'fedora' | 'cloche' | 'cap' | 'boater' | 'khan' | 'helm' | 'blangkon' | 'straw' | 'fur' | 'band' | 'peci' | 'lamp' | 'kopiah' | 'turban' | 'phones' | 'aband' | 'hood' | 'udeng';
@@ -46,7 +47,7 @@ type Outfit = 'suit' | 'vest' | 'overalls' | 'dress' | 'kid' | 'flight' | 'flann
 export type Look = {
   skin: string; hair: string; hairStyle: HairStyle; hat?: HatKind; hatCol?: string; hatBand?: string;
   outfit: Outfit; main: string; second: string; accent: string; pants?: string; apron?: boolean; dots?: string; lace?: boolean;
-  glasses?: boolean; studs?: boolean; robe?: boolean; mustache?: boolean; beard?: boolean; pearls?: boolean; chain?: boolean; pick?: boolean; shades?: boolean; print?: 'punk' | 'bird' | 'cat' | 'band' | 'none'; bigArms?: boolean; scale?: number; headK?: number; wide?: number; shoe?: string;
+  glasses?: boolean; studs?: boolean; robe?: boolean; mustache?: boolean; beard?: boolean; pearls?: boolean; chain?: boolean; pick?: boolean; shades?: boolean; print?: 'punk' | 'bird' | 'cat' | 'band' | 'retro' | 'logo' | 'none'; bigArms?: boolean; scale?: number; headK?: number; wide?: number; shoe?: string;
   /** R-moveon extras: square black frames, wrist watch colour, suit buttons / pocket square / pinstripe / shirt-cuff colours,
    *  shiny shoes, a skirt colour under a dress blouse (school uniform) */
   sqGlasses?: boolean; watch?: string; btn?: string; pocket?: string; pin?: string; cuff?: string; shine?: boolean; skirt?: string;
@@ -58,6 +59,8 @@ export type Look = {
   stripes?: string; kebet?: boolean; bare?: boolean; held?: [string, string];
   /** MONYET: over-ear headphones (colour) drawn over any hat */
   phones?: string;
+  /** HAJI BOLOT: limb / hand colour (default: dark sticks); FACE = the same near-white as the face. hoodie: drawstrings + kangaroo pocket on a tee */
+  limbs?: string; hoodie?: boolean;
 };
 // 1930s Oklahoma cast, palette kept to the set's oranges / teals / creams
 export const LOOKS: Record<Who, Look> = {
@@ -130,6 +133,11 @@ export const LOOKS: Record<Who, Look> = {
   dimoy: {skin: '#e3b48a', hair: '#17141c', hairStyle: 'kid', outfit: 'tee', print: 'none', main: '#2fb3a6', second: '#f4f1ea', accent: '#ffd23a', pants: '#3a3a48', scale: 0.9, headK: 1.05, wide: 1.08, shoe: '#e8463a'},
   koboy: {skin: '#d2a074', hair: '#3a2418', hairStyle: 'part', hat: 'fedora', hatCol: '#c8904e', hatBand: '#5a3418', outfit: 'flannel', main: '#2f6fb0', second: '#f6f4ee', accent: '#ffd23a', pants: '#3a5a8a', mustache: true, wide: 1.02, shoe: '#6a3a1e'},
   wancoyh: {skin: '#e3b48a', hair: '#17141c', hairStyle: 'crop', outfit: 'tee', print: 'band', main: '#1f1e25', second: '#f4f1ea', accent: '#e8322a', pants: '#2a2a32', phones: '#2a2830', wide: 1.2, shoe: '#2a2a30'},   // wancoyk in the studio, with headphones
+  radit: {skin: '#c99068', hair: '#141018', hairStyle: 'crop', hat: 'hood', hatCol: '#d8c09c', outfit: 'tee', print: 'none', main: '#e0cba8', second: '#c9b18a', accent: '#b89e78', pants: '#1c1b22', mustache: true, goatee: true, limbs: FACE, hoodie: true, wide: 1.02, shoe: '#f3b8c4'},   // HAJI BOLOT: storyteller, cream hoodie with the hood up, black shorts, pink sneakers
+  awwe: {skin: '#c48a5e', hair: '#141018', hairStyle: 'crop', outfit: 'tee', print: 'retro', main: '#1a191f', second: '#f4f1ea', accent: '#ff5a3c', pants: '#1c1b22', phones: '#c9a24a', watch: '#2a2a30', limbs: FACE, wide: 1.3, shoe: '#1a1a20'},   // big guy, gold headphones, colourful retro-car print tee
+  pican: {skin: '#c99068', hair: '#141018', hairStyle: 'kid', outfit: 'tee', print: 'logo', main: '#1a191f', second: '#f4f1ea', accent: '#e8322a', pants: '#1c1b22', phones: '#2a2830', glasses: true, watch: '#d62a2a', limbs: FACE, wide: 1.2, shoe: '#f4f1ea'},   // curly hair, glasses, black headphones, white chest logo tee, red watch
+  bolot: {skin: '#c08a60', hair: '#d4d2d8', hairStyle: 'part', hat: 'peci', hatCol: '#1a171e', outfit: 'koko', main: '#f6f2e8', second: '#e8dfca', accent: '#c9a24a', embro: '#c9a24a', pants: '#2a2a34', mustache: true, limbs: FACE, wide: 1.08, shoe: '#2a2420'},   // the senior comedian: black peci, cream koko, grey sideburns, moustache
+  penemu: {skin: '#d6a47a', hair: '#141018', hairStyle: 'part', hat: 'cap', hatCol: '#2f8a7a', outfit: 'tee', print: 'none', main: '#f08a24', second: '#f4f1ea', accent: '#2f8a7a', pants: '#3a5482', limbs: FACE, wide: 1.04, shoe: '#f4f1ea'},   // a passer-by who finds the phone
   pencs: {skin: '#c98e60', hair: '#141018', hairStyle: 'gondrong', outfit: 'tee', print: 'none', main: '#1e1d24', second: '#f4f1ea', accent: '#e8e4da', pants: '#2a2a32', sqGlasses: true, mustache: true, wide: 1.0, shoe: '#2a2a30'},
   pakguru: {skin: '#c99468', hair: '#1e1612', hairStyle: 'part', hat: 'peci', hatCol: '#1e1a22', outfit: 'suit', main: '#b99a62', second: '#d8c08a', accent: '#6a5432', pants: '#3a3a44', btn: '#e8c84a', pocket: '#6a5432', glasses: true, mustache: true, wide: 1.12, shoe: '#1a1618'},
   bedulvip: {skin: '#e8c09a', hair: '#1e1a26', hairStyle: 'pompadour', outfit: 'suit', main: '#17161d', second: '#e9b82e', accent: '#f2c230', pants: '#141319', shades: true, wide: 1.06, watch: '#f2c94c', btn: '#f2c94c', pocket: '#f2c94c', pin: 'rgba(255,255,255,.06)', cuff: '#f2c94c', shine: true, shoe: '#0f0e13'},
@@ -256,6 +264,11 @@ export const SHAPES: Record<Who, Shape> = {   // FACES: all heads are balls now 
   dimoy:      {w: 1.06, h: 0.96, jaw: 0.1, sq: 2.15, sk: 0.0, lean: 0.0, tilt: 0.0},           // Wancoy's little brother: Wancoy's round face, younger
   koboy:      {w: 0.97, h: 1.02, jaw: 0.06, sq: 2.3, sk: 0.02, lean: -0.02, tilt: 0.03},       // "si Koboy": cowboy hat, blue flannel
   wancoyh:    {w: 1.09, h: 0.95, jaw: 0.14, sq: 2.15, sk: 0.0, lean: 0.0, tilt: 0.0},          // round broad face (user photo), black crop
+  radit:      {w: 0.98, h: 1.04, jaw: 0.08, sq: 2.3, sk: 0.0, lean: 0.0, tilt: 0.0},
+  awwe:       {w: 1.12, h: 0.95, jaw: 0.16, sq: 2.1, sk: 0.0, lean: 0.0, tilt: 0.0},
+  pican:      {w: 1.08, h: 0.97, jaw: 0.14, sq: 2.15, sk: 0.0, lean: 0.0, tilt: 0.0},
+  bolot:      {w: 1.0, h: 1.02, jaw: 0.1, sq: 2.3, sk: 0.0, lean: 0.0, tilt: 0.0},
+  penemu:     {w: 1.0, h: 1.0, jaw: 0.1, sq: 2.25, sk: 0.0, lean: 0.0, tilt: 0.0},
   pencs:      {w: 0.96, h: 1.03, jaw: 0.05, sq: 2.3, sk: 0.02, lean: -0.02, tilt: 0.0},        // the storyteller: long hair, square glasses
   pakguru:    {w: 1.06, h: 0.97, jaw: 0.1, sq: 2.25, sk: 0.0, lean: 0.0, tilt: 0.0},          // teacher
   bedulvip:     {w: 1.02, h: 0.99, jaw: 0.06, sq: 2.3, sk: 0.02, lean: -0.01, tilt: 0.0},       // Bedul (suit), same face
@@ -507,9 +520,9 @@ export type InkFill = ReturnType<typeof primTex>;
 /** a limb segment hanging DOWN from its pivot (length len). kinds: arm / leg / bigU (strong upper arm) / bigF */
 // SHAPE: limbs taper toward the extremity (thigh 32->28 mm, shin 28->23, upper arm 27->23, forearm 23->19); widths match at the joints
 const LIMB_W: Record<string, [number, number]> = {leg: [0.032, 0.028], shin: [0.028, 0.023], arm: [0.027, 0.023], fore: [0.023, 0.019], bigU: [0.095, 0.08], bigF: [0.082, 0.062]};
-export function limbTex(kind: 'arm' | 'fore' | 'leg' | 'shin' | 'bigU' | 'bigF', len: number, skin = '#f2d6bd'): InkFill {
+export function limbTex(kind: 'arm' | 'fore' | 'leg' | 'shin' | 'bigU' | 'bigF', len: number, skin = '#f2d6bd', lc?: string): InkFill {
   const [w, w1] = LIMB_W[kind];
-  const col = kind === 'bigU' || kind === 'bigF' ? skin : LIMB;
+  const col = kind === 'bigU' || kind === 'bigF' ? skin : (lc ?? LIMB);
   const ps: Prim[] = [{t: [0, 0, 0, len, w, w1]}];
   if (kind === 'bigU') ps.push({e: [0.012, len * 0.45, 0.058, 0.08, 0]});   // biceps bulge
   const t = primTex(`limb:${kind}:${len.toFixed(3)}:${col}`, ps, col, LIMB_INK, [-w, -w / 2, w + 0.06, len + w / 2]);
@@ -524,8 +537,8 @@ export function limbTex(kind: 'arm' | 'fore' | 'leg' | 'shin' | 'bigU' | 'bigF',
   return t;
 }
 export type HandK = 'fist' | 'open' | 'point' | 'thumb';
-export function handTex(kind: HandK, big = false, skin = '#f2d6bd'): InkFill {
-  const r = big ? 0.048 : 0.03, col = big ? skin : LIMB;
+export function handTex(kind: HandK, big = false, skin = '#f2d6bd', lc?: string): InkFill {
+  const r = big ? 0.048 : 0.03, col = big ? skin : (lc ?? LIMB);
   const ps: Prim[] = [];
   if (kind === 'fist') ps.push({c: [0, 0.008, r]});
   if (kind === 'open') ps.push({e: [0, 0.018, r * 1.05, r * 1.3, 0]}, {e: [r * 0.95, 0.0, r * 0.38, r * 0.62, -0.7]});
@@ -720,6 +733,15 @@ export function bodyTex(who: Who, view: View): PartTex {
       const cx = side ? 0.085 : 0;
       g.beginPath(); g.ellipse(cx, top + 0.004, back ? 0.07 : side ? 0.042 : 0.066, back ? 0.022 : 0.036, 0, 0, Math.PI); g.lineWidth = 0.013; g.strokeStyle = '#45434f'; g.stroke();   // ribbed crew neck
       g.beginPath(); g.ellipse(cx, top + 0.004, back ? 0.07 : side ? 0.042 : 0.066, back ? 0.022 : 0.036, 0, 0, Math.PI); g.lineWidth = 0.005; g.strokeStyle = 'rgba(20,12,22,.7)'; g.stroke();
+      if (L.hoodie && !back) {   // HAJI BOLOT: hoodie drawstrings with tips + a kangaroo pocket in the second colour
+        rawInk++; const k = side ? 0.5 : 1;
+        for (const s of side ? [1] : [-1, 1]) { g.beginPath(); g.moveTo(cx + s * 0.03, top + 0.03); g.quadraticCurveTo(cx + s * 0.038, top + 0.1, cx + s * 0.028, top + 0.17); g.lineWidth = 0.006; g.strokeStyle = '#fbf7ef'; g.stroke();
+          g.beginPath(); g.arc(cx + s * 0.028, top + 0.176, 0.0075, 0, 7); g.fillStyle = '#b8a890'; g.fill(); }
+        g.beginPath(); g.moveTo(cx - 0.11 * k, bot - 0.215); g.lineTo(cx + 0.11 * k, bot - 0.215); g.lineTo(cx + 0.145 * k, bot - 0.105); g.lineTo(cx - 0.145 * k, bot - 0.105); g.closePath();
+        g.fillStyle = L.second; g.fill(); g.lineWidth = 0.005; g.strokeStyle = 'rgba(70,50,36,.5)'; g.stroke();
+        g.setLineDash([0.008, 0.006]); g.beginPath(); g.moveTo(cx - 0.1 * k, bot - 0.205); g.lineTo(cx + 0.1 * k, bot - 0.205); g.lineWidth = 0.002; g.strokeStyle = 'rgba(70,50,36,.45)'; g.stroke(); g.setLineDash([]);
+        rawInk--;
+      }
       if (back) lineP([[-0.3, top + 0.1], [0.3, top + 0.1]], 0.004, 'rgba(255,255,255,.06)');
       else if ((L.print ?? 'punk') === 'punk') {
         g.save(); g.translate(cx + (side ? 0.012 : 0), top + 0.215); g.scale(side ? 0.6 : 1, 1); rawInk++;
@@ -800,6 +822,30 @@ export function bodyTex(who: Who, view: View): PartTex {
         g.fillStyle = YL; g.fill(); g.lineWidth = 0.004; g.strokeStyle = DK; g.stroke();
         for (const x of [-0.098, 0.098]) { g.beginPath(); g.moveTo(x * 0.9, 0.072); g.lineTo(x * 1.12, 0.07); g.lineTo(x * 1.02, 0.082); g.lineTo(x * 1.12, 0.096); g.lineTo(x * 0.9, 0.092); g.closePath(); g.fillStyle = '#e8a81a'; g.fill(); g.stroke(); }
         g.fillStyle = DK; for (const x of [-0.05, 0, 0.05]) { g.beginPath(); g.arc(x, 0.0805 - Math.abs(x) * 0.08, 0.0035, 0, Math.PI * 2); g.fill(); }
+        rawInk--; g.restore();
+      } else if (L.print === 'retro') {
+        // HAJI BOLOT (Awwe): an original colourful chest print, no lettering - a sunset disc with stripes, a little yellow car, palm leaves
+        g.save(); g.translate(cx + (side ? 0.012 : 0), top + 0.2); g.scale(side ? 0.6 : 1, 1); rawInk++;
+        const DK = '#141018';
+        g.beginPath(); g.arc(0, 0, 0.07, 0, Math.PI * 2); g.fillStyle = '#ffb03a'; g.fill(); g.lineWidth = 0.005; g.strokeStyle = DK; g.stroke();
+        g.save(); g.beginPath(); g.arc(0, 0, 0.066, 0, Math.PI * 2); g.clip();
+        g.fillStyle = '#ff5a3c'; g.fillRect(-0.07, -0.07, 0.14, 0.05); g.fillStyle = '#ff3a7a'; for (const y of [-0.004, 0.012, 0.026]) g.fillRect(-0.07, y, 0.14, 0.007);
+        g.fillStyle = '#2fb3c6'; g.fillRect(-0.07, 0.034, 0.14, 0.04); g.restore();
+        for (const s of [-1, 1]) { g.save(); g.translate(s * 0.062, -0.02); g.scale(s, 1); g.fillStyle = '#3fbf5a';
+          for (const a of [-0.9, -0.3, 0.3]) { g.beginPath(); g.ellipse(Math.cos(a) * 0.022, Math.sin(a) * 0.022, 0.024, 0.008, a, 0, Math.PI * 2); g.fill(); } g.restore(); }
+        g.beginPath(); g.moveTo(-0.05, 0.04); g.lineTo(-0.046, 0.018); g.lineTo(-0.022, 0.004); g.lineTo(0.022, 0.004); g.lineTo(0.04, 0.02); g.lineTo(0.052, 0.024); g.lineTo(0.052, 0.042); g.closePath();
+        g.fillStyle = '#ffd23a'; g.fill(); g.lineWidth = 0.004; g.strokeStyle = DK; g.stroke();
+        g.fillStyle = '#bfe8ff'; g.fillRect(-0.016, 0.009, 0.014, 0.011); g.fillRect(0.002, 0.009, 0.016, 0.011);
+        g.fillStyle = DK; for (const x of [-0.03, 0.032]) { g.beginPath(); g.arc(x, 0.044, 0.009, 0, Math.PI * 2); g.fill(); }
+        g.fillStyle = '#f4f1ea'; for (const x of [-0.03, 0.032]) { g.beginPath(); g.arc(x, 0.044, 0.0035, 0, Math.PI * 2); g.fill(); }
+        g.beginPath(); g.moveTo(-0.08, 0.075); g.quadraticCurveTo(0, 0.06, 0.08, 0.075); g.lineTo(0.08, 0.095); g.quadraticCurveTo(0, 0.08, -0.08, 0.095); g.closePath(); g.fillStyle = '#ff5a3c'; g.fill(); g.stroke();
+        rawInk--; g.restore();
+      } else if (L.print === 'logo') {
+        // HAJI BOLOT (Pican): an original white chest logo, no real lettering - a bubbly tilted plate with three bold bars and a star
+        g.save(); g.translate(cx + (side ? 0.012 : 0), top + 0.17); g.scale(side ? 0.6 : 1, 1); g.rotate(-0.08); rawInk++;
+        g.beginPath(); g.roundRect(-0.068, -0.04, 0.136, 0.08, 0.02); g.fillStyle = L.second; g.fill();
+        g.fillStyle = L.main; for (const [y, w] of [[-0.022, 0.1], [-0.003, 0.086], [0.016, 0.07]] as [number, number][]) { g.beginPath(); g.roundRect(-w / 2, y, w, 0.011, 0.005); g.fill(); }
+        g.fillStyle = L.accent; g.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 0.006 : 0.014; g.lineTo(0.058 + Math.cos(a) * r, -0.038 + Math.sin(a) * r); } g.closePath(); g.fill();
         rawInk--; g.restore();
       } else if (L.print === 'cat') {
         // RICO: a small original yellow cat-face badge on the left chest (no lettering)
@@ -1542,6 +1588,25 @@ export function basketTex(): PartTex {
     celBand(g, P, 0.03, -0.01);
     g.beginPath(); P(); inkS(g, 0.01);
     g.beginPath(); g.rect(-0.17, 0.12, 0.34, 0.03); fillInk(g, '#a8703a', 0.008);
+  });
+}
+/** HAJI BOLOT: things held in a hand, drawn upright (anchor = the fist): a black hand mic, a phone with a lit notes screen */
+export function micTex(): PartTex {
+  return mk('mic', 0.08, 0.22, 0.04, 0.16, 1400, (g) => {
+    g.beginPath(); g.moveTo(-0.011, -0.03); g.lineTo(-0.008, 0.04); g.lineTo(0.008, 0.04); g.lineTo(0.011, -0.03); g.closePath(); fillInk(g, '#1c1b21', 0.006);
+    g.beginPath(); g.roundRect(-0.016, -0.05, 0.032, 0.026, 0.006); fillInk(g, '#2a2930', 0.006);
+    g.beginPath(); g.arc(0, -0.088, 0.03, 0, 7); fillInk(g, '#3a3a42', 0.006);
+    g.save(); g.beginPath(); g.arc(0, -0.088, 0.027, 0, 7); g.clip(); g.strokeStyle = 'rgba(200,200,210,.55)'; g.lineWidth = 0.002;
+    for (let k = -0.03; k <= 0.03; k += 0.007) { g.beginPath(); g.moveTo(k, -0.12); g.lineTo(k + 0.02, -0.06); g.stroke(); g.beginPath(); g.moveTo(k, -0.12); g.lineTo(k - 0.02, -0.06); g.stroke(); }
+    g.restore(); g.beginPath(); g.arc(-0.01, -0.1, 0.007, 0, 7); g.fillStyle = 'rgba(255,255,255,.7)'; g.fill();
+  });
+}
+export function phoneTex(): PartTex {
+  return mk('phone', 0.1, 0.16, 0.05, 0.11, 1400, (g) => {
+    g.beginPath(); g.roundRect(-0.03, -0.1, 0.06, 0.11, 0.01); fillInk(g, '#22212a', 0.006);
+    g.beginPath(); g.roundRect(-0.025, -0.094, 0.05, 0.098, 0.006); g.fillStyle = '#fff6c8'; g.fill();
+    g.fillStyle = '#e8a81a'; g.fillRect(-0.025, -0.094, 0.05, 0.014);
+    g.fillStyle = '#6a6470'; for (const [y, w] of [[-0.07, 0.036], [-0.06, 0.03], [-0.05, 0.038], [-0.04, 0.024], [-0.03, 0.034]] as [number, number][]) g.fillRect(-0.019, y, w, 0.004);
   });
 }
 export function sweatTex(): PartTex {
