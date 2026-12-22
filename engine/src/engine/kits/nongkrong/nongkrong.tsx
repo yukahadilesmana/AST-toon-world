@@ -250,7 +250,7 @@ export const Gerobak: React.FC<{m: NongkrongMats; c: GerobakP}> = ({m, c}) => { 
     {/* wheels (axle front-back), a wooden leg and the push handles */}
     {[0.34, -0.34].map((z) => <group key={z} position={[0.32, 0.3, z]}><Cyl p={[0, 0, 0]} r={0.28} h={0.04} m={m.tyre} r3={[Math.PI / 2, 0, 0]} seg={20} /><Cyl p={[0, 0, z > 0 ? 0.02 : -0.02]} r={0.08} h={0.02} m={m.hub} r3={[Math.PI / 2, 0, 0]} seg={12} /></group>)}
     <Box p={[-0.5, 0.22, 0]} s={[0.06, 0.44, 0.5]} m={m.cartWood[k]} />
-    {[-0.26, 0.26].map((z) => <Box key={z} p={[-0.88, 0.92, z]} s={[0.5, 0.04, 0.04]} m={m.frame} />)}
+    {[-0.26, 0.26].map((z) => <Box key={z} p={[-0.88, 0.76, z]} s={[0.5, 0.04, 0.04]} m={m.frame} />)}
   </group>);
 };
 export const Board: React.FC<{m: NongkrongMats; b: BoardP; i: number}> = ({m, b, i}) => (<group position={b.p} rotation={[0, b.ry ?? 0, 0]}>
