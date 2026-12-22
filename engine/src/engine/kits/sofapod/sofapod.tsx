@@ -21,16 +21,17 @@ export const SOFAPOD0 = (room: SRoom): SofapodState => ({room, ring: 0, dawn: 0,
 
 // ---------- layout ----------
 type RoomBox = {x0: number; x1: number; z0: number; z1: number; h: number};
-export const STUDIO: RoomBox = {x0: -4.6, x1: 4.6, z0: -2.8, z1: 14, h: 5.2};
+export const CORNER = {x: 0.05, z: -4.5};   // the studio is a pegboard corner: two walls at 45 degrees meeting behind the TV
+export const STUDIO: RoomBox = {x0: -9, x1: 9, z0: -4.5, z1: 14, h: 5.2};
 /** sofas: centre, yaw (turned toward the middle of the room) */
-export const SOFA1 = {p: [-1.85, 0, -1.2] as V3, ry: 0.42, w: 1.12};
+export const SOFA1 = {p: [-1.95, 0, -1.05] as V3, ry: 0.42, w: 1.7};
 export const SOFA2 = {p: [1.6, 0, -1.3] as V3, ry: -0.34, w: 1.95};
 const onSofa = (s: {p: V3; ry: number}, lx: number, lz = 0.06): V3 => [s.p[0] + lx * Math.cos(s.ry) + lz * Math.sin(s.ry), 0, s.p[2] - lx * Math.sin(s.ry) + lz * Math.cos(s.ry)];
 /** seated hosts: the storyteller on the single sofa, the pair on the two-seater (glasses guy left, big guy right) */
-export const SEAT_RADIT: V3 = onSofa(SOFA1, 0.0, 0.1);
+export const SEAT_RADIT: V3 = onSofa(SOFA1, 0.4, 0.1);
 export const SEAT_PICAN: V3 = onSofa(SOFA2, -0.47, 0.1);
 export const SEAT_AWWE: V3 = onSofa(SOFA2, 0.49, 0.1);
-export const TV_P: V3 = [0.05, 0, -2.45];
+export const TV_P: V3 = [0.05, 0, -3.45];
 export const KAMAR: RoomBox = {x0: -40, x1: -32, z0: -2.4, z1: 10, h: 3.0};
 export const BED = {x: -36.6, z: -1.35, l: 2.1, w: 1.25, h: 0.46};
 export const NIGHT: V3 = [-35.05, 0, -2.0];
@@ -51,22 +52,11 @@ function drawPegboard() { const [c, g] = cv(768, 768); g.fillStyle = '#f1f2f4'; 
     g.beginPath(); g.arc(x - 1.2, y - 1.6, 6.6, Math.PI * 0.95, Math.PI * 1.55); g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = 1.4; g.stroke(); }
   g.fillStyle = 'rgba(120,124,138,.35)'; g.fillRect(0, 0, 768, 3); g.fillRect(0, 0, 3, 768);
   return c; }
-function drawConcrete() { const [c, g] = cv(1024, 1024); g.fillStyle = '#b9bcc2'; g.fillRect(0, 0, 1024, 1024);
-  for (let k = 0; k < 40; k++) { const x = rnd() * 1024, y = rnd() * 1024, r = 60 + rnd() * 180, v = g.createRadialGradient(x, y, 0, x, y, r);
-    v.addColorStop(0, rnd() > 0.5 ? 'rgba(255,255,255,.12)' : 'rgba(90,95,108,.1)'); v.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = v; g.fillRect(x - r, y - r, r * 2, r * 2); }
-  for (let k = 0; k < 9000; k++) { g.fillStyle = rnd() > 0.5 ? 'rgba(70,72,82,.22)' : 'rgba(255,255,255,.28)'; const s = 1 + rnd() * 2; g.fillRect(rnd() * 1024, rnd() * 1024, s, s); }
-  g.strokeStyle = 'rgba(80,84,96,.35)'; g.lineWidth = 2; g.strokeRect(1, 1, 1022, 1022);
-  return c; }
 function drawFabric(base: string, dark: string, light: string) { const [c, g] = cv(512, 512); g.fillStyle = base; g.fillRect(0, 0, 512, 512);
   for (let y = 0; y < 512; y += 4) { g.fillStyle = y % 8 ? dark : light; g.globalAlpha = 0.28; g.fillRect(0, y, 512, 2); }
   for (let x = 0; x < 512; x += 4) { g.fillStyle = x % 8 ? light : dark; g.globalAlpha = 0.16; g.fillRect(x, 0, 2, 512); }
   g.globalAlpha = 1;
   for (let k = 0; k < 5000; k++) { g.fillStyle = rnd() > 0.5 ? 'rgba(255,255,255,.07)' : 'rgba(0,0,0,.1)'; g.fillRect(rnd() * 512, rnd() * 512, 2, 1); }
-  return c; }
-function drawMosaic() { const [c, g] = cv(1024, 256); const cols = ['#ff5a3c', '#ffd23a', '#2fb3c6', '#3fbf5a', '#ff3a7a', '#7a4ae8', '#f4f1ea', '#ff9a2a'];
-  const S = 64; for (let y = 0; y < 256; y += S) for (let x = 0; x < 1024; x += S) {
-    for (const [a, b, d] of [[[x, y], [x + S, y], [x, y + S]], [[x + S, y], [x + S, y + S], [x, y + S]]] as number[][][]) {
-      g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.lineTo(d[0], d[1]); g.closePath(); g.fillStyle = cols[Math.floor(rnd() * cols.length)]; g.fill(); g.strokeStyle = '#2a2830'; g.lineWidth = 4; g.stroke(); } }
   return c; }
 function drawWoodTop() { const [c, g] = cv(512, 512); g.fillStyle = '#c9925a'; g.fillRect(0, 0, 512, 512);
   for (let r = 10; r < 360; r += 7 + rnd() * 8) { g.beginPath(); g.ellipse(256 + rnd() * 6, 256 + rnd() * 6, r, r * 0.96, 0, 0, 7); g.strokeStyle = `rgba(110,62,28,${0.15 + rnd() * 0.2})`; g.lineWidth = 1.5 + rnd() * 2; g.stroke(); }
@@ -98,94 +88,6 @@ function drawMonstera() { const [c, g] = cv(256, 256); g.clearRect(0, 0, 256, 25
     g.beginPath(); g.ellipse(128 + s * 22, y + 18, 6, 9, 0, 0, 7); g.fill(); }
   g.globalCompositeOperation = 'source-over';
   g.strokeStyle = '#7ad07a'; g.lineWidth = 4; g.beginPath(); g.moveTo(128, 240); g.lineTo(128, 24); g.stroke();
-  return c; }
-function drawRug() { const [c, g] = cv(1024, 680); g.fillStyle = '#e8463a'; rrect(g, 0, 0, 1024, 680, 60); g.fill();
-  g.fillStyle = '#ffd23a'; rrect(g, 26, 26, 972, 628, 46); g.fill();
-  g.fillStyle = '#1e2a4a'; rrect(g, 50, 50, 924, 580, 36); g.fill();
-  for (let k = 0; k < 60; k++) { const x = 70 + rnd() * 884, y = 70 + rnd() * 540, r = 3 + rnd() * 5; g.fillStyle = ['#ffd23a', '#2fb3c6', '#ff3a7a'][k % 3]; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
-  // an original pineapple mascot with a starburst behind it
-  g.save(); g.translate(512, 340);
-  g.beginPath(); for (let i = 0; i < 28; i++) { const a = (i / 28) * Math.PI * 2, r = i % 2 ? 150 : 230; g.lineTo(Math.cos(a) * r * 1.35, Math.sin(a) * r * 0.95); } g.closePath(); g.fillStyle = '#ff7a2a'; g.fill(); g.strokeStyle = INK; g.lineWidth = 10; g.stroke();
-  for (const [a, l] of [[-0.5, 130], [-0.2, 150], [0.15, 140], [0.45, 120]]) { g.save(); g.rotate(a); g.beginPath(); g.moveTo(-20, -60); g.quadraticCurveTo(0, -60 - l, 20, -60); g.closePath(); g.fillStyle = '#3fbf5a'; g.fill(); g.lineWidth = 8; g.stroke(); g.restore(); }
-  g.beginPath(); g.ellipse(0, 40, 92, 118, 0, 0, 7); g.fillStyle = '#ffc23a'; g.fill(); g.lineWidth = 10; g.stroke();
-  g.save(); g.beginPath(); g.ellipse(0, 40, 88, 114, 0, 0, 7); g.clip(); g.strokeStyle = 'rgba(160,90,20,.7)'; g.lineWidth = 6;
-  for (let k = -200; k < 200; k += 36) { g.beginPath(); g.moveTo(k - 120, -90); g.lineTo(k + 120, 170); g.stroke(); g.beginPath(); g.moveTo(k + 120, -90); g.lineTo(k - 120, 170); g.stroke(); } g.restore();
-  g.fillStyle = INK; for (const s of [-1, 1]) { g.beginPath(); g.arc(s * 32, 20, 12, 0, 7); g.fill(); }
-  g.beginPath(); g.arc(0, 50, 30, 0.15 * Math.PI, 0.85 * Math.PI); g.lineWidth = 10; g.stroke();
-  g.restore();
-  return c; }
-/** seven original framed illustrations for the pegboard wall (no lettering, no copied art) */
-function drawPoster(k: number) { const [c, g] = cv(560, 760); const W = 560, H = 760;
-  g.fillStyle = '#18171d'; g.fillRect(0, 0, W, H); g.fillStyle = '#f8f5ee'; g.fillRect(16, 16, W - 32, H - 32);
-  g.save(); g.beginPath(); g.rect(40, 40, W - 80, H - 80); g.clip(); g.translate(40, 40); const w = W - 80, h = H - 80;
-  const star = (x: number, y: number, r: number, col: string) => { g.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.45 : r; g.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } g.closePath(); g.fillStyle = col; g.fill(); g.lineWidth = 5; g.strokeStyle = INK; g.stroke(); };
-  const bg = (a: string, b: string) => { const v = g.createLinearGradient(0, 0, 0, h); v.addColorStop(0, a); v.addColorStop(1, b); g.fillStyle = v; g.fillRect(0, 0, w, h); };
-  g.lineJoin = 'round';
-  if (k === 0) {   // sunset road with a little yellow car
-    bg('#ff4a5a', '#ffb03a'); g.beginPath(); g.arc(w / 2, h * 0.52, 150, 0, 7); g.fillStyle = '#ffe25a'; g.fill();
-    g.fillStyle = '#ff7aa8'; for (let i = 0; i < 4; i++) g.fillRect(0, h * 0.5 + i * 30, w, 12);
-    g.fillStyle = '#2a2a3a'; g.fillRect(0, h * 0.68, w, h * 0.32); g.fillStyle = '#ffd23a'; for (let x = 10; x < w; x += 90) g.fillRect(x, h * 0.83, 50, 10);
-    g.save(); g.translate(w / 2, h * 0.73); g.beginPath(); g.moveTo(-150, 40); g.lineTo(-140, -10); g.lineTo(-80, -60); g.lineTo(60, -60); g.lineTo(120, -12); g.lineTo(160, -4); g.lineTo(160, 40); g.closePath(); g.fillStyle = '#ffd23a'; g.fill(); g.lineWidth = 8; g.strokeStyle = INK; g.stroke();
-    g.fillStyle = '#9fe0ff'; g.fillRect(-70, -50, 55, 36); g.fillRect(0, -50, 60, 36);
-    for (const x of [-90, 100]) { g.beginPath(); g.arc(x, 42, 30, 0, 7); g.fillStyle = INK; g.fill(); g.beginPath(); g.arc(x, 42, 12, 0, 7); g.fillStyle = '#d8d8e0'; g.fill(); } g.restore();
-  } else if (k === 1) {   // a spiky pineapple monster
-    bg('#6a2ae8', '#2a1a6a'); for (let i = 0; i < 18; i++) star(rnd() * w, rnd() * h * 0.5, 6 + rnd() * 8, '#ffe25a');
-    g.save(); g.translate(w / 2, h * 0.6);
-    for (const a of [-0.6, -0.3, 0, 0.3, 0.6]) { g.save(); g.rotate(a); g.beginPath(); g.moveTo(-26, -150); g.quadraticCurveTo(0, -330, 26, -150); g.closePath(); g.fillStyle = '#3fdc6a'; g.fill(); g.lineWidth = 8; g.strokeStyle = INK; g.stroke(); g.restore(); }
-    g.beginPath(); g.ellipse(0, 20, 150, 190, 0, 0, 7); g.fillStyle = '#2fd0a0'; g.fill(); g.lineWidth = 10; g.strokeStyle = INK; g.stroke();
-    for (const s of [-1, 1]) { g.beginPath(); g.arc(s * 55, -20, 38, 0, 7); g.fillStyle = '#fff'; g.fill(); g.lineWidth = 7; g.stroke(); g.beginPath(); g.arc(s * 55 + 8, -14, 16, 0, 7); g.fillStyle = INK; g.fill(); }
-    g.beginPath(); g.moveTo(-80, 70); g.quadraticCurveTo(0, 140, 80, 70); g.closePath(); g.fillStyle = '#8a1a3a'; g.fill(); g.lineWidth = 8; g.stroke();
-    g.fillStyle = '#fff'; for (let x = -60; x <= 50; x += 30) { g.beginPath(); g.moveTo(x, 76); g.lineTo(x + 12, 100); g.lineTo(x + 24, 78); g.fill(); }
-    g.restore();
-  } else if (k === 2) {   // an astronaut riding a rocket
-    bg('#0a1a4a', '#1a4ab0'); for (let i = 0; i < 40; i++) { g.fillStyle = '#ffffff'; g.fillRect(rnd() * w, rnd() * h, 3, 3); }
-    g.beginPath(); g.arc(w * 0.8, h * 0.15, 60, 0, 7); g.fillStyle = '#ff9a5a'; g.fill(); g.lineWidth = 6; g.strokeStyle = INK; g.stroke();
-    g.save(); g.translate(w / 2, h * 0.55); g.rotate(-0.6);
-    g.beginPath(); g.moveTo(0, -230); g.quadraticCurveTo(90, -120, 70, 150); g.lineTo(-70, 150); g.quadraticCurveTo(-90, -120, 0, -230); g.fillStyle = '#f4f1ea'; g.fill(); g.lineWidth = 9; g.stroke();
-    g.beginPath(); g.arc(0, -60, 36, 0, 7); g.fillStyle = '#2fb3c6'; g.fill(); g.lineWidth = 8; g.stroke();
-    g.beginPath(); g.moveTo(-60, 150); g.lineTo(0, 290); g.lineTo(60, 150); g.fillStyle = '#ff7a2a'; g.fill(); g.lineWidth = 7; g.stroke();
-    for (const s of [-1, 1]) { g.beginPath(); g.moveTo(s * 70, 60); g.lineTo(s * 130, 170); g.lineTo(s * 70, 150); g.fillStyle = '#e8322a'; g.fill(); g.lineWidth = 7; g.stroke(); }
-    g.beginPath(); g.arc(-30, 30, 50, 0, 7); g.fillStyle = '#ffffff'; g.fill(); g.lineWidth = 8; g.stroke(); g.beginPath(); g.ellipse(-26, 30, 34, 26, 0, 0, 7); g.fillStyle = '#2a2a4a'; g.fill();
-    g.restore();
-  } else if (k === 3) {   // a cute ghost with stars
-    bg('#ff7ac0', '#ff3a7a'); for (let i = 0; i < 10; i++) star(rnd() * w, rnd() * h, 10 + rnd() * 14, '#fff6a8');
-    g.save(); g.translate(w / 2, h * 0.52); g.beginPath(); g.moveTo(-140, 200); g.lineTo(-140, -40); g.arc(0, -40, 140, Math.PI, 0); g.lineTo(140, 200);
-    for (let i = 0; i < 4; i++) g.quadraticCurveTo(140 - 35 - i * 70, 240, 140 - 70 - i * 70, 200);
-    g.closePath(); g.fillStyle = '#ffffff'; g.fill(); g.lineWidth = 10; g.strokeStyle = INK; g.stroke();
-    g.fillStyle = INK; for (const s of [-1, 1]) { g.beginPath(); g.ellipse(s * 48, -40, 18, 28, 0, 0, 7); g.fill(); }
-    g.fillStyle = '#ff7aa8'; for (const s of [-1, 1]) { g.beginPath(); g.ellipse(s * 80, 10, 20, 12, 0, 0, 7); g.fill(); }
-    g.beginPath(); g.arc(0, 20, 26, 0, Math.PI); g.fillStyle = INK; g.fill(); g.restore();
-  } else if (k === 4) {   // two cats in sunglasses
-    bg('#ff9a2a', '#ff5a3c'); g.fillStyle = '#ffd23a'; for (let i = 0; i < 8; i++) { g.save(); g.translate(w / 2, h * 0.4); g.rotate(i * Math.PI / 4); g.fillRect(-12, -400, 24, 360); g.restore(); }
-    for (const [x, col] of [[-110, '#2a2a3a'], [110, '#f4f1ea']] as [number, string][]) { g.save(); g.translate(w / 2 + x, h * 0.62);
-      g.beginPath(); g.moveTo(-90, -40); g.lineTo(-80, -140); g.lineTo(-30, -90); g.lineTo(30, -90); g.lineTo(80, -140); g.lineTo(90, -40); g.quadraticCurveTo(95, 90, 0, 100); g.quadraticCurveTo(-95, 90, -90, -40); g.closePath();
-      g.fillStyle = col; g.fill(); g.lineWidth = 9; g.strokeStyle = INK; g.stroke();
-      g.fillStyle = '#18171d'; g.beginPath(); g.roundRect(-78, -40, 70, 40, 14); g.roundRect(8, -40, 70, 40, 14); g.fill(); g.fillRect(-10, -30, 20, 8);
-      g.fillStyle = 'rgba(255,255,255,.7)'; g.fillRect(-66, -34, 18, 6); g.fillRect(20, -34, 18, 6);
-      g.beginPath(); g.moveTo(-8, 22); g.lineTo(8, 22); g.lineTo(0, 32); g.closePath(); g.fillStyle = '#ff7aa8'; g.fill(); g.restore(); }
-  } else if (k === 5) {   // a big wave under the sun
-    bg('#5ae0f0', '#1a8ac0'); g.beginPath(); g.arc(w * 0.72, h * 0.2, 80, 0, 7); g.fillStyle = '#ffe25a'; g.fill(); g.lineWidth = 7; g.strokeStyle = INK; g.stroke();
-    g.beginPath(); g.moveTo(0, h); g.lineTo(0, h * 0.55); g.bezierCurveTo(w * 0.2, h * 0.25, w * 0.75, h * 0.2, w * 0.7, h * 0.45); g.bezierCurveTo(w * 0.62, h * 0.38, w * 0.5, h * 0.42, w * 0.55, h * 0.55);
-    g.bezierCurveTo(w * 0.7, h * 0.6, w, h * 0.55, w, h * 0.65); g.lineTo(w, h); g.closePath(); g.fillStyle = '#1e4ab8'; g.fill(); g.lineWidth = 9; g.stroke();
-    g.strokeStyle = '#ffffff'; g.lineWidth = 8; for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(30, h * 0.7 + i * 40); g.bezierCurveTo(w * 0.3, h * 0.66 + i * 40, w * 0.6, h * 0.74 + i * 40, w - 30, h * 0.7 + i * 40); g.stroke(); }
-  } else {   // a friendly robot head
-    bg('#ffe25a', '#ffb02a'); g.save(); g.translate(w / 2, h * 0.55);
-    g.beginPath(); g.moveTo(0, -200); g.lineTo(0, -150); g.lineWidth = 9; g.strokeStyle = INK; g.stroke(); g.beginPath(); g.arc(0, -210, 18, 0, 7); g.fillStyle = '#ff3a5a'; g.fill(); g.stroke();
-    g.beginPath(); g.roundRect(-170, -150, 340, 280, 40); g.fillStyle = '#6ac0e8'; g.fill(); g.lineWidth = 10; g.stroke();
-    for (const s of [-1, 1]) { g.beginPath(); g.arc(s * 70, -40, 46, 0, 7); g.fillStyle = '#fff'; g.fill(); g.lineWidth = 8; g.stroke(); g.beginPath(); g.arc(s * 70, -40, 20, 0, 7); g.fillStyle = INK; g.fill(); }
-    g.beginPath(); g.roundRect(-90, 50, 180, 44, 12); g.fillStyle = '#18171d'; g.fill(); g.fillStyle = '#5af0a0'; for (let x = -76; x < 80; x += 32) g.fillRect(x, 60, 20, 24); g.restore();
-  }
-  g.restore();
-  g.strokeStyle = 'rgba(255,255,255,.22)'; g.lineWidth = 6; g.beginPath(); g.moveTo(40, 120); g.lineTo(140, 40); g.stroke();
-  return c; }
-function drawTvScreen() { const [c, g] = cv(1024, 600); const v = g.createLinearGradient(0, 0, 1024, 600); v.addColorStop(0, '#2a1a8a'); v.addColorStop(1, '#0a5ac0'); g.fillStyle = v; g.fillRect(0, 0, 1024, 600);
-  for (let i = 0; i < 70; i++) { g.fillStyle = rnd() > 0.5 ? '#ffe25a' : '#ffffff'; g.beginPath(); g.arc(rnd() * 1024, rnd() * 600, 2 + rnd() * 4, 0, 7); g.fill(); }
-  g.save(); g.translate(512, 290); g.rotate(-0.1);
-  g.beginPath(); for (let i = 0; i < 24; i++) { const a = (i / 24) * Math.PI * 2, r = i % 2 ? 190 : 250; g.lineTo(Math.cos(a) * r * 1.4, Math.sin(a) * r * 0.9); } g.closePath(); g.fillStyle = '#ff3a7a'; g.fill(); g.lineWidth = 12; g.strokeStyle = INK; g.stroke();
-  g.fillStyle = '#ffffff'; g.beginPath(); g.roundRect(-300, -95, 600, 190, 60); g.fill(); g.lineWidth = 12; g.stroke();
-  g.font = `130px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 18; g.strokeStyle = INK; g.strokeText('PODCAST', 0, 4); g.fillStyle = '#ff5a3c'; g.fillText('PODCAST', 0, 4);
-  g.fillStyle = '#2fd0a0'; g.beginPath(); g.ellipse(150, 150, 120, 34, 0, 0, 7); g.fill(); g.lineWidth = 10; g.stroke();
-  g.restore();
   return c; }
 function drawSkyDawn(k: number) { const [c, g] = cv(1024, 512); const v = g.createLinearGradient(0, 0, 0, 512);
   if (k === 0) { v.addColorStop(0, '#3a6ad8'); v.addColorStop(0.5, '#9ab8ff'); v.addColorStop(0.8, '#ffb0a0'); v.addColorStop(1, '#ffd88a'); }
@@ -242,11 +144,116 @@ function drawRoundRug() { const [c, g] = cv(512, 512); const ring = (r: number, 
   ring(254, '#2a1f2e'); ring(244, '#1f8a8a'); ring(206, '#ffd23a'); ring(196, '#1f8a8a'); ring(150, '#f26b3a'); ring(140, '#1f8a8a'); ring(80, '#ffd23a'); ring(70, '#f26b3a');
   g.strokeStyle = 'rgba(42,31,46,.35)'; g.lineWidth = 3; for (let a = 0; a < 48; a++) { const t = (a / 48) * Math.PI * 2; g.beginPath(); g.moveTo(256 + Math.cos(t) * 210, 256 + Math.sin(t) * 210); g.lineTo(256 + Math.cos(t) * 240, 256 + Math.sin(t) * 240); g.stroke(); }
   return c; }
-function drawOnAir() { const [c, g] = cv(768, 208); g.fillStyle = '#2a0a12'; g.fillRect(0, 0, 768, 208);
-  g.font = `150px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.shadowColor = '#ff2a3a'; g.shadowBlur = 0; g.fillStyle = '#ff4a5a'; g.fillText('ON AIR', 384, 110);
-  g.lineWidth = 6; g.strokeStyle = '#ffd0d4'; g.strokeText('ON AIR', 384, 110); return c; }
 function drawChairCanvas() { const [c, g] = cv(256, 128); g.fillStyle = '#e8322a'; g.fillRect(0, 0, 256, 128); g.fillStyle = '#ffd23a'; g.fillRect(0, 54, 256, 20); return c; }
 
+// ---- "Podcast Seminggu" studio artwork (rebuilt from the user's earlier reel): lettered posters, TV logo board, ON AIR box, pineapple rug
+const fitFont = (g: CanvasRenderingContext2D, txt: string, size: number, maxW: number) => { let s = size; g.font = `${s}px ${FONT}`; while (g.measureText(txt).width > maxW && s > 20) { s -= 3; g.font = `${s}px ${FONT}`; } return s; };
+const label = (g: CanvasRenderingContext2D, txt: string, x: number, y: number, size: number, maxW: number, fill: string, stroke = INK, lw = 12) => {
+  fitFont(g, txt, size, maxW); g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.lineWidth = lw; g.strokeStyle = stroke; g.strokeText(txt, x, y); g.fillStyle = fill; g.fillText(txt, x, y); };
+const starP = (g: CanvasRenderingContext2D, x: number, y: number, r: number, col: string, lw = 6) => { g.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.45 : r; g.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } g.closePath(); g.fillStyle = col; g.fill(); g.lineWidth = lw; g.strokeStyle = INK; g.stroke(); };
+function drawSemPoster(k: number) { const [c, g] = cv(560, 760); const W = 560, H = 760; g.lineJoin = 'round';
+  const bg = (a: string, b: string, y0 = 0, y1 = H) => { const v = g.createLinearGradient(0, y0, 0, y1); v.addColorStop(0, a); v.addColorStop(1, b); g.fillStyle = v; g.fillRect(0, y0, W, y1 - y0); };
+  const ink = (lw = 8) => { g.lineWidth = lw; g.strokeStyle = INK; g.stroke(); };
+  if (k === 0) {   // a furry green monster with yellow eyes, teal night
+    bg('#0f5c5a', '#06312f');
+    for (let i = 0; i < 26; i++) { g.beginPath(); const x = i * 23; g.moveTo(x - 14, H); g.lineTo(x, H - 70 - rnd() * 60); g.lineTo(x + 14, H); g.fillStyle = i % 2 ? '#1f8a4a' : '#2fa85a'; g.fill(); }
+    g.save(); g.translate(W / 2, 470);
+    for (let i = 0; i < 260; i++) { const a = rnd() * Math.PI * 2, r0 = 120 + rnd() * 20, r1 = 165 + rnd() * 36; g.beginPath(); g.moveTo(Math.cos(a) * r0, Math.sin(a) * r0 * 1.05); g.lineTo(Math.cos(a) * r1, Math.sin(a) * r1 * 1.05); g.lineWidth = 9; g.strokeStyle = i % 3 ? '#2f9a52' : '#1f6a3a'; g.lineCap = 'round'; g.stroke(); }
+    g.beginPath(); g.ellipse(0, 0, 160, 168, 0, 0, 7); g.fillStyle = '#3fae5e'; g.fill();
+    for (let i = 0; i < 160; i++) { const a = rnd() * 7, r = rnd() * 150; g.beginPath(); g.moveTo(Math.cos(a) * r, Math.sin(a) * r); g.lineTo(Math.cos(a) * r + 6, Math.sin(a) * r + 14); g.lineWidth = 4; g.strokeStyle = 'rgba(20,80,40,.55)'; g.stroke(); }
+    for (const s of [-1, 1]) { g.beginPath(); g.ellipse(s * 62, -40, 46, 40, 0, 0, 7); g.fillStyle = '#ffe23a'; g.fill(); ink(7); g.beginPath(); g.ellipse(s * 62, -40, 9, 32, 0, 0, 7); g.fillStyle = INK; g.fill();
+      g.beginPath(); g.moveTo(s * 20, -92); g.lineTo(s * 108, -70); ink(10); }
+    g.beginPath(); g.moveTo(-100, 50); g.quadraticCurveTo(0, 150, 100, 50); g.closePath(); g.fillStyle = '#2a0a1a'; g.fill(); ink(7);
+    g.fillStyle = '#ffffff'; for (let x = -84; x < 84; x += 28) { g.beginPath(); g.moveTo(x, 56); g.lineTo(x + 14, 84); g.lineTo(x + 28, 56); g.fill(); }
+    g.restore();
+    label(g, 'PODCAST', W / 2, 84, 100, 480, '#ffd23a'); label(g, 'SEMINGGU', W / 2, 176, 100, 480, '#ffd23a');
+  } else if (k === 1) {   // an orange car full of friends by the sea, a big rock
+    bg('#7fd2ff', '#c8efff', 0, 430); bg('#2a8ad8', '#1a5ab0', 430, 560); bg('#ffe0a0', '#f4c070', 560, H);
+    g.beginPath(); g.moveTo(-20, 560); g.lineTo(60, 300); g.quadraticCurveTo(150, 230, 230, 330); g.lineTo(300, 560); g.closePath(); g.fillStyle = '#7a6aa8'; g.fill(); ink(8);
+    g.beginPath(); g.moveTo(80, 330); g.lineTo(130, 290); g.lineTo(170, 340); g.strokeStyle = 'rgba(255,255,255,.5)'; g.lineWidth = 8; g.stroke();
+    g.save(); g.translate(300, 590);
+    g.beginPath(); g.moveTo(-170, 50); g.lineTo(-170, -10); g.quadraticCurveTo(-160, -30, -120, -34); g.lineTo(-90, -100); g.lineTo(90, -100); g.lineTo(130, -34); g.quadraticCurveTo(170, -30, 175, 0); g.lineTo(175, 50); g.closePath(); g.fillStyle = '#ff8a2a'; g.fill(); ink(8);
+    g.fillStyle = '#bfeaff'; g.fillRect(-80, -90, 70, 52); g.fillRect(6, -90, 76, 52);
+    for (const x of [-60, -20, 44]) { g.beginPath(); g.arc(x, -58, 17, 0, 7); g.fillStyle = '#ffffff'; g.fill(); ink(5); g.beginPath(); g.arc(x, -66, 15, Math.PI, 0); g.fillStyle = INK; g.fill(); }
+    for (const x of [-105, 115]) { g.beginPath(); g.arc(x, 52, 32, 0, 7); g.fillStyle = INK; g.fill(); g.beginPath(); g.arc(x, 52, 13, 0, 7); g.fillStyle = '#d8d8e0'; g.fill(); }
+    g.restore();
+    label(g, 'PODCAST', W / 2, 84, 100, 480, '#ff4a5a'); label(g, 'SEMINGGU', W / 2, 176, 100, 480, '#ff4a5a');
+  } else if (k === 2) {   // friends riding a red surfboard at sunset
+    bg('#2a1020', '#9a2a2a'); g.beginPath(); g.arc(W / 2, 400, 150, 0, 7); g.fillStyle = '#ff9a2a'; g.fill();
+    g.strokeStyle = '#2fd0c6'; g.lineWidth = 10; for (let i = 0; i < 5; i++) { g.beginPath(); for (let x = 0; x <= W; x += 20) g.lineTo(x, 560 + i * 44 + Math.sin(x / 40 + i) * 10); g.stroke(); }
+    g.save(); g.translate(W / 2, 520); g.rotate(-0.35);
+    g.beginPath(); g.ellipse(0, 0, 220, 50, 0, 0, 7); g.fillStyle = '#e8322a'; g.fill(); ink(8); g.fillStyle = '#ffffff'; g.fillRect(-200, -6, 400, 12);
+    for (const x of [-110, -10, 90]) { g.fillStyle = '#ffffff'; g.fillRect(x - 12, -110, 24, 66); g.strokeStyle = INK; g.lineWidth = 5; g.strokeRect(x - 12, -110, 24, 66);
+      g.beginPath(); g.arc(x, -132, 22, 0, 7); g.fillStyle = '#ffffff'; g.fill(); ink(5); g.beginPath(); g.moveTo(x - 12, -96); g.lineTo(x - 40, -120); g.moveTo(x + 12, -96); g.lineTo(x + 40, -120); ink(6); }
+    g.restore();
+    label(g, 'PODCAST', W / 2, 84, 100, 480, '#ffb03a'); label(g, 'SEMINGGU', W / 2, 176, 100, 480, '#ffffff');
+  } else if (k === 3) {   // two legs in striped socks and pink shoes
+    bg('#3f84e0', '#2a5ab8'); for (let i = 0; i < 26; i++) { g.beginPath(); g.arc(rnd() * W, 200 + rnd() * 500, 6 + rnd() * 10, 0, 7); g.fillStyle = 'rgba(255,255,255,.18)'; g.fill(); }
+    label(g, 'PODCAST', W / 2, 90, 110, 480, '#ffffff');
+    for (const x of [205, 355]) { g.fillStyle = '#fdfbf6'; g.fillRect(x - 34, 180, 68, 300); g.strokeStyle = INK; g.lineWidth = 8; g.strokeRect(x - 34, 180, 68, 300);
+      for (let y = 470; y < 620; y += 30) { g.fillStyle = (y / 30) % 2 < 1 ? '#e8322a' : '#ffffff'; g.fillRect(x - 34, y, 68, 30); } g.strokeRect(x - 34, 470, 68, 150);
+      g.beginPath(); g.ellipse(x + 14, 640, 66, 36, 0, 0, 7); g.fillStyle = '#ff8ab8'; g.fill(); ink(8); g.fillStyle = '#ffffff'; g.fillRect(x - 40, 656, 108, 10); }
+    label(g, 'SEMINGGU', W / 2, 716, 64, 420, '#ffd23a', INK, 9);
+  } else if (k === 4) {   // a purple hand holding a beetle, green spiral
+    for (let r = 560; r > 0; r -= 32) { g.beginPath(); g.arc(W / 2, 430, r, 0, 7); g.fillStyle = (r / 32) % 2 < 1 ? '#3fc04a' : '#1f7a2a'; g.fill(); }
+    g.save(); g.translate(W / 2, 600);
+    g.beginPath(); g.roundRect(-110, -40, 220, 220, 50); g.fillStyle = '#8a4ad8'; g.fill(); ink(8);
+    for (const [x, h, a] of [[-92, 150, -0.3], [-40, 210, -0.08], [12, 230, 0.04], [64, 200, 0.16], [118, 120, 0.7]] as number[][]) { g.save(); g.translate(x, -20); g.rotate(a); g.beginPath(); g.roundRect(-22, -h, 44, h + 20, 22); g.fillStyle = '#8a4ad8'; g.fill(); ink(7); g.restore(); }
+    g.restore();
+    g.save(); g.translate(W / 2 + 14, 345); g.beginPath(); g.ellipse(0, 0, 44, 56, 0, 0, 7); g.fillStyle = '#ffb02a'; g.fill(); ink(6);
+    g.beginPath(); g.moveTo(0, -56); g.lineTo(0, 56); ink(5); for (const [x, y] of [[-18, -18], [20, -8], [-16, 22], [18, 28]]) { g.beginPath(); g.arc(x, y, 8, 0, 7); g.fillStyle = INK; g.fill(); }
+    for (const s of [-1, 1]) for (const y of [-20, 6, 32]) { g.beginPath(); g.moveTo(s * 40, y); g.lineTo(s * 66, y + 10); ink(5); }
+    g.beginPath(); g.arc(0, -66, 18, 0, 7); g.fillStyle = INK; g.fill(); g.restore();
+    label(g, 'PODCAST', W / 2, 84, 100, 480, '#c896ff'); label(g, 'SEMINGGU', W / 2, 176, 100, 480, '#c896ff');
+  } else {   // two hooded figures on a neon grid at sunset
+    bg('#ff4ab0', '#ffb03a', 0, 430); g.beginPath(); g.arc(W / 2, 400, 130, Math.PI, 0); g.fillStyle = '#ffe25a'; g.fill();
+    g.fillStyle = '#ff6aa0'; for (let i = 0; i < 4; i++) g.fillRect(150, 300 + i * 26, 260, 8);
+    bg('#3a0a6a', '#14052a', 430, H); g.strokeStyle = '#ff3ad8'; g.lineWidth = 4;
+    for (let i = -8; i <= 8; i++) { g.beginPath(); g.moveTo(W / 2 + i * 20, 430); g.lineTo(W / 2 + i * 120, H); g.stroke(); }
+    for (let k2 = 0; k2 < 7; k2++) { const y = 430 + Math.pow(k2 / 6, 1.8) * 330; g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
+    for (const x of [205, 355]) { g.beginPath(); g.moveTo(x - 70, 650); g.quadraticCurveTo(x - 70, 470, x, 450); g.quadraticCurveTo(x + 70, 470, x + 70, 650); g.closePath(); g.fillStyle = '#1a1426'; g.fill(); ink(6);
+      for (const s of [-1, 1]) { g.beginPath(); g.ellipse(x + s * 18, 530, 9, 6, 0, 0, 7); g.fillStyle = '#ffe25a'; g.fill(); } }
+    g.beginPath(); g.moveTo(450, 660); g.lineTo(500, 710); g.moveTo(500, 660); g.lineTo(450, 710); g.lineWidth = 12; g.strokeStyle = '#e8322a'; g.stroke();
+    label(g, 'SEMINGGU', W / 2, 110, 104, 480, '#ffffff');
+  }
+  g.strokeStyle = 'rgba(255,255,255,.18)'; g.lineWidth = 6; g.beginPath(); g.moveTo(24, 160); g.lineTo(160, 24); g.stroke();
+  return c; }
+function drawTvScreen() { const [c, g] = cv(1024, 600); const v = g.createLinearGradient(0, 0, 0, 600); v.addColorStop(0, '#141c66'); v.addColorStop(1, '#2a48bc'); g.fillStyle = v; g.fillRect(0, 0, 1024, 600);
+  for (let i = 0; i < 90; i++) { g.fillStyle = rnd() > 0.6 ? '#ffe25a' : '#ffffff'; g.beginPath(); g.arc(rnd() * 1024, rnd() * 600, 1.5 + rnd() * 3, 0, 7); g.fill(); }
+  g.fillStyle = '#c8ccd8'; g.strokeStyle = INK; g.lineWidth = 8; for (const x of [440, 560]) { g.fillRect(x, 420, 24, 180); g.strokeRect(x, 420, 24, 180); }
+  g.save(); g.translate(512, 290); g.rotate(-0.05);
+  const board = (w: number, h: number, n: number) => { g.beginPath(); g.moveTo(-w / 2 + n, -h / 2); g.lineTo(w / 2 - n, -h / 2); g.lineTo(w / 2, -h / 2 + n); g.lineTo(w / 2, h / 2 - n); g.lineTo(w / 2 - n, h / 2); g.lineTo(-w / 2 + n, h / 2); g.lineTo(-w / 2, h / 2 - n); g.lineTo(-w / 2, -h / 2 + n); g.closePath(); };
+  board(720, 300, 54); g.fillStyle = '#ffd23a'; g.fill(); g.lineWidth = 12; g.strokeStyle = INK; g.stroke();
+  board(664, 246, 42); g.fillStyle = '#e8322a'; g.fill(); g.lineWidth = 6; g.stroke();
+  g.fillStyle = '#fff6c0'; for (let i = 0; i < 17; i++) { const x = -288 + i * 36; for (const y of [-137, 137]) { g.beginPath(); g.arc(x, y, 7, 0, 7); g.fill(); } }
+  label(g, 'PODCAST', 0, -46, 112, 560, '#ffffff', INK, 16); label(g, 'SEMINGGU', 0, 62, 112, 580, '#ffd23a', INK, 16);
+  g.restore();
+  starP(g, 190, 140, 70, '#ffd23a', 9);
+  g.save(); g.translate(850, 130); g.rotate(0.35); g.beginPath(); g.moveTo(-70, -34); g.lineTo(40, -34); g.lineTo(80, 0); g.lineTo(40, 34); g.lineTo(-70, 34); g.closePath(); g.fillStyle = '#ff8a2a'; g.fill(); g.lineWidth = 9; g.strokeStyle = INK; g.stroke(); g.restore();
+  return c; }
+function drawOnAir() { const [c, g] = cv(768, 224); g.fillStyle = '#5a0a0e'; rrect(g, 0, 0, 768, 224, 30); g.fill();
+  const v = g.createLinearGradient(0, 0, 0, 224); v.addColorStop(0, '#ff6a52'); v.addColorStop(1, '#d81c1c'); g.fillStyle = v; rrect(g, 16, 16, 736, 192, 24); g.fill();
+  g.strokeStyle = 'rgba(255,210,200,.85)'; g.lineWidth = 6; rrect(g, 30, 30, 708, 164, 18); g.stroke();
+  label(g, 'ON AIR', 384, 118, 150, 640, '#ffffff', '#6a0a0e', 16); return c; }
+/** the rug: a black speckled pineapple with a green crown and red PODCAST SEMINGGU lettering */
+function drawPineRug() { const [c, g] = cv(1024, 760); g.clearRect(0, 0, 1024, 760); g.lineJoin = 'round';
+  g.save(); g.translate(512, 230); for (const [a, l] of [[-1.0, 150], [-0.62, 190], [-0.25, 220], [0.12, 220], [0.5, 190], [0.9, 150]]) { g.save(); g.rotate(a * 0.9); g.beginPath(); g.moveTo(-34, 0); g.quadraticCurveTo(-10, -l * 0.6, 0, -l); g.quadraticCurveTo(10, -l * 0.6, 34, 0); g.closePath(); g.fillStyle = '#3fbf5a'; g.fill(); g.lineWidth = 10; g.strokeStyle = '#123a1c'; g.stroke(); g.restore(); } g.restore();
+  rrect(g, 70, 240, 884, 500, 150); g.fillStyle = '#1c1a20'; g.fill(); g.lineWidth = 14; g.strokeStyle = '#0c0b0e'; g.stroke();
+  g.save(); rrect(g, 70, 240, 884, 500, 150); g.clip(); for (let k = 0; k < 5200; k++) { g.fillStyle = ['rgba(255,255,255,.55)', 'rgba(160,160,170,.5)', 'rgba(255,90,60,.4)'][k % 3]; g.fillRect(70 + rnd() * 884, 240 + rnd() * 500, 3, 3); } g.restore();
+  g.save(); g.beginPath(); g.ellipse(512, 250, 190, 62, 0, 0, 7); g.fillStyle = '#ffb83a'; g.fill(); g.lineWidth = 10; g.strokeStyle = '#3a1e08'; g.stroke(); g.clip();
+  g.strokeStyle = 'rgba(150,80,10,.75)'; g.lineWidth = 6; for (let x = 300; x < 740; x += 34) { g.beginPath(); g.moveTo(x, 180); g.lineTo(x + 70, 320); g.stroke(); g.beginPath(); g.moveTo(x + 70, 180); g.lineTo(x, 320); g.stroke(); } g.restore();
+  label(g, 'PODCAST', 512, 440, 170, 780, '#ff5a46', '#3a0e0a', 14); label(g, 'SEMINGGU', 512, 610, 170, 800, '#ff5a46', '#3a0e0a', 14);
+  return c; }
+function drawCarpet() { const [c, g] = cv(1024, 1024); g.fillStyle = '#a2a6b0'; g.fillRect(0, 0, 1024, 1024);
+  for (let k = 0; k < 26000; k++) { g.fillStyle = k % 2 ? 'rgba(220,224,232,.35)' : 'rgba(96,100,112,.3)'; g.fillRect(rnd() * 1024, rnd() * 1024, 3, 3); }
+  return c; }
+function drawTribal() { const [c, g] = cv(1024, 256); g.fillStyle = '#f6f3ec'; g.fillRect(0, 0, 1024, 256); g.fillStyle = '#1c1a20';
+  g.fillRect(0, 0, 1024, 18); g.fillRect(0, 238, 1024, 18); g.fillStyle = '#c8643a'; g.fillRect(0, 118, 1024, 20);
+  g.fillStyle = '#1c1a20'; for (let x = 0; x < 1024; x += 64) { g.beginPath(); g.moveTo(x, 28); g.lineTo(x + 32, 100); g.lineTo(x + 64, 28); g.closePath(); g.fill(); g.beginPath(); g.moveTo(x, 228); g.lineTo(x + 32, 156); g.lineTo(x + 64, 228); g.closePath(); g.fill(); }
+  g.fillStyle = '#f6f3ec'; for (let x = 0; x < 1024; x += 64) { g.beginPath(); g.arc(x + 32, 56, 8, 0, 7); g.fill(); g.beginPath(); g.arc(x + 32, 200, 8, 0, 7); g.fill(); }
+  return c; }
+function drawChevron() { const [c, g] = cv(256, 256); g.fillStyle = '#f2c23a'; g.fillRect(0, 0, 256, 256); g.strokeStyle = '#fff6dc'; g.lineWidth = 10;
+  for (let y = 10; y < 280; y += 40) { g.beginPath(); for (let x = 0; x <= 256; x += 32) g.lineTo(x, y + ((x / 32) % 2 ? 16 : 0)); g.stroke(); } return c; }
 export type SofapodMats = ReturnType<typeof makeMats>;
 function makeMats() {
   const toon = lookToon, basic = (o: THREE.MeshBasicMaterialParameters) => new THREE.MeshBasicMaterial({toneMapped: false, fog: false, ...o});
@@ -254,22 +261,21 @@ function makeMats() {
   const glowT = tx(drawGlow());
   const add = (c: string, o = 0.8) => new THREE.MeshBasicMaterial({color: c, map: glowT, transparent: true, opacity: o, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, fog: false});
   const shadeT = (() => { const [c, g] = cv(4, 128); const v = g.createLinearGradient(0, 0, 0, 128); v.addColorStop(0, 'rgba(30,26,40,.42)'); v.addColorStop(1, 'rgba(30,26,40,0)'); g.fillStyle = v; g.fillRect(0, 0, 4, 128); return clamp(c); })();
-  const fab = drawFabric('#4b505e', '#353946', '#666c7c');
+  const fab = drawFabric('#66758e', '#4c5a72', '#8291aa');
   return {
     shade: new THREE.MeshBasicMaterial({map: shadeT, transparent: true, depthWrite: false, toneMapped: false, fog: false}),
     // studio
-    peg: toon({map: tx(drawPegboard(), 12, 6.8)}), pegSide: toon({map: tx(drawPegboard(), 22, 6.8)}), ceiling: toon({color: '#e8e9ec'}),
-    floor: toon({map: tx(drawConcrete(), 3, 5), color: '#a8acb4'}), rug: toon({map: clamp(drawRug())}),
-    sofa: toon({map: tx(fab, 2, 1)}), sofaSeat: toon({map: tx(drawFabric('#575d6c', '#3e4250', '#727889'), 2, 1)}), sofaLeg: toon({color: '#1a191e'}),
-    pillow: [toon({map: tx(drawFabric('#e8783a', '#c85a22', '#ffa060'), 1, 1)}), toon({map: tx(drawFabric('#2fb3a6', '#1e8a80', '#5ad0c4'), 1, 1)})],
-    frame: toon({color: '#18171d'}), posters: Array.from({length: 7}, (_, k) => toon({map: clamp(drawPoster(k))})),
+    peg: toon({map: tx(drawPegboard(), 17, 6.8)}), ceiling: toon({color: '#e8e9ec'}),
+    floor: toon({map: tx(drawCarpet(), 8, 8)}), rug: toon({map: clamp(drawPineRug()), transparent: true, alphaTest: 0.5}),
+    sofa: toon({map: tx(fab, 2, 1)}), sofaSeat: toon({map: tx(drawFabric('#71809a', '#56647e', '#8f9db6'), 2, 1)}), sofaLeg: toon({color: '#8a5a32'}),
+    pillow: [toon({map: tx(drawChevron(), 1.4, 1.4)}), toon({map: tx(drawFabric('#2fb3a6', '#1e8a80', '#5ad0c4'), 1, 1)})],
+    frame: toon({color: '#18171d'}), posters: Array.from({length: 6}, (_, k) => toon({map: clamp(drawSemPoster(k))})), spotCan: toon({color: '#1c1b22'}, 0.5), spotLens: basic({color: '#fff4dc'}),
     tvBody: toon({color: '#18171d'}), tvScreen: basic({map: clamp(drawTvScreen())}), stand: toon({color: '#26252c'}),
-    mosaic: toon({map: tx(drawMosaic(), 1, 1)}), woodTop: toon({map: clamp(drawWoodTop())}), pine: toon({map: tx(drawPineSkin(), 2, 1)}), leaf: toon({color: '#3fb04e', side: THREE.DoubleSide}),
+    mosaic: toon({map: tx(drawTribal(), 1, 1)}), woodTop: toon({map: clamp(drawWoodTop())}), pine: toon({map: tx(drawPineSkin(), 2, 1)}), leaf: toon({color: '#3fb04e', side: THREE.DoubleSide}),
     bottle: toon({color: '#1c1b22'}, 0.6), label: toon({color: '#ffd23a'}), cactus: toon({color: '#3f9a4a'}), potW: toon({color: '#f8f6f0'}), potT: toon({color: '#c8643a'}), soil: toon({color: '#3a2418'}),
     frond: toon({map: clamp(drawFrond()), alphaTest: 0.45, side: THREE.DoubleSide}), monstera: toon({map: clamp(drawMonstera()), alphaTest: 0.45, side: THREE.DoubleSide}), stem: toon({color: '#5a8a3a'}),
     cable: toon({color: '#141318'}), phones: toon({color: '#c9a24a'}, 0.5), phonesPad: toon({color: '#26252c'}),
-    warmGlow: add('#fff0d8', 0.12), tvGlow: add('#6a7aff', 0.3), onAir: basic({map: clamp(drawOnAir())}), onAirGlow: add('#ff3a4a', 0.4),
-    wallTop: new THREE.MeshBasicMaterial({map: (() => { const [c, g] = cv(4, 128); const v = g.createLinearGradient(0, 0, 0, 128); v.addColorStop(0, 'rgba(70,74,92,.55)'); v.addColorStop(1, 'rgba(70,74,92,0)'); g.fillStyle = v; g.fillRect(0, 0, 4, 128); return clamp(c); })(), transparent: true, depthWrite: false, toneMapped: false, fog: false}),
+    warmGlow: add('#fff0d8', 0.12), tvGlow: add('#6a7aff', 0.3), onAir: basic({map: clamp(drawOnAir())}), onAirGlow: add('#ff7a8a', 0.3),
     // kamar
     blueWall: toon({map: tx(drawBlueWall(), 4, 1.6)}), woodFloor: toon({map: tx(drawPlanks(['#b8783c', '#a8682e', '#c48446', '#b06e34']), 2, 3)}),
     skyDawn: basic({map: clamp(drawSkyDawn(1))}), winFrame: toon({color: '#f8f4ea'}), bedWood: toon({color: '#8a5432'}), sheet: toon({color: '#f8f4ec'}),
@@ -318,7 +324,7 @@ const Palm: React.FC<{m: SofapodMats; p: V3}> = ({m, p}) => (<group position={p}
   {Array.from({length: 14}, (_, i) => { const a = i * 2.39, top = [1.85, 2.15, 1.55][i % 3];
     return <mesh key={i} position={[Math.cos(a) * 0.28, top - 0.05 - (i % 2) * 0.12, Math.sin(a) * 0.22]} rotation={[0, -a, -0.5 - (i % 3) * 0.2]} material={m.frond}><planeGeometry args={[0.85, 0.22]} /></mesh>; })}
 </group>);
-const Monstera: React.FC<{m: SofapodMats; p: V3}> = ({m, p}) => (<group position={p}>
+const Monstera: React.FC<{m: SofapodMats; p: V3; big?: boolean}> = ({m, p, big}) => (<group position={p} scale={big ? 1.6 : 1}>
   <Cyl p={[0, 0.17, 0]} r={0.17} rr={0.13} h={0.34} m={m.potT} seg={18} /><Cyl p={[0, 0.335, 0]} r={0.15} h={0.02} m={m.soil} seg={16} />
   {Array.from({length: 8}, (_, i) => { const a = i * 2.39 + 0.4, r = 0.18 + (i % 3) * 0.07, y = 0.55 + (i % 4) * 0.16;
     return <group key={i}><Cyl p={[Math.cos(a) * r * 0.5, 0.34 + (y - 0.34) / 2, Math.sin(a) * r * 0.5]} r={0.008} h={y - 0.34} m={m.stem} seg={5} />
@@ -332,60 +338,74 @@ const Cable: React.FC<{m: SofapodMats; a: V3; b: V3; bend?: number}> = ({m, a, b
   return <mesh geometry={geo} material={m.cable} />;
 };
 
-// ---------- STUDIO ----------
-const POSTER_X = [-3.85, -2.6, -1.35, 1.35, 2.6, 3.85];   // the TV stands in the middle gap
+// ---------- STUDIO ("Podcast Seminggu" look: a white pegboard corner) ----------
+/** a point on a corner wall: side -1 = left wall, +1 = right wall; s = metres from the corner along it, off = metres out into the room */
+export const onWall = (side: number, s: number, y: number, off = 0): V3 => [CORNER.x + side * (s - off) * Math.SQRT1_2, y, CORNER.z + (s + off) * Math.SQRT1_2];
+const wallRot = (side: number): V3 => [0, -side * Math.PI / 4, 0];
+const WALL_L = 13;
+/** 2 x 2 lettered posters on each wall, beside the TV: [side, s, y, poster] */
+const SEM_POSTERS: [number, number, number, number][] = [
+  [-1, 3.0, 3.25, 0], [-1, 1.85, 3.25, 1], [-1, 3.0, 1.8, 2], [-1, 1.85, 1.8, 3],
+  [1, 1.85, 3.25, 1], [1, 3.0, 3.25, 4], [1, 1.85, 1.8, 5], [1, 3.0, 1.8, 0]];
+/** a black track spot hanging from the ceiling, its can aimed at `aim` */
+const Spot: React.FC<{m: SofapodMats; p: V3; aim: V3}> = ({m, p, aim}) => {
+  const e = useMemo(() => { const d = new THREE.Vector3(aim[0] - p[0], aim[1] - p[1], aim[2] - p[2]).normalize();
+    return new THREE.Euler().setFromQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, -1, 0), d)); }, [p[0], p[1], p[2], aim[0], aim[1], aim[2]]);
+  return (<group>
+    <Cyl p={[p[0], (STUDIO.h + p[1]) / 2, p[2]]} r={0.024} h={STUDIO.h - p[1]} m={m.frame} seg={8} />
+    <mesh position={p} material={m.frame}><sphereGeometry args={[0.05, 12, 8]} /></mesh>
+    <group position={p} rotation={[e.x, e.y, e.z]}>
+      <Cyl p={[0, -0.2, 0]} r={0.105} rr={0.12} h={0.36} m={m.spotCan} seg={22} />
+      <mesh position={[0, -0.385, 0]} rotation={[Math.PI / 2, 0, 0]} material={m.spotLens}><circleGeometry args={[0.1, 22]} /></mesh>
+    </group></group>);
+};
 const Studio: React.FC<{m: SofapodMats}> = ({m}) => {
-  const r = STUDIO, W = r.x1 - r.x0, D = r.z1 - r.z0, cx = (r.x0 + r.x1) / 2, cz = (r.z0 + r.z1) / 2;
+  const r = STUDIO, C = CORNER;
   return (<>
-    <Plane p={[cx, 0, cz]} s={[W, D]} m={m.floor} r={FLOOR} />
-    <Plane p={[cx, r.h / 2, r.z0]} s={[W, r.h]} m={m.peg} />
-    <Plane p={[r.x0, r.h / 2, cz]} s={[D, r.h]} m={m.pegSide} r={[0, Math.PI / 2, 0]} />
-    <Plane p={[r.x1, r.h / 2, cz]} s={[D, r.h]} m={m.pegSide} r={[0, -Math.PI / 2, 0]} />
-    <mesh position={[cx, r.h, cz]} rotation={[Math.PI / 2, 0, 0]} material={m.ceiling}><planeGeometry args={[W, D]} /></mesh>
-    <mesh position={[cx, r.h - 0.35, r.z0 + 0.012]} material={m.shade}><planeGeometry args={[W, 0.7]} /></mesh>
-    {/* the poster row */}
-    {POSTER_X.map((x, i) => (<group key={i} position={[x, 2.42, r.z0 + 0.03]}>
-      <Box p={[0, 0, 0]} s={[1.04, 1.4, 0.04]} m={m.frame} />
-      <mesh position={[0, 0, 0.0215]} material={m.posters[i < 3 ? i : i + 1]}><planeGeometry args={[1.0, 1.36]} /></mesh></group>))}
-    {/* the upper wall falls off into a soft grey, an ON AIR light box above the TV, two ceiling light bars */}
-    <mesh position={[cx, 4.15, r.z0 + 0.02]} material={m.wallTop}><planeGeometry args={[W, 2.1]} /></mesh>
-    <group position={[0.05, 3.55, r.z0 + 0.05]}><RB p={[0, 0, 0]} s={[1.3, 0.42, 0.1]} m={m.frame} r={0.04} />
-      <mesh position={[0, 0, 0.052]} material={m.onAir}><planeGeometry args={[1.18, 0.32]} /></mesh>
-      <mesh position={[0, 0, 0.07]} material={m.onAirGlow} scale={[2.2, 1.1, 1]}><planeGeometry args={[1, 1]} /></mesh></group>
-    {/* TV on its black stand */}
-    <group position={TV_P}>
-      <Cyl p={[0, 0.02, 0]} r={0.26} h={0.04} m={m.stand} seg={24} />
-      <Box p={[0, 0.78, 0]} s={[0.07, 1.5, 0.07]} m={m.stand} />
-      <Box p={[0, 1.36, 0]} s={[0.5, 0.03, 0.3]} m={m.stand} />
-      <Box p={[0, 1.02, 0]} s={[0.5, 0.03, 0.3]} m={m.stand} />
-      <Box p={[0, 1.66, 0.02]} s={[1.08, 0.64, 0.06]} m={m.tvBody} />
-      <mesh position={[0, 1.67, 0.052]} material={m.tvScreen}><planeGeometry args={[1.0, 0.57]} /></mesh>
-      <mesh position={[0, 1.67, 0.06]} material={m.tvGlow} scale={[1.8, 1.2, 1]}><planeGeometry args={[1, 1]} /></mesh>
-      <Pineapple m={m} p={[-0.12, 1.035, 0]} s={0.7} /><Cyl p={[0.14, 1.11, 0]} r={0.035} h={0.18} m={m.bottle} seg={14} />
+    <Plane p={[C.x, 0, C.z + 9]} s={[26, 26]} m={m.floor} r={FLOOR} />
+    <mesh position={[C.x, r.h, C.z + 9]} rotation={[Math.PI / 2, 0, 0]} material={m.ceiling}><planeGeometry args={[26, 26]} /></mesh>
+    {[-1, 1].map((sd) => (<group key={sd}>
+      <Plane p={onWall(sd, WALL_L / 2, r.h / 2)} s={[WALL_L, r.h]} m={m.peg} r={wallRot(sd)} />
+      <mesh position={onWall(sd, WALL_L / 2, r.h - 0.45, 0.012)} rotation={wallRot(sd)} material={m.shade}><planeGeometry args={[WALL_L, 0.9]} /></mesh>
+      {/* the ON AIR glow on the corner (each half hides behind the other wall) */}
+      <mesh position={onWall(sd, 0, 3.4, 0.015)} rotation={wallRot(sd)} material={m.onAirGlow}><planeGeometry args={[3.6, 2.8]} /></mesh>
+    </group>))}
+    {SEM_POSTERS.map(([sd, s, y, k], i) => (<group key={i} position={onWall(sd, s, y, 0.025)} rotation={wallRot(sd)}>
+      <Box p={[0, 0, 0]} s={[0.98, 1.32, 0.035]} m={m.frame} />
+      <mesh position={[0, 0, 0.019]} material={m.posters[k]}><planeGeometry args={[0.93, 1.27]} /></mesh></group>))}
+    {/* ON AIR box hanging on two wires in front of the corner */}
+    <group position={[C.x, 3.45, C.z + 1.2]}>
+      {[-1, 1].map((s) => <Cyl key={s} p={[s * 0.56, 0.27 + (r.h - 3.45 - 0.27) / 2, 0]} r={0.007} h={r.h - 3.45 - 0.27} m={m.frame} seg={6} />)}
+      <RB p={[0, 0, 0]} s={[1.5, 0.54, 0.14]} m={m.frame} r={0.05} />
+      <mesh position={[0, 0, 0.072]} material={m.onAir}><planeGeometry args={[1.42, 0.46]} /></mesh>
     </group>
-    <Palm m={m} p={[-0.95, 0, -2.35]} /><Monstera m={m} p={[0.85, 0, -2.4]} /><Monstera m={m} p={[-4.15, 0, -2.3]} />
-    {/* drum side tables between the sofas */}
-    <DrumTable m={m} p={[-0.62, 0, -1.75]} h={0.52} />
-    <Pineapple m={m} p={[-0.7, 0.5, -1.78]} /><Cyl p={[-0.5, 0.6, -1.7]} r={0.04} rr={0.045} h={0.2} m={m.bottle} seg={16} /><Cyl p={[-0.5, 0.61, -1.66]} r={0.0455} h={0.06} m={m.label} seg={16} />
-    <DrumTable m={m} p={[0.12, 0, -1.6]} h={0.46} />
-    <Pineapple m={m} p={[0.18, 0.44, -1.62]} s={1.15} />
-    <group position={[0.0, 0.44, -1.5]}><Cyl p={[0, 0.05, 0]} r={0.05} rr={0.04} h={0.1} m={m.potW} seg={14} />
-      <Cyl p={[0, 0.17, 0]} r={0.03} h={0.16} m={m.cactus} seg={10} /><Cyl p={[0.04, 0.17, 0]} r={0.016} h={0.07} m={m.cactus} seg={8} r3={[0, 0, -0.6]} /></group>
-    {/* sofas, pillows, the rug, headphones over the left sofa arm, mic cables */}
-    <Sofa m={m} p={SOFA1.p} ry={SOFA1.ry} w={SOFA1.w} n={1} />
+    <Spot m={m} p={[-2.3, 4.55, -1.75]} aim={[-1.3, 0.9, -0.6]} /><Spot m={m} p={[2.35, 4.55, -1.8]} aim={[1.4, 0.9, -0.7]} />
+    {/* TV on its black pole stand, a shelf with a pineapple and a little cactus */}
+    <group position={TV_P}>
+      <Cyl p={[0, 0.02, 0]} r={0.28} h={0.04} m={m.stand} seg={24} />
+      <Box p={[0, 0.85, 0]} s={[0.07, 1.65, 0.07]} m={m.stand} />
+      <Box p={[0, 0.98, 0.1]} s={[0.62, 0.025, 0.32]} m={m.stand} />
+      <Box p={[0, 1.68, 0.02]} s={[1.2, 0.72, 0.06]} m={m.tvBody} />
+      <mesh position={[0, 1.69, 0.052]} material={m.tvScreen}><planeGeometry args={[1.12, 0.65]} /></mesh>
+      <mesh position={[0, 1.69, 0.06]} material={m.tvGlow} scale={[1.9, 1.3, 1]}><planeGeometry args={[1, 1]} /></mesh>
+      <Pineapple m={m} p={[-0.14, 0.995, 0.1]} s={0.75} />
+      <group position={[0.16, 0.995, 0.1]}><Cyl p={[0, 0.045, 0]} r={0.05} rr={0.04} h={0.09} m={m.potT} seg={14} />
+        <Cyl p={[0, 0.15, 0]} r={0.028} h={0.14} m={m.cactus} seg={10} /><Cyl p={[0.035, 0.15, 0]} r={0.014} h={0.06} m={m.cactus} seg={8} r3={[0, 0, -0.6]} /></group>
+    </group>
+    <Palm m={m} p={[-1.05, 0, -3.05]} /><Monstera m={m} p={[1.05, 0, -3.1]} big />
+    {/* black-and-white drum stools between the sofas, a pineapple on each */}
+    <DrumTable m={m} p={[-0.62, 0, -1.75]} h={0.52} /><Pineapple m={m} p={[-0.62, 0.5, -1.75]} s={1.1} />
+    <DrumTable m={m} p={[0.18, 0, -1.62]} h={0.46} /><Pineapple m={m} p={[0.18, 0.44, -1.62]} s={1.2} />
+    {/* blue-grey sofas on wooden legs, a yellow zigzag pillow, the pineapple rug, long mic cables */}
+    <Sofa m={m} p={SOFA1.p} ry={SOFA1.ry} w={SOFA1.w} n={2} />
     <Sofa m={m} p={SOFA2.p} ry={SOFA2.ry} w={SOFA2.w} n={2} />
-    <group position={SOFA1.p} rotation={[0, SOFA1.ry, 0]}><RB p={[-0.38, 0.7, -0.12]} s={[0.3, 0.3, 0.12]} m={m.pillow[0]} r={0.06} />
-      <mesh position={[-0.56, 0.72, 0.05]} rotation={[0, Math.PI / 2, 0]} material={m.phones}><torusGeometry args={[0.09, 0.012, 8, 24, Math.PI]} /></mesh>
-      {[-1, 1].map((s) => <mesh key={s} position={[-0.56, 0.66, 0.05 + s * 0.09]} rotation={[0, Math.PI / 2, 0]} material={m.phonesPad}><cylinderGeometry args={[0.045, 0.045, 0.03, 16]} /></mesh>)}</group>
-    <group position={SOFA2.p} rotation={[0, SOFA2.ry, 0]}><RB p={[0.78, 0.7, -0.12]} s={[0.3, 0.3, 0.12]} m={m.pillow[1]} r={0.06} /></group>
-    <mesh position={[0.0, 0.006, -0.25]} rotation={FLOOR} material={m.rug}><planeGeometry args={[2.7, 1.8]} /></mesh>
-    <Cable m={m} a={[-1.55, 0.01, -0.75]} b={[-0.6, 0.01, 1.6]} bend={0.25} /><Cable m={m} a={[1.2, 0.01, -0.85]} b={[0.4, 0.01, 1.7]} bend={-0.3} />
-    <Cable m={m} a={[2.0, 0.01, -0.95]} b={[1.3, 0.01, 1.8]} bend={0.2} />
-    <mesh position={[0, 2.0, r.z0 + 0.06]} material={m.warmGlow} scale={[7, 3.2, 1]}><planeGeometry args={[1, 1]} /></mesh>
+    <group position={SOFA1.p} rotation={[0, SOFA1.ry, 0]}><RB p={[-0.12, 0.7, -0.14]} s={[0.36, 0.34, 0.13]} m={m.pillow[0]} r={0.07} /></group>
+    <mesh position={[0.05, 0.007, 0.95]} rotation={FLOOR} material={m.rug}><planeGeometry args={[2.7, 2.0]} /></mesh>
+    <Cable m={m} a={[-1.45, 0.01, -0.85]} b={[-0.4, 0.01, 3.2]} bend={0.35} /><Cable m={m} a={[1.2, 0.01, -0.95]} b={[0.7, 0.01, 3.3]} bend={-0.4} />
+    <Cable m={m} a={[2.05, 0.01, -1.05]} b={[2.7, 0.01, 3.0]} bend={0.3} />
   </>);
 };
 
-// ---------- KAMAR ----------
 const Kamar: React.FC<{m: SofapodMats; st: SofapodState; f: number}> = ({m, st, f}) => {
   const r = KAMAR, W = r.x1 - r.x0, D = r.z1 - r.z0, cx = (r.x0 + r.x1) / 2, cz = (r.z0 + r.z1) / 2;
   const shake = st.ring > 0 ? Math.sin(f * 2.2) * 0.012 * st.ring : 0;
@@ -503,13 +523,16 @@ export const SofapodLights: React.FC<{room: SRoom}> = ({room}) => (<>
 
 /** solids x0 x1 y0 y1 z0 z1 name (camera / occlusion + logic). Sofas are seats, not solids. */
 type B = [number, number, number, number, number, number, string];
+/** the two 45-degree pegboard walls as 0.4 m steps behind their surface */
+const cornerSteps = (): B[] => { const out: B[] = [];
+  for (let s = 0; s < WALL_L; s += 0.4) for (const sd of [-1, 1]) { const a = onWall(sd, s, 0), b = onWall(sd, s + 0.4, 0);
+    out.push([Math.min(a[0], b[0]), Math.max(a[0], b[0]), -0.2, STUDIO.h + 0.2, a[2] - 3, a[2] - 0.01, `studio pegboard ${sd < 0 ? 'left' : 'right'}`]); }
+  return out; };
 export function sofapodSolids(): B[] {
   const r = STUDIO, k = KAMAR, H = HOUSE;
   return [
-    [r.x0 - 0.2, r.x1 + 0.2, -0.2, r.h + 0.2, r.z0 - 0.2, r.z0 + 0.02, 'studio pegboard back'],
-    [r.x0 - 0.2, r.x0 + 0.02, -0.2, r.h + 0.2, r.z0, r.z1, 'studio pegboard left'], [r.x1 - 0.02, r.x1 + 0.2, -0.2, r.h + 0.2, r.z0, r.z1, 'studio pegboard right'],
-    [r.x0, r.x1, r.h - 0.02, r.h + 0.2, r.z0, r.z1, 'studio ceiling'],
-    [TV_P[0] - 0.55, TV_P[0] + 0.55, 0, 2.0, TV_P[2] - 0.2, TV_P[2] + 0.2, 'tv stand'],
+    ...cornerSteps(), [r.x0, r.x1, r.h - 0.02, r.h + 0.2, r.z0, r.z1, 'studio ceiling'],
+    [TV_P[0] - 0.6, TV_P[0] + 0.6, 0, 2.05, TV_P[2] - 0.2, TV_P[2] + 0.2, 'tv stand'],
     [k.x0 - 0.2, k.x1 + 0.2, -0.2, k.h + 0.2, k.z0 - 0.2, k.z0 + 0.02, 'kamar back'],
     [k.x0 - 0.2, k.x0 + 0.02, -0.2, k.h + 0.2, k.z0, k.z1, 'kamar left'], [k.x1 - 0.02, k.x1 + 0.2, -0.2, k.h + 0.2, k.z0, k.z1, 'kamar right'],
     [k.x0, k.x1, k.h - 0.02, k.h + 0.2, k.z0, k.z1, 'kamar ceiling'],
