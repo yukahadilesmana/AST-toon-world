@@ -23,7 +23,8 @@ export const S = (n: string) => SHOT_START[n];
 export const W = (shot: string, word: string) => { const a = SHOT_REAL[shot]; const w = WORDS_REAL.find((q) => q[1] >= a - 0.01 && norm(q[0]) === norm(word)); if (!w) throw new Error('word ' + word); return Math.round((w[1] - a) * 30); };
 
 // ---------- real clock (voice seconds) ----------
-export const oldF = (rt: number) => warp(rt) * 30;
+/** staging frame at real time rt; snapped to the whole frame so i / 30 * 30 = 1017.9999 can't leave the camera one frame behind a cut */
+export const oldF = (rt: number) => { const v = warp(rt) * 30, r = Math.round(v); return Math.abs(v - r) < 1e-4 ? r : v; };
 /** old-timeline seconds -> real seconds (inverse of warp) */
 export const realOf = (os: number) => {
   const A = WARP; if (os <= 0) return 0;

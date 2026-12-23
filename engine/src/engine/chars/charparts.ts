@@ -39,7 +39,8 @@ export type Who = 'goldman' | 'woman' | 'man' | 'grandma' | 'youngman' | 'youngw
   | 'golfA' | 'golfB' | 'caturA' | 'caturB' | 'kebet' | 'rahib'
   | 'wancoysma' | 'bedulsma' | 'pakguru' | 'nyomansma'
   | 'topi' | 'pencerita' | 'kopiahm' | 'dimoy' | 'koboy' | 'wancoyh' | 'pencs'
-  | 'radit' | 'awwe' | 'pican' | 'bolot' | 'penemu';
+  | 'radit' | 'awwe' | 'pican' | 'bolot' | 'penemu'
+  | 'gbA' | 'gbB' | 'gbC' | 'gbD' | 'gbBt' | 'cr7' | 'por8' | 'por11' | 'put5' | 'put9' | 'fra10' | 'fra6' | 'wasit' | 'medisA' | 'medisB' | 'pelatih' | 'kidA' | 'kidB' | 'kidC' | 'caleg' | 'simpA' | 'simpB' | 'fanA' | 'fanB';
 export type View = 'front' | 'side' | 'back';
 type HairStyle = 'part' | 'bob' | 'bun' | 'slick' | 'kid' | 'wave' | 'mohawk' | 'gondrong' | 'long' | 'pompadour' | 'crop';
 type HatKind = 'fedora' | 'cloche' | 'cap' | 'boater' | 'khan' | 'helm' | 'blangkon' | 'straw' | 'fur' | 'band' | 'peci' | 'lamp' | 'kopiah' | 'turban' | 'phones' | 'aband' | 'hood' | 'udeng';
@@ -52,7 +53,7 @@ export type Look = {
    *  shiny shoes, a skirt colour under a dress blouse (school uniform) */
   sqGlasses?: boolean; watch?: string; btn?: string; pocket?: string; pin?: string; cuff?: string; shine?: boolean; skirt?: string;
   /** USTADZ: koko embroidery colour, sarung check colour (the trouser band becomes a checked sarung), thin chinstrap beard + goatee */
-  embro?: string; sarung?: string; goatee?: boolean;
+  embro?: string; sarung?: string; goatee?: boolean; chinTuft?: boolean;
   /** KAKATUA: the sarung lap when sitting cross-legged on the floor (PersonP.sila): base colour, pattern colour, pattern kind */
   lap?: [string, string, 'ikat' | 'bold' | 'plain'];
   /** KEBET: horizontal shirt stripes (colour), and the shirt rolled up over the belly (bapak-bapak "ngebetin baju") */
@@ -61,6 +62,10 @@ export type Look = {
   phones?: string;
   /** HAJI BOLOT: limb / hand colour (default: dark sticks); FACE = the same near-white as the face. hoodie: drawstrings + kangaroo pocket on a tee */
   limbs?: string; hoodie?: boolean;
+  /** RONALDO TEBET: open white shirt (no tie), black zip jacket, football kits, medic vest, sash, scarf, captain's armband, shades pushed up
+   *  on the hair, a small white cap logo, a short lifted quiff on a cropped cut */
+  noTie?: boolean; zip?: boolean; jersey?: {kind: 'por' | 'fra' | 'put' | 'ref' | 'pspt' | 'polo'; num: string; trim: string; name?: string}; vestTxt?: string;
+  sash?: [string, string]; scarf?: [string, string]; armband?: [string, string]; headShades?: boolean; capLogo?: boolean; quiff?: boolean;
 };
 // 1930s Oklahoma cast, palette kept to the set's oranges / teals / creams
 export const LOOKS: Record<Who, Look> = {
@@ -138,6 +143,31 @@ export const LOOKS: Record<Who, Look> = {
   pican: {skin: '#c99068', hair: '#141018', hairStyle: 'kid', outfit: 'tee', print: 'logo', main: '#1a191f', second: '#f4f1ea', accent: '#e8322a', pants: '#1c1b22', phones: '#2a2830', glasses: true, watch: '#d62a2a', limbs: FACE, wide: 1.2, shoe: '#f4f1ea'},   // curly hair, glasses, black headphones, white chest logo tee, red watch
   bolot: {skin: '#c08a60', hair: '#d4d2d8', hairStyle: 'part', hat: 'peci', hatCol: '#1a171e', outfit: 'koko', main: '#f6f2e8', second: '#e8dfca', accent: '#c9a24a', embro: '#c9a24a', pants: '#2a2a34', mustache: true, limbs: FACE, wide: 1.08, shoe: '#2a2420'},   // the senior comedian: black peci, cream koko, grey sideburns, moustache
   penemu: {skin: '#d6a47a', hair: '#141018', hairStyle: 'part', hat: 'cap', hatCol: '#2f8a7a', outfit: 'tee', print: 'none', main: '#f08a24', second: '#f4f1ea', accent: '#2f8a7a', pants: '#3a5482', limbs: FACE, wide: 1.04, shoe: '#f4f1ea'},   // a passer-by who finds the phone
+  // RONALDO TEBET (football podcast at a big cream desk; told story: Ronaldo's World Cup final, Euro 2016, the PSPT Tebet pitch). All limbs = face white.
+  gbA: {skin: '#b98258', hair: '#141018', hairStyle: 'slick', outfit: 'suit', noTie: true, main: '#1b1b22', second: '#fbfaf6', accent: '#fbfaf6', pants: '#17171d', shades: true, mustache: true, btn: '#3a3944', pocket: '#1b1b22', cuff: '#fbfaf6', limbs: FACE, wide: 1.04, shoe: '#121118'},   // left end: slick hair, black shades, thin moustache, black suit
+  gbB: {skin: '#d2a074', hair: '#17141c', hairStyle: 'crop', outfit: 'suit', noTie: true, main: '#2c3742', second: '#fffdf6', accent: '#fffdf6', pants: '#222a33', shades: true, btn: '#46535f', pocket: '#2c3742', cuff: '#fffdf6', limbs: FACE, wide: 1.06, shoe: '#121118'},   // buzz cut, black shades, charcoal-blue suit
+  gbC: {skin: '#d9a57a', hair: '#17141c', hairStyle: 'crop', hat: 'cap', hatCol: '#26252d', capLogo: true, outfit: 'tee', print: 'none', zip: true, main: '#232229', second: '#c8ccd6', accent: '#c8ccd6', pants: '#1c1b22', goatee: true, chinTuft: true, limbs: FACE, wide: 1.14, shoe: '#121118'},   // black cap, black zip jacket, goatee
+  gbD: {skin: '#e0b088', hair: '#17141c', hairStyle: 'kid', headShades: true, outfit: 'suit', noTie: true, main: '#1a1920', second: '#d9d2ee', accent: '#d9d2ee', pants: '#17161c', btn: '#3a3944', pocket: '#1a1920', cuff: '#d9d2ee', watch: '#c8ccd6', limbs: FACE, wide: 1.18, shoe: '#121118'},   // big guy, curly hair with shades pushed up, lilac shirt
+  gbBt: {skin: '#d2a074', hair: '#17141c', hairStyle: 'crop', outfit: 'tee', print: 'none', jersey: {kind: 'pspt', num: '9', trim: '#16151b'}, main: '#b8f03a', second: '#16151b', accent: '#16151b', pants: '#1f1e26', shades: true, limbs: FACE, wide: 1.06, shoe: '#ff5a3c'},   // the same host at football training
+  cr7: {skin: '#d2a074', hair: '#120f14', hairStyle: 'crop', quiff: true, outfit: 'tee', print: 'none', jersey: {kind: 'por', num: '7', trim: '#1f7f78', name: 'RONALDO'}, main: '#c01f33', second: '#ffffff', accent: '#ffd23a', pants: '#a81a2c', armband: ['#f8f8fb', '#2f5fd0'], limbs: FACE, wide: 1.02, scale: 1.05, shoe: '#f6f4ee'},
+  por8: {skin: '#c8915f', hair: '#2a1a14', hairStyle: 'part', outfit: 'tee', print: 'none', jersey: {kind: 'por', num: '8', trim: '#1f7f78', name: 'BRUNO'}, main: '#c01f33', second: '#ffffff', accent: '#ffd23a', pants: '#a81a2c', limbs: FACE, shoe: '#ffd23a'},
+  por11: {skin: '#8a5a3a', hair: '#17141c', hairStyle: 'kid', outfit: 'tee', print: 'none', jersey: {kind: 'por', num: '11', trim: '#1f7f78', name: 'JOAO'}, main: '#c01f33', second: '#ffffff', accent: '#ffd23a', pants: '#a81a2c', limbs: FACE, shoe: '#2f6fd0'},
+  put5: {skin: '#e0b088', hair: '#5a3a22', hairStyle: 'part', outfit: 'tee', print: 'none', jersey: {kind: 'put', num: '5', trim: '#2f6fd0'}, main: '#f6f5f0', second: '#2f6fd0', accent: '#2f6fd0', pants: '#2f6fd0', limbs: FACE, shoe: '#1a1920'},
+  put9: {skin: '#c8915f', hair: '#17141c', hairStyle: 'slick', outfit: 'tee', print: 'none', jersey: {kind: 'put', num: '9', trim: '#2f6fd0'}, main: '#f6f5f0', second: '#2f6fd0', accent: '#2f6fd0', pants: '#2f6fd0', mustache: true, limbs: FACE, wide: 1.06, shoe: '#e2312b'},
+  fra10: {skin: '#7a4e34', hair: '#17141c', hairStyle: 'crop', outfit: 'tee', print: 'none', jersey: {kind: 'fra', num: '10', trim: '#ffffff'}, main: '#2347a8', second: '#ffffff', accent: '#e2312b', pants: '#f6f5f0', limbs: FACE, shoe: '#ffd23a'},
+  fra6: {skin: '#e0b088', hair: '#8a5a2a', hairStyle: 'pompadour', outfit: 'tee', print: 'none', jersey: {kind: 'fra', num: '6', trim: '#ffffff'}, main: '#2347a8', second: '#ffffff', accent: '#e2312b', pants: '#f6f5f0', beard: true, limbs: FACE, shoe: '#1a1920'},
+  wasit: {skin: '#d9a57a', hair: '#8a8690', hairStyle: 'crop', outfit: 'tee', print: 'none', jersey: {kind: 'ref', num: '', trim: '#16151b'}, main: '#ffe03a', second: '#16151b', accent: '#16151b', pants: '#16151b', watch: '#16151b', limbs: FACE, wide: 1.02, shoe: '#16151b'},
+  medisA: {skin: '#c8915f', hair: '#17141c', hairStyle: 'part', hat: 'cap', hatCol: '#ffffff', outfit: 'tee', print: 'none', vestTxt: 'MEDIS', main: '#ff7a1f', second: '#dfe6ee', accent: '#ffffff', pants: '#26324e', limbs: FACE, wide: 1.06, shoe: '#f6f4ee'},
+  medisB: {skin: '#e0b088', hair: '#2a1a14', hairStyle: 'bun', outfit: 'tee', print: 'none', vestTxt: 'MEDIS', main: '#ff7a1f', second: '#dfe6ee', accent: '#ffffff', pants: '#26324e', limbs: FACE, wide: 0.98, shoe: '#f6f4ee'},
+  pelatih: {skin: '#b88058', hair: '#8a8690', hairStyle: 'part', hat: 'cap', hatCol: '#e2312b', outfit: 'tee', print: 'none', jersey: {kind: 'polo', num: '', trim: '#ffffff', name: 'PSPT TEBET'}, main: '#1f6fd6', second: '#ffffff', accent: '#ffd23a', pants: '#26252e', mustache: true, watch: '#c8ccd6', limbs: FACE, wide: 1.28, shoe: '#f6f4ee'},   // the pitch keeper / coach of the neighbourhood club
+  kidA: {skin: '#c8915f', hair: '#17141c', hairStyle: 'crop', outfit: 'tee', print: 'none', jersey: {kind: 'pspt', num: '10', trim: '#1b1a21'}, main: '#a9b3c4', second: '#1b1a21', accent: '#1b1a21', pants: '#1b1a21', limbs: FACE, scale: 0.8, headK: 1.08, shoe: '#e2312b'},
+  kidB: {skin: '#d9a57a', hair: '#17141c', hairStyle: 'kid', outfit: 'tee', print: 'none', jersey: {kind: 'pspt', num: '8', trim: '#16151b'}, main: '#b8f03a', second: '#16151b', accent: '#16151b', pants: '#1b1a21', limbs: FACE, scale: 0.76, headK: 1.1, shoe: '#2f6fd0'},
+  kidC: {skin: '#b98258', hair: '#17141c', hairStyle: 'part', outfit: 'tee', print: 'none', jersey: {kind: 'pspt', num: '3', trim: '#1b1a21'}, main: '#a9b3c4', second: '#1b1a21', accent: '#1b1a21', pants: '#1b1a21', limbs: FACE, scale: 0.78, headK: 1.08, shoe: '#ffd23a'},
+  caleg: {skin: '#c8915f', hair: '#17141c', hairStyle: 'part', hat: 'peci', hatCol: '#17151c', outfit: 'suit', noTie: true, main: '#fbfaf6', second: '#fbfaf6', accent: '#7a3fd0', pants: '#1c1b22', btn: '#d8d4cc', pocket: '#fbfaf6', sash: ['#7a3fd0', '#ffd23a'], mustache: true, limbs: FACE, wide: 1.24, shoe: '#121118'},   // a made-up campaigner (no real party)
+  simpA: {skin: '#c8915f', hair: '#17141c', hairStyle: 'part', hat: 'band', hatCol: '#ffd23a', outfit: 'tee', print: 'none', main: '#7a3fd0', second: '#ffd23a', accent: '#ffd23a', pants: '#3a5482', limbs: FACE, shoe: '#f6f4ee'},
+  simpB: {skin: '#d9a57a', hair: '#2a1a14', hairStyle: 'long', outfit: 'tee', print: 'none', main: '#7a3fd0', second: '#ffd23a', accent: '#ffd23a', pants: '#3a5482', limbs: FACE, scale: 0.95, shoe: '#ff5f96'},
+  fanA: {skin: '#e0b088', hair: '#5a2a1a', hairStyle: 'long', outfit: 'tee', print: 'none', scarf: ['#1f8a4a', '#e2312b'], main: '#c01f33', second: '#ffffff', accent: '#ffd23a', pants: '#2a3a5a', limbs: FACE, scale: 0.96, shoe: '#f6f4ee'},
+  fanB: {skin: '#c8915f', hair: '#17141c', hairStyle: 'kid', outfit: 'tee', print: 'none', scarf: ['#e2312b', '#1f8a4a'], main: '#1f8a4a', second: '#ffffff', accent: '#ffd23a', pants: '#2a3a5a', mustache: true, limbs: FACE, wide: 1.16, shoe: '#f6f4ee'},
   pencs: {skin: '#c98e60', hair: '#141018', hairStyle: 'gondrong', outfit: 'tee', print: 'none', main: '#1e1d24', second: '#f4f1ea', accent: '#e8e4da', pants: '#2a2a32', sqGlasses: true, mustache: true, wide: 1.0, shoe: '#2a2a30'},
   pakguru: {skin: '#c99468', hair: '#1e1612', hairStyle: 'part', hat: 'peci', hatCol: '#1e1a22', outfit: 'suit', main: '#b99a62', second: '#d8c08a', accent: '#6a5432', pants: '#3a3a44', btn: '#e8c84a', pocket: '#6a5432', glasses: true, mustache: true, wide: 1.12, shoe: '#1a1618'},
   bedulvip: {skin: '#e8c09a', hair: '#1e1a26', hairStyle: 'pompadour', outfit: 'suit', main: '#17161d', second: '#e9b82e', accent: '#f2c230', pants: '#141319', shades: true, wide: 1.06, watch: '#f2c94c', btn: '#f2c94c', pocket: '#f2c94c', pin: 'rgba(255,255,255,.06)', cuff: '#f2c94c', shine: true, shoe: '#0f0e13'},
@@ -269,6 +299,30 @@ export const SHAPES: Record<Who, Shape> = {   // FACES: all heads are balls now 
   pican:      {w: 1.08, h: 0.97, jaw: 0.14, sq: 2.15, sk: 0.0, lean: 0.0, tilt: 0.0},
   bolot:      {w: 1.0, h: 1.02, jaw: 0.1, sq: 2.3, sk: 0.0, lean: 0.0, tilt: 0.0},
   penemu:     {w: 1.0, h: 1.0, jaw: 0.1, sq: 2.25, sk: 0.0, lean: 0.0, tilt: 0.0},
+  gbA: {w: 0.99, h: 1.02, jaw: 0.08, sq: 2.25, sk: 0.0, lean: 0.0, tilt: 0.0},
+  gbB: {w: 0.98, h: 1.03, jaw: 0.1, sq: 2.25, sk: 0.0, lean: 0.0, tilt: 0.0},
+  gbC: {w: 1.06, h: 0.97, jaw: 0.13, sq: 2.25, sk: 0.0, lean: 0.0, tilt: 0.0},
+  gbD: {w: 1.09, h: 0.97, jaw: 0.15, sq: 2.25, sk: 0.0, lean: 0.0, tilt: 0.0},
+  gbBt: {w: 0.98, h: 1.03, jaw: 0.1, sq: 2.25, sk: 0.0, lean: 0.0, tilt: 0.0},
+  cr7: {w: 0.95, h: 1.05, jaw: 0.1, sq: 2.25, sk: 0.0, lean: 0.0, tilt: 0.0},
+  por8: {w: 1.0, h: 1.0, jaw: 0.08, sq: 2.25, sk: 0.0, lean: 0.0, tilt: 0.0},
+  por11: {w: 1.0, h: 1.0, jaw: 0.08, sq: 2.25, sk: 0.0, lean: 0.0, tilt: 0.0},
+  put5: {w: 1.0, h: 1.0, jaw: 0.08, sq: 2.25, sk: 0.0, lean: 0.0, tilt: 0.0},
+  put9: {w: 1.0, h: 1.0, jaw: 0.08, sq: 2.25, sk: 0.0, lean: 0.0, tilt: 0.0},
+  fra10: {w: 1.0, h: 1.0, jaw: 0.08, sq: 2.25, sk: 0.0, lean: 0.0, tilt: 0.0},
+  fra6: {w: 1.0, h: 1.0, jaw: 0.08, sq: 2.25, sk: 0.0, lean: 0.0, tilt: 0.0},
+  wasit: {w: 1.0, h: 1.0, jaw: 0.08, sq: 2.25, sk: 0.0, lean: 0.0, tilt: 0.0},
+  medisA: {w: 1.0, h: 1.0, jaw: 0.08, sq: 2.25, sk: 0.0, lean: 0.0, tilt: 0.0},
+  medisB: {w: 1.0, h: 1.0, jaw: 0.08, sq: 2.25, sk: 0.0, lean: 0.0, tilt: 0.0},
+  pelatih: {w: 1.08, h: 0.97, jaw: 0.14, sq: 2.25, sk: 0.0, lean: 0.0, tilt: 0.0},
+  kidA: {w: 1.0, h: 1.0, jaw: 0.08, sq: 2.25, sk: 0.0, lean: 0.0, tilt: 0.0},
+  kidB: {w: 1.05, h: 0.97, jaw: 0.1, sq: 2.25, sk: 0.0, lean: 0.0, tilt: 0.0},
+  kidC: {w: 1.0, h: 1.0, jaw: 0.08, sq: 2.25, sk: 0.0, lean: 0.0, tilt: 0.0},
+  caleg: {w: 1.07, h: 0.98, jaw: 0.14, sq: 2.25, sk: 0.0, lean: 0.0, tilt: 0.0},
+  simpA: {w: 1.0, h: 1.0, jaw: 0.08, sq: 2.25, sk: 0.0, lean: 0.0, tilt: 0.0},
+  simpB: {w: 1.0, h: 1.0, jaw: 0.08, sq: 2.25, sk: 0.0, lean: 0.0, tilt: 0.0},
+  fanA: {w: 1.0, h: 1.0, jaw: 0.08, sq: 2.25, sk: 0.0, lean: 0.0, tilt: 0.0},
+  fanB: {w: 1.07, h: 0.97, jaw: 0.14, sq: 2.25, sk: 0.0, lean: 0.0, tilt: 0.0},
   pencs:      {w: 0.96, h: 1.03, jaw: 0.05, sq: 2.3, sk: 0.02, lean: -0.02, tilt: 0.0},        // the storyteller: long hair, square glasses
   pakguru:    {w: 1.06, h: 0.97, jaw: 0.1, sq: 2.25, sk: 0.0, lean: 0.0, tilt: 0.0},          // teacher
   bedulvip:     {w: 1.02, h: 0.99, jaw: 0.06, sq: 2.3, sk: 0.02, lean: -0.01, tilt: 0.0},       // Bedul (suit), same face
@@ -590,6 +644,12 @@ export function sackFor(who: Who, view: View): Sack {
     default: return {t: wt / 2, m: wb / 2 * 1.06, my: 0.55, b: wb / 2 * 0.88, us: 0.32, ub: 0.2, hem: 0.0, lean: ln, fr, bk};
   }
 }
+/** RONALDO TEBET: a crisp word / number on a body texture (drawn in px space, then scaled to metres) */
+function kitText(g: G, t: string, x: number, y: number, h: number, maxW: number, fill: string, edge = 'rgba(20,12,22,.5)') {
+  g.save(); g.translate(x, y); g.scale(0.001, 0.001); rawInk++; let fs = h * 1300; const F = '"Archivo Black", Impact, sans-serif'; g.font = `${fs}px ${F}`;
+  const w = g.measureText(t).width; if (w > maxW * 1000) { fs *= (maxW * 1000) / w; g.font = `${fs}px ${F}`; }
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.lineWidth = Math.max(4, fs * 0.09); g.strokeStyle = edge; g.strokeText(t, 0, fs * 0.04); g.fillStyle = fill; g.fillText(t, 0, fs * 0.04); rawInk--; g.restore();
+}
 export function bodyTex(who: Who, view: View): PartTex {
   const L = LOOKS[who], {wt, wb} = bodyDims(L, view), top = -SK.TOP, bot = SK.BOT, W = Math.max(wt, wb) * 1.3 + 0.1;
   const pts = sackPts(top, bot, sackFor(who, view));
@@ -623,14 +683,24 @@ export function bodyTex(who: Who, view: View): PartTex {
         g.beginPath(); g.moveTo(cx - vw, top + 0.015); g.lineTo(cx + (side ? 0.01 : 0), top + 0.2); g.lineTo(cx + vw + (side ? 0.06 : 0), top + 0.015); g.closePath(); fillInk(g, L.second, thin);
         // tie
         const tx = cx + (side ? 0.035 : 0);
+        if (L.noTie) {   // RONALDO TEBET: a fine weave, a deep open white shirt, lighter lapels with a notch, the placket, small buttons, two crisp collar wings
+          rawInk++; g.lineWidth = 0.0025; g.strokeStyle = 'rgba(255,255,255,.07)'; for (let x = -0.9; x < 0.6; x += 0.016) { g.beginPath(); g.moveTo(x, bot - 0.09); g.lineTo(x + 0.6, bot - 0.69); g.stroke(); } rawInk--;
+          const w2 = side ? 0.06 : 0.108, w3 = side ? 0.13 : 0.108; g.beginPath(); g.moveTo(tx - w2, top - 0.02); g.lineTo(tx, top + 0.31); g.lineTo(tx + w3, top - 0.02); g.closePath(); fillInk(g, L.second, thin);
+          for (const s of side ? [-1] : [-1, 1]) { g.beginPath(); g.moveTo(tx + s * 0.088, top - 0.02); g.lineTo(tx + s * 0.165, top - 0.01); g.lineTo(tx + s * 0.155, top + 0.105); g.lineTo(tx + s * 0.118, top + 0.118); g.lineTo(tx + s * 0.14, top + 0.15); g.lineTo(tx + s * 0.004, top + 0.325); g.closePath(); fillInk(g, L.btn ?? L.main, 0.006); }
+          lineP([[tx, top + 0.06], [tx, top + 0.29]], 0.0045, 'rgba(36,23,38,.45)'); for (const y of [top + 0.13, top + 0.19]) { g.beginPath(); g.arc(tx + 0.008, y, 0.006, 0, 7); fillInk(g, '#ffffff', 0.003); }
+          for (const s of side ? [1] : [-1, 1]) { g.beginPath(); g.moveTo(tx, top + 0.052); g.lineTo(tx + s * 0.03, top + 0.006); g.lineTo(tx + s * 0.07, top + 0.03); g.lineTo(tx + s * 0.036, top + 0.088); g.closePath(); fillInk(g, L.second, 0.005); }
+        } else {
         g.beginPath(); g.moveTo(tx - 0.02, top + 0.035); g.lineTo(tx + 0.02, top + 0.035); g.lineTo(tx + 0.013, top + 0.062); g.lineTo(tx - 0.013, top + 0.062); g.closePath(); fillInk(g, L.accent, 0.006);
         g.beginPath(); g.moveTo(tx - 0.013, top + 0.062); g.lineTo(tx - 0.027, top + 0.19); g.lineTo(tx, top + 0.225); g.lineTo(tx + 0.027, top + 0.19); g.lineTo(tx + 0.013, top + 0.062); g.closePath(); fillInk(g, L.accent, 0.006);
-        lineP([[tx - 0.018, top + 0.12], [tx + 0.022, top + 0.1]], 0.006, 'rgba(255,255,255,.35)');
+        lineP([[tx - 0.018, top + 0.12], [tx + 0.022, top + 0.1]], 0.006, 'rgba(255,255,255,.35)'); }
         // lapels + opening + buttons
-        lineP([[cx - vw, top + 0.015], [cx - 0.02, top + 0.22]], thin); if (!side) lineP([[cx + vw, top + 0.015], [cx + 0.02, top + 0.22]], thin);
+        if (!L.noTie) lineP([[cx - vw, top + 0.015], [cx - 0.02, top + 0.22]], thin); if (!side && !L.noTie) lineP([[cx + vw, top + 0.015], [cx + 0.02, top + 0.22]], thin);
         if (!side) { lineP([[0, top + 0.21], [0, L.apron ? -0.22 : bot - 0.085]], 0.005, 'rgba(36,23,38,.55)'); for (const y of [top + 0.27, top + 0.36]) { g.beginPath(); g.arc(0.012, y, 0.011, 0, 7); fillInk(g, L.btn ?? '#d9c9a8', 0.004); } }
         else for (const y of [top + 0.27, top + 0.36]) { g.beginPath(); g.arc(0.115, y, 0.01, 0, 7); fillInk(g, L.btn ?? '#d9c9a8', 0.004); }
         if (!side) { g.beginPath(); g.moveTo(-0.13, top + 0.16); g.lineTo(-0.095, top + 0.13); g.lineTo(-0.08, top + 0.16); g.closePath(); fillInk(g, L.pocket ?? '#f4ead6', 0.004); lineP([[-0.14, top + 0.163], [-0.07, top + 0.163]], 0.005); }
+        if (L.sash && !back) {   // RONALDO TEBET: a campaign sash across the chest
+          g.beginPath(); g.moveTo(-0.3, top + 0.0); g.lineTo(-0.16, top - 0.02); g.lineTo(0.26, bot - 0.14); g.lineTo(0.2, bot - 0.04); g.closePath(); fillInk(g, L.sash[0], 0.006);
+          g.beginPath(); g.moveTo(-0.262, top + 0.0); g.lineTo(0.215, bot - 0.075); g.moveTo(-0.185, top - 0.005); g.lineTo(0.245, bot - 0.115); g.lineWidth = 0.007; g.strokeStyle = L.sash[1]; g.stroke(); }
       }
     } else if (L.outfit === 'vest') {
       // cream shirt, mustard sweater vest, bow tie, trousers
@@ -741,6 +811,54 @@ export function bodyTex(who: Who, view: View): PartTex {
         g.fillStyle = L.second; g.fill(); g.lineWidth = 0.005; g.strokeStyle = 'rgba(70,50,36,.5)'; g.stroke();
         g.setLineDash([0.008, 0.006]); g.beginPath(); g.moveTo(cx - 0.1 * k, bot - 0.205); g.lineTo(cx + 0.1 * k, bot - 0.205); g.lineWidth = 0.002; g.strokeStyle = 'rgba(70,50,36,.45)'; g.stroke(); g.setLineDash([]);
         rawInk--;
+      }
+      if (L.zip && !back) {   // RONALDO TEBET: black zip jacket - stand collar, full metal zip, slanted chest zip, seams
+        rawInk++; const zx = cx;
+        g.fillStyle = 'rgba(255,255,255,.05)'; g.fillRect(zx, top, 0.5, 0.7);
+        for (const s of side ? [1] : [-1, 1]) { g.beginPath(); g.moveTo(zx, top + 0.085); g.lineTo(zx + s * 0.03, top - 0.01); g.lineTo(zx + s * 0.105, top + 0.012); g.lineTo(zx + s * 0.062, top + 0.105); g.closePath(); g.fillStyle = '#33323b'; g.fill(); g.lineWidth = 0.0055; g.strokeStyle = '#0f0e13'; g.stroke(); }
+        g.beginPath(); g.moveTo(zx, top + 0.085); g.lineTo(zx, bot - 0.085); g.lineWidth = 0.011; g.strokeStyle = '#0f0e13'; g.stroke();
+        g.setLineDash([0.005, 0.0035]); g.lineWidth = 0.0065; g.strokeStyle = L.accent; g.stroke(); g.setLineDash([]);
+        g.beginPath(); g.roundRect(zx - 0.006, top + 0.088, 0.012, 0.03, 0.004); g.fillStyle = '#e8ecf4'; g.fill();
+        if (!side) { g.beginPath(); g.moveTo(0.055, top + 0.25); g.lineTo(0.135, top + 0.215); g.lineWidth = 0.011; g.strokeStyle = '#0f0e13'; g.stroke(); g.setLineDash([0.005, 0.0035]); g.lineWidth = 0.006; g.strokeStyle = L.accent; g.stroke(); g.setLineDash([]);
+          for (const s of [-1, 1]) lineP([[s * 0.1, bot - 0.2], [s * 0.145, bot - 0.11]], 0.005, 'rgba(255,255,255,.2)'); }
+        rawInk--;
+      }
+      if (L.vestTxt) {   // RONALDO TEBET: medic vest - silver reflective bands and the word on chest and back
+        rawInk++; for (const y of [top + 0.29, top + 0.385]) { g.fillStyle = '#ffe03a'; g.fillRect(-0.5, y - 0.006, 1, 0.045); g.fillStyle = L.second; g.fillRect(-0.5, y, 1, 0.033); }
+        if (!side) { for (const s of [-1, 1]) { g.fillStyle = '#ffe03a'; g.fillRect(s * 0.105 - 0.02, top, 0.04, 0.29); g.fillStyle = L.second; g.fillRect(s * 0.105 - 0.014, top, 0.028, 0.29); }
+          g.beginPath(); g.roundRect(-0.084, top + 0.15, 0.168, 0.062, 0.01); g.fillStyle = '#ffffff'; g.fill(); }
+        rawInk--; if (!side) kitText(g, L.vestTxt, 0, top + 0.183, 0.046, 0.15, '#e2312b');
+      }
+      if (L.scarf && !back) {   // RONALDO TEBET: a striped fan scarf
+        rawInk++; const S1 = (x: number, y: number, w: number, h: number, r: number) => { g.save(); g.translate(x, y); g.rotate(r); for (let k = 0; k < 7; k++) { g.fillStyle = L.scarf![k % 2]; g.fillRect(-w / 2, -h / 2 + (k * h) / 7, w, h / 7 + 0.001); } g.lineWidth = 0.006; g.strokeStyle = INK; g.strokeRect(-w / 2, -h / 2, w, h);
+          for (let k = -2; k <= 2; k++) { g.beginPath(); g.moveTo(k * w / 5, h / 2); g.lineTo(k * w / 5, h / 2 + 0.014); g.lineWidth = 0.005; g.strokeStyle = L.scarf![1]; g.stroke(); } g.restore(); };
+        S1(cx - 0.055, top + 0.2, 0.062, 0.26, 0.05); S1(cx + 0.055, top + 0.17, 0.062, 0.2, -0.06);
+        g.beginPath(); g.roundRect(cx - 0.13, top - 0.012, 0.26, 0.062, 0.03); g.fillStyle = L.scarf[0]; g.fill(); g.lineWidth = 0.006; g.strokeStyle = INK; g.stroke();
+        g.fillStyle = L.scarf[1]; for (const x of [-0.08, 0, 0.08]) g.fillRect(cx + x - 0.016, top - 0.008, 0.032, 0.054); rawInk--;
+      }
+      if (L.jersey) {   // RONALDO TEBET: football kits (own drawings: tonal waves, panels, a generic crest - no maker or federation logos)
+        const J = L.jersey, k = J.kind; rawInk++;
+        if (k === 'por') { g.lineWidth = 0.0042; for (let r = 0; r < 15; r++) { const y = top + 0.02 + r * 0.037; g.strokeStyle = r % 2 ? 'rgba(255,220,220,.3)' : 'rgba(90,6,20,.38)'; g.beginPath(); for (let x = -0.34; x <= 0.34; x += 0.012) g.lineTo(x, y + 0.008 * Math.sin(x * 42 + r * 1.7) + 0.004 * Math.sin(x * 90 + r)); g.stroke(); } }
+        else if (k === 'fra') { g.fillStyle = 'rgba(255,255,255,.07)'; for (let y = top; y < bot; y += 0.03) g.fillRect(-0.5, y, 1, 0.012); g.fillStyle = '#e2312b'; g.fillRect(-0.5, top + 0.135, 1, 0.013); }
+        else if (k === 'put') { g.fillStyle = 'rgba(47,111,208,.16)'; for (let x = -0.33; x < 0.34; x += 0.06) g.fillRect(x, top - 0.1, 0.028, 0.8); }
+        else if (k === 'ref') { g.fillStyle = 'rgba(0,0,0,.09)'; for (let y = top; y < bot; y += 0.024) for (let x = -0.33; x < 0.33; x += 0.024) g.fillRect(x, y, 0.01, 0.01); }
+        else if (k === 'pspt') { g.fillStyle = J.trim; for (const s of side ? [-1] : [-1, 1]) { g.beginPath(); g.moveTo(s * 0.34, top - 0.1); g.lineTo(s * 0.115, top - 0.1); g.quadraticCurveTo(s * 0.145, top + 0.2, s * 0.1, bot); g.lineTo(s * 0.34, bot); g.closePath(); g.fill(); }
+          g.lineWidth = 0.003; g.strokeStyle = 'rgba(255,255,255,.3)'; for (let r = 0; r < 9; r++) { g.beginPath(); g.moveTo(-0.11, top + 0.05 + r * 0.055); g.lineTo(0.11, top + 0.02 + r * 0.055); g.stroke(); } }
+        else { g.fillStyle = 'rgba(255,255,255,.09)'; for (let y = top; y < bot; y += 0.022) g.fillRect(-0.5, y, 1, 0.008); }
+        // collar: a V in the trim colour (front), a band (back)
+        if (back) { g.beginPath(); g.ellipse(0, top + 0.004, 0.085, 0.03, 0, 0, Math.PI); g.lineWidth = 0.018; g.strokeStyle = J.trim; g.stroke(); }
+        else { const v = side ? 0.05 : 0.08; g.beginPath(); g.moveTo(cx - v, top - 0.02); g.lineTo(cx, top + 0.075); g.lineTo(cx + v, top - 0.02); g.closePath(); g.fillStyle = FACE; g.fill(); g.beginPath(); g.moveTo(cx - v, top - 0.02); g.lineTo(cx, top + 0.075); g.lineTo(cx + v, top - 0.02); g.lineWidth = 0.02; g.strokeStyle = J.trim; g.stroke(); g.lineWidth = 0.004; g.strokeStyle = 'rgba(20,12,22,.55)'; g.beginPath(); g.moveTo(cx - v - 0.012, top - 0.02); g.lineTo(cx, top + 0.09); g.lineTo(cx + v + 0.012, top - 0.02); g.stroke(); }
+        if (k === 'por' && !back) {   // crest: a small cross-shaped badge with a shield
+          const bx = cx + (side ? 0.05 : 0.088), by = top + 0.15; g.fillStyle = '#ffd23a'; g.fillRect(bx - 0.007, by - 0.034, 0.014, 0.068); g.fillRect(bx - 0.03, by - 0.012, 0.06, 0.014);
+          g.beginPath(); g.moveTo(bx - 0.017, by - 0.02); g.lineTo(bx + 0.017, by - 0.02); g.lineTo(bx + 0.017, by + 0.005); g.quadraticCurveTo(bx + 0.013, by + 0.02, bx, by + 0.026); g.quadraticCurveTo(bx - 0.013, by + 0.02, bx - 0.017, by + 0.005); g.closePath(); g.fillStyle = '#ffffff'; g.fill(); g.lineWidth = 0.0035; g.strokeStyle = '#8a1220'; g.stroke();
+          g.fillStyle = '#2f5fd0'; for (const [dx, dy] of [[0, -0.01], [-0.008, 0], [0.008, 0], [0, 0], [0, 0.011]]) { g.beginPath(); g.arc(bx + dx, by + dy, 0.0032, 0, 7); g.fill(); }
+        } else if (k === 'fra' && !back) { g.beginPath(); g.arc(cx + (side ? 0.05 : 0.088), top + 0.1, 0.02, 0, 7); g.fillStyle = '#ffd23a'; g.fill(); }
+        else if (k === 'ref' && !back) { g.beginPath(); g.roundRect(cx + (side ? 0.02 : 0.05), top + 0.12, 0.07, 0.075, 0.008); g.lineWidth = 0.006; g.strokeStyle = '#16151b'; g.stroke(); g.fillStyle = '#e2312b'; g.fillRect(cx + (side ? 0.035 : 0.065), top + 0.108, 0.026, 0.03); }
+        rawInk--;
+        const nc = L.second, big2 = J.num.length > 1 ? 0.15 : 0.175;
+        if (k === 'polo') { if (!side) { kitText(g, 'PSPT', back ? 0 : 0, top + 0.19, back ? 0.09 : 0.075, 0.24, '#ffd23a'); kitText(g, 'TEBET', 0, top + 0.27, 0.06, 0.24, '#ffffff'); } }
+        else if (k === 'pspt' && !back) { if (!side) kitText(g, 'PSPT', 0, top + 0.18, 0.05, 0.17, nc); kitText(g, J.num, side ? cx - 0.02 : 0, top + 0.31, side ? 0.12 : 0.145, 0.17, nc); }
+        else if (J.num) { if (back) { if (J.name) kitText(g, J.name, 0, top + 0.12, 0.052, 0.25, nc); kitText(g, J.num, 0, top + 0.27, 0.23, 0.24, nc); } else kitText(g, J.num, side ? cx - 0.03 : 0, top + 0.275, side ? 0.13 : big2, 0.19, nc); }
       }
       if (back) lineP([[-0.3, top + 0.1], [0.3, top + 0.1]], 0.004, 'rgba(255,255,255,.06)');
       else if ((L.print ?? 'punk') === 'punk') {
@@ -965,6 +1083,9 @@ function beardPaint(g: G, L: Look, rx: number, ry: number, view: View, P: () => 
 /** USTADZ: thin chinstrap beard along the jaw + a small goatee tuft (front / side), clipped to the head */
 function goateePaint(g: G, L: Look, rx: number, ry: number, view: View, P: () => void) {
   g.save(); g.beginPath(); P(); g.clip(); g.lineCap = 'round'; g.strokeStyle = L.hair; g.fillStyle = L.hair;
+  if (L.chinTuft) {   // RONALDO TEBET: only a small goatee on the chin with a soul patch, no jaw line
+    const x = view === 'side' ? rx * 0.6 : 0; g.beginPath(); g.moveTo(x - rx * 0.17, ry * 0.8); g.quadraticCurveTo(x, ry * 0.73, x + rx * 0.17, ry * 0.8); g.quadraticCurveTo(x + rx * 0.15, ry * 1.04, x, ry * 1.06); g.quadraticCurveTo(x - rx * 0.15, ry * 1.04, x - rx * 0.17, ry * 0.8); g.closePath(); g.fill();
+    g.beginPath(); ell(g, x, ry * 0.67, rx * 0.045, ry * 0.045); g.fill(); g.restore(); g.beginPath(); P(); inkS(g); return; }
   if (view === 'side') { g.beginPath(); g.moveTo(-rx * 0.12, -ry * 0.06); g.quadraticCurveTo(rx * 0.12, ry * 0.86, rx * 0.72, ry * 0.76); g.lineWidth = 0.02; g.stroke();
     g.beginPath(); ell(g, rx * 0.6, ry * 0.86, rx * 0.15, ry * 0.15); g.fill(); }
   else { g.beginPath(); g.moveTo(-rx * 0.95, -ry * 0.04); g.quadraticCurveTo(-rx * 0.74, ry * 0.78, 0, ry * 0.93); g.quadraticCurveTo(rx * 0.74, ry * 0.78, rx * 0.95, -ry * 0.04); g.lineWidth = 0.02; g.stroke();
@@ -1160,6 +1281,15 @@ export function headTex(who: Who, view: View): PartTex {
       g.restore(); }
     if (L.hairStyle === 'mohawk') mohawk(g, L, rx, ry, view); else if (view === 'front') hairFront(g, L, rx, ry);
     else hairSideBack(g, L, rx, ry, view);
+    if (L.quiff && view !== 'back') {   // RONALDO TEBET: a short lifted, wet-look quiff on the cropped cut
+      const q = view === 'side' ? 0.35 : 0; g.beginPath(); g.moveTo(-rx * 0.62, -ry * 0.66); g.bezierCurveTo(-rx * 0.78, -ry * 1.08, -rx * 0.2, -ry * 1.3, rx * (0.3 + q * 0.4), -ry * 1.2); g.bezierCurveTo(rx * (0.72 + q * 0.4), -ry * 1.1, rx * (0.8 + q * 0.3), -ry * 0.82, rx * (0.66 + q * 0.3), -ry * 0.62);
+      g.quadraticCurveTo(rx * 0.35, -ry * 0.82, 0, -ry * 0.74); g.quadraticCurveTo(-rx * 0.35, -ry * 0.68, -rx * 0.62, -ry * 0.66); g.closePath(); fillInk(g, L.hair, 0.011);
+      rawInk++; for (const [a, b] of [[-0.42, 0.0], [-0.12, 0.28], [0.18, 0.5]]) { g.beginPath(); g.moveTo(rx * a, -ry * 0.84); g.quadraticCurveTo(rx * (a + 0.02), -ry * 1.1, rx * b, -ry * 1.14); g.lineWidth = 0.007; g.strokeStyle = 'rgba(150,140,170,.75)'; g.stroke(); } rawInk--; }
+    if (L.headShades && view !== 'back') {   // RONALDO TEBET: sunglasses pushed up on the hair
+      const ox = view === 'side' ? rx * 0.35 : 0, oy = -ry * 0.98; rawInk++;
+      for (const s of [-1, 1]) { g.beginPath(); g.moveTo(ox + s * 0.02, oy - 0.03); g.lineTo(ox + s * 0.128, oy - 0.022); g.quadraticCurveTo(ox + s * 0.132, oy + 0.03, ox + s * 0.082, oy + 0.036); g.quadraticCurveTo(ox + s * 0.026, oy + 0.036, ox + s * 0.02, oy - 0.03); g.closePath(); const lg = g.createLinearGradient(0, oy - 0.03, 0, oy + 0.04); lg.addColorStop(0, '#16151b'); lg.addColorStop(1, '#4a5a8a'); g.fillStyle = lg; g.fill(); g.lineWidth = 0.01; g.strokeStyle = '#d8dce6'; g.stroke(); g.lineWidth = 0.005; g.strokeStyle = INK; g.stroke();
+        g.beginPath(); g.moveTo(ox + s * 0.05 - 0.008, oy - 0.012); g.lineTo(ox + s * 0.05 + 0.014, oy + 0.01); g.lineWidth = 0.007; g.strokeStyle = 'rgba(255,255,255,.85)'; g.stroke(); }
+      g.beginPath(); g.moveTo(ox - 0.02, oy - 0.02); g.quadraticCurveTo(ox, oy - 0.032, ox + 0.02, oy - 0.02); g.lineWidth = 0.011; g.strokeStyle = INK; g.stroke(); rawInk--; }
     if (view === 'side' && !LONGH(L)) { g.beginPath(); ell(g, -rx * 0.18, ry * 0.12, 0.03 * k, 0.042 * k); fillInk(g, L.skin, 0.009); g.beginPath(); g.arc(-rx * 0.18, ry * 0.12, 0.016 * k, -1.2, 1.2); g.lineWidth = 0.005; g.stroke(); }
     if (view === 'back' && L.hairStyle !== 'bob' && L.hairStyle !== 'wave' && !LONGH(L)) for (const sx of [-1, 1]) { g.beginPath(); ell(g, sx * rx * 1.0, ry * 0.12, 0.028 * k, 0.04 * k); fillInk(g, FACE, 0.009); }   // FACES: ears = "back of the head" cue
     if (view === 'back') { g.beginPath(); g.moveTo(-0.05, ry * 0.86); g.quadraticCurveTo(0, ry * 0.68, 0.05, ry * 0.75); g.lineWidth = 0.005; g.strokeStyle = 'rgba(36,23,38,.4)'; g.stroke(); }
@@ -1225,6 +1355,7 @@ export function hatTex(who: Who, view: View): PartTex | null {
       if (sd) { g.moveTo(rx * 0.2, by + 0.015); g.lineTo(rx * 1.5, by + 0.07); g.quadraticCurveTo(rx * 1.0, by + 0.075, rx * 0.25, by + 0.05); g.closePath(); }
       else { g.moveTo(-rx * 0.8, by + 0.02); g.quadraticCurveTo(0, by - 0.005, rx * 0.8, by + 0.02); g.lineTo(rx * 0.66, by + 0.06); g.quadraticCurveTo(0, by + 0.09, -rx * 0.66, by + 0.06); g.closePath(); }
       fillInk(g, col);
+      if (L.capLogo && view !== 'back') { rawInk++; const lx = sd * rx * 0.55; g.fillStyle = '#ffffff'; g.beginPath(); g.arc(lx - 0.022, by - 0.062, 0.012, 0, 7); g.fill(); g.fillRect(lx - 0.002, by - 0.073, 0.03, 0.007); g.fillRect(lx - 0.002, by - 0.061, 0.022, 0.007); g.fillRect(lx - 0.03, by - 0.044, 0.058, 0.006); rawInk--; }
     } else if (L.hat === 'khan') {
       // MONGOL khan hat: domed coloured crown, gold knob + red tassel, thick fur brim
       const C = () => { g.moveTo(-rx * 0.84, by); g.bezierCurveTo(-rx * 0.88, by - 0.27, rx * 0.88, by - 0.27, rx * 0.84, by); g.closePath(); };
@@ -1608,6 +1739,48 @@ export function phoneTex(): PartTex {
     g.fillStyle = '#e8a81a'; g.fillRect(-0.025, -0.094, 0.05, 0.014);
     g.fillStyle = '#6a6470'; for (const [y, w] of [[-0.07, 0.036], [-0.06, 0.03], [-0.05, 0.038], [-0.04, 0.024], [-0.03, 0.034]] as [number, number][]) g.fillRect(-0.019, y, w, 0.004);
   });
+}
+// ---- RONALDO TEBET hand props: red card, whistle, megaphone, flag; overhead cards: a golden cup, the substitution board
+export type HeldK = 'mic' | 'phone' | 'card' | 'whistle' | 'toa' | 'flag' | 'ball';
+export function heldTex(k: HeldK): PartTex {
+  if (k === 'mic') return micTex(); if (k === 'phone') return phoneTex();
+  if (k === 'card') return mk('h:card', 0.2, 0.26, 0.1, 0.22, 1400, (g) => { g.beginPath(); g.roundRect(-0.052, -0.19, 0.104, 0.15, 0.012); fillInk(g, '#f0202c', 0.009); rawInk++; g.beginPath(); g.moveTo(-0.04, -0.178); g.lineTo(0.01, -0.178); g.lineTo(-0.04, -0.1); g.closePath(); g.fillStyle = 'rgba(255,255,255,.28)'; g.fill(); rawInk--; });
+  if (k === 'whistle') return mk('h:whistle', 0.16, 0.12, 0.08, 0.07, 1500, (g) => { g.beginPath(); g.roundRect(-0.01, -0.038, 0.06, 0.02, 0.004); fillInk(g, '#c8ccd6', 0.006); g.beginPath(); g.arc(-0.014, -0.014, 0.026, 0, 7); fillInk(g, '#dfe4ec', 0.006); g.beginPath(); g.arc(-0.014, -0.014, 0.01, 0, 7); g.fillStyle = '#26252e'; g.fill(); });
+  if (k === 'ball') return mk('h:ball', 0.26, 0.26, 0.13, 0.13, 1300, (g) => { ballPaint(g, 0, 0, 0.1); });
+  if (k === 'flag') return mk('h:flag', 0.52, 0.7, 0.06, 0.62, 1000, (g) => { g.beginPath(); g.rect(-0.008, -0.6, 0.016, 0.64); fillInk(g, '#c8904e', 0.006);
+    g.beginPath(); g.moveTo(0.008, -0.59); g.quadraticCurveTo(0.12, -0.63, 0.22, -0.585); g.quadraticCurveTo(0.33, -0.55, 0.43, -0.59); g.lineTo(0.43, -0.35); g.quadraticCurveTo(0.33, -0.31, 0.22, -0.345); g.quadraticCurveTo(0.12, -0.39, 0.008, -0.35); g.closePath(); fillInk(g, '#7a3fd0', 0.008);
+    rawInk++; g.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 0.03 : 0.07; g.lineTo(0.22 + r * Math.cos(a), -0.468 + r * Math.sin(a)); } g.closePath(); g.fillStyle = '#ffd23a'; g.fill(); rawInk--; });
+  return mk('h:toa', 0.42, 0.3, 0.1, 0.15, 1300, (g) => {   // megaphone, horn to +x
+    g.beginPath(); g.moveTo(-0.04, -0.028); g.lineTo(0.08, -0.045); g.lineTo(0.23, -0.115); g.lineTo(0.23, 0.115); g.lineTo(0.08, 0.045); g.lineTo(-0.04, 0.028); g.closePath(); fillInk(g, '#ffffff', 0.009);
+    g.beginPath(); g.moveTo(0.08, -0.045); g.lineTo(0.115, -0.061); g.lineTo(0.115, 0.061); g.lineTo(0.08, 0.045); g.closePath(); fillInk(g, '#e2312b', 0.006);
+    g.beginPath(); ell(g, 0.232, 0, 0.028, 0.118); fillInk(g, '#e2312b', 0.008); g.beginPath(); ell(g, 0.236, 0, 0.014, 0.08); g.fillStyle = '#3a0f16'; g.fill(); g.beginPath(); g.roundRect(-0.066, -0.034, 0.03, 0.068, 0.008); fillInk(g, '#26252e', 0.006); });
+}
+/** a classic football, painted crisp (white with dark pentagons and seams) */
+export function ballPaint(g: G, x: number, y: number, r: number, rot = 0) {
+  g.save(); g.translate(x, y); g.beginPath(); g.arc(0, 0, r, 0, 7); fillInk(g, '#ffffff', r * 0.1); rawInk++; g.beginPath(); g.arc(0, 0, r * 0.96, 0, 7); g.clip(); g.rotate(rot);
+  const pent = (cx: number, cy: number, s: number, a0: number) => { g.beginPath(); for (let i = 0; i < 5; i++) g.lineTo(cx + s * Math.cos(a0 + i * 1.2566), cy + s * Math.sin(a0 + i * 1.2566)); g.closePath(); g.fillStyle = '#1c1b22'; g.fill(); };
+  pent(0, 0, r * 0.36, -Math.PI / 2); g.lineWidth = r * 0.055; g.strokeStyle = '#1c1b22';
+  for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + i * 1.2566; g.beginPath(); g.moveTo(r * 0.36 * Math.cos(a), r * 0.36 * Math.sin(a)); g.lineTo(r * 0.68 * Math.cos(a), r * 0.68 * Math.sin(a)); g.stroke(); pent(r * 0.98 * Math.cos(a), r * 0.98 * Math.sin(a), r * 0.34, a + Math.PI);
+    g.beginPath(); g.moveTo(r * 0.68 * Math.cos(a), r * 0.68 * Math.sin(a)); g.lineTo(r * 0.8 * Math.cos(a + 0.63), r * 0.8 * Math.sin(a + 0.63)); g.lineTo(r * 0.68 * Math.cos(a + 1.2566), r * 0.68 * Math.sin(a + 1.2566)); g.stroke(); }
+  g.beginPath(); g.arc(-r * 0.35, -r * 0.45, r * 0.2, 0, 7); g.fillStyle = 'rgba(255,255,255,.55)'; g.fill(); g.beginPath(); g.arc(r * 0.35, r * 0.4, r * 1.1, 0, 7); g.arc(-r * 0.12, -r * 0.14, r * 1.12, 0, 7, true); g.fillStyle = 'rgba(60,50,90,.2)'; g.fill(); rawInk--; g.restore();
+}
+export type OverK = 'cup' | 'sub';
+export function overTex(k: OverK): PartTex {
+  if (k === 'sub') return mk('o:sub', 0.76, 0.42, 0.38, 0.36, 1300, (g) => {   // the fourth official's board: 7 off, 20 on
+    g.beginPath(); g.roundRect(-0.34, -0.33, 0.68, 0.3, 0.03); fillInk(g, '#16151b', 0.011); rawInk++; g.fillStyle = '#0c2a18'; g.fillRect(-0.31, -0.3, 0.3, 0.24); g.fillStyle = '#2c0d12'; g.fillRect(0.01, -0.3, 0.3, 0.24);
+    g.beginPath(); g.moveTo(-0.3, -0.12); g.lineTo(-0.272, -0.165); g.lineTo(-0.244, -0.12); g.closePath(); g.fillStyle = '#3aff6a'; g.fill(); g.beginPath(); g.moveTo(0.3, -0.24); g.lineTo(0.272, -0.195); g.lineTo(0.244, -0.24); g.closePath(); g.fillStyle = '#ff3a4a'; g.fill(); rawInk--;
+    kitText(g, '20', -0.13, -0.18, 0.17, 0.22, '#3aff6a', 'rgba(20,80,40,.6)'); kitText(g, '7', 0.13, -0.18, 0.17, 0.2, '#ff3a4a', 'rgba(90,10,20,.6)'); });
+  return mk('o:cup', 0.62, 0.62, 0.31, 0.56, 1300, (g) => {   // an own cup design: two big handles, a star, a dark plinth
+    const gold = g.createLinearGradient(-0.16, 0, 0.16, 0); gold.addColorStop(0, '#c98512'); gold.addColorStop(0.28, '#ffe88a'); gold.addColorStop(0.5, '#ffc62e'); gold.addColorStop(0.78, '#e89a14'); gold.addColorStop(1, '#a86408');
+    for (const s of [-1, 1]) { g.beginPath(); g.moveTo(s * 0.13, -0.44); g.bezierCurveTo(s * 0.29, -0.5, s * 0.29, -0.24, s * 0.085, -0.2); g.lineWidth = 0.046; g.strokeStyle = INK; rawInk++; g.stroke(); g.lineWidth = 0.028; g.strokeStyle = '#ffc62e'; g.stroke(); g.lineWidth = 0.008; g.strokeStyle = '#fff2b0'; g.stroke(); rawInk--; }
+    g.beginPath(); g.moveTo(-0.165, -0.5); g.lineTo(0.165, -0.5); g.bezierCurveTo(0.17, -0.3, 0.1, -0.19, 0.035, -0.165); g.lineTo(0.032, -0.1); g.lineTo(0.085, -0.07); g.lineTo(-0.085, -0.07); g.lineTo(-0.032, -0.1); g.lineTo(-0.035, -0.165); g.bezierCurveTo(-0.1, -0.19, -0.17, -0.3, -0.165, -0.5); g.closePath(); fillInk(g, '#ffc62e', 0.011); g.fillStyle = gold; g.fill();
+    g.beginPath(); ell(g, 0, -0.5, 0.165, 0.026); fillInk(g, '#ffe88a', 0.009); g.beginPath(); ell(g, 0, -0.498, 0.135, 0.015); g.fillStyle = '#a86408'; g.fill();
+    g.beginPath(); g.roundRect(-0.105, -0.072, 0.21, 0.07, 0.01); fillInk(g, '#1f7a4a', 0.009); rawInk++; g.fillStyle = '#ffd23a'; g.fillRect(-0.07, -0.05, 0.14, 0.024);
+    g.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 0.024 : 0.056; g.lineTo(r * Math.cos(a), -0.35 + r * Math.sin(a)); } g.closePath(); g.fillStyle = '#fff6c8'; g.fill(); g.lineWidth = 0.005; g.strokeStyle = '#a86408'; g.stroke();
+    g.beginPath(); g.moveTo(-0.125, -0.46); g.quadraticCurveTo(-0.122, -0.32, -0.075, -0.24); g.lineWidth = 0.016; g.strokeStyle = 'rgba(255,255,255,.8)'; g.stroke(); rawInk--; });
+}
+export function armbandTex(c: [string, string]): PartTex {
+  return mk(`armband:${c.join()}`, 0.1, 0.09, 0.05, 0.045, 1600, (g) => { g.beginPath(); g.roundRect(-0.03, -0.028, 0.06, 0.056, 0.008); fillInk(g, c[0], 0.0075); rawInk++; g.fillStyle = c[1]; g.fillRect(-0.028, -0.008, 0.056, 0.007); g.fillRect(-0.028, 0.004, 0.056, 0.007); rawInk--; });
 }
 export function sweatTex(): PartTex {
   return mk('sweat', 0.07, 0.1, 0.035, 0.02, 900, (g) => {
