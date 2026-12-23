@@ -60,3 +60,12 @@ Branch `claude/ustadz-majelis` di GitHub berisi kerjaan session lain (majelis, n
 Kalau digabung, hati-hati: nama karakter `bedulsma gbA gbB gbC gbD topi ustA wasit` dipakai dua-duanya, dan `kits/sekolah`, `kits/kampung`,
 `charparts.ts`, `rig.tsx`, `camera.ts`, `look.ts`, `Video.tsx`, `stills.mjs`, serta dua file library sama-sama diubah.
 `main` juga punya fitur cover TikTok (9 Des) yang belum ada di branch room 1.
+
+## 9. Standar kualitas (wajib, samakan dengan hasil Room 1)
+- Patokan: studio `kits/taburai` + karakter `tbA` / `tbB` / `tbC`. Dites 23 Des di session lain: tekstur dan detailnya setara frame Room 1
+  (look `lite`, TOD `'day'` bawaan template, `dof: 0` di key kamera).
+- Karakter baru: `hd: true` (lapisan lukis `chars/hd*.ts`), rambut bergaris, detail baju, tangan dan sepatu. Kalau duduk, kaki lengkap kelihatan.
+- Set baru: tekstur canvas (kain, karpet, dinding, kayu) seperti `kits/taburai/draw.ts`; perabot jangan warna polos rata; poster dan prop detail.
+- Belum cukup: set polos, karakter datar tanpa kaki, orang kecil di tengah ruangan kosong.
+- Di tes, `--look full` bikin garis dobel tebal di kepala karakter HD berambut panjang; pakai `lite` kecuali sudah dicek.
+- Sebelum render penuh: render satu still per adegan, zoom, bandingkan dengan patokan.
