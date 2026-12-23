@@ -82,3 +82,5 @@ Kalau digabung, hati-hati: nama karakter `bedulsma gbA gbB gbC gbD topi ustA was
 - Render di belakang layar kepotong kalau lewat batas waktu bawaan (30 menit): kasih `timeout` paling panjang, dan selalu render per potongan supaya yang sudah jadi nggak hilang.
 - Pita atau asap yang "kesedot" ke hidung: kecilin lebarnya sampai hilang, jangan cuma dipendekin (sisa pendeknya jadi bentuk aneh di pipi).
 - Sinar lampu sorot ditaruh di belakang papan tulisan, jangan di depannya (tulisan jadi abu-abu).
+- Garis tepi rambut HD harus ngikutin bentuk rambut: fungsi rambut manggil `inkEdge(P)` dengan path-nya sendiri. Dulu yang ditebelin lingkaran kepalanya, jadi kelihatan nembus rambut dari belakang (sudah diperbaiki di `hdpaint.ts`, `hdgrind.ts`, `hdcr7.ts`).
+- Pose buat poster: act `pipi` (dua tangan nempel di pipi) + ekspresi `teriak` (mulut nganga lebar). Di poster kopi muncrat, mic dipindah rendah ke depan panci (`tanpaMik: 'LR'` + `MikMeja`) supaya muka nggak ketutup.

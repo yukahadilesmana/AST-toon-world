@@ -67,7 +67,7 @@ function outline(g: G, st: HairHD, v: 'front' | 'side' | 'back', rx: number, ry:
   }
   g.closePath(); }
 /** hair of an HD head: dark base, ~200 tapered strands along the flow, two tones of shine. inkEdge strokes the outline (the tier's own ink) */
-export function hairHD(g: G, st: HairHD, rx: number, ry: number, v: 'front' | 'side' | 'back', col: string, inkEdge: () => void) {
+export function hairHD(g: G, st: HairHD, rx: number, ry: number, v: 'front' | 'side' | 'back', col: string, inkEdge: (P: () => void) => void) {
   const D = DEF[st][v], r = rng(st.length * 131 + v.length * 17), P = () => { g.beginPath(); outline(g, st, v, rx, ry); };
   P(); g.fillStyle = col; g.fill(); g.save(); P(); g.clip();
   const tones = ['rgba(6,4,10,.9)', 'rgba(72,66,88,.85)', 'rgba(6,4,10,.75)', 'rgba(104,96,124,.75)', 'rgba(50,45,62,.95)', 'rgba(134,126,156,.6)'];
@@ -77,7 +77,7 @@ export function hairHD(g: G, st: HairHD, rx: number, ry: number, v: 'front' | 's
   // shine: bundles of short bright strands following the crown
   for (const [a, c, b] of D.shine) for (let k = 0; k < 7; k++) { const o = (k - 3) * 0.022, pts: P2[] = [], e0 = 0.12 * r(), e1 = 1 - 0.12 * r(); for (let i = 0; i <= 10; i++) { const t = e0 + (e1 - e0) * i / 10, q = 1 - t; pts.push([(q * q * a[0] + 2 * q * t * c[0] + t * t * b[0] + o * 0.6) * rx, (q * q * a[1] + 2 * q * t * c[1] + t * t * b[1] + o) * ry]); }
     strand(g, pts, 0.004 + 0.004 * r(), k % 2 ? 'rgba(226,224,244,.8)' : 'rgba(160,156,190,.8)'); }
-  g.restore(); P(); inkEdge();
+  g.restore(); inkEdge(P);
 }
 
 // ---------- clothes ----------

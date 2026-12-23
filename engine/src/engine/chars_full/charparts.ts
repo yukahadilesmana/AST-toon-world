@@ -1889,7 +1889,7 @@ export function headTex(who: Who, view: View): PartTex {
       try { if (L.mask) maskPaint(g, L, rx, ry, view, P); else if (BPH(L)) { rawInk++; const hx = rx * SHAPES[who].w, hy = ry * SHAPES[who].h; rambutBP(g, L.hairStyle as HairBP, hx, hy, view, L.hair, INK, OUT, (Pt) => { rawInk--; Pt(); inkS(g); rawInk++; }, L.accent); rawInk--; }   // BEDUL BALAPAN
     else if (NYH(L)) { rawInk++; const hx = rx * SHAPES[who].w, hy = ry * SHAPES[who].h; if (L.hairStyle === 'pirangB') pirangNY(g, hx, hy, view, L.hair, INK, OUT); else if (L.hairStyle === 'kerudung') kerudungNY(g, hx, hy, view, L.hair, INK, OUT); else if (L.hairStyle === 'botakNY') botakNY(g, hx, hy, view, L.hair, INK, OUT); else kriboNY(g, hx, hy, view, L.hair, INK, OUT, L.hairStyle === 'wig'); rawInk--; }
     else if (WLH(L)) { rawInk++; const hx = rx * SHAPES[who].w, hy = ry * SHAPES[who].h; rambutWL(g, L.hairStyle as HairWL, hx, hy, view, L.hair, INK, (Pt) => { rawInk--; Pt(); inkS(g); rawInk++; }); if (L.hachi) hachiWL(g, hx, hy, view, INK, OUT); rawInk--; }   // LIVE REACTION
-    else if (L.hairStyle === 'cr7') { rawInk++; const hx = rx * SHAPES[who].w, hy = ry * SHAPES[who].h; rambutCR(g, hx, hy, view, () => { rawInk--; inkS(g); rawInk++; }); if (view === 'side') { g.save(); g.translate(-hx * 0.2, hy * 0.12 + 0.043); berlian(g, INK); g.restore(); } rawInk--; } else if (GBH(L)) { rawInk++; const hx = rx * SHAPES[who].w, hy = ry * SHAPES[who].h; hairGB(g, L.hairStyle as HairGB, hx, hy, view, L.hair, () => { rawInk--; inkS(g); rawInk++; }); if (L.kaca === 'atas') atasHD(g, view, hx, hy, INK); rawInk--; } else if (HDH(L)) { rawInk++; hairHD(g, L.hairStyle as HairHD, rx * SHAPES[who].w, ry * SHAPES[who].h, view, L.hair, () => { rawInk--; inkS(g); rawInk++; }); rawInk--; } else if (L.hairStyle === 'curly') curlyHair(g, L, rx * SHAPES[who].w, ry * SHAPES[who].h, view); else if (L.hairStyle === 'mohawk') mohawk(g, L, rx, ry, view); else if (view === 'front') hairFront(g, L, rx, ry);
+    else if (L.hairStyle === 'cr7') { rawInk++; const hx = rx * SHAPES[who].w, hy = ry * SHAPES[who].h; rambutCR(g, hx, hy, view, (Pt) => { rawInk--; Pt(); inkS(g); rawInk++; }); if (view === 'side') { g.save(); g.translate(-hx * 0.2, hy * 0.12 + 0.043); berlian(g, INK); g.restore(); } rawInk--; } else if (GBH(L)) { rawInk++; const hx = rx * SHAPES[who].w, hy = ry * SHAPES[who].h; hairGB(g, L.hairStyle as HairGB, hx, hy, view, L.hair, (Pt) => { rawInk--; Pt(); inkS(g); rawInk++; }); if (L.kaca === 'atas') atasHD(g, view, hx, hy, INK); rawInk--; } else if (HDH(L)) { rawInk++; hairHD(g, L.hairStyle as HairHD, rx * SHAPES[who].w, ry * SHAPES[who].h, view, L.hair, (Pt) => { rawInk--; Pt(); inkS(g); rawInk++; }); rawInk--; } else if (L.hairStyle === 'curly') curlyHair(g, L, rx * SHAPES[who].w, ry * SHAPES[who].h, view); else if (L.hairStyle === 'mohawk') mohawk(g, L, rx, ry, view); else if (view === 'front') hairFront(g, L, rx, ry);
       else hairSideBack(g, L, rx, ry, view); if (L.rows && view !== 'back') rowsPaint(g, rx, ry, view); } finally { inkSil = null; } }
     if (view === 'side' && !LONGH(L) && L.hat !== 'joki' && !L.mask && L.hairStyle !== 'lepas' && !NYC(L)) { g.beginPath(); ell(g, -rx * 0.18, ry * 0.12, 0.03 * k, 0.042 * k); fillInk(g, L.limbs ? FACE : L.skin, 0.009); g.beginPath(); g.arc(-rx * 0.18, ry * 0.12, 0.016 * k, -1.2, 1.2); g.lineWidth = 0.005; g.stroke(); }
     if (view === 'back' && L.hairStyle !== 'bob' && L.hairStyle !== 'wave' && !LONGH(L) && !L.mask && L.hairStyle !== 'lepas' && !NYC(L)) for (const sx of [-1, 1]) { g.beginPath(); ell(g, sx * rx * 1.0, ry * 0.12, 0.028 * k, 0.04 * k); fillInk(g, FACE, 0.009); }   // FACES: ears = "back of the head" cue
@@ -2087,10 +2087,10 @@ export function hatTex(who: Who, view: View): PartTex | null {
 
 // ---------- face layers (shared by everybody; anchor = their own centre) ----------
 export type Expr = 'juara' | 'seru' | 'neutral' | 'happy' | 'fake' | 'sad' | 'smirk' | 'worried' | 'surprised' | 'closed' | 'wink' | 'angry' | 'smug' | 'tired' | 'proud'
-  | 'rage' | 'grin' | 'shock' | 'lol' | 'cry';   // FACES: peak-only expressions (teeth grid / big open mouth) - the defaults are small asymmetric mouths
+  | 'rage' | 'grin' | 'shock' | 'lol' | 'cry' | 'teriak';   // FACES: peak-only expressions (teeth grid / big open mouth) - the defaults are small asymmetric mouths
 type EyeK = 'dot' | 'happy' | 'wide' | 'half' | 'closed' | 'wink' | 'tired' | 'blink' | 'lid';
 type BrowK = 'flat' | 'up' | 'high' | 'worried' | 'angry' | 'smirk';
-export type MouthK = 'line' | 'smile' | 'grin' | 'teeth' | 'frown' | 'smirk' | 'o' | 'wavy' | 'pant' | 'grit' | 'senyum' | 'seru';
+export type MouthK = 'line' | 'smile' | 'grin' | 'teeth' | 'frown' | 'smirk' | 'o' | 'wavy' | 'pant' | 'grit' | 'senyum' | 'seru' | 'teriak';
 // FACES: ref default = lidded deadpan eye + thick angled brow + small (10-15 % HW) asymmetric mouth; teeth grids only for rage / fake / grin
 export const EXPR: Record<Expr, {e: EyeK; b: BrowK; m: MouthK}> = {
   neutral: {e: 'lid', b: 'flat', m: 'line'}, happy: {e: 'happy', b: 'up', m: 'smile'}, fake: {e: 'wide', b: 'high', m: 'teeth'},
@@ -2100,6 +2100,7 @@ export const EXPR: Record<Expr, {e: EyeK; b: BrowK; m: MouthK}> = {
   rage: {e: 'dot', b: 'angry', m: 'grit'}, grin: {e: 'wide', b: 'up', m: 'grin'}, shock: {e: 'wide', b: 'high', m: 'teeth'},
   juara: {e: 'dot', b: 'up', m: 'senyum'}, seru: {e: 'dot', b: 'angry', m: 'seru'},   // CR7
   lol: {e: 'happy', b: 'up', m: 'grin'},   // PODCAST: laughing out loud - happy arc eyes + wide open grin
+  teriak: {e: 'wide', b: 'high', m: 'teriak'},   // screaming: a tall wide-open mouth (posters, big reactions)
   cry: {e: 'closed', b: 'worried', m: 'wavy'},   // ROBOT: sobbing - squeezed eyes, worried brows, wobbly mouth
 };
 export type Vis = 'M' | 'A' | 'E' | 'O';
@@ -2150,6 +2151,9 @@ export function browsTex(k: BrowK, tebal = false, tipis = false): PartTex {
 export function mouthTex(m: MouthK, v: Vis): PartTex {
   return mk(`mouth2:${m}:${v}`, 0.28, 0.2, 0.14, 0.08, 1300, (g) => {
     if (m === 'senyum' || m === 'seru') { rawInk++; senyumCR(g, INK, m === 'seru' ? 1 : 0); rawInk--; return; }   // CR7: the wide white smile
+    if (m === 'teriak') { const O = () => { g.beginPath(); g.ellipse(0, 0.016, 0.058, 0.08, 0, 0, Math.PI * 2); }; O(); g.fillStyle = '#3a0b18'; g.fill(); g.save(); O(); g.clip();
+      g.beginPath(); g.ellipse(0, 0.084, 0.043, 0.04, 0, 0, Math.PI * 2); g.fillStyle = '#ee6a78'; g.fill(); g.beginPath(); g.ellipse(-0.012, 0.07, 0.016, 0.008, -0.2, 0, Math.PI * 2); g.fillStyle = '#ff9aa4'; g.fill(); g.beginPath(); g.moveTo(0, 0.052); g.lineTo(0, 0.1); g.lineWidth = 0.004; g.strokeStyle = '#b83a4c'; g.stroke();
+      g.beginPath(); g.moveTo(-0.06, -0.08); g.lineTo(0.06, -0.08); g.lineTo(0.05, -0.036); g.quadraticCurveTo(0, -0.02, -0.05, -0.036); g.closePath(); g.fillStyle = '#ffffff'; g.fill(); g.restore(); O(); inkS(g, 0.0115); return; }
     const L = 0.0095; g.strokeStyle = INK; g.lineWidth = L;
     const openD = (w: number, h: number, teeth = true) => { // open "D" mouth with tongue + top teeth
       const P = () => { g.moveTo(-w, -0.012); g.quadraticCurveTo(0, -0.022, w, -0.012); g.quadraticCurveTo(w * 0.95, h, 0, h); g.quadraticCurveTo(-w * 0.95, h, -w, -0.012); g.closePath(); };

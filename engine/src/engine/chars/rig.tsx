@@ -15,7 +15,7 @@ export type ActName = 'idle' | 'walk' | 'talk' | 'push' | 'point' | 'cross' | 'f
   | 'dansa' | 'goyang' | 'izin' | 'tampol' | 'cekik' | 'gulat' | 'ngopi'
   | 'doa' | 'lipat' | 'gelas' | 'tunduk' | 'dongak' | 'gebrak' | 'bibir' | 'semprot' | 'kipas' | 'piala' | 'gendong' | 'dorong' | 'intip' | 'ajak' | 'meja' | 'pialas' | 'siu'
   | 'pesawat' | 'lompat' | 'lepasbaju' | 'pasangwig' | 'tempel' | 'lalat' | 'sst' | 'pluit' | 'lup' | 'kartu' | 'sodor' | 'tepuk' | 'popcorn' | 'tasdepan' | 'geleng' | 'curiga' | 'silau'
-  | 'pangku' | 'lututk' | 'kibar' | 'kibar2' | 'tunjuk' | 'lemes' | 'mohon' | 'pencet' | 'pegangdua' | 'tepokp' | 'nyetir' | 'jinjit' | 'guling' | 'ketokjam' | 'angkatb' | 'kibarl' | 'pamer'
+  | 'pangku' | 'lututk' | 'kibar' | 'kibar2' | 'tunjuk' | 'lemes' | 'mohon' | 'pipi' | 'pencet' | 'pegangdua' | 'tepokp' | 'nyetir' | 'jinjit' | 'guling' | 'ketokjam' | 'angkatb' | 'kibarl' | 'pamer'
   | 'dompet' | 'seruput' | 'keselek' | 'batuk' | 'tameng' | 'lempar';
 export type PersonP = {
   who: Who; p: V3; act?: ActName; expr?: Expr;
@@ -713,6 +713,8 @@ const ACTS: Record<ActName, (c: Ctx) => Pose> = {
     const p = idle(c), e = sm(c.lf / 10), n = Math.pow(pos(Math.sin(c.f * 0.06 + c.s)), 6); p.aR = blendArm(p.aR, armIK(0.232, SK.NECK + 0.1 - 0.012 * n, -1), e); p.hR = 'fist'; p.aL = blendArm(p.aL, armIK(0.05, 0.13, 1), e); p.hL = 'flat'; p.tilt = -0.12 * e; p.hd = (-0.16 - 0.06 * n) * e; p.hy = (-0.02 - 0.014 * n) * e; p.sh = -0.012 * e; p.lookY = -0.01 * e; p.brow = -0.004; return p; },
   mohon: (c) => {   // please, please: both palms together in front of the mouth, shaking
     const p = idle(c), e = backOut(c.lf / 7), q = Math.sin(c.f * 0.8), sk = siku(0.252, 0.232 + 0.006 * q, 0.02, 0.362 + 0.012 * q), A = c.view === 'side' ? armIK(0.022, 0.4 + 0.012 * q, 1) : sk.a; if (c.view !== 'side') { p.uvR = [lerp(1, sk.uv[0], e), lerp(1, sk.uv[1], e)]; p.uvL = p.uvR; } p.aR = blendArm(p.aR, A, e); p.aL = blendArm(p.aL, A, e); p.hL = p.hR = 'palm'; const r = -(p.aR[0] + p.aR[1]) + Math.PI - 0.16; p.aR[2] = r; p.aL[2] = -(p.aL[0] + p.aL[1]) + Math.PI - 0.16; p.hy = -0.012 * e; p.hd = 0.03 * q; p.lookY = 0.008; return p; },
+  pipi: (c) => {   // oh no: both palms pressed on the cheeks, in front of the head, the head trembling (posters, big shocks); pointUp 0..1 = how high the hands sit
+    const p = idle(c), e = backOut(c.lf / 6), q = Math.sin(c.f * 1.2), sk = siku(0.335, 0.335, 0.222, 0.575 + 0.03 * c.pointUp + 0.003 * q); p.uvR = [lerp(1, sk.uv[0], e), lerp(1, sk.uv[1], e)]; p.uvL = p.uvR; p.aR = blendArm(p.aR, sk.a, e); p.aL = blendArm(p.aL, sk.a, e); p.hL = p.hR = 'open'; p.aR[2] = -(p.aR[0] + p.aR[1]) + Math.PI + 0.12; p.aL[2] = p.aR[2]; p.hd = 0.02 * q; p.hy = 0.01 * e; p.brow = 0.024; p.tsy = 1.02; return p; },
   pencet: (c) => {   // the car key held out: the arm forward and up, a small press on every beat
     const p = idle(c), e = backOut(c.lf / 7), n = Math.pow(pos(Math.sin(c.f * 0.4 + c.s)), 6); p.aR = blendArm(p.aR, c.view === 'side' ? [1.72 + 0.06 * n, 0.12, 0] : [1.35, 1.0 + 0.1 * n, 0], e); p.hR = 'fist'; p.aL = blendArm(p.aL, HIP_HAND, e); p.tilt = -0.02 * e; p.hd = -0.03 + 0.03 * n; return p; },
   pegangdua: (c) => {   // both hands grabbing the edges of something in front (a monitor), shaking it
@@ -887,7 +889,7 @@ const ZT: Record<View, {lL: number; lR: number; body: number; aL: number; aR: nu
 };
 
 /** PEMAIN NYAMAR: acts whose right hand is drawn in front of the face / whose prop is drawn between both hands */
-export const DEPAN = new Set(['tunjuk', 'mohon', 'lepasbaju', 'pasangwig', 'tempel', 'lalat', 'sst', 'pluit', 'lup', 'popcorn', 'silau', 'seruput', 'keselek']), DUA = new Set(['lepasbaju', 'pasangwig', 'popcorn', 'tasdepan', 'dompet']);
+export const DEPAN = new Set(['pipi', 'tunjuk', 'mohon', 'lepasbaju', 'pasangwig', 'tempel', 'lalat', 'sst', 'pluit', 'lup', 'popcorn', 'silau', 'seruput', 'keselek']), DUA = new Set(['lepasbaju', 'pasangwig', 'popcorn', 'tasdepan', 'dompet']);
 export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel?: THREE.Vector3 | null}> = ({c, f, cam, vel}) => {
   const L = LOOKS[c.who], S = L.scale ?? 1, hk = L.headK ?? 1, big = !!L.bigArms;
   const yaw = Math.atan2(cam.x - c.p[0], cam.z - c.p[2]);
@@ -966,7 +968,7 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
             <Part p={bodyTex(c.who, view, dir < 0 && !side && (!!L.num || !!L.hd), !!c.noLegs && !!L.phones && !!L.limbs)} z={Z.body} sy={p.tsy} />{L.hdBody === 'nyd' && <Part p={pinggangTex(c.who, view, dir < 0 && !side)} z={Z.body + 0.0006} sy={p.tsy} />}
             {c.guitar && (side ? <group position={[-0.075, 0.2, Z.body - 0.006]} rotation={[0, 0, 1.15]}><Part p={guitarTex(!!L.hd)} /></group>
               : !back && <group position={[0.045, 0.15, Z.body + 0.004]} rotation={[0, 0, -0.42]}><Part p={guitarTex(!!L.hd)} /></group>)}
-            {arm(p.aL, sg, shx[0], (c.act === 'piala' || c.act === 'lepasbaju' || c.act === 'pasangwig') && !back ? 0.0505 : Z.aL, side, p.stL, p.hL, false, !!L.watch && !L.jamKanan && (micW || !(lc && c.mic === 'L')), false, 0, c.mic === 'L' && !side ? -0.3 : 0, false, false, c.propL, p.uvL)}
+            {arm(p.aL, sg, shx[0], (c.act === 'pipi' || c.act === 'piala' || c.act === 'lepasbaju' || c.act === 'pasangwig') && !back ? 0.0505 : Z.aL, side, p.stL, p.hL, false, !!L.watch && !L.jamKanan && (micW || !(lc && c.mic === 'L')), false, 0, c.mic === 'L' && !side ? -0.3 : 0, false, false, c.propL, p.uvL)}
             {c.bantal && c.bantal !== 'muka' && !back && <Part p={cushionTex(!!L.hd)} x={side ? 0.13 : 0.01} y={0.17} z={Z.body + 0.006} sx={side ? 0.6 : 1} />}{c.bantal === 'muka' && <Part p={cushionTex(true)} x={0.02} y={0.66} z={0.0445} />}
             {arm(p.aR, 1, shx[1], (c.act === 'tutup' || c.act === 'bibir' || c.act === 'kipas' || c.act === 'piala' || DEPAN.has(c.act ?? '')) && !back ? 0.052 : Z.aR, false, p.stR, p.hR, !!c.basket, !!L.watch && !!L.jamKanan || !!lc && !!L.watch && c.mic === 'L' && !micW, !!c.phone, c.bottle ?? 0, c.mic && (side || c.mic === 'R') ? (side ? 0.15 : 0.3) : 0, !!c.obor, !!c.axe, c.prop === 'tumbler' || c.prop === 'piala' || DUA.has(c.act ?? '') ? undefined : c.prop, p.uvR)}
             {c.prop === 'jersey' && c.act === 'lepasbaju' && <Part p={propTex('jersey')} y={lerp(0.36, 1.23, sm(typeof c.pointUp === 'number' ? c.pointUp : 1))} z={back ? 0.001 : 0.0475} />}

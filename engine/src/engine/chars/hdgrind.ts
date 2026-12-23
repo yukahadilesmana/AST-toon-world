@@ -193,7 +193,7 @@ function teksturPath(g: G, v: VW, rx: number, ry: number) { const q = (cx: numbe
 /** part of a superellipse (a: 0 = right, PI = left, PI..2PI = the top half; y down) */
 export const dome = (a0: number, a1: number, kx: number, ky: number, n = 2.2, N = 48): P2[] => Array.from({length: N + 1}, (_, i) => { const a = a0 + (a1 - a0) * i / N, c = Math.cos(a), t = Math.sin(a); return [Math.sign(c) * Math.abs(c) ** (2 / n) * kx, Math.sign(t) * Math.abs(t) ** (2 / n) * ky] as P2; });
 /** buzz cut with a skin fade: a crisp hairline, thousands of 3 mm hairs, thinning out to nothing above the ears */
-function cepakPaint(g: G, rx: number, ry: number, v: VW, col: string, inkEdge: () => void) { const r = rng(v === 'front' ? 911 : v === 'side' ? 547 : 733);
+function cepakPaint(g: G, rx: number, ry: number, v: VW, col: string, inkEdge: (P: () => void) => void) { const r = rng(v === 'front' ? 911 : v === 'side' ? 547 : 733);
   const top = () => { g.beginPath(); if (v === 'front') { const D = dome(Math.PI + 0.3, Math.PI * 2 - 0.3, 1.04 * rx, 1.075 * ry); g.moveTo(...D[0]); for (const q of D.slice(1)) g.lineTo(...q); g.quadraticCurveTo(0.9 * rx, -0.5 * ry, 0.8 * rx, -0.6 * ry); g.quadraticCurveTo(0.72 * rx, -0.66 * ry, 0.6 * rx, -0.67 * ry); g.quadraticCurveTo(0, -0.75 * ry, -0.6 * rx, -0.67 * ry); g.quadraticCurveTo(-0.72 * rx, -0.66 * ry, -0.8 * rx, -0.6 * ry); g.quadraticCurveTo(-0.9 * rx, -0.5 * ry, ...D[0]); }
     else if (v === 'side') { const D = dome(Math.PI - 0.12, Math.PI * 2 - 0.72, 1.045 * rx, 1.075 * ry); g.moveTo(...D[0]); for (const q of D.slice(1)) g.lineTo(...q); g.quadraticCurveTo(0.6 * rx, -0.6 * ry, 0.34 * rx, -0.46 * ry); g.quadraticCurveTo(0.18 * rx, -0.28 * ry, 0.1 * rx, -0.2 * ry); g.quadraticCurveTo(-0.3 * rx, -0.3 * ry, -0.5 * rx, -0.12 * ry); g.quadraticCurveTo(-0.7 * rx, 0.1 * ry, ...D[0]); }
     else { const D = dome(Math.PI + 0.06, Math.PI * 2 - 0.06, 1.045 * rx, 1.075 * ry); g.moveTo(...D[0]); for (const q of D.slice(1)) g.lineTo(...q); g.quadraticCurveTo(0, 0.26 * ry, ...D[0]); } g.closePath(); };
@@ -204,13 +204,13 @@ function cepakPaint(g: G, rx: number, ry: number, v: VW, col: string, inkEdge: (
   for (let i = 0; i < 5200; i++) { const x = (r() * 2.2 - 1.1) * rx, y = (-1.2 + 1.5 * r()) * ry, a = S ? 0.25 : x / rx * 0.8, L = 0.0058 + 0.0052 * r(), t = r(); line(g, [[x, y], [x + Math.sin(a) * L, y - Math.cos(a) * L]], 0.0014 + 0.0009 * r(), t < 0.42 ? 'rgba(4,3,8,.95)' : t < 0.82 ? 'rgba(74,68,92,.85)' : 'rgba(140,134,166,.7)'); }
   // soft scalp light on the crown, made of brighter hairs
   for (let i = 0; i < 620; i++) { const a = r() * 6.3, q = Math.sqrt(r()), x = (S ? 0.1 : -0.3) * rx + Math.cos(a) * q * 0.42 * rx, y = -0.96 * ry + Math.sin(a) * q * 0.13 * ry; line(g, [[x, y], [x + (x / rx) * 0.003, y - 0.0066]], 0.0013, `rgba(196,192,222,${0.62 * (1 - q)})`); }
-  g.restore(); top(); inkEdge(); }
-export function hairGB(g: G, st: HairGB, rx: number, ry: number, v: VW, col: string, inkEdge: () => void) { if (st === 'cepak') { cepakPaint(g, rx, ry, v, col, inkEdge); return; }
+  g.restore(); inkEdge(top); }
+export function hairGB(g: G, st: HairGB, rx: number, ry: number, v: VW, col: string, inkEdge: (P: () => void) => void) { if (st === 'cepak') { cepakPaint(g, rx, ry, v, col, inkEdge); return; }
   const D = HG[st][v], r = rng(st.length * 137 + v.length * 19), P = () => { g.beginPath(); if (st === 'tekstur') teksturPath(g, v, rx, ry); else smooth(g, D.path, rx, ry); };
   P(); g.fillStyle = col; g.fill(); g.save(); P(); g.clip(); const tones = ['rgba(6,4,10,.9)', 'rgba(72,66,88,.85)', 'rgba(6,4,10,.75)', 'rgba(104,96,124,.75)', 'rgba(50,45,62,.95)', 'rgba(134,126,156,.6)'];
   for (const F of D.fields) for (let k = 0; k < F.n; k++) { const s = (k + r()) / F.n, u0 = r() * 0.5, u1 = Math.min(1.05, u0 + 0.4 + 0.5 * r()), pts: P2[] = [], wob = (r() - 0.5) * 0.045, ph = r() * 6; for (let i = 0; i <= 12; i++) { const u = u0 + (u1 - u0) * i / 12, a = cat(F.a, u), b = cat(F.b, u), w = wob * Math.sin(ph + u * 5); pts.push([(a[0] + (b[0] - a[0]) * s + w) * rx, (a[1] + (b[1] - a[1]) * s) * ry]); } strand(g, pts, 0.0036 + 0.006 * r(), tones[Math.floor(r() * tones.length)]); }
   for (const [a, c, b] of D.shine) for (let k = 0; k < 7; k++) { const o = (k - 3) * 0.022, pts: P2[] = [], e0 = 0.12 * r(), e1 = 1 - 0.12 * r(); for (let i = 0; i <= 10; i++) { const t = e0 + (e1 - e0) * i / 10, q = 1 - t; pts.push([(q * q * a[0] + 2 * q * t * c[0] + t * t * b[0] + o * 0.6) * rx, (q * q * a[1] + 2 * q * t * c[1] + t * t * b[1] + o) * ry]); } strand(g, pts, 0.004 + 0.004 * r(), k % 2 ? 'rgba(226,224,244,.8)' : 'rgba(160,156,190,.8)'); }
-  g.restore(); P(); inkEdge(); }
+  g.restore(); inkEdge(P); }
 
 // ---------- head gear ----------
 /** baseball cap, black twill: six panels with double stitches, eyelets, button, our own stitched mark (ring + bolt), a curved visor with rows of stitches and a sand-coloured underside */

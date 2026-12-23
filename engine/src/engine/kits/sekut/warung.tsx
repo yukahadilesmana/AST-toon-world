@@ -138,6 +138,8 @@ let _gd: THREE.BufferGeometry | undefined;
 
 // ================================================================ state + set
 export type TvId = 'pwk' | 'live' | 'mati';
+/** one desk mic anywhere (the capsule looks to +x; ry = Math.PI turns it to -x) */
+export const MikMeja: React.FC<{p: V3; ry?: number; s?: number}> = ({p, ry = 0, s = 1}) => <group position={p} rotation={[0, ry, 0]} scale={s}><Rakit k="wMik" f={mikG} /></group>;
 export type WarungState = {
   tv: TvId; tvM?: THREE.Material;               // picture on the TV (tvM = any other screen material)
   goyang: number;                               // 0..1 how hard the sachet strips swing (perfume gust, cough)
@@ -148,7 +150,7 @@ export type WarungState = {
   spanduk: number;                              // SURPRISE banner 0..1
   /** no podcast table with its things (shots that look at the door) */ tanpaMeja?: boolean;
   kalender?: {hari: string; angka: string; merah?: boolean; sobek?: {hari: string; angka: string; k: number}[]};
-  tanpaMik?: 'L' | 'R'; panci?: number;         // hide a mic; casserole hop (m)
+  tanpaMik?: 'L' | 'R' | 'LR'; panci?: number;  // hide a mic (or both); casserole hop (m)
   naik?: number;                                // everything on the table hops (m)
 };
 export const WARUNG0 = (): WarungState => ({tv: 'pwk', goyang: 0.12, kopi: [WX + 0.45, MEJA_Y, 0.24], isi: 0.85, depan: false, pintu: 0, cahaya: 0, lampu: 1, spanduk: 0});
@@ -167,7 +169,7 @@ const kalM = (h: string, a: string, m = false) => gbrS('kld' + h + a + m, () => 
 export const WarungSet: React.FC<{f: number; st: WarungState; cam: THREE.Vector3}> = ({f, st, cam}) => { if (Math.abs(cam.x - WX) > 14) return null; ENV.envMode.value = 1; const nk = st.naik ?? 0, L = st.lampu, hx = (i: number) => nk * (0.6 + 0.4 * hh(i, 9)); return (<group position={[WX, 0, 0]}>
   <Rakit k="wRuang" f={ruang} /><Rakit k="wLemari" f={lemari} /><Rakit k="wBarang" f={barang} /><Rakit k="wKerat" f={kerat} p={[-1.5, 0, -0.95]} r={[0, 0.12, 0]} /><Rakit k="wKal1" f={kalengG('YAPPER', 1)} p={[0.97, 1.6, -1.08]} r={[0, -0.06, 0]} /><Rakit k="wKal2" f={kalengG('STUDIO', 2)} p={[1.38, 1.6, -1.08]} r={[0, -0.12, 0]} />
   {!st.tanpaMeja && <Rakit k="wMeja" f={meja} />}<Rakit k="wBangku" f={bangku} p={[-0.81, 0, 0.1]} /><Rakit k="wBangku" f={bangku} p={[0.81, 0, 0.1]} />{!st.tanpaMeja && <><Rakit k="wPanci" f={panci} p={[0, MEJA_Y + (st.panci ?? 0) + hx(1), 0.0]} /><Rakit k="wPernik" f={pernik} p={[0, hx(2), 0]} /></>}
-  {!st.tanpaMeja && st.tanpaMik !== 'L' && <Rakit k="wMik" f={mikG} p={[-0.36, MEJA_Y + hx(3), 0.05]} r={[0, Math.PI, 0]} />}{!st.tanpaMeja && st.tanpaMik !== 'R' && <Rakit k="wMik" f={mikG} p={[0.36, MEJA_Y + hx(4), 0.05]} />}
+  {!st.tanpaMeja && st.tanpaMik !== 'L' && st.tanpaMik !== 'LR' && <Rakit k="wMik" f={mikG} p={[-0.36, MEJA_Y + hx(3), 0.05]} r={[0, Math.PI, 0]} />}{!st.tanpaMeja && st.tanpaMik !== 'R' && st.tanpaMik !== 'LR' && <Rakit k="wMik" f={mikG} p={[0.36, MEJA_Y + hx(4), 0.05]} />}
   <Tube pts={[[-0.34, MEJA_Y + 0.9, 0.05], [-0.3, MEJA_Y + 0.9, 0]]} r={0.001} m={hitamM()} />
   {!st.tanpaMeja && [-1, 1].map((s) => <Tube key={s} pts={[[s * 0.345, MEJA_Y + 0.27, 0.02], [s * 0.31, MEJA_Y + 0.14, -0.04], [s * 0.33, MEJA_Y + 0.012, -0.1], [s * 0.24, MEJA_Y + 0.008, -0.22], [s * 0.3, MEJA_Y + 0.008, -0.38], [s * 0.3, MEJA_Y - 0.1, -0.42]]} r={0.0055} m={hitamM()} seg={40} />)}
   {!st.tanpaMeja && st.kopi && <GelasKopi p={[st.kopi[0] - WX, st.kopi[1] + hx(5), st.kopi[2]]} isi={st.isi} f={f} />}{st.kopiKanan && <GelasKopi p={[-0.46, MEJA_Y + hx(6), 0.24]} isi={0.85} f={f + 20} ry={2} />}
