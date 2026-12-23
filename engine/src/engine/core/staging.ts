@@ -42,6 +42,7 @@ export type Stage = ReturnType<typeof stage>;
 /** per-person velocity (m/frame) from the neighbouring frame of the same shot -> walk direction / view choice */
 export function velocities(f: number, st: Stage) {
   const name = shotAt(f).name, nf = shotAt(f + 1).name === name && f + 1 < TOTAL ? f + 1 : f - 1, o = stage(nf), sgn = nf > f ? 1 : -1;
+  stage(f);   // a story may keep "the room being drawn" (lights read it): leave it on this frame, not on the neighbour's
   return st.people.map((p, i) => { const q = o.people[i]; if (!q || q.who !== p.who) return null;
     const v = new THREE.Vector3((q.p[0] - p.p[0]) * sgn, 0, (q.p[2] - p.p[2]) * sgn); return v.length() > 1 ? new THREE.Vector3() : v; });
 }
