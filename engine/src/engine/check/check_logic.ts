@@ -22,7 +22,7 @@ export function logic(): LogicIssue[] {
 for (let f = 0; f < TOTAL; f++) {
   const st = stage(f), P = st.people, K = st.cars.map(carB), R = (w: string) => 0.2 * ((LOOKS as any)[w]?.scale ?? 1);
   P.forEach((a, j) => {
-    for (let k = j + 1; k < P.length; k++) if (!a.inCar && !P[k].inCar && Math.hypot(a.p[0] - P[k].p[0], a.p[2] - P[k].p[2]) < R(a.who) + R(P[k].who)) note('PP', f, `${a.who}/${P[k].who}${a.bg || P[k].bg ? ' (bg)' : ''}`);
+    for (let k = j + 1; k < P.length; k++) if (!a.inCar && !P[k].inCar && Math.abs(a.p[1] - P[k].p[1]) < 0.75 && Math.hypot(a.p[0] - P[k].p[0], a.p[2] - P[k].p[2]) < R(a.who) + R(P[k].who)) note('PP', f, `${a.who}/${P[k].who}${a.bg || P[k].bg ? ' (bg)' : ''}`);
     if (!a.inCar) K.forEach((b, k) => { if (circB(a.p[0], a.p[2], R(a.who), b)) note('PCAR', f, `${a.who}${a.bg ? '(bg)' : ''}/car${k}`); });
     for (const b of SOL) if (b[3] > a.p[1] + 0.04 && b[2] < a.p[1] + 1.9 && a.p[0] > b[0] - R(a.who) * 0.8 && a.p[0] < b[1] + R(a.who) * 0.8 && a.p[2] > b[4] - R(a.who) * 0.8 && a.p[2] < b[5] + R(a.who) * 0.8 && !(b[6].startsWith('bldg') && false)) { note('PS', f, `${a.who}${a.bg ? '(bg)' : ''} in ${b[6]}`); break; }
     st.meters.forEach((m, k) => { if (Math.hypot(a.p[0] - m.p[0], a.p[2] - m.p[2]) < R(a.who) + 0.1) note('PM', f, `${a.who}/meter${k}`); });

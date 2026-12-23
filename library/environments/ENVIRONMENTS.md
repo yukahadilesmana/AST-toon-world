@@ -194,6 +194,17 @@ No lens blur (dof 0 on every key). State `WlState` / `WL0()` (`wl` in stage.ts);
 - FX are drawn in push order (later = on top): push sparkles before the word card. Scoreboard shots: aim at y 2.42, so that the score stays above the caption.
 - The stream overlay (LIVE badge, viewers, clock, score, chat) is HTML in the story's `hud.tsx` (exported as `Hud` from `set.tsx`), so its letters are always sharp.
 
+## 23 · RACE CIRCUIT, graffiti wall, wedding arch, cockpit and the CEO PLAZA (`kits/balapan/`: `sirkuit.tsx`, `adegan.tsx`, `gedung.tsx`, `mobil.tsx` + `*_cat.ts` = canvas pictures, 2026-12-23)
+Every small set is far away from the circuit on x: `XT` graffiti wall with amplifiers (Bedul the punk), `XN` wedding under the flower arch, `XF` footwell, `XK` cockpit, `XP` plaza in front of TANS TV with the ALLODUL tower (`GedungTans`, `MenaraAllodul`). Props: `KursiCEO` (red buttoned throne with a gold crown), `KameraTV`, `Mik`, `Uang` (banknotes), `Konfeti`, `Efek` = all comic cards (`FXT` pictures, `KATA` words, always drawn on top through `Overlay`). `Langit` = sky that follows the camera, day or dusk. Baked fans: `public/kit_balapan/` + `muatPenonton` (export it as `preload` from `set.tsx`).
+
+## 24 · COFFEE-STALL PODCAST and the places of a reunion story (`kits/sekut/`: `warung.tsx`, `tempat.tsx`, `tempat2.tsx`, `fx.tsx` + `gambar*.ts` = pictures, `huruf3.ts` = 3D letters, `peta.ts` = islands, 2026-12-23)
+No lens blur; free camera from the story's own table (`free` key). Each place is a component with a small state object that is a pure function of the frame.
+- **Coffee stall** (`WX` 2000, `WarungSet`, `WARUNG0()`): oak shelves with bottles, snack bags and cans, 13 swinging sachet strips, TV (`tv`), white table with two mics and a casserole, benches. Seats `KURSI_MANTAN` (left) and `KURSI_BEDUL` (right). `depan: true` = the studio door side: `pintu` (door angle), `cahaya` (light behind it), ON AIR box, tear-off `kalender`; `tanpaMeja` hides the table for shots that look at the door; `spanduk` = SURPRISE banner; `naik` = everything on the table hops.
+- `tempat.tsx`: tycoon mansion `RX` (gate `gerbang` 0..1, `nada` 'biru' / 'sore', rose arch bench at `LENG_X`, heart hedge at `HATI_X`), radio booth `DX` (black curtain, neon), rainy bedroom `KX`.
+- `tempat2.tsx`: cinema stage `BX` (title board, rating podiums, two posters that crash), gossip lane `NX`, map of Indonesia `PTX` (`petaXZ(lon, lat)`), giant phone `HPX`, den of the stall heroes `MKX`, `PlazaCEO` (the plaza dressed for the new CEO).
+- `fx.tsx`: `HatiBelah` (3D heart: `retak`, `pecah`, `jatuh`), `Ngengat` (moth from an empty wallet), `Pita` (perfume ribbon along a path, tapered ends: a ribbon with a blunt end on a face looks like a tongue), `TetesKopi`, `Koin`, `Jerami`, `Tanya`, `Huruf3` (letters that fall one by one).
+- Colours that must stay strong (gold letters, hearts, banners) use unlit painted textures (`nyala`, `em`, `MeshBasicMaterial`): lit gloss goes pale under room lights. Gold letters on a bright facade need a dark board behind them.
+
 ## Palette (base, flat — not the premium light/grade)
 | use | colours |
 |---|---|

@@ -15,7 +15,8 @@ export type ActName = 'idle' | 'walk' | 'talk' | 'push' | 'point' | 'cross' | 'f
   | 'dansa' | 'goyang' | 'izin' | 'tampol' | 'cekik' | 'gulat' | 'ngopi'
   | 'doa' | 'lipat' | 'gelas' | 'tunduk' | 'dongak' | 'gebrak' | 'bibir' | 'semprot' | 'kipas' | 'piala' | 'gendong' | 'dorong' | 'intip' | 'ajak' | 'meja' | 'pialas' | 'siu'
   | 'pesawat' | 'lompat' | 'lepasbaju' | 'pasangwig' | 'tempel' | 'lalat' | 'sst' | 'pluit' | 'lup' | 'kartu' | 'sodor' | 'tepuk' | 'popcorn' | 'tasdepan' | 'geleng' | 'curiga' | 'silau'
-  | 'pangku' | 'lututk' | 'kibar' | 'kibar2' | 'tunjuk' | 'lemes' | 'mohon' | 'pencet' | 'pegangdua' | 'tepokp' | 'nyetir' | 'jinjit' | 'guling' | 'ketokjam' | 'angkatb' | 'kibarl' | 'pamer';
+  | 'pangku' | 'lututk' | 'kibar' | 'kibar2' | 'tunjuk' | 'lemes' | 'mohon' | 'pencet' | 'pegangdua' | 'tepokp' | 'nyetir' | 'jinjit' | 'guling' | 'ketokjam' | 'angkatb' | 'kibarl' | 'pamer'
+  | 'dompet' | 'seruput' | 'keselek' | 'batuk' | 'tameng' | 'lempar';
 export type PersonP = {
   who: Who; p: V3; act?: ActName; expr?: Expr;
   from?: {act: ActName; expr?: Expr}; k?: number;     // cross-fade from a previous action (k: 0 = from, 1 = act)
@@ -96,6 +97,7 @@ export type Pose = {
   hd: number; hy: number; turn: number; look: number; lookY: number; brow: number; hat: number;
   aL: Arm; aR: Arm; lL: Leg; lR: Leg; stL: number; stR: number; hL: HandK; hR: HandK;
   expr: Expr; vis: Vis; blink: boolean; sweat: number; swing: number;
+  /** front view: length factors [upper arm, forearm] of an arm that comes towards the lens (foreshortened) */ uvL?: [number, number]; uvR?: [number, number];
 };
 const NUM: (keyof Pose)[] = ['x', 'y', 'sq', 'lean', 'tilt', 'tsy', 'sh', 'hd', 'hy', 'turn', 'look', 'lookY', 'brow', 'hat', 'stL', 'stR', 'sweat', 'swing'];
 const base = (): Pose => ({x: 0, y: 0, sq: 1, lean: 0, tilt: 0, tsy: 1, sh: 0, hd: 0, hy: 0, turn: 0, look: 0, lookY: 0, brow: 0, hat: 0,
@@ -122,6 +124,8 @@ const micArm = ([ex, ey, fx, fy, hem]: number[]) => { const dx = fx - ex, dy = f
   return {a: [a0, a1, 0] as Arm, uk: Math.hypot(ex, ey) / SK.UA, vk: Math.hypot(dx, dy) / SK.FA, hem}; };
 const MICA = micArm([0.088, -0.148, -0.09, 0.004, 0.6]);
 const HIP_HAND: Arm = armIK(0.2, 0.03, 1);
+/** front view: an arm given by its elbow [ex, ey] and hand [hx, hy] (hip coordinates, x outward); the bones are foreshortened to fit, so the elbow stays out at the side and never folds over the chest */
+const siku = (ex: number, ey: number, hx: number, hy: number): {a: Arm; uv: [number, number]} => { const ux = ex - SK.SX, uy = ey - SK.SY, dx = hx - ex, dy = hy - ey, a0 = Math.atan2(ux, -uy); let a1 = Math.atan2(dx, -dy) - a0; a1 = Math.atan2(Math.sin(a1), Math.cos(a1)); return {a: [a0, a1, 0], uv: [Math.hypot(ux, uy) / SK.UA, Math.hypot(dx, dy) / SK.FA]}; };
 
 /** R21 space gym: seatless-bike crank relative to the hips (forward x, down y, radius) and the hip height on the bike */
 export const CRANK: [number, number, number] = [0.12, -0.27, 0.07];
@@ -262,8 +266,8 @@ const ACTS: Record<ActName, (c: Ctx) => Pose> = {
   },
   lookSide: (c) => { const p = idle(c), d = c.dir; p.turn = 0.4 * d; p.look = 0.9 * d; p.hd = -0.05 * d + 0.02 * Math.sin(c.t * 1.3); return p; },
   think: (c) => {
-    const p = idle(c), e = sm(c.lf / 8);
-    p.aR = blendArm(p.aR, armIK(0.04, SK.NECK + SK.HC - SK.RY * 0.92, 1), e); p.aL = blendArm(p.aL, armIK(-0.13, 0.17, 1), e);
+    const p = idle(c), e = sm(c.lf / 8), side = c.view === 'side';
+    p.aR = blendArm(p.aR, side ? armIK(0.236, 0.452, -1, 'side') : armIK(0.04, SK.NECK + SK.HC - SK.RY * 0.92, 1), e); p.aL = blendArm(p.aL, side ? armIK(0.2, 0.2, -1, 'side') : armIK(-0.13, 0.17, 1), e);
     p.hd = 0.09 + 0.025 * Math.sin(c.f * 0.15); p.look = 0.7; p.lookY = 0.012; p.turn = 0.12;
     return p;
   },
@@ -708,7 +712,7 @@ const ACTS: Record<ActName, (c: Ctx) => Pose> = {
   lemes: (c) => {   // out of energy: the cheek sinks into the fist, the other arm lies on the desk, slow nods
     const p = idle(c), e = sm(c.lf / 10), n = Math.pow(pos(Math.sin(c.f * 0.06 + c.s)), 6); p.aR = blendArm(p.aR, armIK(0.232, SK.NECK + 0.1 - 0.012 * n, -1), e); p.hR = 'fist'; p.aL = blendArm(p.aL, armIK(0.05, 0.13, 1), e); p.hL = 'flat'; p.tilt = -0.12 * e; p.hd = (-0.16 - 0.06 * n) * e; p.hy = (-0.02 - 0.014 * n) * e; p.sh = -0.012 * e; p.lookY = -0.01 * e; p.brow = -0.004; return p; },
   mohon: (c) => {   // please, please: both palms together in front of the mouth, shaking
-    const p = idle(c), e = backOut(c.lf / 7), q = Math.sin(c.f * 0.8); p.aR = blendArm(p.aR, armIK(0.022, 0.4 + 0.012 * q, 1), e); p.aL = blendArm(p.aL, armIK(0.022, 0.4 + 0.012 * q, 1), e); p.hL = p.hR = 'palm'; const r = -(p.aR[0] + p.aR[1]) + Math.PI - 0.16; p.aR[2] = r; p.aL[2] = -(p.aL[0] + p.aL[1]) + Math.PI - 0.16; p.hy = -0.012 * e; p.hd = 0.03 * q; p.lookY = 0.008; return p; },
+    const p = idle(c), e = backOut(c.lf / 7), q = Math.sin(c.f * 0.8), sk = siku(0.252, 0.232 + 0.006 * q, 0.02, 0.362 + 0.012 * q), A = c.view === 'side' ? armIK(0.022, 0.4 + 0.012 * q, 1) : sk.a; if (c.view !== 'side') { p.uvR = [lerp(1, sk.uv[0], e), lerp(1, sk.uv[1], e)]; p.uvL = p.uvR; } p.aR = blendArm(p.aR, A, e); p.aL = blendArm(p.aL, A, e); p.hL = p.hR = 'palm'; const r = -(p.aR[0] + p.aR[1]) + Math.PI - 0.16; p.aR[2] = r; p.aL[2] = -(p.aL[0] + p.aL[1]) + Math.PI - 0.16; p.hy = -0.012 * e; p.hd = 0.03 * q; p.lookY = 0.008; return p; },
   pencet: (c) => {   // the car key held out: the arm forward and up, a small press on every beat
     const p = idle(c), e = backOut(c.lf / 7), n = Math.pow(pos(Math.sin(c.f * 0.4 + c.s)), 6); p.aR = blendArm(p.aR, c.view === 'side' ? [1.72 + 0.06 * n, 0.12, 0] : [1.35, 1.0 + 0.1 * n, 0], e); p.hR = 'fist'; p.aL = blendArm(p.aL, HIP_HAND, e); p.tilt = -0.02 * e; p.hd = -0.03 + 0.03 * n; return p; },
   pegangdua: (c) => {   // both hands grabbing the edges of something in front (a monitor), shaking it
@@ -721,6 +725,19 @@ const ACTS: Record<ActName, (c: Ctx) => Pose> = {
     const p = walk(c, 0.95, c.pace * 0.6), ph = TAU * c.pace * 0.6 * c.t + c.s * 2; if (c.view === 'side') { p.aR = [0.85 + 0.16 * Math.sin(ph), 1.05, -1.3]; p.aL = [0.7 - 0.16 * Math.sin(ph), 1.15, -1.3]; p.lean = 0.16; } else { p.aR = [0.75, 1.2, -1.0]; p.aL = [0.75, 1.2, -1.0]; } p.hL = p.hR = 'open'; p.y = 0.02 * Math.abs(Math.sin(ph)); p.hd = -0.05; return p; },
   guling: (c) => {   // rolling on the grass, holding the shin (use with roll): curled up, both hands down on the near leg
     const p = idle(c), q = Math.sin(c.f * 0.5 + c.s); p.lR = [1.35 + 0.08 * q, -1.6, 0, 0]; p.lL = [0.85 - 0.06 * q, -1.25, 0, 0]; p.aR = c.view === 'side' ? armIK(0.3, 0.02, -1, 'side') : armIK(0.2, 0.02, 1); p.aL = c.view === 'side' ? armIK(0.27, 0.0, -1, 'side') : armIK(0.1, 0.02, 1); p.hL = p.hR = 'fist'; p.lean = 0.22; p.hd = -0.12 + 0.1 * q; return p; },
+  // ---- SEKUT (2026-12-23, Bedul ketemu mantan di podcast warung kopi) ----
+  dompet: (c) => {   // both hands hold something open in front of the belly (prop skDompet / skKado); pointUp 0..1 = how high; swing = shaking it empty
+    const p = idle(c), e = backOut(c.lf / 7), k = c.pointUp, q = Math.sin(c.f * 0.16 + c.s), a = armIK(0.142, lerp(0.175, 0.4, k) + 0.004 * q, 1); a[2] = -Math.PI + 0.5 - a[0] - a[1]; p.aR = blendArm(p.aR, a, e); p.aL = blendArm(p.aL, a, e); p.hR = p.hL = 'grip'; p.lookY = -0.02 * (1 - k) * e; p.hy = -0.012 * (1 - k) * e; p.hd *= 0.5; p.tilt *= 0.5; return p; },
+  seruput: (c) => {   // the glass in the right hand (prop skKopi): pointUp 0 = held at the chest .. 1 = at the lips, head tipped back a little
+    const p = idle(c), e = sm(c.lf / 6), k = sm(c.pointUp), side = c.view === 'side', sk = siku(lerp(0.268, 0.262, k), lerp(0.235, 0.335, k), lerp(0.1, 0.03, k), lerp(0.262, 0.485, k)), a = side ? armIK(lerp(0.31, 0.262, k), lerp(0.3, 0.512, k), -1, 'side') : sk.a; if (!side) p.uvR = [lerp(1, sk.uv[0], e), lerp(1, sk.uv[1], e)]; p.aR = blendArm(p.aR, a, e); p.hR = 'grip'; p.swing = (side ? 0.55 : 0.12) * k; p.hd = (side ? -0.1 : -0.03) * k * e; p.lookY = 0.008 * k; p.aL = blendArm(p.aL, side ? [0.55, 0.62, 0] : armIK(0.07, 0.16, 1), e); p.hL = 'flat'; return p; },
+  keselek: (c) => {   // something went down the wrong way: both hands at the throat, stiff, trembling, the head pushed up; pointUp = strength 0..1
+    const p = idle(c), e = backOut(c.lf / 5), k = c.pointUp || 1, q = Math.sin(c.f * 2.1) * k, side = c.view === 'side', sR = siku(0.262, 0.27 + 0.006 * q, 0.05, 0.415), sL = siku(0.255, 0.262 - 0.006 * q, 0.036, 0.392); if (!side) { p.uvR = [lerp(1, sR.uv[0], e), lerp(1, sR.uv[1], e)]; p.uvL = [lerp(1, sL.uv[0], e), lerp(1, sL.uv[1], e)]; } p.aR = blendArm(p.aR, side ? armIK(0.13, 0.43, -1, 'side') : sR.a, e); p.aL = blendArm(p.aL, side ? armIK(0.1, 0.415, -1, 'side') : sL.a, e); p.hR = p.hL = 'fist'; p.x = 0.008 * q; p.hd = 0.022 * q; p.hy = 0.016 * e; p.sh = 0.02 * e; p.tsy = 1 + 0.02 * e; p.brow = 0.014; return p; },
+  batuk: (c) => {   // coughing: pointUp 1 = the whole body thrown forward, 0 = the breath between two coughs; the fist in front of the chest
+    const p = idle(c), k = c.pointUp, side = c.view === 'side', j = Math.sin(c.f * 2.3) * k; p.aR = side ? armIK(0.2, lerp(0.36, 0.26, k), -1, 'side') : armIK(0.12, lerp(0.3, 0.22, k), 1); p.aL = side ? armIK(0.06, 0.15, -1, 'side') : armIK(0.02, 0.15, 1); p.hR = 'fist'; p.hL = 'flat'; p.lean = side ? lerp(-0.1, 0.24, k) : 0; p.hd = side ? lerp(-0.08, 0.16, k) + 0.01 * j : 0.03 * j; p.hy = lerp(0.012, -0.05, k); p.lookY = lerp(0.012, -0.03, k); p.sh = 0.018 * k; p.tsy = 1 - 0.03 * k; p.brow = 0.014; return p; },
+  tameng: (c) => {   // a tray held up in front of the face as a shield (prop skNampan), the other hand calm on the lap; pointUp 0..1 = lifted
+    const p = idle(c), k = backOut(c.pointUp), side = c.view === 'side'; p.aR = side ? armIK(lerp(0.2, 0.335, k), lerp(0.12, 0.5, k), -1, 'side') : armIK(lerp(0.2, 0.16, k), lerp(0.1, 0.46, k), -1); p.hR = 'grip'; p.aL = side ? [0.42, 0.7, 0] : armIK(0.05, 0.1, 1); p.hL = 'flat'; p.hd = -0.03 * k; p.lean = side ? -0.05 * k : 0; return p; },
+  lempar: (c) => {   // throwing over the table: pointUp 0 = wound up over the head .. 1 = let go, the arm straight ahead
+    const p = idle(c), k = sm(c.pointUp), side = c.view === 'side'; p.aR = side ? [lerp(3.25, 1.5, k), lerp(0.5, 0.05, k), 0] : [lerp(2.9, 1.2, k), lerp(0.4, 0.2, k), 0]; p.hR = k > 0.4 ? 'open' : 'fist'; p.aL = side ? [lerp(0.9, -0.5, k), 0.5, 0] : HIP_HAND; p.hL = 'fist'; p.lean = side ? lerp(-0.22, 0.2, k) : 0; p.hd = side ? lerp(-0.08, 0.04, k) : 0; p.tsy = 1.02; p.brow = 0.008; return p; },
 };
 function blendArm(a: Arm, b: Arm, k: number): Arm { return [lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)]; }
 
@@ -870,7 +887,7 @@ const ZT: Record<View, {lL: number; lR: number; body: number; aL: number; aR: nu
 };
 
 /** PEMAIN NYAMAR: acts whose right hand is drawn in front of the face / whose prop is drawn between both hands */
-export const DEPAN = new Set(['tunjuk', 'mohon', 'lepasbaju', 'pasangwig', 'tempel', 'lalat', 'sst', 'pluit', 'lup', 'popcorn', 'silau']), DUA = new Set(['lepasbaju', 'pasangwig', 'popcorn', 'tasdepan']);
+export const DEPAN = new Set(['tunjuk', 'mohon', 'lepasbaju', 'pasangwig', 'tempel', 'lalat', 'sst', 'pluit', 'lup', 'popcorn', 'silau', 'seruput', 'keselek']), DUA = new Set(['lepasbaju', 'pasangwig', 'popcorn', 'tasdepan', 'dompet']);
 export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel?: THREE.Vector3 | null}> = ({c, f, cam, vel}) => {
   const L = LOOKS[c.who], S = L.scale ?? 1, hk = L.headK ?? 1, big = !!L.bigArms;
   const yaw = Math.atan2(cam.x - c.p[0], cam.z - c.p[2]);
@@ -903,12 +920,12 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
         <group position={[0, -SK.S, 0]} rotation={[0, 0, -s * (l[0] + l[1]) + s * l[2]]}><IF t={CR ? nikeTex(side, side ? far : s < 0, mirT) : foot} far={far} z={0.0002} /></group>
       </group>
     </group>);
-  const arm = (a: Arm, s: number, x: number, z: number, far: boolean, st: number, hand: HandK, basket: boolean, watch = false, phone = false, bottle = 0, mic = 0, obor = false, axe = false, prop?: PropK) => {
-    const ht = HF ? hdHandTex(hand) : handTex(hand, big, FACE, lc?.hand), hm = HF && !side && (s < 0) !== (hand === 'palm') ? -1 : 1, comp = -(torsoRot + s * (a[0] + a[1] + a[2])), mf = mic !== 0 && bareA && !side && !back, ma = MICA, uk = mf ? ma.uk : 1, vk = mf ? ma.vk : 1;   // SENTAUR mf: a bare mic arm (MICA): the forearm + hand lie in front of the sleeve, elbowTex hides the forearm's ink line inside the elbow
+  const arm = (a: Arm, s: number, x: number, z: number, far: boolean, st: number, hand: HandK, basket: boolean, watch = false, phone = false, bottle = 0, mic = 0, obor = false, axe = false, prop?: PropK, uv?: [number, number]) => {
+    const ht = HF ? hdHandTex(hand) : handTex(hand, big, FACE, lc?.hand), hm = HF && !side && (s < 0) !== (hand === 'palm') ? -1 : 1, comp = -(torsoRot + s * (a[0] + a[1] + a[2])), mf = mic !== 0 && bareA && !side && !back, ma = MICA, uk = mf ? ma.uk : uv && !side ? uv[0] : 1, vk = mf ? ma.vk : uv && !side ? uv[1] : 1;   // SENTAUR mf: a bare mic arm (MICA): the forearm + hand lie in front of the sleeve, elbowTex hides the forearm's ink line inside the elbow
     const q = CR ? Math.max(1, Math.round(st * 8) / 8) : 1, uaT = CR ? crLimbTex('U', SK.UA * q) : ua, faT = CR ? hdSkinTex('skF', SK.FA * q) : fa, slF = CR ? crLimbTex('F', SK.FA * q) : null;   // CR7
     return (
       <group position={[x, SK.SY * p.tsy + p.sh, z]} rotation={[0, 0, s * a[0]]}>
-        {(!mf || ma.hem < 1) && <IF t={uaT} sy={st * uk / q} far={far} />}{slv && <><Part p={slv.ink} sy={mf ? st * uk * ma.hem / 0.6 : st} far={far} z={0.0018} /><Part p={slv.fill} sy={mf ? st * uk * ma.hem / 0.6 : st} far={far} z={0.0021} /></>}
+        {(!mf || ma.hem < 1) && <IF t={uaT} sy={st * uk / q} far={far} />}{slv && <><Part p={slv.ink} sy={mf ? st * uk * ma.hem / 0.6 : st * uk} far={far} z={0.0018} /><Part p={slv.fill} sy={mf ? st * uk * ma.hem / 0.6 : st * uk} far={far} z={0.0021} /></>}
         {mf && ma.hem < 1 && <Part p={elbowTex(SK.UA, ma.hem, FACE)} sy={st * uk} far={far} z={0.0034} />}
         {!!L.patch && s === -1 && <Part p={patchTex(1, L.patch)} sy={st} z={lc ? 0.0018 : 0.0011} far={far} />}
         {CR && (side ? far : (s > 0) !== (back || mirT)) && <Part p={crBandTex(mirT)} y={-0.112 * st} z={0.0023} far={far} />}
@@ -947,14 +964,15 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
           {!!L.sarungHD && !c.noLegs && <Part p={sarungTex(L.sarungHD, side)} z={0.0098} />}
           <group position={[p.x, 0, 0]} rotation={[0, 0, torsoRot]}>
             <Part p={bodyTex(c.who, view, dir < 0 && !side && (!!L.num || !!L.hd), !!c.noLegs && !!L.phones && !!L.limbs)} z={Z.body} sy={p.tsy} />{L.hdBody === 'nyd' && <Part p={pinggangTex(c.who, view, dir < 0 && !side)} z={Z.body + 0.0006} sy={p.tsy} />}
-            {c.guitar && (side ? <group position={[-0.075, 0.2, Z.body - 0.006]} rotation={[0, 0, 1.15]}><Part p={guitarTex()} /></group>
-              : !back && <group position={[0.045, 0.15, Z.body + 0.004]} rotation={[0, 0, -0.42]}><Part p={guitarTex()} /></group>)}
-            {arm(p.aL, sg, shx[0], (c.act === 'piala' || c.act === 'lepasbaju' || c.act === 'pasangwig') && !back ? 0.0505 : Z.aL, side, p.stL, p.hL, false, !!L.watch && !L.jamKanan && (micW || !(lc && c.mic === 'L')), false, 0, c.mic === 'L' && !side ? -0.3 : 0, false, false, c.propL)}
+            {c.guitar && (side ? <group position={[-0.075, 0.2, Z.body - 0.006]} rotation={[0, 0, 1.15]}><Part p={guitarTex(!!L.hd)} /></group>
+              : !back && <group position={[0.045, 0.15, Z.body + 0.004]} rotation={[0, 0, -0.42]}><Part p={guitarTex(!!L.hd)} /></group>)}
+            {arm(p.aL, sg, shx[0], (c.act === 'piala' || c.act === 'lepasbaju' || c.act === 'pasangwig') && !back ? 0.0505 : Z.aL, side, p.stL, p.hL, false, !!L.watch && !L.jamKanan && (micW || !(lc && c.mic === 'L')), false, 0, c.mic === 'L' && !side ? -0.3 : 0, false, false, c.propL, p.uvL)}
             {c.bantal && c.bantal !== 'muka' && !back && <Part p={cushionTex(!!L.hd)} x={side ? 0.13 : 0.01} y={0.17} z={Z.body + 0.006} sx={side ? 0.6 : 1} />}{c.bantal === 'muka' && <Part p={cushionTex(true)} x={0.02} y={0.66} z={0.0445} />}
-            {arm(p.aR, 1, shx[1], (c.act === 'tutup' || c.act === 'bibir' || c.act === 'kipas' || c.act === 'piala' || DEPAN.has(c.act ?? '')) && !back ? 0.052 : Z.aR, false, p.stR, p.hR, !!c.basket, !!L.watch && !!L.jamKanan || !!lc && !!L.watch && c.mic === 'L' && !micW, !!c.phone, c.bottle ?? 0, c.mic && (side || c.mic === 'R') ? (side ? 0.15 : 0.3) : 0, !!c.obor, !!c.axe, c.prop === 'tumbler' || c.prop === 'piala' || DUA.has(c.act ?? '') ? undefined : c.prop)}
+            {arm(p.aR, 1, shx[1], (c.act === 'tutup' || c.act === 'bibir' || c.act === 'kipas' || c.act === 'piala' || DEPAN.has(c.act ?? '')) && !back ? 0.052 : Z.aR, false, p.stR, p.hR, !!c.basket, !!L.watch && !!L.jamKanan || !!lc && !!L.watch && c.mic === 'L' && !micW, !!c.phone, c.bottle ?? 0, c.mic && (side || c.mic === 'R') ? (side ? 0.15 : 0.3) : 0, !!c.obor, !!c.axe, c.prop === 'tumbler' || c.prop === 'piala' || DUA.has(c.act ?? '') ? undefined : c.prop, p.uvR)}
             {c.prop === 'jersey' && c.act === 'lepasbaju' && <Part p={propTex('jersey')} y={lerp(0.36, 1.23, sm(typeof c.pointUp === 'number' ? c.pointUp : 1))} z={back ? 0.001 : 0.0475} />}
             {c.prop === 'wig' && c.act === 'pasangwig' && <Part p={propTex('wig')} y={lerp(SK.NECK + SK.HC, 1.38, sm(typeof c.pointUp === 'number' ? c.pointUp : 1))} z={0.0475} />}
             {c.prop === 'popcorn' && c.act === 'popcorn' && !back && <Part p={propTex('popcorn')} x={side ? 0.17 : 0.0} y={0.2} z={Z.body + 0.004} />}
+            {(c.prop === 'skDompet' || c.prop === 'skKado') && c.act === 'dompet' && !back && <group position={[side ? 0.16 : 0, lerp(0.175, 0.4, typeof c.pointUp === 'number' ? c.pointUp : 0) + 0.004 * Math.sin(f * 0.16 + (c.seed ?? 0)), Z.body + 0.006]} rotation={[0, 0, p.swing]}><Part p={propTex(c.prop)} sx={side ? 0.5 : 1} /></group>}
             {c.prop === 'tas' && c.act === 'tasdepan' && <Part p={propTex('tas')} x={side ? 0.14 : 0} y={lerp(0.2, 0.42, typeof c.pointUp === 'number' ? c.pointUp : 1)} z={Z.body + 0.006} />}
             {c.prop === 'tumbler' && !back && <Part p={propTex('tumbler')} x={side ? 0.2 : 0} y={0.205} z={Z.body + 0.006} />}
             {c.prop === 'piala' && <Part p={propTex('piala')} x={c.act === 'pialas' ? 0.405 : 0} y={c.act === 'pialas' ? 0.6 + p.swing : lerp(0.02, 1.085, sm(typeof c.pointUp === 'number' ? c.pointUp : 1))} z={c.act === 'pialas' ? Z.aR - 0.001 : 0.0475} />}
@@ -963,8 +981,8 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
                 <Part p={headTex(c.who, view)} />
                 {/* FACES: 3/4 turn - features slide up to ~0.16 m*turn toward the look side and compress; eyes sit low and close under the brows */}
                 {!back && <group position={[(side ? 0.12 : 0.16) * turn * hk, p.lookY * hk, 0.002]} scale={[hk * (1 - 0.22 * Math.min(1, Math.abs(turn))), hk, 1]}>
-                  <Part p={eyesTex(eyeK, p.look * 2.2)} x={p.look * 0.024} y={-0.004} z={0.001} />
-                  <Part p={browsTex(ex.b, CR)} x={p.look * 0.014} y={(CR ? 0.057 : 0.066) + p.brow} z={0.0015} />
+                  <Part p={eyesTex(eyeK, p.look * 2.2, !!L.cantik)} x={p.look * 0.024} y={-0.004} z={0.001} />
+                  <Part p={browsTex(ex.b, CR, !!L.cantik)} x={p.look * 0.014} y={(CR ? 0.057 : 0.066) + p.brow} z={0.0015} />
                   <Part p={mouthTex(ex.m, p.vis)} x={p.look * 0.016 + (side ? 0.012 : 0)} y={-0.112} z={0.001} />
                   <Part p={accTex(c.who, side)} z={0.002} />
                   {c.tempel && <>{(c.tempel.janggut ?? 0) > 0.02 && <Part p={tempelTex('janggut')} y={-0.15} sx={lerp(0.5, 0.78, c.tempel.janggut!)} sy={c.tempel.janggut!} z={0.0042} />}

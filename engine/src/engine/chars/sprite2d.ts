@@ -29,7 +29,7 @@ export function drawToon(g: G, c: PersonP, f: number, view: View, dir: 1 | -1 = 
       if (!side && !back && !dL) aL(); if (!back && !dR) aR();
       at(0, SK.NECK * p.tsy + p.sh * 0.6 + p.hy, p.hd, () => { const cy = SK.HC * hk; img(headTex(c.who, view), 0, cy);
         if (!back) { g.save(); g.translate((side ? 0.12 : 0.16) * turn * hk, -(cy + p.lookY * hk)); g.scale(hk * (1 - 0.22 * Math.min(1, Math.abs(turn))), hk);
-          img(eyesTex(ex.e, p.look * 2.2), p.look * 0.024, -0.004); img(browsTex(ex.b, false), p.look * 0.014, 0.066 + p.brow); img(mouthTex(ex.m, p.vis), p.look * 0.016 + (side ? 0.012 : 0), -0.112); img(accTex(c.who, side));
+          img(eyesTex(ex.e, p.look * 2.2, !!LOOKS[c.who].cantik), p.look * 0.024, -0.004); img(browsTex(ex.b, false, !!LOOKS[c.who].cantik), p.look * 0.014, 0.066 + p.brow); img(mouthTex(ex.m, p.vis), p.look * 0.016 + (side ? 0.012 : 0), -0.112); img(accTex(c.who, side));
           const q = c.tempel; if (q) { if (q.janggut) img(tempelTex('janggut'), 0, -0.15, lerp(0.5, 0.78, q.janggut), q.janggut); if (q.lalat?.[0]) img(tempelTex('lalat1'), 0.128, -0.052, q.lalat[0], q.lalat[0]); if (q.lalat?.[1]) img(tempelTex('lalat2'), -0.082, -0.168, q.lalat[1], q.lalat[1]); if (q.kumis) at(0, -0.078 - (q.kumisY ?? 0), q.kumisR ?? 0, () => img(tempelTex('kumis'), 0, 0, q.kumis, q.kumis)); if (q.peluit) img(tempelTex('peluit'), 0, -0.112, q.peluit, q.peluit); if (q.kartu) at(0.01, 0.112, -0.14, () => img(tempelTex('kartu'), 0, 0, q.kartu, q.kartu)); }
           g.restore(); }
         const hat = hatTex(c.who, view); if (hat) img(hat, side ? 0.01 : 0, cy + p.hat); });

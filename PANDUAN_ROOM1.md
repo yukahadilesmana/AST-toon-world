@@ -69,3 +69,16 @@ Kalau digabung, hati-hati: nama karakter `bedulsma gbA gbB gbC gbD topi ustA was
 - Belum cukup: set polos, karakter datar tanpa kaki, orang kecil di tengah ruangan kosong.
 - Di tes, `--look full` bikin garis dobel tebal di kepala karakter HD berambut panjang; pakai `lite` kecuali sudah dicek.
 - Sebelum render penuh: render satu still per adegan, zoom, bandingkan dengan patokan.
+
+## 10. Pelajaran dari video "reuni di warung kopi" (23 Des 2026)
+- Posisi di meja podcast: **Bedul di kanan, mantannya di kiri** (permintaan user), di video dan di thumbnail.
+- Kata serapan dari bahasa Inggris ditulis pakai ejaan Inggris di subtitle (focus, team, surprise, moment).
+- Kamera bebas per adegan (`kam.ts` + tabel `look.ts`): semua set, staging, cahaya, dan kamera baca satu tabel waktu, jadi pindah adegan selalu di frame yang sama.
+- Alat cepat di `scripts/cepat/`: `foto.mjs` (still banyak frame, bundle sekali), `render.mjs` (render per 72 frame, 3 browser, 1.800 frame ±35 menit, potongan jadi bisa langsung dicek),
+  `cek_potong.py` (sheet + deteksi frame rusak), `cek_akhir.py` (sinkron suara, kedip, frame kosong).
+- Lengan tampak depan yang tangannya dekat dada, leher, atau mulut: pakai `siku()` di `rig.tsx`, jangan `armIK` (kelihatan patah).
+- Warna yang harus tetap kuat (tulisan emas, hati, spanduk) pakai material tanpa cahaya; tulisan emas di tembok terang butuh papan gelap di belakangnya.
+- SFX dan musik: tahan pita 260–4400 Hz waktu orang ngomong (±8 dB), hasil akhir −14 LUFS, lalu transkrip ulang mix-nya buat mastiin semua kata masih kebaca.
+- Render di belakang layar kepotong kalau lewat batas waktu bawaan (30 menit): kasih `timeout` paling panjang, dan selalu render per potongan supaya yang sudah jadi nggak hilang.
+- Pita atau asap yang "kesedot" ke hidung: kecilin lebarnya sampai hilang, jangan cuma dipendekin (sisa pendeknya jadi bentuk aneh di pipi).
+- Sinar lampu sorot ditaruh di belakang papan tulisan, jangan di depannya (tulisan jadi abu-abu).

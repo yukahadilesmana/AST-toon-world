@@ -7,6 +7,8 @@ import {jasHD, zipHD, kitHD, dasterHD, sleeveInner, handPaint, hairGB, capHD, at
 import {porHD, porLengan, porCelana, porKaos, banKapten, plester, nikeHD, rambutCR, telingaCR, wajahCR, senyumCR, berlian, pialaDunia, kepalaCR} from '../chars/hdcr7';   // CR7 toon
 import {jerseyNY, dadaNY, pinggangNY, pantaiNY, wasitNY, fansNY, kriboNY, pirangNY, kerudungNY, botakNY, plesterNY, kumisNY, lalatNY, catPipi, bulatNY, headsetNY, peluitNY, kartuNY, janggutPanjangNY, kainPantai, propNY, PROPNY, type PropNY} from '../chars/hdnyamar';   // PEMAIN NYAMAR
 import {jerseyWL, lenganWL, celanaWL, silaWL, rambutWL, kacaWL, jenggotWL, hachiWL, propWL, ukurWL, isWL, KITWL, type JsyWL, type SilaWL, type HairWL, type PropWL} from '../chars/hdlive';   // LIVE REACTION
+import {rambutBP, veilBP, gitarBP, tubuhBP, isBP, kumisBP, type HairBP, type BodyBP} from '../chars/hdbalap';   // BEDUL BALAPAN
+import {tubuhSK, jubahSK, topengSK, isSK, propSK, PROPSK, isPSK, type BodySK, type PropSK} from '../chars/hdsekut';   // SEKUT
 export const INK = '#2b2920';   // LINE-AGENT: source is olive-brown because the day grade/colour pass pulls dark G down ~15: renders ~#2d2122 like ref (ring median); old #241726 rendered #24092d magenta-black
 
 // ---------- skeleton (metres, adult, before Look.scale) ----------
@@ -49,16 +51,18 @@ export type Who = 'goldman' | 'woman' | 'man' | 'grandma' | 'youngman' | 'youngw
   | 'tbC' | 'tbA' | 'tbB' | 'tbCk' | 'tbAk' | 'tbBk' | 'gul1' | 'gul2' | 'pel1' | 'pel1h' | 'pel2' | 'pel3' | 'pel4'
   | 'gbA' | 'gbB' | 'gbC' | 'gbD' | 'gbCr' | 'gbBr' | 'bola7' | 'bola7r' | 'gbIs' | 'gbK1' | 'gbK2'
   | 'nyP' | 'nyPb' | 'nyPs' | 'nyPn' | 'nyW' | 'nyH' | 'nyL' | 'nyT1' | 'nyT2' | 'ny1' | 'ny2' | 'ny3' | 'ny4' | 'ny5' | 'ny6' | 'ny7' | 'ny8'
-  | 'wlP' | 'wlU' | 'wlN' | 'wlW' | 'wlWj' | 'wlWh' | 'wlWp' | 'wlWb' | 'wlPp' | 'wlUp' | 'wlNs' | 'wlJ' | 'wlJ2' | 'wlB' | 'wlB2' | 'wlBu' | 'wlK' | 'wlWm' | 'wlAr' | 'wlT1' | 'wlT2' | 'wlPj' | 'wlNb';
+  | 'wlP' | 'wlU' | 'wlN' | 'wlW' | 'wlWj' | 'wlWh' | 'wlWp' | 'wlWb' | 'wlPp' | 'wlUp' | 'wlNs' | 'wlJ' | 'wlJ2' | 'wlB' | 'wlB2' | 'wlBu' | 'wlK' | 'wlWm' | 'wlAr' | 'wlT1' | 'wlT2' | 'wlPj' | 'wlNb'
+  | 'blB' | 'blP' | 'blA' | 'blR' | 'blBc' | 'blBn' | 'blPn' | 'blT1' | 'blT2' | 'blT3'
+  | 'skB' | 'skBr' | 'skC' | 'skT1' | 'skT2' | 'skT3' | 'skH1' | 'skH2' | 'skH3';
 export type View = 'front' | 'side' | 'back';
 type HairNY = 'pirangB' | 'kribo' | 'wig' | 'kerudung' | 'botakNY';
-type HairStyle = HairWL | HairNY | 'part' | 'bob' | 'bun' | 'slick' | 'kid' | 'wave' | 'mohawk' | 'gondrong' | 'long' | 'pompadour' | 'crop' | 'mullet' | 'curly' | 'ikal' | 'cr7' | HairHD | HairGB;
+type HairStyle = HairBP | HairWL | HairNY | 'part' | 'bob' | 'bun' | 'slick' | 'kid' | 'wave' | 'mohawk' | 'gondrong' | 'long' | 'pompadour' | 'crop' | 'mullet' | 'curly' | 'ikal' | 'cr7' | HairHD | HairGB;
 type HatKind = 'fedora' | 'cloche' | 'cap' | 'boater' | 'khan' | 'helm' | 'blangkon' | 'straw' | 'fur' | 'band' | 'peci' | 'lamp' | 'kopiah' | 'beanie' | 'joki' | 'topiHD';
 type Outfit = 'suit' | 'vest' | 'overalls' | 'dress' | 'kid' | 'flight' | 'flannel' | 'tee' | 'koko';
 export type Look = {
   skin: string; hair: string; hairStyle: HairStyle; hat?: HatKind; hatCol?: string; hatBand?: string;
   outfit: Outfit; main: string; second: string; accent: string; pants?: string; apron?: boolean; dots?: string; lace?: boolean;
-  glasses?: boolean; studs?: boolean; robe?: boolean; mustache?: boolean; beard?: boolean; pearls?: boolean; chain?: boolean; pick?: boolean; shades?: boolean; lux?: boolean; ear?: boolean; watch?: boolean; print?: 'punk' | 'bird' | 'cat' | 'band' | 'rooster' | 'retro' | 'scrawl' | 'jungle' | 'plain' | 'mark' | 'psyche' | 'skull' | 'box' | 'tag' | 'silks' | 'asik' | 'nanas' | 'garis' | 'gulat'; hd?: boolean; wrist?: 'merah' | 'gelang' | 'hitam' | 'hijau' | 'perak' | 'digital'; kumis?: boolean; jari?: boolean; cat?: [string, string]; plesterH?: boolean; headset?: string; syal?: [string, string]; spons?: string; kumisNY?: boolean; jsy?: JsyWL; sila?: SilaWL; mikro?: boolean; kacaWL?: 'tebal' | 'gelap' | 'bulat'; jgt?: 'sol' | 'tipis' | 'kumis'; hachi?: boolean; jamKanan?: boolean; hdBody?: 'wl' | 'nyj' | 'nyd' | 'nyp' | 'nyw' | 'nyf' | 'jas' | 'zip' | 'bola' | 'daster' | 'por'; cr?: boolean; kaca?: 'ungu' | 'hitam' | 'atas'; cuff?: string; knit?: boolean; janggut?: boolean; lengan?: string; sarungHD?: [string, string, string]; sepatu?: ShoeK | 'nike'; shoeB?: string; sockY?: number; mask?: string; maskB?: string; phones?: boolean; legs?: string; patch?: string; markL?: boolean; noFade?: boolean; limbs?: {ua: string; fa: string; hand: string; thigh?: string; shin?: string; sock?: string}; utility?: boolean; specs?: boolean | 'bulat'; capBack?: boolean; bigArms?: boolean; sma?: boolean; work?: boolean; embro?: string; sarung?: string; goatee?: boolean; redEye?: boolean; bare?: boolean; leather?: boolean; team?: boolean; race?: string; kit?: 'arg' | 'egy' | 'gk' | 'ref'; num?: string; stubble?: boolean; trim?: boolean; rows?: boolean; scale?: number; headK?: number; wide?: number; shoe?: string;
+  glasses?: boolean; studs?: boolean; robe?: boolean; mustache?: boolean; beard?: boolean; pearls?: boolean; chain?: boolean; pick?: boolean; shades?: boolean; lux?: boolean; ear?: boolean; watch?: boolean; print?: 'punk' | 'bird' | 'cat' | 'band' | 'rooster' | 'retro' | 'scrawl' | 'jungle' | 'plain' | 'mark' | 'psyche' | 'skull' | 'box' | 'tag' | 'silks' | 'asik' | 'nanas' | 'garis' | 'gulat'; hd?: boolean; wrist?: 'emas' | 'merah' | 'gelang' | 'hitam' | 'hijau' | 'perak' | 'digital'; kumis?: boolean; jari?: boolean; cat?: [string, string]; plesterH?: boolean; headset?: string; syal?: [string, string]; spons?: string; kumisNY?: boolean; jsy?: JsyWL; sila?: SilaWL; mikro?: boolean; kacaWL?: 'tebal' | 'gelap' | 'bulat'; jgt?: 'sol' | 'tipis' | 'kumis'; hachi?: boolean; jamKanan?: boolean; kumisBP?: boolean; cantik?: boolean; topeng?: string; jubah?: string; hdBody?: BodySK | BodyBP | 'wl' | 'nyj' | 'nyd' | 'nyp' | 'nyw' | 'nyf' | 'jas' | 'zip' | 'bola' | 'daster' | 'por'; cr?: boolean; kaca?: 'ungu' | 'hitam' | 'atas'; cuff?: string; knit?: boolean; janggut?: boolean; lengan?: string; sarungHD?: [string, string, string]; sepatu?: ShoeK | 'nike'; shoeB?: string; sockY?: number; mask?: string; maskB?: string; phones?: boolean; legs?: string; patch?: string; markL?: boolean; noFade?: boolean; limbs?: {ua: string; fa: string; hand: string; thigh?: string; shin?: string; sock?: string}; utility?: boolean; specs?: boolean | 'bulat'; capBack?: boolean; bigArms?: boolean; sma?: boolean; work?: boolean; embro?: string; sarung?: string; goatee?: boolean; redEye?: boolean; bare?: boolean; leather?: boolean; team?: boolean; race?: string; kit?: 'arg' | 'egy' | 'gk' | 'ref'; num?: string; stubble?: boolean; trim?: boolean; rows?: boolean; scale?: number; headK?: number; wide?: number; shoe?: string;
 };
 // 1930s Oklahoma cast, palette kept to the set's oranges / teals / creams
 export const LOOKS: Record<Who, Look> = {
@@ -333,6 +337,29 @@ export const LOOKS: Record<Who, Look> = {
   // LIVE REACTION (2026-12-23): four friends in national football shirts on the floor of a football studio. wlP (blue, big wavy hair, thick glasses, shorts, barefoot), wlU (white,
   // unbrushed hair, thin beard, one knee up), wlN (red-orange, fringe, round dark glasses), wlW (green, short spikes, tinted glasses). Same W: wlWj = Japan shirt, wlWh = + headband,
   // wlWp = Portugal, wlWb = Brazil; wlPp / wlUp = Portugal shirts, wlNs = Spain shirt. Players: wlJ, wlJ2 (Japan), wlB, wlB2 (Brazil), wlBu (the blond one), wlK (sleepy keeper).
+  // BEDUL BALAPAN (2026-12-23, chars/hdbalap): blB = Bedul (same face as bedulg: big pompadour, black shades, PUNK tee, jeans), blP = his girlfriend, blA = her father the
+  // tycoon (= chairil), blR = the Ferrari driver, blBc = Bedul as CEO, blBn / blPn = the wedding, blT1-3 = TANS TV crew + reporter
+  blB: {skin: '#e8c09a', hair: '#1b1822', hairStyle: 'jambul', hd: true, jari: true, outfit: 'suit', hdBody: 'blPunk', main: '#2b2a33', second: '#9ef01a', accent: '#ff3d8b', pants: '#3a5f9a', kaca: 'hitam', watch: true, wrist: 'hitam', lengan: '#1b1a22', wide: 1.08, shoe: '#1c1a22', shoeB: '#ff3d8b', sepatu: 'sneaker', limbs: {ua: '#2b2a33', fa: FACE, hand: FACE, thigh: '#3a5f9a', shin: '#3a5f9a'}},
+  blP: {skin: '#f6dcc4', hair: '#33190f', hairStyle: 'panjang', hd: true, jari: true, outfit: 'dress', hdBody: 'blDress', main: '#ff5f96', second: '#ffe3ee', accent: '#f2c040', cantik: true, lengan: '#ffe3ee', wide: 1.0, scale: 0.97, shoe: '#f2c040', shoeB: '#ffffff', sepatu: 'pantofel', limbs: {ua: '#ff5f96', fa: FACE, hand: FACE, thigh: FACE, shin: FACE}},
+  blA: {skin: '#e6b994', hair: '#2a242c', hairStyle: 'klimis', hd: true, jari: true, outfit: 'suit', hdBody: 'blJas', kumisBP: true, main: '#1f4f8f', second: '#fff8e8', accent: '#f2b234', pants: '#1a2f55', cuff: '#fff8e8', watch: true, wrist: 'emas', wide: 1.2, shoe: '#16161c', sepatu: 'pantofel', limbs: {ua: '#1f4f8f', fa: '#1f4f8f', hand: FACE, thigh: '#1a2f55', shin: '#1a2f55'}},
+  blR: {skin: '#e0b48c', hair: '#c8102a', hairStyle: 'helm', hd: true, jari: true, outfit: 'suit', hdBody: 'blBalap', main: '#d0142c', second: '#f8f8fb', accent: '#ffd21c', pants: '#d0142c', cuff: '#17141d', wide: 1.1, scale: 1.02, shoe: '#17141d', shoeB: '#ffd21c', sepatu: 'boot', limbs: {ua: '#d0142c', fa: '#d0142c', hand: FACE, thigh: '#d0142c', shin: '#d0142c'}},
+  blBc: {skin: '#e8c09a', hair: '#1b1822', hairStyle: 'jambul', hd: true, jari: true, outfit: 'suit', hdBody: 'blJas', num: 'garis', main: '#26242f', second: '#ffffff', accent: '#f2b234', pants: '#1c1a24', cuff: '#ffffff', kaca: 'hitam', watch: true, wrist: 'emas', wide: 1.12, shoe: '#16161c', sepatu: 'pantofel', limbs: {ua: '#26242f', fa: '#26242f', hand: FACE, thigh: '#1c1a24', shin: '#1c1a24'}},
+  blBn: {skin: '#e8c09a', hair: '#1b1822', hairStyle: 'jambul', hd: true, jari: true, outfit: 'suit', hdBody: 'blKupu', main: '#23222c', second: '#ffffff', accent: '#e8263a', pants: '#1c1a24', cuff: '#ffffff', kaca: 'hitam', watch: true, wrist: 'emas', wide: 1.12, shoe: '#16161c', sepatu: 'pantofel', limbs: {ua: '#23222c', fa: '#23222c', hand: FACE, thigh: '#1c1a24', shin: '#1c1a24'}},
+  blPn: {skin: '#f6dcc4', hair: '#33190f', hairStyle: 'panten', hd: true, jari: true, outfit: 'dress', hdBody: 'blGaun', main: '#f7f4f6', second: '#ffffff', accent: '#ffc2d6', cantik: true, lengan: '#ffffff', wide: 1.02, scale: 0.97, shoe: '#ffffff', shoeB: '#f2c040', sepatu: 'pantofel', limbs: {ua: '#f7f4f6', fa: FACE, hand: FACE, thigh: FACE, shin: FACE}},
+  blT1: {skin: '#d9a77c', hair: '#1b1820', hairStyle: 'tekstur', hd: true, jari: true, outfit: 'suit', hdBody: 'blKru', main: '#22418f', second: '#ffffff', accent: '#ffcf1c', pants: '#c9b48a', hat: 'topiHD', hatCol: '#22418f', hatBand: '#ffcf1c', lengan: '#ffcf1c', wide: 1.16, shoe: '#ffffff', shoeB: '#e8263a', sepatu: 'sneaker', limbs: {ua: '#22418f', fa: FACE, hand: FACE, thigh: '#c9b48a', shin: '#c9b48a'}},
+  blT2: {skin: '#d9a77c', hair: '#1b1820', hairStyle: 'acak', hd: true, jari: true, outfit: 'suit', hdBody: 'blKru', main: '#22418f', second: '#ffffff', accent: '#ffcf1c', pants: '#3a3a48', specs: 'bulat', lengan: '#ffcf1c', wide: 1.06, shoe: '#e8263a', shoeB: '#ffffff', sepatu: 'sneaker', limbs: {ua: '#22418f', fa: FACE, hand: FACE, thigh: '#3a3a48', shin: '#3a3a48'}},
+  blT3: {skin: '#e0b48c', hair: '#f2ead8', hairStyle: 'kerudung', cantik: true, hd: true, jari: true, outfit: 'suit', hdBody: 'blKru', main: '#e8263a', second: '#ffffff', accent: '#ffffff', pants: '#23222c', lengan: '#ffffff', wide: 1.0, scale: 0.97, shoe: '#17141d', shoeB: '#ffffff', sepatu: 'pantofel', limbs: {ua: '#e8263a', fa: FACE, hand: FACE, thigh: '#23222c', shin: '#23222c'}},
+  // SEKUT (2026-12-23, chars/hdsekut): skB = Bedul with ONE big white skull on the black tee (skBr = the same man with studio headphones), skC = his ex as the new CEO (pink
+  // boucle power suit), skT1..3 = the podcast crew (yapper studio polo), skH1..3 = made-up warung superheroes (kerupuk, cabe, gas melon)
+  skB: {skin: '#e8c09a', hair: '#1b1822', hairStyle: 'jambul', hd: true, jari: true, outfit: 'suit', hdBody: 'skTengkorak', main: '#26252e', second: '#ffffff', accent: '#ffffff', pants: '#3a5f9a', kaca: 'hitam', watch: true, wrist: 'hitam', lengan: '#17161d', wide: 1.08, shoe: '#1c1a22', shoeB: '#ffffff', sepatu: 'sneaker', limbs: {ua: '#26252e', fa: FACE, hand: FACE, thigh: '#3a5f9a', shin: '#3a5f9a'}},
+  skBr: {skin: '#e8c09a', hair: '#1b1822', hairStyle: 'jambul', hd: true, jari: true, outfit: 'suit', hdBody: 'skTengkorak', main: '#26252e', second: '#ffffff', accent: '#ffffff', pants: '#3a5f9a', kaca: 'hitam', phones: true, watch: true, wrist: 'hitam', lengan: '#17161d', wide: 1.08, shoe: '#1c1a22', shoeB: '#ffffff', sepatu: 'sneaker', limbs: {ua: '#26252e', fa: FACE, hand: FACE, thigh: '#3a5f9a', shin: '#3a5f9a'}},
+  skC: {skin: '#f6dcc4', hair: '#33190f', hairStyle: 'panjang', hd: true, jari: true, outfit: 'dress', hdBody: 'skCeo', main: '#f0447c', second: '#fff4e2', accent: '#f2c040', cantik: true, cuff: '#fff4e2', watch: true, wrist: 'emas', wide: 0.96, scale: 0.97, shoe: '#f2c040', shoeB: '#ffffff', sepatu: 'pantofel', limbs: {ua: '#f0447c', fa: '#f0447c', hand: FACE, thigh: FACE, shin: FACE}},
+  skT1: {skin: '#d9a77c', hair: '#1b1820', hairStyle: 'tekstur', hd: true, jari: true, outfit: 'suit', hdBody: 'skKru', main: '#ffb81c', second: '#17141d', accent: '#e8263a', pants: '#3a5f9a', hat: 'topiHD', hatCol: '#22222c', hatBand: '#ffb81c', lengan: '#17141d', wide: 1.2, shoe: '#ffffff', shoeB: '#e8263a', sepatu: 'sneaker', limbs: {ua: '#ffb81c', fa: FACE, hand: FACE, thigh: '#3a5f9a', shin: '#3a5f9a'}},
+  skT2: {skin: '#d9a77c', hair: '#1b1820', hairStyle: 'ombak', hd: true, jari: true, outfit: 'suit', hdBody: 'skKru', main: '#ffb81c', second: '#17141d', accent: '#e8263a', pants: '#3a3a48', specs: 'bulat', lengan: '#17141d', wide: 1.04, shoe: '#e8263a', shoeB: '#ffffff', sepatu: 'sneaker', limbs: {ua: '#ffb81c', fa: FACE, hand: FACE, thigh: '#3a3a48', shin: '#3a3a48'}},
+  skT3: {skin: '#e0b48c', hair: '#19a7a0', hairStyle: 'kerudung', cantik: true, hd: true, jari: true, outfit: 'suit', hdBody: 'skKru', main: '#ffb81c', second: '#17141d', accent: '#e8263a', pants: '#23222c', lengan: '#17141d', wide: 1.0, scale: 0.97, shoe: '#17141d', shoeB: '#ffffff', sepatu: 'pantofel', limbs: {ua: '#ffb81c', fa: FACE, hand: FACE, thigh: '#23222c', shin: '#23222c'}},
+  skH1: {skin: '#d9a77c', hair: '#1b1820', hairStyle: 'tekstur', hd: true, jari: true, outfit: 'suit', hdBody: 'skHero', num: 'kerupuk', main: '#147f98', second: '#ff7a1c', accent: '#ffcf1c', pants: '#147f98', topeng: '#ff7a1c', jubah: '#ffcf1c', cuff: '#ff7a1c', wide: 1.34, scale: 1.04, shoe: '#ff7a1c', shoeB: '#ffcf1c', sepatu: 'boot', limbs: {ua: '#147f98', fa: '#147f98', hand: FACE, thigh: '#147f98', shin: '#ff7a1c'}},
+  skH2: {skin: '#f0d0b2', hair: '#5a1c24', hairStyle: 'lepas', cantik: true, hd: true, jari: true, outfit: 'suit', hdBody: 'skHero', num: 'cabe', main: '#d81f3a', second: '#2f9a3a', accent: '#2f9a3a', pants: '#d81f3a', topeng: '#2f9a3a', jubah: '#2f9a3a', cuff: '#ffcf1c', wide: 1.06, scale: 0.98, shoe: '#2f9a3a', shoeB: '#ffcf1c', sepatu: 'boot', limbs: {ua: '#d81f3a', fa: '#d81f3a', hand: FACE, thigh: '#d81f3a', shin: '#2f9a3a'}},
+  skH3: {skin: '#c98e62', hair: '#1b1820', hairStyle: 'cepak', hd: true, jari: true, outfit: 'suit', hdBody: 'skHero', num: 'gas', main: '#55b82c', second: '#ffcf1c', accent: '#f4f1ea', pants: '#55b82c', kumisBP: true, topeng: '#23222c', jubah: '#f4f1ea', cuff: '#ffcf1c', wide: 1.56, scale: 1.02, shoe: '#ffcf1c', shoeB: '#23222c', sepatu: 'boot', limbs: {ua: '#55b82c', fa: '#55b82c', hand: FACE, thigh: '#55b82c', shin: '#ffcf1c'}},
   wlP: {skin: '#d9a77c', hair: '#15121a', hairStyle: 'ombak', hd: true, jari: true, outfit: 'suit', hdBody: 'wl', jsy: 'ita', mikro: true, sila: 'kolor', main: '#1d55dc', second: '#ffffff', accent: '#ffffff', pants: '#1b1922', wide: 1.27, scale: 1.0, shoe: '#24222b', shoeB: '#ffffff', sepatu: 'sneaker', kacaWL: 'tebal', jgt: 'sol', watch: true, wrist: 'hitam', jamKanan: true, limbs: {ua: '#1d55dc', fa: FACE, hand: FACE, thigh: '#1b1922', shin: FACE}},
   wlU: {skin: '#d9a77c', hair: '#1a161d', hairStyle: 'acak', hd: true, jari: true, outfit: 'suit', hdBody: 'wl', jsy: 'esp', mikro: true, sila: 'lutut', main: '#f6f3ea', second: '#ffffff', accent: '#ffffff', pants: '#93836a', wide: 1.0, scale: 1.0, shoe: '#24222b', shoeB: '#ffffff', sepatu: 'sneaker', jgt: 'tipis', limbs: {ua: '#f6f3ea', fa: FACE, hand: FACE, thigh: '#93836a', shin: '#93836a'}},
   wlN: {skin: '#d9a77c', hair: '#17141b', hairStyle: 'ponip', hd: true, jari: true, outfit: 'suit', hdBody: 'wl', jsy: 'egy', mikro: true, sila: 'polos', main: '#f04b22', second: '#ffffff', accent: '#ffffff', pants: '#6a5c54', wide: 1.03, scale: 1.0, shoe: '#24222b', shoeB: '#ffffff', sepatu: 'sneaker', kacaWL: 'bulat', jgt: 'kumis', limbs: {ua: '#f04b22', fa: FACE, hand: FACE, thigh: '#6a5c54', shin: '#6a5c54'}},
@@ -559,6 +586,12 @@ export const SHAPES: Record<Who, Shape> = {   // FACES: all heads are balls now 
   ny6: {w: 1.0, h: 1.0, jaw: -0.02, sq: 2.05, sk: 0.0, lean: 0.0, tilt: 0.0},
   ny7: {w: 1.0, h: 1.0, jaw: 0.05, sq: 2.15, sk: 0.0, lean: 0.0, tilt: 0.0},
   ny8: {w: 1.03, h: 1.0, jaw: 0.08, sq: 2.2, sk: 0.0, lean: 0.0, tilt: 0.0},
+  blB: {w: 1.02, h: 0.99, jaw: 0.06, sq: 2.3, sk: 0.02, lean: -0.01, tilt: 0.0}, blBc: {w: 1.02, h: 0.99, jaw: 0.06, sq: 2.3, sk: 0.02, lean: -0.01, tilt: 0.0}, blBn: {w: 1.02, h: 0.99, jaw: 0.06, sq: 2.3, sk: 0.02, lean: -0.01, tilt: 0.0},   // = bedulg
+  blP: {w: 0.99, h: 1.0, jaw: -0.07, sq: 2.0, sk: -0.02, lean: 0.012, tilt: 0.0}, blPn: {w: 0.99, h: 1.0, jaw: -0.07, sq: 2.0, sk: -0.02, lean: 0.012, tilt: 0.0},   // = pacar
+  blA: {w: 1.06, h: 0.98, jaw: 0.1, sq: 2.35, sk: 0.02, lean: -0.01, tilt: 0.0}, blR: {w: 1.0, h: 1.0, jaw: 0.04, sq: 2.15, sk: 0.0, lean: 0.0, tilt: 0.0}, blT1: {w: 1.05, h: 0.99, jaw: 0.1, sq: 2.2, sk: 0.0, lean: 0.0, tilt: 0.0}, blT2: {w: 0.98, h: 1.01, jaw: 0.03, sq: 2.15, sk: 0.0, lean: 0.0, tilt: 0.0}, blT3: {w: 0.98, h: 1.0, jaw: -0.05, sq: 2.05, sk: 0.0, lean: 0.0, tilt: 0.0},
+  skB: {w: 1.02, h: 0.99, jaw: 0.06, sq: 2.3, sk: 0.02, lean: -0.01, tilt: 0.0}, skBr: {w: 1.02, h: 0.99, jaw: 0.06, sq: 2.3, sk: 0.02, lean: -0.01, tilt: 0.0}, skC: {w: 0.99, h: 1.0, jaw: -0.07, sq: 2.0, sk: -0.02, lean: 0.012, tilt: 0.0},   // SEKUT: = blB, blP
+  skT1: {w: 1.06, h: 0.99, jaw: 0.1, sq: 2.2, sk: 0.0, lean: 0.0, tilt: 0.0}, skT2: {w: 0.98, h: 1.01, jaw: 0.03, sq: 2.15, sk: 0.0, lean: 0.0, tilt: 0.0}, skT3: {w: 0.98, h: 1.0, jaw: -0.05, sq: 2.05, sk: 0.0, lean: 0.0, tilt: 0.0},
+  skH1: {w: 1.0, h: 1.0, jaw: 0.12, sq: 2.4, sk: 0.0, lean: 0.0, tilt: 0.0}, skH2: {w: 0.98, h: 1.0, jaw: -0.05, sq: 2.05, sk: 0.0, lean: 0.0, tilt: 0.0}, skH3: {w: 1.08, h: 0.96, jaw: 0.16, sq: 2.3, sk: 0.0, lean: 0.0, tilt: 0.0},
   wlP: {w: 1.1, h: 0.96, jaw: 0.13, sq: 2.18, sk: 0, lean: 0, tilt: 0},
   wlU: {w: 0.97, h: 1.03, jaw: -0.03, sq: 2.12, sk: 0, lean: 0, tilt: 0},
   wlN: {w: 0.98, h: 1.01, jaw: 0.0, sq: 2.14, sk: 0, lean: 0, tilt: 0},
@@ -890,8 +923,8 @@ export function crShinTex(len: number): InkFill { const w = 0.057, w1 = 0.043, p
 export function nikeTex(side: boolean, med: boolean, mir: boolean): InkFill { const W = 0.24, H = 0.13, ax = 0.085, ay = 0.066, P = (ink: boolean, lw: number) => (g: G) => { rawInk++; nikeHD(g, side, med, INK, ink, lw, mir); rawInk--; }; return {ink: mk(`limb:nike:${side}:${med}:ink`, W, H, ax, ay, 3200, P(true, LIMB_INK * 0.8)), fill: mk(`limb:nike:${side}:${med}:${mir}:fill`, W, H, ax, ay, 3600, P(false, 0))}; }
 export const crBandTex = (mir: boolean) => mk('limb:crband:' + mir, 0.1, 0.09, 0.05, 0.045, 3600, (g) => { rawInk++; if (mir) g.scale(-1, 1); banKapten(g, INK); rawInk--; });
 export const crTapeTex = () => mk('limb:crtape', 0.072, 0.056, 0.036, 0.028, 3000, (g) => { rawInk++; plester(g, INK); rawInk--; });
-export type PropK = HandProp | 'tumbler' | 'piala' | PropNY | PropWL;
-export const propTex = (k: PropK): PartTex => isWL(k) ? mk((k === 'tunjuk' ? 'skin:prop:' : 'prop:wl:') + k + (k === 'tunjuk' ? ':fill' : ''), ...ukurWL(k), k[0] === 'b' ? 1700 : 3000, (g) => { rawInk++; propWL(g, k, INK); rawInk--; }) : k in PROPNY ? mk('prop:ny:' + k, ...PROPNY[k as PropNY], k === 'wig' ? 1800 : k === 'jersey' || k === 'tas' ? 2300 : 2800, (g) => { rawInk++; propNY(g, k as PropNY, INK); rawInk--; }) : k === 'piala' ? mk('prop:piala', 0.33, 0.52, 0.165, 0.49, 3600, (g) => { rawInk++; pialaDunia(g, INK); rawInk--; }) : k === 'tumbler' ? mk('prop:tumbler', 0.12, 0.2, 0.06, 0.1, 2400, (g) => { rawInk++; tumblerHD(g, INK); rawInk--; }) : mk('prop:' + k, 0.32, 0.46, 0.16, 0.33, 2200, (g) => { rawInk++; propHD(g, k as HandProp, INK); rawInk--; });
+export type PropK = HandProp | 'tumbler' | 'piala' | PropNY | PropWL | PropSK;
+export const propTex = (k: PropK): PartTex => isPSK(k) ? mk('prop:sk:' + k, ...PROPSK[k], k === 'skNampan' || k === 'skNampanK' ? 2000 : 3000, (g) => { rawInk++; propSK(g, k, INK); rawInk--; }) : isWL(k) ? mk((k === 'tunjuk' ? 'skin:prop:' : 'prop:wl:') + k + (k === 'tunjuk' ? ':fill' : ''), ...ukurWL(k), k[0] === 'b' ? 1700 : 3000, (g) => { rawInk++; propWL(g, k, INK); rawInk--; }) : k in PROPNY ? mk('prop:ny:' + k, ...PROPNY[k as PropNY], k === 'wig' ? 1800 : k === 'jersey' || k === 'tas' ? 2300 : 2800, (g) => { rawInk++; propNY(g, k as PropNY, INK); rawInk--; }) : k === 'piala' ? mk('prop:piala', 0.33, 0.52, 0.165, 0.49, 3600, (g) => { rawInk++; pialaDunia(g, INK); rawInk--; }) : k === 'tumbler' ? mk('prop:tumbler', 0.12, 0.2, 0.06, 0.1, 2400, (g) => { rawInk++; tumblerHD(g, INK); rawInk--; }) : mk('prop:' + k, 0.32, 0.46, 0.16, 0.33, 2200, (g) => { rawInk++; propHD(g, k as HandProp, INK); rawInk--; });
 export type HandK = HandG;
 export function handTex(kind0: HandK, big = false, skin = '#f2d6bd', tint?: string): InkFill { const kind = kind0 === 'palm' || kind0 === 'flat' ? 'open' : kind0 === 'grip' || kind0 === 'clasp' || kind0 === 'none' ? 'fist' : kind0;   // tint: SENTAUR white hands
   const r = big ? 0.048 : tint ? 0.037 : 0.03, col = big ? skin : tint ?? LIMB;
@@ -968,10 +1001,11 @@ export function pinggangTex(who: Who, view: View, mir = false): PartTex { const 
 /** PEMAIN NYAMAR: things stuck on a face: the fake moustache, two fake moles, the whistle in the mouth, a card on the forehead, a beard of waiting */
 export const tempelTex = (k: 'kumis' | 'lalat1' | 'lalat2' | 'peluit' | 'kartu' | 'janggut'): PartTex => { const [w, h, ax, ay, ppm] = {kumis: [0.27, 0.12, 0.135, 0.06, 3200], lalat1: [0.08, 0.09, 0.034, 0.032, 3600], lalat2: [0.06, 0.06, 0.03, 0.03, 3600], peluit: [0.13, 0.09, 0.028, 0.034, 3200], kartu: [0.17, 0.22, 0.085, 0.11, 2600], janggut: [0.52, 1.24, 0.26, 0.05, 1300]}[k]; return mk('acc:ny:' + k, w, h, ax, ay, ppm, (g) => { rawInk++; if (k === 'kumis') kumisNY(g, INK); else if (k === 'lalat1') lalatNY(g, 1, INK); else if (k === 'lalat2') lalatNY(g, 2, INK); else if (k === 'peluit') peluitNY(g, INK, '#ffb01e'); else if (k === 'kartu') kartuNY(g, INK, 0, 0, 0.104, 0.15); else janggutPanjangNY(g, INK); rawInk--; }); };
 export function bodyTex(who: Who, view: View, mir = false, nb = false): PartTex {   // nb (SENTAUR): no trouser band, the 3D legs are drawn by the set
-  const L = nb ? {...LOOKS[who], pants: LOOKS[who].main} : LOOKS[who], {wt, wb} = bodyDims(L, view), top = -SK.TOP, bot = SK.BOT, W = Math.max(wt, wb) * 1.3 + 0.1;
+  const L = nb ? {...LOOKS[who], pants: LOOKS[who].main} : LOOKS[who], {wt, wb} = bodyDims(L, view), top = -SK.TOP, bot = SK.BOT, W = Math.max(wt, wb) * 1.3 + (L.jubah ? 0.34 : 0.1);
   const pts = sackPts(top, bot, sackFor(who, view));
-  return mk(L.hdBody === 'nyd' ? `skin:body:${who}:${view}${mir ? ':m' : ''}:fill` : `body:${who}:${view}${mir ? ':m' : ''}${nb ? ':nb' : ''}`, W, SK.TOP + SK.BOT + 0.1, W / 2, SK.TOP + 0.04, L.hd ? 1900 : 900, (g) => {
+  return mk(L.hdBody === 'nyd' ? `skin:body:${who}:${view}${mir ? ':m' : ''}:fill` : `body:${who}:${view}${mir ? ':m' : ''}${nb ? ':nb' : ''}`, W, SK.TOP + SK.BOT + (L.jubah ? 0.24 : 0.1), W / 2, SK.TOP + 0.04, L.hd ? 1900 : 900, (g) => {
     const P = () => poly(g, pts);
+    if (L.jubah && view !== 'back') { rawInk++; jubahSK(g, top, bot, wt, wb, view, L.jubah, INK); rawInk--; }   // SEKUT
     inkUnder(g, P);
     const side = view === 'side', back = view === 'back', fx = side ? 1 : 0; // fx: details shift to the front edge in side view
     g.beginPath(); P(); g.fillStyle = L.main; g.fill();
@@ -980,7 +1014,7 @@ export function bodyTex(who: Who, view: View, mir = false, nb = false): PartTex 
     const lineP = (pts: [number, number][], w = thin, col = INK) => { g.beginPath(); g.moveTo(...pts[0]); for (const p of pts.slice(1)) g.lineTo(...p); g.lineWidth = w; g.strokeStyle = col; g.stroke(); };
     const band = (y0: number, y1: number, col: string) => { g.fillStyle = col; g.fillRect(-0.5, y0, 1, y1 - y0); lineP([[-0.5, y0], [0.5, y0]]); };
     if (L.hdBody) { rawInk++; const o = {top, bot, wt, wb, view, main: L.main, second: L.second, accent: L.accent, pants: L.pants ?? L.main, seed: who.charCodeAt(who.length - 1) + who.length, INK, num: L.num, mir};   // GRIND BOYS
-      const q = {...o, spons: L.spons, syal: L.syal}; if (L.hdBody === 'wl') jerseyWL(g, {...o, jsy: L.jsy!, mikro: L.mikro}); else if (L.hdBody === 'nyj') jerseyNY(g, q); else if (L.hdBody === 'nyd') dadaNY(g, q); else if (L.hdBody === 'nyp') pantaiNY(g, q); else if (L.hdBody === 'nyw') wasitNY(g, q); else if (L.hdBody === 'nyf') fansNY(g, q); else
+      const q = {...o, spons: L.spons, syal: L.syal}; if (isSK(L.hdBody)) tubuhSK(g, L.hdBody, o); else if (isBP(L.hdBody)) tubuhBP(g, L.hdBody, o); else if (L.hdBody === 'wl') jerseyWL(g, {...o, jsy: L.jsy!, mikro: L.mikro}); else if (L.hdBody === 'nyj') jerseyNY(g, q); else if (L.hdBody === 'nyd') dadaNY(g, q); else if (L.hdBody === 'nyp') pantaiNY(g, q); else if (L.hdBody === 'nyw') wasitNY(g, q); else if (L.hdBody === 'nyf') fansNY(g, q); else
       if (L.hdBody === 'jas') jasHD(g, o); else if (L.hdBody === 'zip') zipHD(g, o); else if (L.hdBody === 'por') porHD(g, o); else if (L.hdBody === 'bola') kitHD(g, o); else dasterHD(g, o); rawInk--;
     } else if (L.kit) {
       // MESSI (2026-12-20): generic football kits (no maker, federation or tournament marks). arg = white shirt (second) with three
@@ -1576,6 +1610,7 @@ export function bodyTex(who: Who, view: View, mir = false, nb = false): PartTex 
     g.restore();
     celBand(g, P, 0.035, -0.02);
     g.beginPath(); P(); inkS(g);
+    if (L.jubah && view === 'back') { rawInk++; jubahSK(g, top, bot, wt, wb, view, L.jubah, INK, L.num); rawInk--; }   // SEKUT
   });
 }
 
@@ -1814,12 +1849,14 @@ function mohawk(g: G, L: Look, rx: number, ry: number, view: View) {
 }
 const GBH = (L: Look) => L.hairStyle === 'belah' || L.hairStyle === 'cepak' || L.hairStyle === 'tekstur';
 const NYH = (L: Look) => L.hairStyle === 'pirangB' || L.hairStyle === 'kribo' || L.hairStyle === 'wig' || L.hairStyle === 'kerudung' || L.hairStyle === 'botakNY';
-const NYC = (L: Look) => L.hairStyle === 'kribo' || L.hairStyle === 'wig' || L.hairStyle === 'kerudung';   // hair / cloth over the ears
+const BPH = (L: Look) => L.hairStyle === 'jambul' || L.hairStyle === 'panjang' || L.hairStyle === 'panten' || L.hairStyle === 'klimis' || L.hairStyle === 'helm';   // BEDUL BALAPAN
+const NYC = (L: Look) => L.hairStyle === 'panjang' || L.hairStyle === 'panten' || L.hairStyle === 'helm' || L.hairStyle === 'kribo' || L.hairStyle === 'wig' || L.hairStyle === 'kerudung';   // hair / cloth over the ears
 const WLH = (L: Look) => L.hairStyle === 'ombak' || L.hairStyle === 'acak' || L.hairStyle === 'ponip' || L.hairStyle === 'cepaks';   // LIVE REACTION
 const HDH = (L: Look) => L.hairStyle === 'lepas' || L.hairStyle === 'poni' || L.hairStyle === 'jabrik';
 export function headTex(who: Who, view: View): PartTex {
-  const L = LOOKS[who], k = L.headK ?? 1, rx = SK.RX * k, ry = SK.RY * k, mh = L.hairStyle === 'mohawk' ? 0.5 : L.hairStyle === 'pompadour' ? 0.15 : L.hairStyle === 'pirangB' || L.hairStyle === 'ombak' ? 0.2 : L.hairStyle === 'wig' || L.hairStyle === 'kribo' ? 0.55 : 0, bw = L.hairStyle === 'wig' || L.hairStyle === 'kribo' ? 3.7 : L.hairStyle === 'ombak' || L.hachi ? 3.3 : 2.8;
-  return mk(`head:${who}:${view}`, rx * bw, ry * (3.0 + mh + (L.hairStyle === 'long' || L.hairStyle === 'lepas' || L.hairStyle === 'kerudung' ? 0.3 : 0)), rx * bw / 2, ry * (1.6 + mh), L.hd ? 2000 : 1150, (g) => {
+  const L = LOOKS[who], k = L.headK ?? 1, rx = SK.RX * k, ry = SK.RY * k, mh = L.hairStyle === 'mohawk' ? 0.5 : L.hairStyle === 'pompadour' ? 0.15 : L.hairStyle === 'jambul' ? 0.3 : L.hairStyle === 'panten' || L.hairStyle === 'helm' ? 0.1 : L.hairStyle === 'pirangB' || L.hairStyle === 'ombak' ? 0.2 : L.hairStyle === 'wig' || L.hairStyle === 'kribo' ? 0.55 : 0, bw = L.hairStyle === 'wig' || L.hairStyle === 'kribo' ? 3.7 : L.hairStyle === 'panten' ? 3.6 : L.hairStyle === 'ombak' || L.hachi || BPH(L) ? 3.3 : 2.8;
+  return mk(`head:${who}:${view}`, rx * bw, ry * (3.0 + mh + (L.hairStyle === 'long' || L.hairStyle === 'lepas' || L.hairStyle === 'kerudung' || L.hairStyle === 'panjang' || L.hairStyle === 'panten' ? 0.36 : 0)), rx * bw / 2, ry * (1.6 + mh), L.hd ? 2000 : 1150, (g) => {
+    if (L.hairStyle === 'panten' && view !== 'back') { rawInk++; veilBP(g, rx * SHAPES[who].w, ry * SHAPES[who].h, view, INK); rawInk--; }   // BEDUL BALAPAN: the veil hangs behind the head
     // hair behind the head (bun, bob volume)
     if (L.hairStyle === 'bun') { const bx = view === 'side' ? -rx * 0.75 : 0, by = view === 'side' ? -ry * 0.75 : -ry * 1.02; g.beginPath(); g.arc(bx, by, 0.075 * k, 0, 7); fillInk(g, L.hair);
       g.beginPath(); g.arc(bx, by, 0.045 * k, 0.5, 2.6); g.lineWidth = 0.005; g.strokeStyle = 'rgba(36,23,38,.5)'; g.stroke(); }
@@ -1849,7 +1886,8 @@ export function headTex(who: Who, view: View): PartTex {
       g.restore(); }
     { const sw = SHAPES[who].w, sh2 = SHAPES[who].h;   // LINE-AGENT: hair edges inside the head ball are interior lines (thin, no drop)
       inkSil = (x, y) => { const r = Math.hypot(x / (rx * sw), y / (ry * sh2)); return Math.min(L.hat ? 0.3 : 1, Math.max(0, (r - 0.9) / 0.1)); };   // v12: hair under a hat = thin even line (no black blob at the temple)
-      try { if (L.mask) maskPaint(g, L, rx, ry, view, P); else if (NYH(L)) { rawInk++; const hx = rx * SHAPES[who].w, hy = ry * SHAPES[who].h; if (L.hairStyle === 'pirangB') pirangNY(g, hx, hy, view, L.hair, INK, OUT); else if (L.hairStyle === 'kerudung') kerudungNY(g, hx, hy, view, L.hair, INK, OUT); else if (L.hairStyle === 'botakNY') botakNY(g, hx, hy, view, L.hair, INK, OUT); else kriboNY(g, hx, hy, view, L.hair, INK, OUT, L.hairStyle === 'wig'); rawInk--; }
+      try { if (L.mask) maskPaint(g, L, rx, ry, view, P); else if (BPH(L)) { rawInk++; const hx = rx * SHAPES[who].w, hy = ry * SHAPES[who].h; rambutBP(g, L.hairStyle as HairBP, hx, hy, view, L.hair, INK, OUT, (Pt) => { rawInk--; Pt(); inkS(g); rawInk++; }, L.accent); rawInk--; }   // BEDUL BALAPAN
+    else if (NYH(L)) { rawInk++; const hx = rx * SHAPES[who].w, hy = ry * SHAPES[who].h; if (L.hairStyle === 'pirangB') pirangNY(g, hx, hy, view, L.hair, INK, OUT); else if (L.hairStyle === 'kerudung') kerudungNY(g, hx, hy, view, L.hair, INK, OUT); else if (L.hairStyle === 'botakNY') botakNY(g, hx, hy, view, L.hair, INK, OUT); else kriboNY(g, hx, hy, view, L.hair, INK, OUT, L.hairStyle === 'wig'); rawInk--; }
     else if (WLH(L)) { rawInk++; const hx = rx * SHAPES[who].w, hy = ry * SHAPES[who].h; rambutWL(g, L.hairStyle as HairWL, hx, hy, view, L.hair, INK, (Pt) => { rawInk--; Pt(); inkS(g); rawInk++; }); if (L.hachi) hachiWL(g, hx, hy, view, INK, OUT); rawInk--; }   // LIVE REACTION
     else if (L.hairStyle === 'cr7') { rawInk++; const hx = rx * SHAPES[who].w, hy = ry * SHAPES[who].h; rambutCR(g, hx, hy, view, () => { rawInk--; inkS(g); rawInk++; }); if (view === 'side') { g.save(); g.translate(-hx * 0.2, hy * 0.12 + 0.043); berlian(g, INK); g.restore(); } rawInk--; } else if (GBH(L)) { rawInk++; const hx = rx * SHAPES[who].w, hy = ry * SHAPES[who].h; hairGB(g, L.hairStyle as HairGB, hx, hy, view, L.hair, () => { rawInk--; inkS(g); rawInk++; }); if (L.kaca === 'atas') atasHD(g, view, hx, hy, INK); rawInk--; } else if (HDH(L)) { rawInk++; hairHD(g, L.hairStyle as HairHD, rx * SHAPES[who].w, ry * SHAPES[who].h, view, L.hair, () => { rawInk--; inkS(g); rawInk++; }); rawInk--; } else if (L.hairStyle === 'curly') curlyHair(g, L, rx * SHAPES[who].w, ry * SHAPES[who].h, view); else if (L.hairStyle === 'mohawk') mohawk(g, L, rx, ry, view); else if (view === 'front') hairFront(g, L, rx, ry);
       else hairSideBack(g, L, rx, ry, view); if (L.rows && view !== 'back') rowsPaint(g, rx, ry, view); } finally { inkSil = null; } }
@@ -2067,9 +2105,9 @@ export const EXPR: Record<Expr, {e: EyeK; b: BrowK; m: MouthK}> = {
 export type Vis = 'M' | 'A' | 'E' | 'O';
 const EX = 0.075;   // eye half spacing
 /** q = pupil offset step (-2..2, toward the gaze target) for eyes that have whites; black-oval eyes move as a whole (rig) */
-export function eyesTex(k: EyeK, q = 0): PartTex {
+export function eyesTex(k: EyeK, q = 0, cantik = false): PartTex {
   q = Math.max(-2, Math.min(2, Math.round(q))); const px = q * 0.0085;
-  return mk(`eyes:${k}:${q}`, 0.32, 0.16, 0.16, 0.08, 1300, (g) => {
+  return mk(`eyes:${k}:${q}${cantik ? ':c' : ''}`, 0.32, 0.16, 0.16, 0.08, 1300, (g) => {
     for (const s of [-1, 1]) {
       const x = s * EX; let kk = k;
       if (k === 'wink') kk = s > 0 ? 'happy' : 'dot';
@@ -2088,15 +2126,17 @@ export function eyesTex(k: EyeK, q = 0): PartTex {
         g.beginPath(); g.moveTo(x - 0.03, -0.001); g.lineTo(x + 0.03, -0.001); g.lineWidth = 0.009; g.strokeStyle = INK; g.stroke();
         if (kk === 'tired') { g.beginPath(); g.arc(x, 0.012, 0.026, Math.PI * 0.2, Math.PI * 0.8); g.lineWidth = 0.004; g.strokeStyle = 'rgba(36,23,38,.6)'; g.stroke(); }
       }
+      if (cantik) { const [ax, ay, up] = kk === 'dot' ? [0.0155, -0.0165, 1] : kk === 'wide' ? [0.028, -0.024, 1] : kk === 'happy' ? [0.025, 0.004, 0.5] : kk === 'closed' ? [0.021, 0.0, -0.4] : kk === 'blink' ? [0.021, 0.004, -0.2] : [0.027, -0.006, 0.8];   // BEDUL BALAPAN: lashes
+        for (const [dx, dy, u] of [[0.0215, 0.006, 0], [0.018, 0.0155, 0.35], [0.0095, 0.0215, 0.75]]) brush(g, [x + s * (ax - u * 0.011), ay - u * 0.0045 * up], [x + s * (ax + dx * 0.6 - u * 0.006), ay - dy * 0.42 * up], [x + s * (ax + dx), ay - dy * up], 0.0072, 0.0052, 0.002); }
     }
   });
 }
 /** SHAPE: brows are wedges - thick blunt inner end (24 mm), tapering to a point outside (was a uniform 15 mm stroke) */
-export function browsTex(k: BrowK, tebal = false): PartTex {
-  return mk(`brows3:${k}${tebal ? ':cr' : ''}`, 0.36, 0.15, 0.18, 0.075, 1300, (g) => {
+export function browsTex(k: BrowK, tebal = false, tipis = false): PartTex {
+  return mk(`brows3:${k}${tebal ? ':cr' : ''}${tipis ? ':t' : ''}`, 0.36, 0.15, 0.18, 0.075, 1300, (g) => {
     for (const s of [-1, 1]) {
       // FACES: ref brows are blunt dark slabs 4-6 % HW thick, ~23 % HW long, close to the eyes, always tilted
-      const i = s * 0.022, o = s * 0.134, W0 = 0.021, WM = 0.0195, W1 = 0.008;   // LINE-AGENT: ref brows measure ~3 % HW thick (were 0.029/0.026/0.011 = 5-5.7 % rendered)
+      const i = s * 0.022, o = s * 0.134, K = tipis ? 0.62 : 1, W0 = 0.021 * K, WM = 0.0195 * K, W1 = 0.008;   // LINE-AGENT: ref brows measure ~3 % HW thick (were 0.029/0.026/0.011 = 5-5.7 % rendered)
       const b = (y0: number, cy: number, y1: number, w0 = W0) => brush(g, [i, y0], [(i + o) / 2, cy], [o, y1], w0, WM, W1);
       if (k === 'flat') b(0.01, -0.004, -0.004);
       else if (k === 'up') b(0.002, -0.026, -0.002);
@@ -2165,13 +2205,15 @@ export function accTex(who: Who, sisi = false): PartTex {
     if (L.jgt) { rawInk++; jenggotWL(g, L.jgt, L.hair); rawInk--; } if (L.kacaWL) { rawInk++; kacaWL(g, L.kacaWL, EX); rawInk--; }   // LIVE REACTION
     if (L.kaca && L.kaca !== 'atas') { rawInk++; kacaHD(g, L.kaca, EX); rawInk--; }
     if (L.goatee && L.trim) { g.beginPath(); g.moveTo(-0.027, 0.174); g.quadraticCurveTo(0, 0.165, 0.027, 0.174); g.quadraticCurveTo(0.033, 0.206, 0.013, 0.223); g.quadraticCurveTo(0, 0.23, -0.013, 0.223); g.quadraticCurveTo(-0.033, 0.206, -0.027, 0.174); g.closePath(); fillInk(g, L.hair, 0.006); }   // SENTAUR: a small chin tuft
-    g.fillStyle = 'rgba(232,110,100,.14)'; for (const s of [-1, 1]) { g.beginPath(); ell(g, s * 0.128, 0.058, 0.03, 0.018); g.fill(); }
+    g.fillStyle = L.cantik ? 'rgba(255,92,128,.34)' : 'rgba(232,110,100,.14)'; for (const s of [-1, 1]) { g.beginPath(); ell(g, s * 0.128, 0.058, 0.03, 0.018); g.fill(); }
     if (L.redEye) { rawInk++; for (const sd of [-1, 1]) { const x = sd * EX;   // BAPAK ADE: "mata udah merah aja"
         g.beginPath(); g.ellipse(x, 0.006, 0.041, 0.043, 0, 0, Math.PI * 2); g.lineWidth = 0.014; g.strokeStyle = 'rgba(232,36,52,.6)'; g.stroke();
         g.beginPath(); g.ellipse(x, 0.03, 0.036, 0.016, 0, 0.1, Math.PI - 0.1); g.lineWidth = 0.0085; g.strokeStyle = 'rgba(196,24,48,.85)'; g.stroke();
         for (const a of [0.3, 2.85, 3.5, 5.95, 4.7]) { g.beginPath(); g.moveTo(x + Math.cos(a) * 0.034, 0.006 + Math.sin(a) * 0.036); g.lineTo(x + Math.cos(a) * 0.056, 0.006 + Math.sin(a) * 0.056); g.lineWidth = 0.0045; g.strokeStyle = 'rgba(226,30,48,.85)'; g.stroke(); } }
       rawInk--; }
     if (L.kumis) { rawInk++; for (const sd of [-1, 1]) for (let i = 0; i < 17; i++) { const u = i / 16, x = sd * (0.006 + 0.05 * u), y = 0.052 + 0.012 * u * u; g.beginPath(); g.moveTo(x, y - 0.0075 * (1 - u * 0.6)); g.quadraticCurveTo(x + sd * 0.004, y, x + sd * 0.008, y + 0.0085 * (1 - u * 0.45)); g.lineWidth = 0.0052; g.strokeStyle = i % 3 ? L.hair : '#4a4456'; g.stroke(); } rawInk--; }
+    if (L.topeng) { rawInk++; topengSK(g, INK, L.topeng, EX); rawInk--; }   // SEKUT
+    if (L.kumisBP) { rawInk++; kumisBP(g, INK); rawInk--; }   // BEDUL BALAPAN
     if (L.mustache) { const P = () => { g.moveTo(0, 0.045); g.bezierCurveTo(-0.02, 0.03, -0.065, 0.03, -0.07, 0.065); g.quadraticCurveTo(-0.035, 0.062, 0, 0.07); g.quadraticCurveTo(0.035, 0.062, 0.07, 0.065); g.bezierCurveTo(0.065, 0.03, 0.02, 0.03, 0, 0.045); g.closePath(); };
       g.beginPath(); P(); fillInk(g, L.hair === '#dedbe4' ? '#bfbac6' : L.hair, 0.007); }
     if (L.pick) { // OPE: a wooden toothpick from the right mouth corner, tilted up (cool-guy quirk)
@@ -2219,7 +2261,8 @@ export function accTex(who: Who, sisi = false): PartTex {
 /** wicker basket hanging from the hand (anchor = top of the handle) */
 // ---------- WAPRES props (2026-12-09) ----------
 /** small 4-string kentrung (cak): anchor = centre of the body, neck toward -x; the rig rotates it across the belly */
-export function guitarTex(): PartTex {
+export function guitarTex(hd = false): PartTex {
+  if (hd) return mk('gitarBP', 1.0, 0.46, 0.66, 0.23, 1900, (g) => { rawInk++; gitarBP(g, INK); rawInk--; });   // BEDUL BALAPAN
   return mk('kentrung', 0.7, 0.26, 0.5, 0.13, 900, (g) => {
     g.beginPath(); g.rect(-0.42, -0.021, 0.31, 0.042); fillInk(g, '#7a4a22', 0.008);
     for (let i = 0; i < 6; i++) { const x = -0.14 - i * 0.045; g.beginPath(); g.moveTo(x, -0.018); g.lineTo(x, 0.018); g.lineWidth = 0.004; g.strokeStyle = '#efe2b8'; g.stroke(); }
@@ -2261,8 +2304,8 @@ function curlyHair(g: G, L: Look, rx: number, ry: number, view: View) {
 export function phonesTex(who: Who, view: View): PartTex {
   const L = LOOKS[who], k = L.headK ?? 1, S = SHAPES[who], rx = SK.RX * k * S.w, ry = SK.RY * k * S.h, side = view === 'side';
   const top = L.hairStyle === 'curly' ? ry * 1.16 : L.hairStyle === 'pompadour' || L.hairStyle === 'ikal' ? ry * 1.2 : ry * 1.07;
-  return mk(`phones:${who}:${view}`, rx * 3.0, ry * 3.0, rx * 1.5, ry * 1.6, L.hd ? 1900 : 1100, (g) => {
-    if (L.hd) { rawInk++; phonesHD(g, side, rx, ry, L.hairStyle === 'jabrik' ? ry * 1.17 : ry * 1.31, INK); rawInk--; return; }
+  return mk(`phones:${who}:${view}`, rx * 3.0, ry * (L.hairStyle === 'jambul' ? 3.5 : 3.0), rx * 1.5, ry * (L.hairStyle === 'jambul' ? 2.1 : 1.6), L.hd ? 1900 : 1100, (g) => {
+    if (L.hd) { rawInk++; phonesHD(g, side, rx, ry, L.hairStyle === 'jambul' ? ry * 1.72 : L.hairStyle === 'jabrik' ? ry * 1.17 : ry * 1.31, INK); rawInk--; return; }
     const BAND = '#2a2930', CUP = '#1f1e24', PAD = '#3e3c46';
     const cup = (x: number, y: number, w: number, h: number) => {
       g.beginPath(); ell(g, x, y, w, h); fillInk(g, CUP, 0.009);
@@ -2346,7 +2389,7 @@ export function oborTex(fr: number): PartTex {
   });
 }
 export function watchTex(dark = false, kind?: Look['wrist']): PartTex {
-  if (kind === 'hijau' || kind === 'perak' || kind === 'digital') return mk('watch:' + kind, 0.1, 0.08, 0.05, 0.04, 2800, (g) => { rawInk++; g.scale(0.86, 0.86); jamHD(g, kind, INK); rawInk--; });   // GRIND BOYS
+  if (kind === 'hijau' || kind === 'perak' || kind === 'digital' || kind === 'emas') return mk('watch:' + kind, 0.1, 0.08, 0.05, 0.04, 2800, (g) => { rawInk++; g.scale(0.86, 0.86); jamHD(g, kind, INK); rawInk--; });   // GRIND BOYS
   if (kind === 'gelang') return mk('watch:gelang', 0.1, 0.06, 0.05, 0.03, 2200, (g) => { for (let i = -4; i <= 4; i++) { g.beginPath(); g.ellipse(i * 0.0078, 0.003 * Math.cos(i * 0.6), 0.0056, 0.0072, 0, 0, 7); fillInk(g, i % 3 ? '#fffdf6' : '#d8d2c2', 0.0034); g.beginPath(); g.arc(i * 0.0078 - 0.0015, -0.002, 0.0014, 0, 7); g.fillStyle = '#ffffff'; g.fill(); } });
   if (kind) return mk('watch:' + kind, 0.1, 0.08, 0.05, 0.04, 2200, (g) => { const c = kind === 'merah' ? ['#d8242c', '#8e1018', '#ff8a80'] : ['#2c2b35', '#121118', '#7a788c'];
     g.beginPath(); g.moveTo(-0.033, -0.014); g.lineTo(0.033, -0.014); g.quadraticCurveTo(0.037, 0, 0.033, 0.014); g.lineTo(-0.033, 0.014); g.quadraticCurveTo(-0.037, 0, -0.033, -0.014); g.closePath(); fillInk(g, c[0], 0.006); rawInk++;

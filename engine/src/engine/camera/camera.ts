@@ -230,6 +230,8 @@ type Solved = {p: THREE.Vector3; fwd: THREE.Vector3; fov: number; anchor: THREE.
 /** one key held (no travel): position + aim, incl. its own push creep / arc / tripod pan */
 function heldAt(tk: (typeof TK)[number], j: number, rt: number): Solved {
   const k = tk.ks[j], s = k.s, t1 = j + 1 < tk.ks.length ? tk.ks[j + 1].ts : tk.t1, shot = shotAt(oldF(rt)).name;
+  if (s.free) { const q = s.free(rt), p = V(...q.p), l = V(...q.l), fwd = l.clone().sub(p), d = fwd.length(); fwd.normalize();   // BALAPAN: free camera
+    return {p, fwd, fov: q.fov, anchor: l, az: Math.atan2(-fwd.x, -fwd.z) / D2R, el: Math.asin(-fwd.y) / D2R + 0 * d}; }
   const u = (rt - k.ts) / Math.max(1 / 30, t1 - k.ts), lt = rt - k.ts;
   let F = frameAt(s, rt, u, lt, shot);
   let p = F.C.clone(), fwd = F.B.fwd.clone();
@@ -298,11 +300,12 @@ export function camAt(rt: number): Cam {
   // ENGINE v4.2 (CINE): roll animates roll -> roll1 over the hold (like fov1 / push); during a move it blends from the previous key's end roll
   const pk = tk.ks[Math.max(0, j - 1)].s, rEnd = (q: Setup) => q.roll1 ?? q.roll ?? 0;
   const t1h = j + 1 < tk.ks.length ? tk.ks[j + 1].ts : tk.t1, uh = moving ? 0 : cl((rt - tk.ks[j].ts) / Math.max(1 / 30, t1h - tk.ks[j].ts));
+  const rollF = s.free ? (s.free(rt).roll ?? 0) * D2R : 0;
   const rollDeg = moving ? rEnd(pk) + ((s.roll ?? 0) - rEnd(pk)) * easeF('ref', u) : (s.roll ?? 0) + (rEnd(s) - (s.roll ?? 0)) * easeF(s.ease ?? 'io', uh);
   // ENGINE v4.2 (CINE): handheld operator (hand = degrees of sway): three incommensurate sines per axis = breathing body, no jitter
   const hd = (moving ? (pk.hand ?? 0) + ((s.hand ?? 0) - (pk.hand ?? 0)) * easeF('ref', u) : (s.hand ?? 0)) * D2R;
   const hs = (f: number[], ph: number) => f.reduce((a, fr, i) => a + [0.56, 0.3, 0.14][i] * Math.sin(rt * 2 * Math.PI * fr + ph * (i + 1.7)), 0);
-  const roll = rollDeg * D2R + hd * 0.45 * hs([0.31, 0.83, 1.71], 2.1);
+  const roll = rollF + rollDeg * D2R + hd * 0.45 * hs([0.31, 0.83, 1.71], 2.1);
   // micro drift (reference: no handheld jitter), kicks on hits only
   let yaw = 0.0009 * Math.sin(rt * 2 * Math.PI / 5.3) + hd * hs([0.37, 0.91, 2.03], 0.4), pitch = 0.0007 * Math.sin(rt * 2 * Math.PI / 6.1 + 1) + hd * 0.8 * hs([0.29, 0.77, 1.83], 1.3), fz = 1;
   const Tt = Math.tan(F.fov * D2R / 2);
