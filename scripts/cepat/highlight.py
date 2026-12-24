@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""highlight.py MASTER.mp4 MIX.wav A B OUT.mp4 [NR=48]: the best bit first -> tape rewind back to 0 -> PLAY -> the whole video, in one encode.
+"""highlight.py MASTER.mp4 MIX.wav A B OUT.mp4 [NR=48] [CRF=20]: the best bit first -> tape rewind back to 0 -> PLAY -> the whole video, in one encode.
 A, B = highlight frames [A, B) of MASTER (put both on camera cuts, and B on a pause of the voice). MIX = the sound of MASTER as wav (48 kHz, 16 bit, stereo).
 Badges REWIND + counter and PLAY use words only (own drawing, no logo). OUT is never overwritten."""
 import shutil, subprocess, sys, tempfile, wave
@@ -7,7 +7,7 @@ from multiprocessing import Pool
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
-MASTER, MIX, OUT = (Path(x) for x in (sys.argv[1], sys.argv[2], sys.argv[5])); F0, F1 = int(sys.argv[3]), int(sys.argv[4]); NR = int(sys.argv[6]) if len(sys.argv) > 6 else 48
+MASTER, MIX, OUT = (Path(x) for x in (sys.argv[1], sys.argv[2], sys.argv[5])); F0, F1 = int(sys.argv[3]), int(sys.argv[4]); NR = int(sys.argv[6]) if len(sys.argv) > 6 else 48; CRF = sys.argv[7] if len(sys.argv) > 7 else '20'   # HD sets: crf 17 = 25 Mbit/s (270 MB for 88 s), crf 20 looks the same on a phone and is a third smaller
 FPS, SR, W, H = 30, 48000, 1080, 1920
 FONT = next(f for f in ('/usr/share/fonts/truetype/jetbrains-mono/JetBrainsMono-Bold.ttf', '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf') if Path(f).exists())
 ease = lambda u: u ** 2.0
@@ -67,7 +67,7 @@ if __name__ == '__main__':
         fc = (f"[0:v]split=2[x][y];[x]trim=start_frame={F0}:end_frame={F1},setpts=N/{FPS}/TB,{c}[a];[1:v]setpts=N/{FPS}/TB,{r}[b];"
               f"[y]setpts=N/{FPS}/TB,{c}[y1];[2:v]scale=out_color_matrix=bt709:out_range=tv,format=yuva420p[pl];[y1][pl]overlay=0:0:enable='lt(t,0.7)',format=yuv420p[d];[a][b][d]concat=n=3:v=1:a=0[v]")
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(MASTER), '-framerate', str(FPS), '-i', str(tmp / 'r%03d.png'), '-i', str(tmp / 'play.png'), '-i', str(tmp / 'mix.wav'),
-                        '-filter_complex', fc, '-map', '[v]', '-map', '3:a', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-r', str(FPS), '-g', '60', '-colorspace', 'bt709',
+                        '-filter_complex', fc, '-map', '[v]', '-map', '3:a', '-c:v', 'libx264', '-preset', 'medium', '-crf', CRF, '-r', str(FPS), '-g', '60', '-colorspace', 'bt709',
                         '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', str(OUT)], check=True)
         print(f'wrote {OUT}: highlight {F0}-{F1 - 1}, rewind {NR} frames, full video {total} frames')
     finally: shutil.rmtree(tmp, ignore_errors=True)

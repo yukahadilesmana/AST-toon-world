@@ -39,11 +39,15 @@ export function autoGaze(P: PersonP[], Mt: MeterP[]) {
   });
 }
 export type Stage = ReturnType<typeof stage>;
-/** per-person velocity (m/frame) from the neighbouring frame of the same shot -> walk direction / view choice */
+/** per-person velocity (m/frame) from the neighbouring frame of the same shot -> walk direction / view choice.
+ *  A shot may hold several camera cuts: on the last frame before one, the next frame has everybody somewhere else. That jump is not walking (it turned people round for one frame),
+ *  so a step that is suddenly much longer than the step before counts as the step before. */
 export function velocities(f: number, st: Stage) {
-  const name = shotAt(f).name, nf = shotAt(f + 1).name === name && f + 1 < TOTAL ? f + 1 : f - 1, o = stage(nf), sgn = nf > f ? 1 : -1;
+  const name = shotAt(f).name, sama = (g: number) => g >= 0 && g < TOTAL && shotAt(g).name === name, nf = sama(f + 1) ? f + 1 : f - 1, o = stage(nf), sgn = nf > f ? 1 : -1, b = nf > f && sama(f - 1) ? stage(f - 1) : null;
   stage(f);   // a story may keep "the room being drawn" (lights read it): leave it on this frame, not on the neighbour's
-  return st.people.map((p, i) => { const q = o.people[i]; if (!q || q.who !== p.who) return null;
-    const v = new THREE.Vector3((q.p[0] - p.p[0]) * sgn, 0, (q.p[2] - p.p[2]) * sgn); return v.length() > 1 ? new THREE.Vector3() : v; });
+  return st.people.map((p, i) => { const q = o.people[i], r = b?.people[i]; if (!q || q.who !== p.who) return null;
+    const v = new THREE.Vector3((q.p[0] - p.p[0]) * sgn, 0, (q.p[2] - p.p[2]) * sgn);
+    if (r && r.who === p.who) { const w = new THREE.Vector3(p.p[0] - r.p[0], 0, p.p[2] - r.p[2]); if (v.length() > 0.004 + 2 * w.length()) return w; }
+    return v.length() > 1 ? new THREE.Vector3() : v; });
 }
 export {stage};

@@ -3,11 +3,11 @@
 // Inside one camera shot (a cut = the camera jumps) it reports, for everything that is in the picture:
 //   MUNCUL / HILANG   a person who pops in or out in the middle of a shot
 //   LONCAT            a person, ball, cone or effect card that moves > 0.3 m in one frame although it was not already moving that fast
-//   KEDIP             a pose, face, big-screen text or effect card that lasts < 4 frames
+//   KEDIP             a pose, face, body view (front / side / back + left / right, as rig.tsx picks it from the movement), big-screen text or effect card that lasts < 4 frames
 // Things on purpose (a smoke puff, a kid running in from outside) can be ignored: read the list, look at the frames.
 import * as THREE from 'three';
 import {TOTAL} from '../core/clock';
-import {stage} from '../core/staging';
+import {stage, velocities} from '../core/staging';
 import {camAt, applyCam, oldF, ASPECT} from '../camera/camera';
 type V3 = [number, number, number];
 const cam = new THREE.PerspectiveCamera(40, ASPECT, 0.05, 200), pos: V3[] = [], qs: THREE.Quaternion[] = [], vm: THREE.Matrix4[] = [], kunci: string[] = [];
@@ -17,9 +17,12 @@ const lompat = (f: number) => dl(pos[f], pos[f - 1]) + 2 * qs[f].angleTo(qs[f - 
 const potong = Array.from({length: TOTAL}, (_, f) => { if (f === 0) return true; const d = lompat(f), s = Math.max(f > 1 ? lompat(f - 1) : 0, f < TOTAL - 1 ? lompat(f + 1) : 0); return kunci[f] !== kunci[f - 1] ? d > 0.12 && d > 2 * s : d > 0.6 && d > 5 * s; });
 const v = new THREE.Vector3(), tampak = (f: number, p: V3, m = 0.15) => { v.set(...p).applyMatrix4(vm[f]); return v.z < 1 && Math.abs(v.x) < 1 + m && Math.abs(v.y) < 1 + m; };
 type It = {id: string; p: V3; tanda: string[]; orang: boolean; besar: number};
+/** the view a person is drawn in: the same rule as Character in rig.tsx (moving across the picture = side view, facing the way he moves) */
+const hadap = (q: any, u: THREE.Vector3 | null, c: V3) => { const yaw = Math.atan2(c[0] - q.p[0], c[2] - q.p[2]), auto = !q.view || q.view === 'auto'; let w = auto ? 'front' : q.view, d = q.dir ?? 1; const pilih = (x: number, z: number) => { if (auto) w = Math.abs(x) > 0.6 ? 'side' : z >= 0 ? 'front' : 'back'; if (q.dir === undefined) d = x >= 0 ? 1 : -1; };
+  if (q.face !== undefined && auto) pilih(Math.sin(q.face - yaw), Math.cos(q.face - yaw)); const n = u ? Math.hypot(u.x, u.z) : 0; if (u && n > 0.0015) pilih((u.x * Math.cos(yaw) - u.z * Math.sin(yaw)) / n, (u.x * Math.sin(yaw) + u.z * Math.cos(yaw)) / n); return w === 'side' ? `side ${d > 0 ? 'right' : 'left'}` : w; };
 const daftar = (f: number): Map<string, It> => {
-  const st: any = stage(oldF(f / 30)), M = new Map<string, It>(), put = (i: It) => { let k = i.id, n = 1; while (M.has(k)) k = `${i.id}#${++n}`; M.set(k, i); };
-  for (const q of st.people) put({id: q.who, p: [q.p[0], q.p[1] + 0.9 - 0.6 * Math.max(+(q.lie ?? 0), q.floor ? 1 : 0), q.p[2]], tanda: [q.act, q.expr], orang: true, besar: 1});
+  const st: any = stage(oldF(f / 30)), gerak = velocities(oldF(f / 30), st), M = new Map<string, It>(), put = (i: It) => { let k = i.id, n = 1; while (M.has(k)) k = `${i.id}#${++n}`; M.set(k, i); };
+  for (const [i, q] of st.people.entries()) put({id: q.who, p: [q.p[0], q.p[1] + 0.9 - 0.6 * Math.max(+(q.lie ?? 0), q.floor ? 1 : 0), q.p[2]], tanda: [q.act, q.expr, hadap(q, gerak[i], pos[f])], orang: true, besar: 1});
   for (const key of Object.keys(st)) { const T = st[key]; if (!T || typeof T !== 'object' || Array.isArray(T) || key === 'things') continue;
     if (typeof T.layar === 'string') put({id: 'layar', p: [NaN, 0, 0], tanda: [T.layar], orang: false, besar: 1});
     for (const k of Object.keys(T)) { const L = T[k]; if (Array.isArray(L) && L.length === 3 && L.every((n: unknown) => typeof n === 'number')) put({id: k, p: L as V3, tanda: [], orang: false, besar: 1}); else if (Array.isArray(L)) L.forEach((q: any, i: number) => { const p = Array.isArray(q) ? q : q?.p; if (Array.isArray(p) && p.length === 3) put({id: `${k}:${q.id ?? ''}${q.t ? `"${q.t}"` : ''}${q.id ? '' : i}`, p: p as V3, tanda: [], orang: false, besar: q.k ?? 1}); }); } }
