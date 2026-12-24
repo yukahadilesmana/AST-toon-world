@@ -31,7 +31,7 @@ export function weave(g: G, x0: number, y0: number, x1: number, y1: number, s: n
 export const blob = (g: G, x: number, y: number, rx: number, ry: number, rgb: string, a: number) => { g.save(); g.translate(x, y); g.scale(1, ry / rx); const v = g.createRadialGradient(0, 0, 0, 0, 0, rx); v.addColorStop(0, `rgba(${rgb},${a})`); v.addColorStop(1, `rgba(${rgb},0)`); g.fillStyle = v; g.beginPath(); g.arc(0, 0, rx, 0, 7); g.fill(); g.restore(); };
 
 // ---------- bodies (the caller has filled the silhouette with the main colour and clipped to it) ----------
-export type BodyO = {top: number; bot: number; wt: number; wb: number; view: VW; main: string; second: string; accent: string; pants: string; seed: number; INK: string; num?: string; mir?: boolean};
+export type BodyO = {top: number; bot: number; wt: number; wb: number; view: VW; main: string; second: string; accent: string; pants: string; seed: number; INK: string; num?: string; mir?: boolean; nama?: string};
 /** open two-button suit jacket over an open-collar shirt (no tie), belt and trousers in the opening */
 export function jasHD(g: G, o: BodyO) { const {top: T, bot: B, view, main, second: SH, INK} = o, r = rng(o.seed * 131 + 7), hw = Math.max(o.wt, o.wb) / 2, dk = 'rgba(4,3,8,', lt = 'rgba(206,210,236,';
   // base: two broad tones, then the twill
