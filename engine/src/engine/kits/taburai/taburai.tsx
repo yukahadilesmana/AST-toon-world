@@ -12,7 +12,7 @@ import * as THREE from 'three';
 import {Overlay} from '../../render/overlay';
 import type {V3} from '../../core/clock';
 import * as D from './draw';
-import {T, col, colD, em, glow, beam, card, sky, glassM, Box, TB, TP, Cyl, Ball, Cone, Pl, Tor, Tube, FLOOR, Sky, G_PLANE, Sofa, SeatLegs, LEGS, Poster, Pineapple, Dracaena, Fiddle, Bush, Plate, Glass, Mug, Rendang, Moto, type RendP, type MotoP} from './parts';
+import {T, col, colD, em, glow, beam, card, sky, glassM, Box, TB, TP, Cyl, Ball, Cone, Pl, Tor, Tube, FLOOR, Sky, G_PLANE, Sofa, SeatLegs, LEGS, type LegLook, Poster, Pineapple, Dracaena, Fiddle, Bush, Plate, Glass, Mug, Rendang, Moto, type RendP, type MotoP} from './parts';
 
 // ---------- layout (world) ----------
 export const ST = 500, TAB = 560, KEJ = 640, CAF = 720;
@@ -53,6 +53,10 @@ export type TabState = {
   noSign: boolean;                              // hide the DILARANG PULANG boards
   tblT: number;                                 // hero table on the Taburai path: 0 none, 1 set, >1 = bounce height in metres + 1
   tblC: boolean;                                // small table in the cafe where the owner waits / the regulars hang out
+  legs?: [LegLook?, LegLook?, LegLook?];        // legs and shoes of seats A, B, C for another cast (default: LEGS)
+  noLegs?: [boolean, boolean, boolean];         // hide the seat legs of A, B, C (somebody left the sofa / lies on it)
+  tv?: THREE.Material;                          // another picture on the studio TV
+  onair?: number;                               // 0..1 glow of the ON AIR box (default 1)
 };
 export const TAB0 = (): TabState => ({fx: [], rend: [], moto: [], bantal: true, kick: [0, 0, 0], cross: [0, 0, 0], lamp: 'g', caf: 'biasa', clock: 7.2, plates: 0, noSign: false, tblT: 0, tblC: false});
 type SetP = {f: number; st: TabState; cam: THREE.Vector3};
@@ -63,13 +67,13 @@ export const Studio: React.FC<SetP> = ({f, st, cam}) => { const lx = cam.x - ST,
   return (<group position={[ST, 0, 0]}>
     <TP p={[0, 0, 2]} s={[17, 17]} m={T.carpet()} t={0.9} r={FLOOR} /><Pl p={[0.0, 0.009, 1.55]} s={[2.2, 1.59]} m={T.rug()} r={FLOOR} ro={1} />
     <Wall p={[TVX, 0, ZC]} ry={0} w={wl} h={H} inside={lz > ZC + 0.4}>{/* TV on its stand */}
-      <group position={[0, 0, 0.3]}><TB p={[0, 1.9, 0]} s={[1.5, 0.89, 0.06]} rd={0.015} m={col('#121116', 0.6)} /><Pl p={[0, 1.905, 0.032]} s={[1.43, 0.82]} m={T.tv()} /><Ball p={[0.66, 1.475, 0.032]} r={0.008} m={em('#ff4a3a')} />{[-0.09, 0.09].map((x) => <Cyl key={x} p={[x, 0.86, -0.02]} r={0.022} h={1.6} m={col('#1b1a21', 0.5)} />)}<TB p={[0, 0.03, 0.02]} s={[0.9, 0.035, 0.42]} rd={0.012} m={col('#1b1a21')} /><TB p={[0, 1.05, 0.12]} s={[0.5, 0.025, 0.28]} rd={0.008} m={col('#1b1a21')} />
+      <group position={[0, 0, 0.3]}><TB p={[0, 1.9, 0]} s={[1.5, 0.89, 0.06]} rd={0.015} m={col('#121116', 0.6)} /><Pl p={[0, 1.905, 0.032]} s={[1.43, 0.82]} m={st.tv ?? T.tv()} /><Ball p={[0.66, 1.475, 0.032]} r={0.008} m={em('#ff4a3a')} />{[-0.09, 0.09].map((x) => <Cyl key={x} p={[x, 0.86, -0.02]} r={0.022} h={1.6} m={col('#1b1a21', 0.5)} />)}<TB p={[0, 0.03, 0.02]} s={[0.9, 0.035, 0.42]} rd={0.012} m={col('#1b1a21')} /><TB p={[0, 1.05, 0.12]} s={[0.5, 0.025, 0.28]} rd={0.008} m={col('#1b1a21')} />
         <Pineapple p={[-0.14, 1.062, 0.14]} s={0.85} /><group position={[0.13, 1.062, 0.14]}><TB p={[0, 0.045, 0]} s={[0.09, 0.09, 0.09]} rd={0.01} m={col('#ff5f8f')} />{Array.from({length: 7}, (_, i) => <Ball key={i} p={[0.028 * Math.cos(i * 0.9), 0.12 + 0.01 * (i % 3), 0.028 * Math.sin(i * 0.9)]} r={[0.017, 0.045, 0.017]} r3={[0.4 * Math.sin(i * 0.9), 0, -0.4 * Math.cos(i * 0.9)]} m={col('#4fae5a')} />)}</group></group>
     </Wall>
     <Wall p={[W_C.mid[0], 0, W_C.mid[1]]} ry={W_C.yaw} w={WL} h={H} inside={side(W_C)}>{[0, 1, 2, 3, 4].map((k, i) => <Poster key={k} k={k} x={PC0 + i * 0.79} y={1.98} />)}{[7, 5, 8, 6, 2].map((k, i) => <Poster key={'u' + k} k={k} x={PC0 + i * 0.79} y={3.0} />)}</Wall>
     <Wall p={[W_AB.mid[0], 0, W_AB.mid[1]]} ry={W_AB.yaw} w={WL} h={H} inside={side(W_AB)}>{[5, 6, 7, 8, 1].map((k, i) => <Poster key={k} k={k} x={PA0 + i * 0.79} y={1.98} />)}{[2, 0, 3, 4, 7].map((k, i) => <Poster key={'u' + k} k={k} x={PA0 + i * 0.79} y={3.0} />)}</Wall>
-    <group position={[SOFA_C.x - ST, 0, SOFA_C.z]} rotation={[0, SOFA_C.yaw, 0]}><Sofa w={SOFA_C.w} zig={[[0.52, -0.1, -0.02]]} /><SeatLegs L={LEGS.c} x={-0.14} cross={st.cross[2]} kick={st.kick[2]} f={f} sd={7} /></group>
-    <group position={[SOFA_AB.x - ST, 0, SOFA_AB.z]} rotation={[0, SOFA_AB.yaw, 0]}><Sofa w={SOFA_AB.w} zig={[]} /><SeatLegs L={LEGS.a} x={-0.44} cross={st.cross[0]} kick={st.kick[0]} f={f} sd={1} /><SeatLegs L={LEGS.b} x={0.42} cross={st.cross[1]} kick={st.kick[1]} f={f} sd={4} /></group>
+    <group position={[SOFA_C.x - ST, 0, SOFA_C.z]} rotation={[0, SOFA_C.yaw, 0]}><Sofa w={SOFA_C.w} zig={[[0.52, -0.1, -0.02]]} />{!st.noLegs?.[2] && <SeatLegs L={st.legs?.[2] ?? LEGS.c} x={-0.14} cross={st.cross[2]} kick={st.kick[2]} f={f} sd={7} />}</group>
+    <group position={[SOFA_AB.x - ST, 0, SOFA_AB.z]} rotation={[0, SOFA_AB.yaw, 0]}><Sofa w={SOFA_AB.w} zig={[]} />{!st.noLegs?.[0] && <SeatLegs L={st.legs?.[0] ?? LEGS.a} x={-0.44} cross={st.cross[0]} kick={st.kick[0]} f={f} sd={1} />}{!st.noLegs?.[1] && <SeatLegs L={st.legs?.[1] ?? LEGS.b} x={0.42} cross={st.cross[1]} kick={st.kick[1]} f={f} sd={4} />}</group>
     {/* mic cables on the carpet */}
     <Tube pts={[[-1.6, 0.012, 0.6], [-1.2, 0.012, 1.0], [-0.7, 0.012, 0.75], [-0.3, 0.012, -0.2], [-0.2, 0.012, -1.6]]} r={0.0065} m={col('#1b1a21')} seg={60} /><Tube pts={[[1.5, 0.012, 0.9], [0.9, 0.012, 1.0], [0.5, 0.012, 0.3], [0.2, 0.012, -0.5], [0.05, 0.012, -1.6]]} r={0.0065} m={col('#1b1a21')} seg={60} />
     <pointLight position={[-1.0, 2.3, 2.5]} intensity={4.2} distance={8} decay={1.1} color="#fff3e4" /><pointLight position={[1.2, 2.2, 2.3]} intensity={4.2} distance={8} decay={1.1} color="#eef5ff" />

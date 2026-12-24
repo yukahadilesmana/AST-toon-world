@@ -4,7 +4,7 @@
 // Limbs use an ink layer + fill layer per segment (all inks below all fills) so joints read as one continuous stroke.
 import React from 'react';
 import * as THREE from 'three';
-import {CART_K, SK, LOOKS, FACE, HURUF, Who, View, Expr, Vis, HandK, EXPR, PartTex, InkFill, limbTex, sleeveTex, elbowTex, handTex, footTex, bodyTex, headTex, hatTex, eyesTex, browsTex, mouthTex, accTex, basketTex, sweatTex, guitarTex, gitarTali, gitarTangan, watchTex, phoneTex, bottleTex, roboTex, phonesTex, micTex, oborTex, axeTex, patchTex, cushionTex, hdLimbTex, hdSkinTex, hdSleeveTex, hdHandTex, hdShoeTex, sarungTex, propTex, PropK, crLimbTex, crShinTex, nikeTex, crBandTex, crTapeTex, tempelTex, pinggangTex, wlSleeveTex, wlLegTex, silaTex, clothTex, lapTex, heldTex, overTex, armbandTex, type HeldK, type OverK, cuffTex, shineTex, watchColTex, strapTex} from './charparts';
+import {CART_K, SK, LOOKS, FACE, HURUF, Who, View, Expr, Vis, HandK, EXPR, PartTex, InkFill, limbTex, sleeveTex, elbowTex, handTex, footTex, bodyTex, headTex, hatTex, taliTex, hbLimbTex, eyesTex, browsTex, mouthTex, accTex, basketTex, sweatTex, guitarTex, gitarTali, gitarTangan, watchTex, phoneTex, bottleTex, roboTex, phonesTex, micTex, oborTex, axeTex, patchTex, cushionTex, hdLimbTex, hdSkinTex, hdSleeveTex, hdHandTex, hdShoeTex, sarungTex, propTex, PropK, crLimbTex, crShinTex, nikeTex, crBandTex, crTapeTex, tempelTex, pinggangTex, wlSleeveTex, wlLegTex, silaTex, clothTex, lapTex, heldTex, overTex, armbandTex, type HeldK, type OverK, cuffTex, shineTex, watchColTex, strapTex} from './charparts';
 
 type V3 = [number, number, number];
 export type ActName = 'idle' | 'walk' | 'talk' | 'push' | 'point' | 'cross' | 'flex' | 'shrug' | 'slump' | 'bounce' | 'cheer' | 'tired' | 'tiredWalk'
@@ -18,7 +18,9 @@ export type ActName = 'idle' | 'walk' | 'talk' | 'push' | 'point' | 'cross' | 'f
   | 'pangku' | 'lututk' | 'kibar' | 'kibarb' | 'kibar2' | 'tunjuk' | 'lemes' | 'mohon' | 'pipi' | 'kasmaran' | 'pencet' | 'pegangdua' | 'tepokp' | 'nyetir' | 'jinjit' | 'guling' | 'toahd' | 'ketokjam' | 'angkatb' | 'kibarl' | 'pamer'
   | 'dompet' | 'seruput' | 'keselek' | 'batuk' | 'tameng' | 'lempar'
   // acts from this branch (studio talk shows, kebet, azan, doa, referee / medics ...)
-  | 'facepalm' | 'slap' | 'kebet' | 'azan' | 'pusing' | 'ketik' | 'banting' | 'ngecat' | 'usir' | 'gebuk' | 'baca' | 'doa' | 'angkat' | 'kartu' | 'peluit' | 'toa' | 'cidera' | 'kolaps' | 'tendang' | 'tandu';
+  | 'facepalm' | 'slap' | 'kebet' | 'azan' | 'pusing' | 'ketik' | 'banting' | 'ngecat' | 'usir' | 'gebuk' | 'baca' | 'doa' | 'angkat' | 'kartu' | 'peluit' | 'toa' | 'cidera' | 'kolaps' | 'tendang' | 'tandu'
+  // HAJI BOLOT HD
+  | 'serut' | 'denger' | 'silat' | 'nguap';
 export type PersonP = {
   who: Who; p: V3; act?: ActName; expr?: Expr;
   from?: {act: ActName; expr?: Expr}; k?: number;     // cross-fade from a previous action (k: 0 = from, 1 = act)
@@ -76,6 +78,8 @@ export type PersonP = {
   inHand?: {r?: HeldK; l?: HeldK};
   /** RONALDO TEBET: a card held above the head with both hands (use act 'angkat'): the cup, the substitution board */
   over?: OverK;
+  /** HAJI BOLOT HD: a hood (hat 'hoodHD') pulled shut 0..1 (use with act 'serut', turn 0, look 0) */
+  tudung?: number;
 };
 /** pick the action for a local frame from a list of [startFrame, act, expr]; cross-fades over `fade` frames */
 export function seq(lf: number, list: [number, ActName, Expr?][], fade = 6): Pick<PersonP, 'act' | 'expr' | 'from' | 'k' | 'lf'> {
@@ -123,7 +127,7 @@ function blend(a: Pose, b: Pose, k: number): Pose {
   return o;
 }
 
-type Ctx = {f: number; t: number; lf: number; s: number; view: View; pace: number; dir: number; pointUp: number; scale: number; micL?: boolean};
+type Ctx = {f: number; t: number; lf: number; s: number; view: View; pace: number; dir: number; pointUp: number; scale: number; micL?: boolean; satu?: boolean};
 const blinkAt = (f: number, s: number) => {
   const per = 78 + Math.floor(hash(s * 3.1) * 64), ph = (f + Math.floor(hash(s + 9) * per)) % per, cyc = Math.floor((f + Math.floor(hash(s + 9) * per)) / per);
   return ph < 3 || (hash(cyc * 1.7 + s) > 0.65 && ph >= 6 && ph < 8);
@@ -898,6 +902,19 @@ const ACTS: Record<ActName, (c: Ctx) => Pose> = {
     const p = idle(c), k = backOut(c.pointUp), side = c.view === 'side'; p.aR = side ? armIK(lerp(0.2, 0.335, k), lerp(0.12, 0.5, k), -1, 'side') : armIK(lerp(0.2, 0.16, k), lerp(0.1, 0.46, k), -1); p.hR = 'grip'; p.aL = side ? [0.42, 0.7, 0] : armIK(0.05, 0.1, 1); p.hL = 'flat'; p.hd = -0.03 * k; p.lean = side ? -0.05 * k : 0; return p; },
   lempar: (c) => {   // throwing over the table: pointUp 0 = wound up over the head .. 1 = let go, the arm straight ahead
     const p = idle(c), k = sm(c.pointUp), side = c.view === 'side'; p.aR = side ? [lerp(3.25, 1.5, k), lerp(0.5, 0.05, k), 0] : [lerp(2.9, 1.2, k), lerp(0.4, 0.2, k), 0]; p.hR = k > 0.4 ? 'open' : 'fist'; p.aL = side ? [lerp(0.9, -0.5, k), 0.5, 0] : HIP_HAND; p.hL = 'fist'; p.lean = side ? lerp(-0.22, 0.2, k) : 0; p.hd = side ? lerp(-0.08, 0.04, k) : 0; p.tsy = 1.02; p.brow = 0.008; return p; },
+  // ---- HAJI BOLOT HD ----
+  serut: (c) => {   // pulling the drawstring of a hood (hat hoodHD, PersonP.tudung): both fists outward; with a mic in one hand the other fist pulls both cords down. pointUp 0..1 = how far
+    const p = idle(c), k = backOut(c.pointUp), j = 0.003 * Math.sin(c.f * 1.3) * cl(c.pointUp), q = c.satu ? siku(lerp(0.27, 0.32, k), lerp(0.19, 0.14, k), lerp(0.02, 0.05, k), lerp(0.27, 0.095, k) + j) : siku(lerp(0.28, 0.345, k), lerp(0.19, 0.185, k), lerp(0.062, 0.158, k), lerp(0.262, 0.085, k) + j);
+    p.aL = p.aR = q.a; p.uvL = p.uvR = q.uv; p.hL = p.hR = 'fist'; p.sh = 0.018 * cl(c.pointUp); p.hd = 0.012 * Math.sin(c.f * 0.9) * cl(c.pointUp); p.tilt = 0; return p; },
+  denger: (c) => {   // hard of hearing: the hand cupped behind the ear, the whole body leaning toward the sound
+    const p = idle(c), e = backOut(c.lf / 8), w = Math.sin(c.f * 0.12 + c.s); if (c.view === 'side') { p.aR = blendArm(p.aR, armIK(-0.02, SK.NECK + SK.HC + 0.01, 1, 'side'), e); p.hR = 'open'; p.lean = 0.2 * e; p.hd = -0.05; return p; }
+    const q = siku(0.375, 0.43, 0.3, SK.NECK + SK.HC - 0.03 + 0.004 * w); p.aR = blendArm(p.aR, [q.a[0], q.a[1], 0.25], e); p.uvR = q.uv; p.hR = 'open'; p.aL = HIP_HAND; p.tilt = (-0.1 + 0.012 * w) * e; p.hd = -0.07 * e; p.brow = 0.008; p.y = 0.006 * w; return p; },
+  silat: (c) => {   // martial-arts drill: a snappy pose every 14 frames (low stance + side palm, knee up + high guard, the mirror of both)
+    const p = idle(c), B = 14, i = Math.floor(c.lf / B), t = backOut((c.lf - i * B) / 5), W: Leg = [0.98, -0.98, 0, 0];
+    const P: {l: Arm; r: Arm; ll: Leg; lr: Leg; t: number; y: number}[] = [{l: [0.62, 1.5, 0], r: [1.52, 0.04, 0.3], ll: W, lr: W, t: -0.06, y: 0}, {l: [1.15, 1.35, 0], r: [2.5, 0.35, 0], ll: [0.06, 0, 0, 0], lr: [1.15, -1.75, 0.2, 0], t: 0.05, y: 0.03}, {l: [1.52, 0.04, 0.3], r: [0.62, 1.5, 0], ll: W, lr: W, t: 0.06, y: 0}, {l: [2.5, 0.35, 0], r: [1.15, 1.35, 0], ll: [1.15, -1.75, 0.2, 0], lr: [0.06, 0, 0, 0], t: -0.05, y: 0.03}];
+    const a = P[(i + 3) % 4], b = P[i % 4], ll = (x: Leg, y: Leg): Leg => x.map((v, n) => lerp(v, y[n], t)) as Leg; p.aL = blendArm(a.l, b.l, t); p.aR = blendArm(a.r, b.r, t); p.lL = ll(a.ll, b.ll); p.lR = ll(a.lr, b.lr); p.tilt = lerp(a.t, b.t, t); p.y = lerp(a.y, b.y, t); p.hL = i % 2 ? 'flat' : i % 4 === 0 ? 'fist' : 'palm'; p.hR = i % 2 ? 'flat' : i % 4 === 0 ? 'palm' : 'fist'; p.brow = -0.004; p.hd = -0.5 * p.tilt; p.look = 0; return p; },
+  nguap: (c) => {   // a big yawn: the palm before the mouth, the other arm stretched to the sky, the head tipping back
+    const p = idle(c), w = 0.5 + 0.5 * Math.sin(c.f * 0.09 + c.s), e = sm(c.lf / 8), q = siku(0.27, 0.36, 0.045, SK.NECK + SK.HC - 0.13 + 0.006 * w); p.aR = blendArm(p.aR, q.a, e); p.uvR = q.uv; p.hR = 'palm'; p.aL = blendArm(p.aL, [2.08 + 0.1 * w, 0.3, 0], e); p.hL = 'fist'; p.stL = 1.24; p.tsy = 1.0 + 0.03 * w; p.lookY = 0.016 * w; p.hd = 0.07 + 0.03 * w; p.brow = 0.012 * w; return p; },
 };
 function blendArm(a: Arm, b: Arm, k: number): Arm { return [lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)]; }
 
@@ -956,9 +973,13 @@ function viseme(f: number, s: number): Vis {
   if (Math.floor((f + s * 11) / 3) % 6 === 5) return 'M';
   return h < 0.12 ? 'M' : h < 0.55 ? 'A' : h < 0.8 ? 'E' : 'O';
 }
+/** HAJI BOLOT HD: where a hand is in the torso frame (front view) */
+export const tanganDi = (p: Pose, s: 1 | -1): [number, number] => { const a = s > 0 ? p.aR : p.aL, uv = (s > 0 ? p.uvR : p.uvL) ?? [1, 1], st = s > 0 ? p.stR : p.stL, U = SK.UA * st * uv[0], F = SK.FA * st * uv[1]; return [s * (SK.SX + Math.sin(a[0]) * U + Math.sin(a[0] + a[1]) * F), SK.SY * p.tsy + p.sh - Math.cos(a[0]) * U - Math.cos(a[0] + a[1]) * F]; };
+/** the two cords of the hood: eyelet n, free end e (hanging, or in the pulling fist), angle and length */
+export const taliDi = (p: Pose, c: PersonP, f: number): {n: [number, number]; e: [number, number]; r: number; L: number; kepal: boolean}[] => ([-1, 1] as const).map((s) => { const hs: 1 | -1 | 0 = c.act === 'serut' ? (c.mic ? (c.mic === 'L' ? 1 : -1) : s) : 0, n: [number, number] = [s * 0.05, 0.392 + p.hy], q: [number, number] = [s * 0.06 + 0.006 * Math.sin(f * 0.11 + s), 0.262 + p.hy], h = hs ? tanganDi(p, hs) : q, k = hs ? cl((typeof c.pointUp === 'number' ? c.pointUp : 1) * 4) : 0, e: [number, number] = [lerp(q[0], h[0], k), lerp(q[1], h[1], k)], dx = e[0] - n[0], dy = e[1] - n[1]; return {n, e, r: Math.atan2(dx, -dy), L: Math.hypot(dx, dy), kepal: k > 0.5}; });
 export function computePose(c: PersonP, f: number, view: View, dir: number, cam?: THREE.Vector3): Pose {
   const L = LOOKS[c.who], s = c.seed ?? (c.who.length * 1.37 + c.p[0] * 3.1 + c.p[2] * 1.7);
-  const ctx: Ctx = {f, t: f / 30, lf: c.lf ?? f, s, view, pace: c.pace ?? 1.45, dir, pointUp: typeof c.pointUp === 'number' ? c.pointUp : c.pointUp ? 1 : 0, scale: L.scale ?? 1, micL: c.mic === 'L' && !!L.limbs};
+  const ctx: Ctx = {f, t: f / 30, lf: c.lf ?? f, s, view, pace: c.pace ?? 1.45, dir, pointUp: typeof c.pointUp === 'number' ? c.pointUp : c.pointUp ? 1 : 0, scale: L.scale ?? 1, micL: c.mic === 'L' && !!L.limbs, satu: !!c.mic};
   let p = ACTS[c.act ?? 'idle'](ctx); p.expr = c.expr ?? 'neutral';
   if (c.from && (c.k ?? 1) < 1) {
     const q = ACTS[c.from.act]({...ctx, lf: 999}); q.expr = c.from.expr ?? p.expr;
@@ -982,6 +1003,7 @@ export function computePose(c: PersonP, f: number, view: View, dir: number, cam?
   if (c.obor && c.act !== 'peer' && c.act !== 'torch') { p.aR = view === 'side' ? [2.2, 0.35, 0] : [2.45, 0.32, 0]; p.hR = 'fist'; }   // OBOR: torch held up while walking etc.
   if (c.mic) {   // OBOR: corded handheld mic under the chin; side view: the near arm holds it out in front of the mouth
     if (view === 'side') { p.aR = armIK(0.2, 0.43, -1, 'side'); p.hR = 'fist'; }
+    else if (L.hat === 'hoodHD') { const q = siku(0.315, 0.165, 0.072, 0.318); if (c.mic === 'L') { p.aL = q.a; p.uvL = q.uv; p.hL = 'fist'; } else { p.aR = q.a; p.uvR = q.uv; p.hR = 'fist'; } }   // HAJI BOLOT HD: the fist stays below the hem of the hood
     else { const a: Arm = c.mic === 'L' && L.limbs && L.limbs.fa === FACE ? MICA.a : armIK(0.05, 0.4, -1); if (c.mic === 'L') { p.aL = a; p.hL = 'fist'; } else { p.aR = a; p.hR = 'fist'; } }
   }
   if (c.floor) {   // TENDEAN lesehan: thighs out (front) / forward (side), shins folded back under, hips low on the mat
@@ -1059,7 +1081,7 @@ const ZT: Record<View, {lL: number; lR: number; body: number; aL: number; aR: nu
 /** PEMAIN NYAMAR: acts whose right hand is drawn in front of the face / whose prop is drawn between both hands */
 /** trophies carried between both hands (act 'piala' / 'pialas') */
 export const PIALA = (k?: string) => k === 'piala' || k === 'rtPialaE';
-export const DEPAN = new Set(['pipi', 'kasmaran', 'tunjuk', 'mohon', 'lepasbaju', 'pasangwig', 'tempel', 'lalat', 'sst', 'pluit', 'lup', 'popcorn', 'silau', 'seruput', 'keselek']), DUA = new Set(['lepasbaju', 'pasangwig', 'popcorn', 'tasdepan', 'dompet']);
+export const DEPAN = new Set(['pipi', 'kasmaran', 'tunjuk', 'mohon', 'lepasbaju', 'pasangwig', 'tempel', 'lalat', 'sst', 'pluit', 'lup', 'popcorn', 'silau', 'seruput', 'keselek', 'nguap']), DUA = new Set(['lepasbaju', 'pasangwig', 'popcorn', 'tasdepan', 'dompet']);
 export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel?: THREE.Vector3 | null}> = ({c, f, cam, vel}) => {
   const L = LOOKS[c.who], S = L.scale ?? 1, hk = L.headK ?? 1, big = !!L.bigArms;
   const yaw = Math.atan2(cam.x - c.p[0], cam.z - c.p[2]);
@@ -1079,7 +1101,7 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
   const gtr = !!c.guitar && !!p.gt && !side && !back;   // GITAR: fretting arm behind the guitar, strumming arm in front of it
   // ---- textures (cached)
   const lc = L.limbs, WL = !!L.jsy, celana = WL && !!lc?.shin && lc.shin !== FACE, sila = !!c.floor && !!L.sila && view === 'front' && !c.noLegs, thigh = celana ? wlLegTex(false, SK.T, lc!.thigh!) : L.jari && lc?.thigh ? (lc.thigh === FACE ? hdSkinTex('skT', SK.T) : hdLimbTex('T', SK.T, lc.thigh)) : lc?.thigh ? limbTex(lc.thigh === FACE ? 'skT' : 'jean', SK.T, undefined, lc.thigh) : L.legs ? limbTex('jean', SK.T, undefined, L.legs) : limbTex('leg', SK.T, undefined, L.limbCol), HF = !!L.jari, CR = !!L.cr, PT = CR || !!L.por, mirT = dir < 0, shin = celana ? wlLegTex(true, SK.S, lc!.shin!) : PT ? crShinTex(SK.S) : HF && lc?.shin === FACE ? hdSkinTex('skS', SK.S, lc.sock, L.sockY, L.second) : lc?.shin ? limbTex('skS', SK.S, undefined, lc.shin, lc.sock) : L.legs ? limbTex('jshin', SK.S, undefined, L.legs) : limbTex('shin', SK.S, undefined, L.limbCol),   /* SHAPE: tapered lower segments */ foot = L.sepatu && L.sepatu !== 'nike' ? hdShoeTex(side, L.sepatu, L.shoe ?? '#2a1d1a', L.shoeB ?? '#ffffff') : footTex(side ? 'side' : 'front', L.shoe ?? '#2a1d1a', L.outfit === 'dress');
-  const bareA = lc?.fa === FACE, slv = lc && bareA && lc.ua !== FACE ? (WL ? wlSleeveTex(SK.UA, L.jsy!) : HF ? hdSleeveTex(SK.UA, lc.ua, L.lengan, L.hdBody === 'nyp') : sleeveTex(SK.UA, lc.ua)) : null, ua = PT ? null as never : HF && lc ? (bareA ? hdSkinTex('skU', SK.UA) : hdLimbTex('U', SK.UA, lc.ua, undefined, !!L.knit)) : lc ? (bareA ? limbTex('skU', SK.UA, FACE, FACE) : limbTex('slU', SK.UA, FACE, lc.ua)) : limbTex(big ? 'bigU' : 'arm', SK.UA, FACE, big ? undefined : L.limbCol), fa = PT ? null as never : HF && lc ? (bareA ? hdSkinTex('skF', SK.FA) : hdLimbTex('F', SK.FA, lc.fa, L.cuff, !!L.knit)) : lc ? limbTex(lc.fa === FACE ? 'skF' : 'slF', SK.FA, FACE, lc.fa) : limbTex(big ? 'bigF' : 'fore', SK.FA, FACE, big ? undefined : L.limbCol);
+  const bareA = lc?.fa === FACE, slv = lc && bareA && lc.ua !== FACE ? (WL ? wlSleeveTex(SK.UA, L.jsy!) : HF ? hdSleeveTex(SK.UA, lc.ua, L.lengan, L.hdBody === 'nyp') : sleeveTex(SK.UA, lc.ua)) : null, ua = PT ? null as never : L.lenganHB ? hbLimbTex('U', SK.UA, lc!.ua, L.lenganHB) : HF && lc ? (bareA ? hdSkinTex('skU', SK.UA) : hdLimbTex('U', SK.UA, lc.ua, undefined, !!L.knit)) : lc ? (bareA ? limbTex('skU', SK.UA, FACE, FACE) : limbTex('slU', SK.UA, FACE, lc.ua)) : limbTex(big ? 'bigU' : 'arm', SK.UA, FACE, big ? undefined : L.limbCol), fa = PT ? null as never : L.lenganHB ? hbLimbTex('F', SK.FA, lc!.fa, L.lenganHB, L.cuff) : HF && lc ? (bareA ? hdSkinTex('skF', SK.FA) : hdLimbTex('F', SK.FA, lc.fa, L.cuff, !!L.knit)) : lc ? limbTex(lc.fa === FACE ? 'skF' : 'slF', SK.FA, FACE, lc.fa) : limbTex(big ? 'bigF' : 'fore', SK.FA, FACE, big ? undefined : L.limbCol);
   const ex = EXPR[p.expr], eyeK = p.blink && ex.e !== 'closed' && ex.e !== 'happy' ? (ex.e === 'wink' ? 'wink' : 'blink') : ex.e;
   // ---- ground solve: the lower foot stays on the floor
   const drop = (l: Leg) => SK.T * (1 - l[3]) * Math.cos(l[0]) + SK.S * Math.cos(l[0] + l[1]) + SK.FH;
@@ -1130,7 +1152,7 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
   const micW = bareA && c.mic === 'L' && !side && !back;   // SENTAUR: the watch sits on the mic wrist (as in the clip)
   const shx = side ? [-0.025, 0.02] : [-SK.SX, SK.SX], hipx = side ? [-0.012, 0.012] : [-SK.HX, SK.HX];
   const turn = side ? 1.15 : p.turn, rx = SK.RX * hk, ry = SK.RY * hk;
-  const hat = hatTex(c.who, view);
+  const hat = hatTex(c.who, view, c.tudung);
   const drip = (f * 0.004) % 0.09;
   return (
     <group position={c.p} rotation={[0, yaw, 0]}>
@@ -1148,9 +1170,10 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
             {gt && <><Part p={gitarTali()} x={GTR.x} y={GTR.y} z={Z.body + 0.0004} /><group position={[GTR.x, GTR.y, 0]} rotation={[0, 0, GTR.a]}><Part p={gitarTangan('telapak')} x={fretR(f)} z={0.0182} /><Part p={guitarTex(true)} sx={-1} z={0.0186} /><Part p={gitarTangan('jari')} x={fretR(f)} z={0.019} /></group></>}
             {c.guitar && !gt && (side ? <group position={[-0.075, 0.2, Z.body - 0.006]} rotation={[0, 0, 1.15]}><Part p={guitarTex(!!L.hd)} /></group>
               : !back && <Gitar g={p.gt ?? [-0.04, 0.12, 0.593, 0.4]} z={Z.body} hd={!!L.hd} jari={HF ? hdHandTex('kunci') : handTex('fist', big, FACE, lc?.hand)} jempol={HF ? hdHandTex('jempol') : undefined} n={HF ? -0.058 : -0.012} />)}
-            {arm(p.aL, sg, shx[0], (c.act === 'pipi' || c.act === 'kasmaran' || c.act === 'piala' || c.act === 'lepasbaju' || c.act === 'pasangwig') && !back ? 0.0505 : gt ? 0.0205 : gtr ? Z.body + 0.0112 : Z.aL, side, p.stL, p.hL, false, !!L.watch && !L.jamKanan && (micW || !(lc && c.mic === 'L')), false, 0, c.mic === 'L' && !side ? -0.3 : 0, false, false, c.propL, p.uvL, false, c.inHand?.l)}
+            {arm(p.aL, sg, shx[0], ((c.act === 'serut' && c.mic !== 'L') || (L.hat === 'hoodHD' && c.mic === 'L') || c.act === 'pipi' || c.act === 'kasmaran' || c.act === 'piala' || c.act === 'lepasbaju' || c.act === 'pasangwig') && !back ? 0.0505 : gt ? 0.0205 : gtr ? Z.body + 0.0112 : Z.aL, side, p.stL, p.hL, false, !!L.watch && !L.jamKanan && (micW || !(lc && c.mic === 'L')), false, 0, c.mic === 'L' && !side ? -0.3 : 0, false, false, c.propL, p.uvL, false, c.inHand?.l)}
             {c.bantal && c.bantal !== 'muka' && !back && <Part p={cushionTex(!!L.hd)} x={side ? 0.13 : 0.01} y={0.17} z={Z.body + 0.006} sx={side ? 0.6 : 1} />}{c.bantal === 'muka' && <Part p={cushionTex(true)} x={0.02} y={0.66} z={0.0445} />}
-            {arm(p.aR, 1, shx[1], (c.act === 'tutup' || c.act === 'bibir' || c.act === 'kipas' || c.act === 'piala' || DEPAN.has(c.act ?? '')) && !back ? 0.052 : gt ? 0.0128 : gtr ? Z.body + 0.0006 : Z.aR, false, p.stR, p.hR, !!c.basket, !!L.watch && !!L.jamKanan || !!lc && !!L.watch && c.mic === 'L' && !micW, !!c.phone, c.bottle ?? 0, c.mic && (side || c.mic === 'R') ? (side ? 0.15 : 0.3) : 0, !!c.obor, !!c.axe, c.prop === 'tumbler' || PIALA(c.prop) || DUA.has(c.act ?? '') ? undefined : c.prop, p.uvR, !!L.held && !back, c.inHand?.r, true)}
+            {arm(p.aR, 1, shx[1], ((c.act === 'serut' && c.mic !== 'R') || (L.hat === 'hoodHD' && c.mic === 'R') || c.act === 'tutup' || c.act === 'bibir' || c.act === 'kipas' || c.act === 'piala' || DEPAN.has(c.act ?? '')) && !back ? 0.052 : gt ? 0.0128 : gtr ? Z.body + 0.0006 : Z.aR, false, p.stR, p.hR, !!c.basket, !!L.watch && !!L.jamKanan || !!lc && !!L.watch && c.mic === 'L' && !micW, !!c.phone, c.bottle ?? 0, c.mic && (side || c.mic === 'R') ? (side ? 0.15 : 0.3) : 0, !!c.obor, !!c.axe, c.prop === 'tumbler' || PIALA(c.prop) || DUA.has(c.act ?? '') ? undefined : c.prop, p.uvR, !!L.held && !back, c.inHand?.r, true)}
+            {L.hat === 'hoodHD' && view === 'front' && taliDi(p, c, f).map((t, i) => (<React.Fragment key={'tali' + i}><group position={[t.n[0], t.n[1], 0.0472]} rotation={[0, 0, t.r]}><Part p={taliTex('tali')} sy={t.L / 0.2} />{!t.kepal && <Part p={taliTex('ujung')} y={-t.L} z={0.0006} />}</group>{t.kepal && <group position={[t.e[0], t.e[1], 0.0472]} rotation={[0, 0, 0.12 * (i ? 1 : -1)]}><Part p={taliTex('tali')} sy={0.34} /><Part p={taliTex('ujung')} y={-0.068} z={0.0006} /></group>}<Part p={taliTex('mata')} x={t.n[0]} y={t.n[1]} z={0.0479} /></React.Fragment>))}
             {c.prop === 'jersey' && c.act === 'lepasbaju' && <Part p={propTex('jersey')} y={lerp(0.36, 1.23, sm(typeof c.pointUp === 'number' ? c.pointUp : 1))} z={back ? 0.001 : 0.0475} />}
             {c.prop === 'wig' && c.act === 'pasangwig' && <Part p={propTex('wig')} y={lerp(SK.NECK + SK.HC, 1.38, sm(typeof c.pointUp === 'number' ? c.pointUp : 1))} z={0.0475} />}
             {c.prop === 'popcorn' && c.act === 'popcorn' && !back && <Part p={propTex('popcorn')} x={side ? 0.17 : 0.0} y={0.2} z={Z.body + 0.004} />}
@@ -1175,7 +1198,7 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
                   {(c.robo ?? 0) > 0.35 && <Part p={roboTex()} z={0.0025} />}
                   {(c.robo ?? 0) > 0.02 && <mesh geometry={unit} material={roboGlow(c.robo!)} position={[0, -0.006, 0.003]} scale={[0.56, 0.3, 1]} layers={NOINK} />}
                 </group>}
-                {hat && <Part p={hat} y={p.hat} x={side ? 0.01 : 0} z={0.006} />}
+                {hat && <Part p={hat} y={L.hat === 'hoodHD' ? 0 : p.hat} x={side ? 0.01 : 0} z={0.006} />}
                 {L.phones && <Part p={phonesTex(c.who, view)} z={0.007} />}
                 {p.sweat > 0.5 && !back && <Part p={sweatTex()} x={rx * 0.92} y={ry * 0.45 - drip} z={0.008} />}
               </group>

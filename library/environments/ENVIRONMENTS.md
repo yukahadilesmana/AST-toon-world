@@ -248,6 +248,11 @@ No lens blur; free camera from the story's own table (`free` key). Each place is
 - Effects are flat cards at real places: `fx.push({id, p, k, s | lebar})`: hits, turf, bolts, waves, speed and focus lines, winged cup, thought clouds with your own drawing (`awanRT(key, (g) => ...)`), comic words (`burst pil cap teks`, any text). `lebar` = width in metres, use it with `layar(t, u, v)` of the story to pin a card to a place on the screen.
 - Look: TOD `day` everywhere (golden light turns signs orange). A low camera (height 0.35-0.5 m, looking up 8-14 degrees) shows runner, crowd and big screen in one 9:16 frame.
 
+## 28 · Betawi yard as a film set, bedroom before dawn, giant phone, wall calendar, park, detective room, question world (`kits/bolot/`: `bolot.tsx`, `draw.ts`, `draw2.ts`, made for "Malu sama Haji Bolot", 2026-12-24; the podcast room of that video is world `kits/taburai`)
+- Places far apart on x: `SYT` 2700 yard of a Betawi house (tiled roof, gigi balang trim, two ondel-ondel, bananas), `KMR` 2800 bedroom (patchwork quilt that can swallow the sleeper, window with someone jogging past, night stand with lamp, alarm clock and ringing phone), `HPM` 3000 phone as big as the frame with a notes app (real typing: `catat`, `jari` = thumbs), `KAL` 3100 tear-off calendar, `TMN` 3200 park bench under flame trees, `DET` 2900 evidence board with a swinging lamp, `TNY` 3300 world of 3D question marks.
+- `HB0()` then set: `waktu` `subuh fajar pagi siang` (tints every yard material at once: always make yard materials with `nd(...)`), `surya` {x, y, k: 0 plain, 1 sleepy in a night cap, 2 shocked}, film gear `boom tongkat kamera kursi monitor kopi`, `barbel` (iron balls with any number, rolls with `ga / gb`), `besi` (small ones on the ground), `pagar` + `jago` + `bulu` (rooster on the fence and its feathers), `selimut`, `telpon`, `tangan` (groping arm), `kal` {n, sobek 0..1 = the page flies past the lens, lingkar 0..1 = red marker ring}, `hp`, `mini` (little runners round a head), `tanya`.
+- Backdrops close to the lens must be flat pictures, not a sky ball: a 2048 px ball shows 230 px over the whole 9:16 frame and looks blurred; a flat 2016 x 3276 px picture 6 m behind the actor is sharp.
+
 ## Palette (base, flat — not the premium light/grade)
 | use | colours |
 |---|---|

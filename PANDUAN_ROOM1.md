@@ -115,3 +115,16 @@ Kalau ganti nama karakter atau gerakan, cari nama lamanya di semua `kits/` juga 
 - Suara: `scripts/cepat/campur.py VOICE SFX OUT -4 8 -14 words.tsv` → efek turun waktu orang ngomong, dan tiap kata minimal 11 dB di atas efek (kata pelan di tengah sorakan tetap jelas).
 - Highlight di depan + rewind + PLAY: `scripts/cepat/highlight.py MASTER MIX A B OUT` (A dan B = frame potongan kamera).
 - Pose toa pakai `toahd` (muka nggak ketutup corong), orang tergeletak pakai `lie: 1, rebah: .05`, kartu efek yang harus selebar layar pakai `lebar` (meter).
+
+## 12. Pelajaran dari video "Malu sama Haji Bolot" versi HD (24 Des 2026)
+- Studio Podcast Seminggu = `kits/taburai` (sofa biru, ON AIR, TV). User lebih suka studio ini daripada studio papan lubang yang lama. Set cerita lain di `kits/bolot`, orangnya di `chars/hdbolot.ts`: daftar lengkap di `library/`.
+- **Kalimat sensitif:** user minta bagian itu cuma pakai tanda tanya, jadi dibuat dunia khusus berisi tanda tanya 3D (`TNY`). Jangan pernah digambar harfiah.
+- **Satu daftar potongan** (`story/kam.ts`: nama, frame, titik tengah, lebar meter, sudut) dibaca kamera dan staging, jadi pindah tempat selalu jatuh di frame yang sama. Gerak kamera cepat pakai `ease: 'cepat'`, titik tengah boleh fungsi waktu (geser ke jendela pas ada yang lewat).
+- **Warna jam (malam, fajar, pagi) harus dipasang saat bahan dibuat**, bukan cuma di loop tiap frame: kalau tidak, frame pertama tiap potongan render warnanya siang dan kelihatan kedip di sambungan. Obatnya `nd()` + `nada()` di `kits/bolot/bolot.tsx`.
+- **Adegan ramai di 9:16:** kamera agak dari atas (`el` 13-14), pemeran utama di tengah belakang, orang lain menyebar ke dalam (z), bukan ke samping. Orang tidur atau barang di depan taruh di bawah garis subtitle.
+- Isi sepertiga bawah layar dengan barang cerita (ayam, barbel kecil, meja kopi) biar tanahnya nggak kosong.
+- Latar yang dekat kamera pakai gambar datar resolusi tinggi, jangan bola langit: bola langit jadi kelihatan blur.
+- **`loncat.ts` sekarang juga cek ANGKA:** sudut, ukuran, atau bukaan benda yang melenceng 1-2 frame, paling sering di frame pertama sesudah potongan. Contoh nyata: getaran `exp(-(t - t0) * 6)` kepakai SEBELUM `t0`, kalender miring 95 derajat selama satu frame. Obatnya `t < t0 ? 0 : ...`. Jalankan sebelum render, 1 detik.
+- Pose yang mulai tepat di potongan masih bercampur 6 frame dengan pose sebelumnya (tangan bisa hilang di balik badan). Mulai posenya sekitar 0,2 detik SEBELUM potongan kalau orangnya harus langsung siap, dan jangan ganti pose di awal gerakan jatuh.
+- Benda yang muter di sekitar kepala: taruh di atas kepala, jangan lewat depan muka.
+- Poster: latar kosong = still dari salinan cerita sementara (`engine/src/videos/<slug>_latar`, orang dan efek dikosongkan, subtitle dikosongkan), hapus salinannya sesudahnya. Contoh daftar `tokoh_bolot_hd.ts`, tata letak `poster_bolot_hd.py` (tumpukan barang cerita di bawah = fungsi `tumpuk`).
