@@ -4,18 +4,18 @@
 // Limbs use an ink layer + fill layer per segment (all inks below all fills) so joints read as one continuous stroke.
 import React from 'react';
 import * as THREE from 'three';
-import {CART_K, SK, LOOKS, FACE, Who, View, Expr, Vis, HandK, EXPR, PartTex, InkFill, limbTex, sleeveTex, elbowTex, handTex, footTex, bodyTex, headTex, hatTex, eyesTex, browsTex, mouthTex, accTex, basketTex, sweatTex, guitarTex, watchTex, phoneTex, bottleTex, roboTex, phonesTex, micTex, oborTex, axeTex, patchTex, cushionTex, hdLimbTex, hdSkinTex, hdSleeveTex, hdHandTex, hdShoeTex, sarungTex, propTex, PropK, crLimbTex, crShinTex, nikeTex, crBandTex, crTapeTex, tempelTex, pinggangTex, wlSleeveTex, wlLegTex, silaTex, clothTex, lapTex, heldTex, overTex, armbandTex, type HeldK, type OverK, cuffTex, shineTex, watchColTex, strapTex} from './charparts';
+import {CART_K, SK, LOOKS, FACE, Who, View, Expr, Vis, HandK, EXPR, PartTex, InkFill, limbTex, sleeveTex, elbowTex, handTex, footTex, bodyTex, headTex, hatTex, eyesTex, browsTex, mouthTex, accTex, basketTex, sweatTex, guitarTex, gitarTali, gitarTangan, watchTex, phoneTex, bottleTex, roboTex, phonesTex, micTex, oborTex, axeTex, patchTex, cushionTex, hdLimbTex, hdSkinTex, hdSleeveTex, hdHandTex, hdShoeTex, sarungTex, propTex, PropK, crLimbTex, crShinTex, nikeTex, crBandTex, crTapeTex, tempelTex, pinggangTex, wlSleeveTex, wlLegTex, silaTex, clothTex, lapTex, heldTex, overTex, armbandTex, type HeldK, type OverK, cuffTex, shineTex, watchColTex, strapTex} from './charparts';
 
 type V3 = [number, number, number];
 export type ActName = 'idle' | 'walk' | 'talk' | 'push' | 'point' | 'cross' | 'flex' | 'shrug' | 'slump' | 'bounce' | 'cheer' | 'tired' | 'tiredWalk'
-  | 'wink' | 'lookSide' | 'think' | 'present' | 'proud' | 'eureka' | 'pull' | 'wave' | 'run' | 'cycle' | 'squat' | 'lift' | 'tug' | 'stop' | 'salute' | 'ears' | 'drive' | 'laugh' | 'ngakak' | 'comb' | 'nod' | 'swag' | 'knock' | 'give' | 'strum' | 'whisper' | 'scratch' | 'flaunt' | 'shoo'
+  | 'wink' | 'lookSide' | 'think' | 'present' | 'proud' | 'eureka' | 'pull' | 'wave' | 'run' | 'cycle' | 'squat' | 'lift' | 'tug' | 'stop' | 'salute' | 'ears' | 'drive' | 'laugh' | 'ngakak' | 'comb' | 'nod' | 'swag' | 'knock' | 'give' | 'strum' | 'gitaris' | 'whisper' | 'scratch' | 'flaunt' | 'shoo'
   | 'robot' | 'bot' | 'aim' | 'cry' | 'write' | 'peel' | 'shock' | 'hang' | 'call' | 'buka' | 'shout'
   | 'sholat' | 'torch' | 'peer' | 'sprawl' | 'chest' | 'nyender'
   | 'gigil' | 'tutup' | 'peluk' | 'potong' | 'gambreng' | 'jabat' | 'makan' | 'kendali'
   | 'dansa' | 'goyang' | 'izin' | 'tampol' | 'cekik' | 'gulat' | 'ngopi'
   | 'doa_r1' | 'lipat' | 'gelas' | 'tunduk' | 'dongak' | 'gebrak' | 'bibir' | 'semprot' | 'kipas' | 'piala' | 'gendong' | 'dorong' | 'intip' | 'ajak' | 'meja' | 'pialas' | 'siu'
   | 'pesawat' | 'lompat' | 'lepasbaju' | 'pasangwig' | 'tempel' | 'lalat' | 'sst' | 'pluit' | 'lup' | 'kartu_r1' | 'sodor' | 'tepuk' | 'popcorn' | 'tasdepan' | 'geleng' | 'curiga' | 'silau'
-  | 'pangku' | 'lututk' | 'kibar' | 'kibar2' | 'tunjuk' | 'lemes' | 'mohon' | 'pipi' | 'kasmaran' | 'pencet' | 'pegangdua' | 'tepokp' | 'nyetir' | 'jinjit' | 'guling' | 'ketokjam' | 'angkatb' | 'kibarl' | 'pamer'
+  | 'pangku' | 'lututk' | 'kibar' | 'kibarb' | 'kibar2' | 'tunjuk' | 'lemes' | 'mohon' | 'pipi' | 'kasmaran' | 'pencet' | 'pegangdua' | 'tepokp' | 'nyetir' | 'jinjit' | 'guling' | 'ketokjam' | 'angkatb' | 'kibarl' | 'pamer'
   | 'dompet' | 'seruput' | 'keselek' | 'batuk' | 'tameng' | 'lempar'
   // acts from this branch (studio talk shows, kebet, azan, doa, referee / medics ...)
   | 'facepalm' | 'slap' | 'kebet' | 'azan' | 'pusing' | 'ketik' | 'banting' | 'ngecat' | 'usir' | 'gebuk' | 'baca' | 'doa' | 'angkat' | 'kartu' | 'peluit' | 'toa' | 'cidera' | 'kolaps' | 'tendang' | 'tandu';
@@ -137,6 +137,14 @@ const MICA = micArm([0.088, -0.148, -0.09, 0.004, 0.6]);
 const HIP_HAND: Arm = armIK(0.2, 0.03, 1);
 /** front view: an arm given by its elbow [ex, ey] and hand [hx, hy] (hip coordinates, x outward); the bones are foreshortened to fit, so the elbow stays out at the side and never folds over the chest */
 const siku = (ex: number, ey: number, hx: number, hy: number): {a: Arm; uv: [number, number]} => { const ux = ex - SK.SX, uy = ey - SK.SY, dx = hx - ex, dy = hy - ey, a0 = Math.atan2(ux, -uy); let a1 = Math.atan2(dx, -dy) - a0; a1 = Math.atan2(Math.sin(a1), Math.cos(a1)); return {a: [a0, a1, 0], uv: [Math.hypot(ux, uy) / SK.UA, Math.hypot(dx, dy) / SK.FA]}; };
+
+/** BALAPAN v2: a normal right-handed guitarist seen from the front (PersonP.guitar + act 'gitaris'): the guitar's place on the belly (x, y from the hips), the angle of the neck
+ *  (it points to screen-right and up), k = how much his neck arm is seen shortened (it reaches toward the viewer) */
+export const GTR = {x: -0.052, y: 0.128, a: 0.4, k: 0.84};
+/** where his left hand sits on the neck at frame f (metres from the middle of the guitar body): it holds a chord, then slides to the next one */
+export const fretR = (f: number) => { const C = [0.402, 0.402, 0.336, 0.368], q = f / 13, i = Math.floor(q), u = sm((q - i) * 3.4); return lerp(C[((i - 1) % 4 + 4) % 4], C[(i % 4 + 4) % 4], u); };
+/** a point of the guitar (along the neck, across it: + = toward the head) in the torso frame */
+const diGitar = (r: number, n: number): [number, number] => [GTR.x + r * Math.cos(GTR.a) - n * Math.sin(GTR.a), GTR.y + r * Math.sin(GTR.a) + n * Math.cos(GTR.a)];
 
 /** R21 space gym: seatless-bike crank relative to the hips (forward x, down y, radius) and the hip height on the bike */
 export const CRANK: [number, number, number] = [0.12, -0.27, 0.07];
@@ -504,6 +512,13 @@ const ACTS: Record<ActName, (c: Ctx) => Pose> = {
     p.lL = [lerp(0.15, 0.5, air), lerp(-0.02, -0.85, air), 0, 0]; p.lR = [lerp(0.13, 0.42, air), lerp(0, -0.6, air), 0, 0.05 * b * (1 - air)];
     return p;
   },
+  gitaris: (c) => {   // BALAPAN v2: plays a real guitar: the left hand comes from BELOW and wraps the neck (its fingers are drawn with the guitar), the right forearm lies over the body and the hand strums over the pickups
+    const p = idle(c), e = sm(c.lf / 6), w = Math.sin(c.f * 0.86 + c.s), b = pos(Math.sin(c.f * 0.43 + c.s)), k = GTR.k, [fx, fy] = diGitar(fretR(c.f), -0.06), [px, py] = diGitar(-0.05 + 0.004 * w, 0.058 + 0.0235 * w);
+    const [u, v] = ik(fx, fy, SK.SX, SK.SY, SK.UA * k, SK.FA * k, -1); p.aR = blendArm(p.aR, [u, v, 0], e); p.stR = lerp(1, k, e); p.hR = 'none';
+    const [q, r] = ik(-px, py, SK.SX, SK.SY, SK.UA * 0.95, SK.FA * 0.95, 1); p.aL = blendArm(p.aL, [q, r, 0.36 - 0.24 * w], e); p.stL = lerp(1, 0.95, e); p.hL = 'petik_r1';
+    p.x = 0; p.tilt = 0.014 * Math.sin(c.f * 0.215 + c.s); p.hd = 0.07 * Math.sin(c.f * 0.43 + c.s); p.hy = -0.008 * b; p.y = 0.006 * b; p.lL = [0.15, 0, 0, 0]; p.lR = [0.15, 0, 0, 0.05 * b];
+    return p;
+  },
   whisper: (c) => {   // bisik-bisik: leans toward the screen right, hand beside the mouth (just outside the head disc), knees soft
     const p = idle(c), e = sm(c.lf / 7), hy = SK.NECK + SK.HC - SK.RY * 0.42;
     p.aR = blendArm(p.aR, armIK(0.29, hy, -1), e); p.hR = 'open'; p.aL = blendArm(p.aL, [0.3, 0.55, 0], e); p.hL = 'open';
@@ -830,6 +845,8 @@ const ACTS: Record<ActName, (c: Ctx) => Pose> = {
     const p = idle(c), b = Math.sin(c.f * 0.06 + c.s); const S = (tx: number, ty: number, st: number): Arm => { const [a, q] = ik(tx, ty, SK.SX, SK.SY, SK.UA * st, SK.FA * st, 1); return [a, q, 0]; }; p.stL = 0.66; p.stR = 0.86; p.aL = S(0.205, 0.128 + 0.004 * b, 0.66); p.aR = S(-0.14, 0.16 + 0.004 * b, 0.86); p.hL = 'fist'; p.hR = 'flat'; p.aR[2] = 0.35; p.tilt = 0.03 + 0.01 * b; p.x = -0.006; return p; },
   kibar: (c) => {   // waving the flag: the right arm high, swinging; the left fist pumps
     const p = idle(c), e = backOut(c.lf / 7), w = Math.sin(c.f * 0.3 + c.s); p.aR = blendArm(p.aR, [2.62 + 0.08 * w, 0.42 + 0.06 * w, 0], e); p.hR = 'fist'; p.swing = 0.13 + 0.12 * w; p.aL = blendArm(p.aL, [0.5, 1.7 + 0.25 * w, 0], e); p.hL = 'fist'; p.y = 0.02 * Math.abs(w); p.tilt = 0.03 * w; p.hd = -0.04 * w; return p; },
+  kibarb: (c) => {   // BALAPAN v2: the flag in a fist BESIDE the head (in 'kibar' the head hides the hand); the arm stays still, so the pole (its own prop, z just behind the body) keeps sitting in the fist
+    const p = idle(c), e = backOut(c.lf / 7), w = Math.sin(c.f * 0.3 + c.s); p.aR = blendArm(p.aR, [2.3, 0.55, 0], e); p.hR = 'fist'; p.aL = blendArm(p.aL, [0.5, 1.7 + 0.25 * w, 0], e); p.hL = 'fist'; p.y = 0; p.x = 0; p.tilt = 0; p.tsy = 1; p.hd = -0.035 * w; return p; },
   kibarl: (c) => {   // the lonely fan: his flag in the left hand flies over his own head, the right fist knocks on his chest ("gue doang")
     const p = idle(c), e = backOut(c.lf / 7), w = Math.sin(c.f * 0.3 + c.s), n = Math.pow(pos(Math.sin(c.f * 0.42 + c.s)), 3); p.aL = blendArm(p.aL, [2.62 + 0.07 * w, 0.34 + 0.05 * w, 0], e); p.hL = 'fist'; p.swing = 0.05 + 0.1 * w; p.aR = blendArm(p.aR, armIK(0.05, 0.215 + 0.02 * n, 1), e); p.hR = 'fist'; p.y = 0.02 * Math.abs(w); p.tilt = 0.025 * w; p.hd = -0.03 * w; return p; },
   pamer: (c) => {   // showing off the car key in front of the chest: it swings and jingles, the other hand rests on the knee
@@ -1051,6 +1068,7 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
   if (view !== 'side' && c.dir === undefined) dir = c.flipF && view === 'front' ? -1 : 1;
   const p = computePose(c, f, view, dir, cam);
   const side = view === 'side', back = view === 'back', sg = side ? 1 : -1, Z = (c.act === 'facepalm' || c.act === 'peluit' || c.act === 'toa') && view !== 'back' ? {...ZT[view], aL: c.act === 'facepalm' ? 0.06 : ZT[view].aL, aR: 0.066} : ZT[view];   // USTADZ: hands over the face are drawn in front of the head
+  const gt = !!c.guitar && c.act === 'gitaris' && view === 'front';   // BALAPAN v2: the guitar lies over the neck arm, the strumming arm lies over the guitar
   const gtr = !!c.guitar && !!p.gt && !side && !back;   // GITAR: fretting arm behind the guitar, strumming arm in front of it
   // ---- textures (cached)
   const lc = L.limbs, WL = !!L.jsy, celana = WL && !!lc?.shin && lc.shin !== FACE, sila = !!c.floor && !!L.sila && view === 'front' && !c.noLegs, thigh = celana ? wlLegTex(false, SK.T, lc!.thigh!) : L.jari && lc?.thigh ? (lc.thigh === FACE ? hdSkinTex('skT', SK.T) : hdLimbTex('T', SK.T, lc.thigh)) : lc?.thigh ? limbTex(lc.thigh === FACE ? 'skT' : 'jean', SK.T, undefined, lc.thigh) : L.legs ? limbTex('jean', SK.T, undefined, L.legs) : limbTex('leg', SK.T, undefined, L.limbCol), HF = !!L.jari, CR = !!L.cr, mirT = dir < 0, shin = celana ? wlLegTex(true, SK.S, lc!.shin!) : CR ? crShinTex(SK.S) : HF && lc?.shin === FACE ? hdSkinTex('skS', SK.S, lc.sock, L.sockY, L.second) : lc?.shin ? limbTex('skS', SK.S, undefined, lc.shin, lc.sock) : L.legs ? limbTex('jshin', SK.S, undefined, L.legs) : limbTex('shin', SK.S, undefined, L.limbCol),   /* SHAPE: tapered lower segments */ foot = L.sepatu && L.sepatu !== 'nike' ? hdShoeTex(side, L.sepatu, L.shoe ?? '#2a1d1a', L.shoeB ?? '#ffffff') : footTex(side ? 'side' : 'front', L.shoe ?? '#2a1d1a', L.outfit === 'dress');
@@ -1070,7 +1088,7 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
       </group>
     </group>);
   const arm = (a: Arm, s: number, x: number, z: number, far: boolean, st: number, hand: HandK, basket: boolean, watch = false, phone = false, bottle = 0, mic = 0, obor = false, axe = false, prop?: PropK, uv?: [number, number], cloth = false, held?: HeldK, ourW = false) => {
-    const ht = HF ? hdHandTex(hand) : handTex(hand, big, FACE, lc?.hand, L.limbCol), hm = HF && !side && (s < 0) !== (hand === 'palm') ? -1 : 1, comp = -(torsoRot + s * (a[0] + a[1] + a[2])), mf = mic !== 0 && bareA && !side && !back, ma = MICA, uk = mf ? ma.uk : uv && !side ? uv[0] : 1, vk = mf ? ma.vk : uv && !side ? uv[1] : 1;   // SENTAUR mf: a bare mic arm (MICA): the forearm + hand lie in front of the sleeve, elbowTex hides the forearm's ink line inside the elbow
+    const ht = HF ? hdHandTex(hand) : handTex(hand, big, FACE, lc?.hand, L.limbCol), hm = HF && !side && (s < 0) !== (hand === 'palm' || hand === 'petik_r1') ? -1 : 1, comp = -(torsoRot + s * (a[0] + a[1] + a[2])), mf = mic !== 0 && bareA && !side && !back, ma = MICA, uk = mf ? ma.uk : uv && !side ? uv[0] : 1, vk = mf ? ma.vk : uv && !side ? uv[1] : 1;   // SENTAUR mf: a bare mic arm (MICA): the forearm + hand lie in front of the sleeve, elbowTex hides the forearm's ink line inside the elbow
     const q = CR ? Math.max(1, Math.round(st * 8) / 8) : 1, uaT = CR ? crLimbTex('U', SK.UA * q) : ua, faT = CR ? hdSkinTex('skF', SK.FA * q) : fa, slF = CR ? crLimbTex('F', SK.FA * q) : null;   // CR7
     return (
       <group position={[x, SK.SY * p.tsy + p.sh, z]} rotation={[0, 0, s * a[0]]}>
@@ -1118,13 +1136,14 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
           {!!L.sarungHD && !c.noLegs && <Part p={sarungTex(L.sarungHD, side)} z={0.0098} />}
           {c.sila && !side && <Part p={lapTex(c.who)} y={0.035} z={Z.body + 0.004} sx={L.wide ?? 1} />}
           <group position={[p.x, 0, 0]} rotation={[0, 0, torsoRot]}>
-            <Part p={bodyTex(c.who, view, dir < 0 && !side && (!!L.num || !!L.hd), !!c.noLegs && !!L.phones && !!L.limbs)} z={Z.body} sy={p.tsy} />{L.hdBody === 'nyd' && <Part p={pinggangTex(c.who, view, dir < 0 && !side)} z={Z.body + 0.0006} sy={p.tsy} />}
+            <Part p={bodyTex(c.who, view, dir < 0 && (!side || L.hdBody === 'blKru') && (!!L.num || !!L.hd), !!c.noLegs && !!L.phones && !!L.limbs)} z={Z.body} sy={p.tsy} />{L.hdBody === 'nyd' && <Part p={pinggangTex(c.who, view, dir < 0 && !side)} z={Z.body + 0.0006} sy={p.tsy} />}
             {c.over && <Part p={overTex(c.over)} y={1.06} z={0.03} />}
-            {c.guitar && (side ? <group position={[-0.075, 0.2, Z.body - 0.006]} rotation={[0, 0, 1.15]}><Part p={guitarTex(!!L.hd)} /></group>
+            {gt && <><Part p={gitarTali()} x={GTR.x} y={GTR.y} z={Z.body + 0.0004} /><group position={[GTR.x, GTR.y, 0]} rotation={[0, 0, GTR.a]}><Part p={gitarTangan('telapak')} x={fretR(f)} z={0.0182} /><Part p={guitarTex(true)} sx={-1} z={0.0186} /><Part p={gitarTangan('jari')} x={fretR(f)} z={0.019} /></group></>}
+            {c.guitar && !gt && (side ? <group position={[-0.075, 0.2, Z.body - 0.006]} rotation={[0, 0, 1.15]}><Part p={guitarTex(!!L.hd)} /></group>
               : !back && <Gitar g={p.gt ?? [-0.04, 0.12, 0.593, 0.4]} z={Z.body} hd={!!L.hd} jari={HF ? hdHandTex('kunci') : handTex('fist', big, FACE, lc?.hand)} jempol={HF ? hdHandTex('jempol') : undefined} n={HF ? -0.058 : -0.012} />)}
-            {arm(p.aL, sg, shx[0], (c.act === 'pipi' || c.act === 'kasmaran' || c.act === 'piala' || c.act === 'lepasbaju' || c.act === 'pasangwig') && !back ? 0.0505 : gtr ? Z.body + 0.0112 : Z.aL, side, p.stL, p.hL, false, !!L.watch && !L.jamKanan && (micW || !(lc && c.mic === 'L')), false, 0, c.mic === 'L' && !side ? -0.3 : 0, false, false, c.propL, p.uvL, false, c.inHand?.l)}
+            {arm(p.aL, sg, shx[0], (c.act === 'pipi' || c.act === 'kasmaran' || c.act === 'piala' || c.act === 'lepasbaju' || c.act === 'pasangwig') && !back ? 0.0505 : gt ? 0.0205 : gtr ? Z.body + 0.0112 : Z.aL, side, p.stL, p.hL, false, !!L.watch && !L.jamKanan && (micW || !(lc && c.mic === 'L')), false, 0, c.mic === 'L' && !side ? -0.3 : 0, false, false, c.propL, p.uvL, false, c.inHand?.l)}
             {c.bantal && c.bantal !== 'muka' && !back && <Part p={cushionTex(!!L.hd)} x={side ? 0.13 : 0.01} y={0.17} z={Z.body + 0.006} sx={side ? 0.6 : 1} />}{c.bantal === 'muka' && <Part p={cushionTex(true)} x={0.02} y={0.66} z={0.0445} />}
-            {arm(p.aR, 1, shx[1], (c.act === 'tutup' || c.act === 'bibir' || c.act === 'kipas' || c.act === 'piala' || DEPAN.has(c.act ?? '')) && !back ? 0.052 : gtr ? Z.body + 0.0006 : Z.aR, false, p.stR, p.hR, !!c.basket, !!L.watch && !!L.jamKanan || !!lc && !!L.watch && c.mic === 'L' && !micW, !!c.phone, c.bottle ?? 0, c.mic && (side || c.mic === 'R') ? (side ? 0.15 : 0.3) : 0, !!c.obor, !!c.axe, c.prop === 'tumbler' || c.prop === 'piala' || DUA.has(c.act ?? '') ? undefined : c.prop, p.uvR, !!L.held && !back, c.inHand?.r, true)}
+            {arm(p.aR, 1, shx[1], (c.act === 'tutup' || c.act === 'bibir' || c.act === 'kipas' || c.act === 'piala' || DEPAN.has(c.act ?? '')) && !back ? 0.052 : gt ? 0.0128 : gtr ? Z.body + 0.0006 : Z.aR, false, p.stR, p.hR, !!c.basket, !!L.watch && !!L.jamKanan || !!lc && !!L.watch && c.mic === 'L' && !micW, !!c.phone, c.bottle ?? 0, c.mic && (side || c.mic === 'R') ? (side ? 0.15 : 0.3) : 0, !!c.obor, !!c.axe, c.prop === 'tumbler' || c.prop === 'piala' || DUA.has(c.act ?? '') ? undefined : c.prop, p.uvR, !!L.held && !back, c.inHand?.r, true)}
             {c.prop === 'jersey' && c.act === 'lepasbaju' && <Part p={propTex('jersey')} y={lerp(0.36, 1.23, sm(typeof c.pointUp === 'number' ? c.pointUp : 1))} z={back ? 0.001 : 0.0475} />}
             {c.prop === 'wig' && c.act === 'pasangwig' && <Part p={propTex('wig')} y={lerp(SK.NECK + SK.HC, 1.38, sm(typeof c.pointUp === 'number' ? c.pointUp : 1))} z={0.0475} />}
             {c.prop === 'popcorn' && c.act === 'popcorn' && !back && <Part p={propTex('popcorn')} x={side ? 0.17 : 0.0} y={0.2} z={Z.body + 0.004} />}

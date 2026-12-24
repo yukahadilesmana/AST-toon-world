@@ -1,7 +1,7 @@
 // ENGINE chars/sprite2d (2026-12-23, made for the stadium crowd of "Pemain nyamar jadi penonton"): the same cut-out character as rig.tsx, but drawn
 // into ONE 2D canvas (same textures, same poses, no WebGL). Use it for crowds (one plane per fan, instanced) and for quick previews of a cast.
-import {SK, LOOKS, FACE, EXPR, bodyTex, pinggangTex, headTex, hatTex, eyesTex, browsTex, mouthTex, accTex, hdLimbTex, hdSkinTex, hdSleeveTex, hdHandTex, hdShoeTex, propTex, tempelTex, wlSleeveTex, wlLegTex, silaTex, type View, type PartTex, type InkFill} from './charparts';
-import {computePose, DEPAN, DUA, type PersonP} from './rig';
+import {SK, LOOKS, FACE, EXPR, bodyTex, pinggangTex, headTex, hatTex, eyesTex, browsTex, mouthTex, accTex, hdLimbTex, hdSkinTex, hdSleeveTex, hdHandTex, hdShoeTex, propTex, tempelTex, wlSleeveTex, wlLegTex, silaTex, guitarTex, gitarTali, gitarTangan, type View, type PartTex, type InkFill} from './charparts';
+import {computePose, DEPAN, DUA, GTR, fretR, type PersonP} from './rig';
 type G = CanvasRenderingContext2D;
 const sm = (t: number) => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); };
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
@@ -15,7 +15,7 @@ export function drawToon(g: G, c: PersonP, f: number, view: View, dir: 1 | -1 = 
   const cel = !!L.jsy && lc.shin !== FACE, sila = !!c.floor && !!L.sila && view === 'front' && !c.noLegs, thigh = cel ? wlLegTex(false, SK.T, lc.thigh!) : lc.thigh === FACE ? hdSkinTex('skT', SK.T) : hdLimbTex('T', SK.T, lc.thigh!), shin = cel ? wlLegTex(true, SK.S, lc.shin!) : lc.shin === FACE ? hdSkinTex('skS', SK.S, lc.sock, L.sockY, L.second) : null, foot = hdShoeTex(side, L.sepatu && L.sepatu !== 'nike' ? L.sepatu : 'sneaker', L.shoe ?? '#2a1d1a', L.shoeB ?? '#ffffff');
   const drop = (l: number[]) => SK.T * (1 - l[3]) * Math.cos(l[0]) + SK.S * Math.cos(l[0] + l[1]) + SK.FH, hipY = Math.max(drop(p.lL), drop(p.lR)) + p.y, torso = -p.lean + p.tilt;
   const leg = (l: number[], s: number, x: number) => at(x, 0, s * l[0], () => { const kn = () => at(0, -SK.T * (1 - l[3]), s * l[1], () => { if (shin) IF(shin); else IF(hdLimbTex('F', SK.S, lc.shin!)); at(0, -SK.S, -s * (l[0] + l[1]) + s * l[2], () => IF(foot)); }); kn(); IF(thigh, 1 - l[3]); });
-  const arm = (a: number[], s: number, x: number, st: number, hand: any, prop?: any) => at(x, SK.SY * p.tsy + p.sh, s * a[0], () => { IF(ua, st); if (slv) IF(slv, st); at(0, -SK.UA * st, s * a[1], () => { IF(fa, st); at(0, -SK.FA * st, s * a[2], () => { const comp = -(torso + s * (a[0] + a[1] + a[2])); if (prop) at(0, 0, comp + p.swing, () => img(propTex(prop))); if (hand !== 'none') { g.save(); if (!side && (s < 0) !== (hand === 'palm')) g.scale(-1, 1); IF(hdHandTex(hand)); g.restore(); } }); }); });
+  const arm = (a: number[], s: number, x: number, st: number, hand: any, prop?: any) => at(x, SK.SY * p.tsy + p.sh, s * a[0], () => { IF(ua, st); if (slv) IF(slv, st); at(0, -SK.UA * st, s * a[1], () => { IF(fa, st); at(0, -SK.FA * st, s * a[2], () => { const comp = -(torso + s * (a[0] + a[1] + a[2])); if (prop) at(0, 0, comp + p.swing, () => img(propTex(prop))); if (hand !== 'none') { g.save(); if (!side && (s < 0) !== (hand === 'palm' || hand === 'petik_r1')) g.scale(-1, 1); IF(hdHandTex(hand)); g.restore(); } }); }); });
   const shx = side ? [-0.025, 0.02] : [-SK.SX, SK.SX], hipx = side ? [-0.012, 0.012] : [-SK.HX, SK.HX], ex = EXPR[p.expr], turn = side ? 1.15 : p.turn, act = c.act ?? '', dR = DEPAN.has(act) && !back, dL = (act === 'lepasbaju' || act === 'pasangwig' || act === 'piala') && !back, k01 = typeof c.pointUp === 'number' ? c.pointUp : 1;
   g.save(); g.scale(dir * S, S);
   at(0, hipY, -(c.roll ?? 0) * dir, () => {
@@ -26,7 +26,8 @@ export function drawToon(g: G, c: PersonP, f: number, view: View, dir: 1 | -1 = 
       img(bodyTex(c.who, view, dir < 0 && !side)); if (L.hdBody === 'nyd') img(pinggangTex(c.who, view, dir < 0 && !side));
       if (c.prop === 'popcorn' && act === 'popcorn' && !back) img(propTex('popcorn'), side ? 0.17 : 0, 0.2); if (c.prop === 'tas' && act === 'tasdepan') img(propTex('tas'), side ? 0.14 : 0, lerp(0.2, 0.42, k01));
       if (sila) { g.save(); g.rotate(torso); g.translate(-p.x, 0); img(silaTex(L.sila!, L.pants!), 0, 0.17 - hipY); g.restore(); }
-      if (!side && !back && !dL) aL(); if (!back && !dR) aR();
+      if (c.guitar && act === 'gitaris' && view === 'front') { img(gitarTali(), GTR.x, GTR.y); aR(); at(GTR.x, GTR.y, GTR.a, () => { img(gitarTangan('telapak'), fretR(f)); img(guitarTex(true), 0, 0, -1, 1); img(gitarTangan('jari'), fretR(f)); }); aL(); }   // BALAPAN v2
+      else { if (!side && !back && !dL) aL(); if (!back && !dR) aR(); }
       at(0, SK.NECK * p.tsy + p.sh * 0.6 + p.hy, p.hd, () => { const cy = SK.HC * hk; img(headTex(c.who, view), 0, cy);
         if (!back) { g.save(); g.translate((side ? 0.12 : 0.16) * turn * hk, -(cy + p.lookY * hk)); g.scale(hk * (1 - 0.22 * Math.min(1, Math.abs(turn))), hk);
           img(eyesTex(ex.e, p.look * 2.2, !!LOOKS[c.who].cantik), p.look * 0.024, -0.004); img(browsTex(ex.b, false, !!LOOKS[c.who].cantik), p.look * 0.014, 0.066 + p.brow); img(mouthTex(ex.m, p.vis), p.look * 0.016 + (side ? 0.012 : 0), -0.112); img(accTex(c.who, side));

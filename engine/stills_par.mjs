@@ -1,0 +1,11 @@
+// Test stills, fast (2026-12-23): one bundle, PAR pages at once.  usage: node stills_par.mjs <slug> <outDir> <frames comma> [scale] [par] [lite|full]
+import {bundle} from '@remotion/bundler';
+import {renderStill, selectComposition, openBrowser} from '@remotion/renderer';
+import path from 'path'; import fs from 'fs'; import {fileURLToPath} from 'url'; import webpack from 'webpack';
+const [slug, out, frames, scale = '0.5', par = '3', look = 'lite'] = process.argv.slice(2), here = path.dirname(fileURLToPath(import.meta.url)); fs.mkdirSync(out, {recursive: true});
+const webpackOverride = (c) => ({...c, plugins: look === 'full' ? [...(c.plugins ?? []), new webpack.NormalModuleReplacementPlugin(/(^|\/)chars\/(rig|charparts|faceLight)$/, (r) => { r.request = r.request.replace(/chars\/(rig|charparts|faceLight)$/, 'chars_full/$1'); })] : c.plugins, resolve: {...c.resolve, alias: {...(c.resolve?.alias ?? {}), '@story': path.resolve(here, 'src/videos', slug)}}});
+const t0 = Date.now(), serveUrl = await bundle({entryPoint: path.join(here, 'src/index.ts'), webpackOverride, publicDir: path.join(here, 'public')}); console.log('bundle', ((Date.now() - t0) / 1000).toFixed(1) + 's');
+const opts = {...(process.env.TOON_BROWSER ? {browserExecutable: process.env.TOON_BROWSER} : {}), chromiumOptions: {}, timeoutInMilliseconds: 600000, inputProps: {voice: false}, logLevel: 'error'};
+try { const br = await openBrowser('chrome', {browserExecutable: process.env.TOON_BROWSER, chromiumOptions: {}}), comp = await selectComposition({serveUrl, id: 'Video', ...opts}), Q = frames.split(',').map(Number);
+  await Promise.all(Array.from({length: Number(par)}, async () => { while (Q.length) { const f = Q.shift(), t = Date.now(), fr = Math.max(0, Math.min(comp.durationInFrames - 1, f)); await renderStill({composition: comp, serveUrl, output: path.join(out, `f${String(fr).padStart(5, '0')}.png`), frame: fr, scale: Number(scale), puppeteerInstance: br, ...opts}); console.log('frame', fr, ((Date.now() - t) / 1000).toFixed(1) + 's'); } })); await br.close({silent: true});
+} finally { if (path.basename(serveUrl).startsWith('remotion-webpack-bundle')) fs.rmSync(serveUrl, {recursive: true, force: true}); }

@@ -185,7 +185,7 @@ export const Mobil: React.FC<{v: MobilP; children?: React.ReactNode}> = ({v, chi
     {R.roda.map((w, i) => <group key={i} position={w.p} rotation={[0, (w.depan ? v.setir ?? 0 : 0) + (w.p[2] < 0 ? Math.PI : 0), 0]}><group rotation={[-camber, 0, 0]}><group rotation={[0, 0, (w.p[2] < 0 ? 1 : -1) * (v.putar ?? 0)]}>{w.putar.map((b, j) => <Mesh key={j} b={b} />)}</group>{w.diam.map((b, j) => <Mesh key={'d' + j} b={b} />)}</group></group>)}
     <group position={[0, 0.3 + ceper + (v.naik ?? 0), 0]} rotation={[v.oleng ?? 0, 0, v.angguk ?? 0]}><group position={[0, -0.3, 0]}>
       {R.badan.filter((b) => b.ke !== 'bemper' && b.ke !== (v.lampu ? 'lampuOff' : 'lampuOn')).map((b, i) => <Mesh key={i} b={b.ke === 'kaca' && v.tutup ? {...b, m: () => v.tutup!} : b} />)}
-      <group position={[1.7 + 0.12 * a2, 0.487 - 0.42 * a2, 0.78]} rotation={[0.55 * a1 * (1 - a2) + 0.03 * a2, 0.12 * a2, -0.25 * a1 * (1 - a2)]}><group position={[-1.7, -0.487, -0.78]}>{R.badan.filter((b) => b.ke === 'bemper').map((b, i) => <Mesh key={i} b={b} />)}</group></group>
+      <group position={[1.7 + 0.12 * a2, 0.487 - 0.42 * a2, 0.78]} rotation={[-0.285 * a1 * (1 - a2) + 0.03 * a2, 0.12 * a2, -0.1 * a1 * (1 - a2)]}><group position={[-1.7, -0.487, -0.78]}>{R.badan.filter((b) => b.ke === 'bemper').map((b, i) => <Mesh key={i} b={b} />)}</group></group>
       {children}
     </group></group>
   </group>); };

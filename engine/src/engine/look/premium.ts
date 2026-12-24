@@ -37,6 +37,7 @@ function noiseTex(): THREE.Texture | null {
 export const PREM = {
   premNoise: {value: noiseTex()},
   premSunDir: {value: new THREE.Vector3(0.5, 0.6, 0.6).normalize()},   // world, toward the sun
+  premSheen: {value: 1},                                                  // scale of the toon specular (a high drone view turns it into a wide pale patch on the ground: story export kabut().sheen)
   premCookie: {value: new THREE.Vector4(0, 34, 0.42, 0.62)},              // x strength (0 = off), y tile size (m), z..w smoothstep edges of the blob mask
   premMacro: {value: new THREE.Vector4(0, 9, 3.2, 1.6)},                   // x amplitude (0 = off), y big tile (m), z small tile (m), w gain on horizontal surfaces (ground)
   premGround: {value: new THREE.Vector3(0, 0.0, 0.7)},                     // x darkness at y = y0 (0 = off), y y0 (m), z fade height (m)
@@ -63,6 +64,7 @@ uniform vec4 premMacro;
 uniform vec3 premGround;
 uniform vec3 premSky;
 uniform float premGloss;
+uniform float premSheen;
 float premCookieAt(vec3 p) {
   if (premCookie.x <= 0.0) return 1.0;
   vec3 t1 = normalize(cross(premSunDir, vec3(0.0, 1.0, 0.0)));
@@ -115,7 +117,7 @@ export function patchToon<T extends THREE.Material>(m: T, gloss = 0): T {
       'vDirectionalShadowCoord[ i ] ) : 1.0;',
       `vDirectionalShadowCoord[ i ] ) : 1.0;
 		directLight.color *= premSunK;
-		if (premGloss > 0.0) { vec3 hh = normalize(directLight.direction + geometryViewDir); float sp = pow(saturate(dot(geometryNormal, hh)), 40.0); premSpec += directLight.color * smoothstep(0.35, 0.6, sp) * 0.55; }`));
+		if (premGloss > 0.0) { vec3 hh = normalize(directLight.direction + geometryViewDir); float sp = pow(saturate(dot(geometryNormal, hh)), 40.0); premSpec += directLight.color * smoothstep(0.35, 0.6, sp) * 0.55 * premSheen; }`));
     sh.fragmentShader = sh.fragmentShader.replace('#include <shadowmap_pars_fragment>', '#include <shadowmap_pars_fragment>\n' + SOFT_SHADOW).replace(/getShadow\( (directional|spot)ShadowMap\[ i \]/g, 'softShadow( $1ShadowMap[ i ]');
   };
   m.customProgramCacheKey = () => 'prem2';

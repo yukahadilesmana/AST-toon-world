@@ -29,6 +29,8 @@ const StoryOverlay = (STORY_SET as Record<string, unknown>)['Over' + 'lay'] as u
 export type HudProps = {f: number; rt: number; width: number; height: number};
 const Hud = (STORY_SET as unknown as {Hud?: React.FC<HudProps>}).Hud;
 /** optional story export `preload`: pictures a kit loads before the first frame (kits/nyamar: the baked crowd). PEMAIN NYAMAR 2026-12-23 */
+/** optional story export `kabut(real second)`: haze range and reach of the sun shadows of the place on screen, or null = the house values (BALAPAN v2: a circuit seen from a drone) */
+const STORY_KABUT = (STORY_SET as unknown as {kabut?: (t: number) => {near: number; far: number; color?: string; cookie?: number; sheen?: number; sh?: {extent: number; dist: number; far: number}} | null}).kabut;
 const STORY_PRELOAD = (STORY_SET as unknown as {preload?: () => Promise<void>}).preload;
 import {moodAt} from '../kits/grocery/store';
 import {ZAudit} from './zaudit';
@@ -64,7 +66,7 @@ const INTERIOR_AT = (INTERIOR0 as unknown as {at?: (t: number) => Partial<typeof
 /** SENTAUR: optional corner-shade (AO) strength per rig: INTERIOR.ao / the `ao` of the rig returned by INTERIOR.at; outdoors INTERIOR.aoOut. undefined = the house value */
 const aoStory = (f: number): number | undefined => { const I = INTERIOR0 as unknown as {ao?: number; aoOut?: number} | undefined; if (!I) return undefined; if (!INTERIOR_AT) return I.ao; const r = INTERIOR_AT(f / 30) as {ao?: number} | null; return r ? r.ao ?? I.ao : I.aoOut; };
 
-const Lights: React.FC<{f: number; extra: string[]; at: THREE.Vector3}> = ({f, extra, at}) => {
+const Lights: React.FC<{f: number; extra: string[]; at: THREE.Vector3; sh?: {extent: number; dist: number; far: number}}> = ({f, extra, at, sh: shS}) => {
   const k = moodAt(f), spotT = useMemo(() => new THREE.Object3D(), []), keyT = useMemo(() => new THREE.Object3D(), []), poolT = useMemo(() => new THREE.Object3D(), []);
   const room = INTERIOR_AT ? INTERIOR_AT(f / 30) : null, INTERIOR = room ? {...INTERIOR0, ...room} as typeof INTERIOR0 : INTERIOR0;
   const sh = shotAt(f), wk = INTERIOR_AT ? !!room : !!INTERIOR && INTERIOR.shots.includes(sh.name);
@@ -73,7 +75,7 @@ const Lights: React.FC<{f: number; extra: string[]; at: THREE.Vector3}> = ({f, e
   const ox = wk ? INTERIOR.centre[0] : fol ? at.x : Math.max(-40, Math.min(40, at.x)), oz = wk ? INTERIOR.centre[1] : fol ? at.z : Math.max(2, Math.min(16, at.z));
   const sw = extra.includes('sunsweep') ? (sh.t - 0.5) * 2 : 0;   // time-lapse: the sun swings across the street
   // PREMIUM: the workshop is an interior lit by its practical lamp. CINE v1: a story may give its own interior scaling in INTERIOR.k
-  const P = LOOK_PREM, IN = wk ? ((INTERIOR as {k?: typeof P.interior}).k ?? P.interior) : null;
+  const P = shS ? {...LOOK_PREM, shadow: {...LOOK_PREM.shadow, ...shS}} : LOOK_PREM, IN = wk ? ((INTERIOR as {k?: typeof P.interior}).k ?? P.interior) : null;
   keyT.position.set(ox, 0, oz); poolT.position.set(...(IN ? INTERIOR.pool : [2.6, 0, 2.7]) as V3);
   const L0 = LOOK_LIGHT[todAt(f)];   // LOOK rig
   const L = {...L0, hemiI: L0.hemiI * XV('fill', 1), ambI: L0.ambI * XV('fill', 1), sunI: L0.sunI * XV('sun', 1)};   // XV: A/B overrides only
@@ -93,7 +95,7 @@ const Lights: React.FC<{f: number; extra: string[]; at: THREE.Vector3}> = ({f, e
     {/* sky = warm, floor bounce = teal tile / blue at night */}
     <hemisphereLight args={[mix(L.skyFill, '#4a62c0', k), mix(L.groundFill, '#141c40', k), L.hemiI + 0.1 * k]} />
     {/* key: high warm sun (open roof, so the facade only shades the front strip) */}
-    <directionalLight position={sunP} target={keyT} intensity={L.sunI - 1.8 * k} color={sun} castShadow shadow-mapSize={[SM, SM]}
+    <directionalLight key={'sun' + SH} position={sunP} target={keyT} intensity={L.sunI - 1.8 * k} color={sun} castShadow shadow-mapSize={[SM, SM]}
       shadow-camera-left={-SH} shadow-camera-right={SH} shadow-camera-top={SH} shadow-camera-bottom={-SH} shadow-camera-near={1} shadow-camera-far={P.shadow.far} shadow-bias={-0.0004} shadow-normalBias={0.03} shadow-radius={L.shadowRadius} />
     {/* rim / back light: cool in the day, ice-blue at night */}
     <directionalLight position={[ox - 4, 4, oz - 9]} intensity={L.rimI + 0.35 * k} color={mix(L.rim, '#7fa0ff', k)} />
@@ -144,7 +146,7 @@ const GRADE = GRADE_DAY;
 // DOF (v3): LensBlur from src/v3 after the ink pass; focus = view distance to the current camera subject, blur at
 // infinity by shot size (CU 28 px .. WS 7 px @1080), so subjects are sharp and background signs go soft.
 const _sv = new THREE.Vector3();
-const Post: React.FC<{k: number; focus: number; cInf: number; tod: ReturnType<typeof todAt>; anchor: THREE.Vector3; aoK?: number}> = ({k, focus, cInf, tod, anchor, aoK}) => {
+const Post: React.FC<{k: number; focus: number; cInf: number; tod: ReturnType<typeof todAt>; anchor: THREE.Vector3; aoK?: number; cookie?: number; sheen?: number}> = ({k, focus, cInf, tod, anchor, aoK, cookie, sheen}) => {
   const {camera, scene} = useThree();
   const fx = useMemo(() => {
     const b = new BloomEffect({blendFunction: BlendFunction.ADD, intensity: LOOK_BLOOM.intensity, luminanceThreshold: LOOK_BLOOM.threshold, luminanceSmoothing: LOOK_BLOOM.smoothing, mipmapBlur: true, levels: 6, radius: LOOK_BLOOM.radius});   // LOOK
@@ -161,7 +163,7 @@ const Post: React.FC<{k: number; focus: number; cInf: number; tod: ReturnType<ty
   fx.noise.blendMode.opacity.value = PT.noise ?? LOOK_NOISE;
   // PREMIUM experiments (values move to look.ts once chosen)
   const P = LOOK_PREM;
-  PREM.premCookie.value.x = XV('cookie', P.cookie.strength); PREM.premCookie.value.y = XV('ck', P.cookie.tile); PREM.premMacro.value.x = XV('macro', P.macro); PREM.premMacro.value.w = XV('macroh', P.macroGround); PREM.premGround.value.x = XV('ground', P.ground);
+  PREM.premSheen.value = sheen ?? 1; PREM.premCookie.value.x = XV('cookie', cookie ?? P.cookie.strength); PREM.premCookie.value.y = XV('ck', P.cookie.tile); PREM.premMacro.value.x = XV('macro', P.macro); PREM.premMacro.value.w = XV('macroh', P.macroGround); PREM.premGround.value.x = XV('ground', P.ground);
   fx.ao.enabledAO = XV('ao', P.ao.strength) > 0; fx.ao.debug = XV('aodbg', 0);
   { camera.updateMatrixWorld(); _sv.copy(anchor).project(camera); }   // subject light pool follows the camera subject on screen
   fx.ao.set({strength: XV('ao', aoK ?? P.ao.strength), subj: new THREE.Vector2(_sv.x * 0.5 + 0.5, _sv.y * 0.5 + 0.5), pool: [XV('pool', P.pool.gain), XV('edge', P.pool.edge), XV('poolr', P.pool.radius)], fg: [XV('fg', 0), 0.35, 0.85], focus});
@@ -207,7 +209,7 @@ export const Video: React.FC = () => {
 };
 const Inner: React.FC<{f: number; rt: number; width: number; height: number}> = ({f, rt, width, height}) => {
   const d = useSetData(), st = stage(f), cc = camAt(rt), cam = cc.p, k = moodAt(f), fl = flashAt(rt), vel = velocities(f, st);
-  const tod = todAt(f), FG = LOOK_FOG[tod];   // LOOK
+  const tod = todAt(f), KB = STORY_KABUT?.(rt) ?? null, FG = KB ? {color: LOOK_FOG[tod].color, ...KB} : LOOK_FOG[tod];   // LOOK
   setCharTint(new THREE.Color(LOOK_CHAR_TINT[tod]).lerp(new THREE.Color('#a3aedb'), k));
   { const sh = shotAt(f), sw = st.extra.includes('sunsweep') ? (sh.t - 0.5) * 2 : 0; setFaceLight(tod, k, sunOffset(LOOK_LIGHT[tod].sunOff, sw)); }   // engine v2
   const bg = new THREE.Color(LOOK_BG[tod]).lerp(new THREE.Color('#1a2350'), k), fogC = new THREE.Color(FG.color).lerp(new THREE.Color('#1a2350'), k);
@@ -222,13 +224,13 @@ const Inner: React.FC<{f: number; rt: number; width: number; height: number}> = 
         <color attach="background" args={[bg]} />
         {!X('nofog') && <fog attach="fog" args={[fogC, FG.near, FG.far]} />}
         <Rig c={cc} />
-        <Lights f={f} extra={st.extra} at={cc.anchor} />
+        <Lights f={f} extra={st.extra} at={cc.anchor} sh={KB?.sh} />
         <SetBefore d={d} f={f} st={st} cam={cam} vel={vel} tod={tod} />
         {st.people.map((p, i) => (!p.bg || Math.abs(p.p[0] - cam.x) < 32) && <Character key={i} c={p} f={f} cam={cam} vel={vel[i]} />)}
         <SetAfter d={d} f={f} st={st} cam={cam} vel={vel} tod={tod} />
         <FX f={f} people={st.people} carts={st.carts} cam={cam} />
         {X('zaudit') && <ZAudit f={f} />}
-        <Post aoK={aoStory(f)} k={k} focus={cc.focus} cInf={cc.cInf} tod={tod} anchor={cc.anchor} />
+        <Post aoK={aoStory(f)} k={k} focus={cc.focus} cInf={cc.cInf} tod={tod} anchor={cc.anchor} cookie={KB?.cookie} sheen={KB?.sheen} />
       </ThreeCanvas>
       </div>
       {Hud && <Hud f={f} rt={rt} width={width} height={height} />}

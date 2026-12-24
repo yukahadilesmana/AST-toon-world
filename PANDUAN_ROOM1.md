@@ -1,6 +1,6 @@
 # Panduan Room 1 (baca ini dulu sebelum kerja)
 
-Ditulis 23 Des 2026, merangkum cara kerja dan selera user di session "room 1", supaya session baru hasilnya sama.
+Ditulis 23 Des 2026 (ditambah 24 Des: pelajaran dari "Bedul Balapan"), merangkum cara kerja dan selera user di session "room 1", supaya session baru hasilnya sama.
 Kalau panduan ini beda dengan `SKILL.md`, ikuti panduan ini. Kalau user minta lain di chat, ikuti user.
 
 ## 1. Cara ngobrol
@@ -19,7 +19,10 @@ Kalau panduan ini beda dengan `SKILL.md`, ikuti panduan ini. Kalau user minta la
 - Subtitle 1–3 kata, huruf kecil, **persis** yang diucapkan; kata kasar disensor (a***ng).
 - Tanpa SFX ketawa (ketawa asli di rekaman dibiarkan).
 - Buang: QR code, watermark akun/editor lain yang nempel di klip sumber, overlay donasi, judul/subtitle bawaan editor, watermark "SC: YT Podkesmas".
-- Teks bikinan sendiri di set pakai **"yapper studio"** (bukan "gas terus").
+- Teks bikinan sendiri di set pakai **"yapper studio"** (bukan "gas terus", bukan "setia rahayu").
+- Tulis **"finish"**, bukan "finis" (subtitle dan tulisan di set).
+- **Cerita harus masuk akal di tempatnya.** Balapan harus keliling satu putaran sirkuit (start, tikungan, lurusan, jembatan, tikungan pasir, finish), jangan di garis start terus.
+- **Tangan harus benar-benar memegang bendanya.** Gitar listrik: act `gitaris` (kiri di neck, kanan metik senar). Bendera: act `kibarb` (kepalan di samping kepala, tiang di dalam kepalan). Cek dari dekat sebelum render.
 - Logo/merek/tokoh asli hanya kalau user minta. Jangan pakai nama asli sebagai label di layar.
 - Tulisan tercetak jangan pernah di-mirror. Nggak ada anak kecil dalam konteks pernikahan.
 
@@ -41,6 +44,11 @@ Ingatkan: download (server sementara); kredit suara (nama file audio kiriman use
   `export TOON_BROWSER=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell`
   (kalau nomor folder beda, cek `ls /opt/pw-browsers`).
 - Mesin 4 core / 16 GB: render 3 worker, kira-kira 1,1 detik per frame.
+- **Memori:** set berat (kits/balapan) makan 3–4,7 GB per renderer, jadi maksimal 3 renderer. Kalau lebih, gambar diam-diam jadi putih lalu hitam tanpa pesan error. Cek tiap potongan (`scripts/check/cek_rusak.py FILE START`), dan jalankan still/tes di samping render lewat `scripts/jaga.py` (berhenti sendiri kalau memori mepet).
+- Render penuh: `scripts/render_par.py 3 PROJECT` (12 potongan, disambung, ditambah suara + musik). Contoh antrean potongan kecil: `scripts/render_potongan_contoh.sh`.
+- Sambung potongan revisi tanpa encode ulang: `scripts/sambung_p.py LAMA.mp4 START FOLDER_POTONGAN KELUARAN.mp4` (tiap gambar dibandingkan dengan sumbernya). Jam potongan beda-beda bikin durasi salah: `scripts/seragam.py`.
+- Still cepat: `engine/stills_par.mjs` (frame pilihan) dan `engine/draf.mjs` (tiap N frame). Rancang kamera drone/kejar-kejaran dulu di peta 2D: `scripts/peta/cam.py`.
+- 4K asli: `--scale=2`, sekitar 11–12 detik per frame per renderer (film 84 detik ±2,5–3,5 jam dengan 3 renderer). Kirim HD dulu, 4K hanya kalau user minta.
 - Perbaikan sebagian: `scripts/patch_par.py PROJECT OUTDIR a-b,...` lalu `scripts/splice.py PROJECT PATCHDIR OUT.mp4 --verify`.
   Potongan mulai/berakhir di keyframe chunk lama; hard-link chunk lama ke folder hash yang baru.
 - Jangan render still 3D atau ekspor poster saat worker video jalan (kehabisan memori).
@@ -55,11 +63,11 @@ Ingatkan: download (server sementara); kredit suara (nama file audio kiriman use
 2. `python3 ~/.claude/skills/ast-toon-world/scripts/treel.py setup`; kalau paket engine belum ada, `setup --install` (±600 MB).
 3. Transkripsi di room 1 pakai faster-whisper (model diunduh dari huggingface.co; host ini sudah diizinkan di environment user).
 
-## 8. Ada kerjaan room lain (belum digabung)
-Branch `claude/ustadz-majelis` di GitHub berisi kerjaan session lain (majelis, nongkrong, sofapod, laga, bertamu, dll).
-Kalau digabung, hati-hati: nama karakter `bedulsma gbA gbB gbC gbD topi ustA wasit` dipakai dua-duanya, dan `kits/sekolah`, `kits/kampung`,
-`charparts.ts`, `rig.tsx`, `camera.ts`, `look.ts`, `Video.tsx`, `stills.mjs`, serta dua file library sama-sama diubah.
-`main` juga punya fitur cover TikTok (9 Des) yang belum ada di branch room 1.
+## 8. Room 1, 2, dan 3 sudah digabung (24 Des 2026)
+Branch `claude/ustadz-majelis` memuat kerjaan ketiga room. Nama yang bentrok: versi room 1/3 dapat akhiran `_r1`
+(karakter `bedulsma gbA gbB gbC gbD topi ustA wasit`, gerakan `doa kartu`, print `retro`); `kits/sekolah` versi mereka jadi `kits/sma`.
+Gitar: `strum` = gitar umum (versi room 3), `gitaris` = gitar listrik Bedul di balapan (versi room 1, tangan `petik_r1`).
+Video lama room 2 pakai `FEET_AT_ZERO = true` di `takes.ts` supaya kameranya tidak berubah; video baru tidak perlu.
 
 ## 9. Standar kualitas (wajib, samakan dengan hasil Room 1)
 - Patokan: studio `kits/taburai` + karakter `tbA` / `tbB` / `tbC`. Dites 23 Des di session lain: tekstur dan detailnya setara frame Room 1
