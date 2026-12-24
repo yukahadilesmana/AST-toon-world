@@ -2,7 +2,7 @@
 //   ROOM    back wall of wide basket-woven slats in deep slate (lit, never flat black), two honey-gold accent strips, grey wave-groove
 //           acoustic foam on the back corners and side walls, a warm wood plank floor and a striped cream / taupe / rust rug
 //   TABLE   a long low pine coffee table on a white frame: four black mugs, three small black bowls, a red can and a small red bottle
-//   SOFA    a long low charcoal sofa behind the table; four people sit along it (SEATS4: uban, pirang, topi, kacamata, left to right)
+//   SOFA    a long low charcoal sofa behind the table; four people sit along it (SEATS4: uban, pirang, topi_r1, kacamata, left to right)
 //   FX      P4Fx: camera-facing comic cards (anger mark, PRIIIT! whistle, football, GAK BOLEH! X, height chart, ? marks, 8 TAHUN badge,
 //           STRIKER jersey, the kid-keeper dream cloud, the MAHAL! keeper glove, banknotes, PASSION, the DOKTER latex glove, LICIN!,
 //           shine sparkles, WKWKWK / HAHAHA bursts, tears, sweat). HD: drawn on supersampled canvases (hi()); the depth-ignoring
@@ -18,8 +18,8 @@ import type {V3} from '../../core/clock';
 // ---------- layout ----------
 export const ROOM = {x0: -3.6, x1: 3.6, z0: -2.0, z1: 12, h: 4.4};   // tall: a 9:16 four-shot sees high up the wall
 export const TABLE = {x0: -0.95, x1: 0.95, z0: -0.46, z1: 0.18, h: 0.5};
-export type Seat4 = 'uban' | 'pirang' | 'topi' | 'kacamata';
-export const SEATS4: Record<Seat4, V3> = {uban: [-0.99, 0, -0.94], pirang: [-0.33, 0, -0.97], topi: [0.33, 0, -0.97], kacamata: [0.99, 0, -0.94]};   // shoulder to shoulder: all four fit one 9:16 frame
+export type Seat4 = 'uban' | 'pirang' | 'topi_r1' | 'kacamata';
+export const SEATS4: Record<Seat4, V3> = {uban: [-0.99, 0, -0.94], pirang: [-0.33, 0, -0.97], topi_r1: [0.33, 0, -0.97], kacamata: [0.99, 0, -0.94]};   // shoulder to shoulder: all four fit one 9:16 frame
 /** sofa: seat top h, front edge zf (people sit on its front edge), depth d */
 export const SOFA = {x0: -1.5, x1: 1.5, zf: -0.93, d: 0.6, h: 0.44};
 

@@ -320,12 +320,12 @@
   "code": "code/engine/chars/charparts.ts → LOOKS['paspam3'], SHAPES['paspam3']"
  },
  {
-  "id": "ustA",
+  "id": "ustA_r1",
   "role": "Ustad Jojo, storyteller ustadz (Konter Pulsa Buaya Bang Iwan BI)",
   "age": "adult man",
   "costume": "white knitted kopiah, white koko, cream trousers, black goatee + mustache",
   "shape": "round (1.0)",
-  "code": "code/engine/chars/charparts.ts → LOOKS['ustA'], SHAPES['ustA']"
+  "code": "code/engine/chars/charparts.ts → LOOKS['ustA_r1'], SHAPES['ustA_r1']"
  },
  {
   "id": "iwanbi",
@@ -560,12 +560,12 @@
   "code": "code/engine/chars/charparts.ts → LOOKS['argb'], SHAPES['argb']"
  },
  {
-  "id": "wasit",
+  "id": "wasit_r1",
   "role": "Referee",
   "age": "adult man",
   "costume": "black-grey referee shirt with pocket + gold badge (`kit: ref`), black shorts",
   "shape": "(1.0)",
-  "code": "code/engine/chars/charparts.ts → LOOKS['wasit'], SHAPES['wasit']"
+  "code": "code/engine/chars/charparts.ts → LOOKS['wasit_r1'], SHAPES['wasit_r1']"
  },
  {
   "id": "bedulmsr",

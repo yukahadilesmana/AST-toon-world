@@ -40,16 +40,16 @@ export type Who = 'goldman' | 'woman' | 'man' | 'grandma' | 'youngman' | 'youngw
   | 'ope' | 'ibu' | 'pakrt'
   | 'wancoyk' | 'istriw' | 'anakw'
   | 'bedulp' | 'bedulvm' | 'bedulvp' | 'paspam1' | 'paspam2' | 'paspam3'
-  | 'bedulsma' | 'ade' | 'budi' | 'buguru' | 'pakbp' | 'siswi1' | 'siswi2' | 'siswa1' | 'siswa2' | 'bimbim' | 'bapakade'
-  | 'pirang' | 'uban' | 'topi' | 'kacamata' | 'ustA' | 'iwanbi'
+  | 'bedulsma_r1' | 'ade' | 'budi' | 'buguru' | 'pakbp' | 'siswi1' | 'siswi2' | 'siswa1' | 'siswa2' | 'bimbim' | 'bapakade'
+  | 'pirang' | 'uban' | 'topi_r1' | 'kacamata' | 'ustA_r1' | 'iwanbi'
   | 'bedulwp' | 'bedulf1' | 'bedulrh' | 'putriwp' | 'putric' | 'leclerc' | 'hamilton' | 'tifosi1' | 'tifosi2' | 'tifosi3' | 'mekanik'
   | 'bostower' | 'vincent' | 'preman1' | 'preman2' | 'preman3' | 'preman4' | 'preman5' | 'preman6' | 'preman7' | 'preman8' | 'bedulsu'
-  | 'messi' | 'ibumessi' | 'bekmesir' | 'bedulmsr' | 'mesir2' | 'mesir3' | 'kipermsr' | 'argb' | 'wasit'
+  | 'messi' | 'ibumessi' | 'bekmesir' | 'bedulmsr' | 'mesir2' | 'mesir3' | 'kipermsr' | 'argb' | 'wasit_r1'
   | 'podA' | 'podB' | 'podC' | 'podCh' | 'warga1' | 'warga2'
   | 'monH' | 'monT' | 'monG' | 'monP' | 'monGs' | 'wanda' | 'monHs' | 'monPs' | 'kuli1' | 'kuli2' | 'kuli3'
   | 'snC' | 'snA' | 'snB' | 'snCk' | 'snAk' | 'snBk' | 'bapakk' | 'anakk' | 'jokik' | 'salesm' | 'sentaur'
   | 'tbC' | 'tbA' | 'tbB' | 'tbCk' | 'tbAk' | 'tbBk' | 'gul1' | 'gul2' | 'pel1' | 'pel1h' | 'pel2' | 'pel3' | 'pel4'
-  | 'gbA' | 'gbB' | 'gbC' | 'gbD' | 'gbCr' | 'gbBr' | 'bola7' | 'bola7r' | 'gbIs' | 'gbK1' | 'gbK2'
+  | 'gbA_r1' | 'gbB_r1' | 'gbC_r1' | 'gbD_r1' | 'gbCr' | 'gbBr' | 'bola7' | 'bola7r' | 'gbIs' | 'gbK1' | 'gbK2'
   | 'nyP' | 'nyPb' | 'nyPs' | 'nyPn' | 'nyW' | 'nyH' | 'nyL' | 'nyT1' | 'nyT2' | 'ny1' | 'ny2' | 'ny3' | 'ny4' | 'ny5' | 'ny6' | 'ny7' | 'ny8'
   | 'wlP' | 'wlU' | 'wlN' | 'wlW' | 'wlWj' | 'wlWh' | 'wlWp' | 'wlWb' | 'wlPp' | 'wlUp' | 'wlNs' | 'wlJ' | 'wlJ2' | 'wlB' | 'wlB2' | 'wlBu' | 'wlK' | 'wlWm' | 'wlAr' | 'wlT1' | 'wlT2' | 'wlPj' | 'wlNb'
   | 'blB' | 'blP' | 'blA' | 'blR' | 'blBc' | 'blBn' | 'blPn' | 'blT1' | 'blT2' | 'blT3'
@@ -160,7 +160,7 @@ export const LOOKS: Record<Who, Look> = {
   paspam3: {skin: '#e6b994', hair: '#17141c', hairStyle: 'crop', outfit: 'suit', main: '#17181f', second: '#f4f6fa', accent: '#17181f', pants: '#17181f', shades: true, ear: true, wide: 1.18, shoe: '#0e0e12'},
   // ROBOT (robot-robotan di kelas, 2026-12-14): Bedul in SMA white-grey (pompadour + shades as VP Bedul), classmates Ade / Budi / extras,
   // the economics teacher (batik-dot dress, bun, glasses), the BP counsellor (khaki safari, moustache), a rocker guest (long hair, shades)
-  bedulsma: {skin: '#efcfae', hair: '#1e1a26', hairStyle: 'pompadour', outfit: 'suit', sma: true, main: '#fbfbf6', second: '#fbfbf6', accent: '#8a8e98', pants: '#7c818c', shades: true, shoe: '#16161c'},
+  bedulsma_r1: {skin: '#efcfae', hair: '#1e1a26', hairStyle: 'pompadour', outfit: 'suit', sma: true, main: '#fbfbf6', second: '#fbfbf6', accent: '#8a8e98', pants: '#7c818c', shades: true, shoe: '#16161c'},
   ade: {skin: '#c8915f', hair: '#17141c', hairStyle: 'crop', outfit: 'suit', sma: true, main: '#fbfbf6', second: '#fbfbf6', accent: '#8a8e98', pants: '#7c818c', wide: 1.02, scale: 0.98, shoe: '#16161c'},
   budi: {skin: '#e6b994', hair: '#2a1f1a', hairStyle: 'part', outfit: 'suit', sma: true, main: '#fbfbf6', second: '#fbfbf6', accent: '#8a8e98', pants: '#7c818c', glasses: true, wide: 1.16, shoe: '#16161c'},
   buguru: {skin: '#e0b08a', hair: '#241a16', hairStyle: 'bun', outfit: 'dress', main: '#b8452a', second: '#fff1d6', accent: '#f2b234', dots: '#ffd27a', glasses: true, wide: 1.1, scale: 0.98, shoe: '#5a2a1a'},
@@ -180,12 +180,12 @@ export const LOOKS: Record<Who, Look> = {
   // the friend with thick black frames and a black quiff (green leaf-panel print)
   pirang: {skin: '#d9a77c', hair: '#f2d06a', hairStyle: 'crop', outfit: 'tee', print: 'rooster', main: '#26252c', second: '#f4f1ea', accent: '#ffd23a', pants: '#4a5f8a', wide: 1.16, shoe: '#f4f4f4'},
   uban: {skin: '#e3b48a', hair: '#dcdce4', hairStyle: 'part', outfit: 'tee', print: 'retro', main: '#26252c', second: '#f6e6c4', accent: '#e2452a', pants: '#2f4f8f', specs: true, wide: 1.1, shoe: '#f4f4f4'},
-  topi: {skin: '#c8915f', hair: '#17141c', hairStyle: 'part', hat: 'cap', hatCol: '#1c1b22', hatBand: '#3fd05a', capBack: true, outfit: 'tee', print: 'scrawl', main: '#26252c', second: '#f4f1ea', accent: '#3fd05a', pants: '#2a2a32', scale: 0.98, shoe: '#2a2a30'},
+  topi_r1: {skin: '#c8915f', hair: '#17141c', hairStyle: 'part', hat: 'cap', hatCol: '#1c1b22', hatBand: '#3fd05a', capBack: true, outfit: 'tee', print: 'scrawl', main: '#26252c', second: '#f4f1ea', accent: '#3fd05a', pants: '#2a2a32', scale: 0.98, shoe: '#2a2a30'},
   kacamata: {skin: '#c8946a', hair: '#17141c', hairStyle: 'pompadour', outfit: 'tee', print: 'jungle', main: '#26252c', second: '#f4f1ea', accent: '#2fae5a', pants: '#24242c', specs: true, wide: 1.04, shoe: '#f4f4f4'},
-  // KONTER (Konter Pulsa Buaya, 2026-12-15): Ustad Jojo = ustA from the ustadz reel (white knitted kopiah, white koko, thin chinstrap beard +
+  // KONTER (Konter Pulsa Buaya, 2026-12-15): Ustad Jojo = ustA_r1 from the ustadz reel (white knitted kopiah, white koko, thin chinstrap beard +
   // goatee + mustache); Bang Iwan BI, the phone-credit shop owner: black rock crop, black short-sleeve work shirt with red stitching + a yellow
   // lightning-bolt pin, blue jeans
-  ustA: {skin: '#c8915f', hair: '#1e1612', hairStyle: 'part', hat: 'kopiah', hatCol: '#fbfaf6', hatBand: '#d8d6d0', outfit: 'koko', main: '#f7f5ef', second: '#e4dfd2', accent: '#26242c', pants: '#ece8de', goatee: true, mustache: true, shoe: '#2a2420'},
+  ustA_r1: {skin: '#c8915f', hair: '#1e1612', hairStyle: 'part', hat: 'kopiah', hatCol: '#fbfaf6', hatBand: '#d8d6d0', outfit: 'koko', main: '#f7f5ef', second: '#e4dfd2', accent: '#26242c', pants: '#ece8de', goatee: true, mustache: true, shoe: '#2a2420'},
   iwanbi: {skin: '#c8915f', hair: '#141218', hairStyle: 'crop', outfit: 'suit', work: true, main: '#25242c', second: '#ffd23a', accent: '#ff3b30', pants: '#2f5a9a', wide: 1.06, shoe: '#16161c'},
   // FERRARI (bedul-ferrari, 2026-12-17): two Beduls from the user's references - the VP (black peci, thick black frames, black state suit,
   // red tie, red-white pin) and the Ferrari-style team principal (black pompadour, thick frames, red team shirt with generic patches); the
@@ -229,7 +229,7 @@ export const LOOKS: Record<Who, Look> = {
   mesir3: {skin: '#d6a27a', hair: '#211915', hairStyle: 'slick', outfit: 'tee', kit: 'egy', num: '17', main: '#c22a2e', second: '#8c1a1f', accent: '#151317', pants: '#efede6', scale: 1.0, shoe: '#efede6'},
   kipermsr: {skin: '#c4906a', hair: '#17120f', hairStyle: 'slick', outfit: 'tee', kit: 'gk', num: '1', main: '#2f6449', second: '#20463a', accent: '#121a16', pants: '#1c2620', wide: 1.08, scale: 1.08, shoe: '#26262a'},
   argb: {skin: '#e8c3a0', hair: '#2a1d16', hairStyle: 'mullet', outfit: 'tee', kit: 'arg', num: '7', main: '#7aaed8', second: '#f5f5f1', accent: '#22335f', pants: '#1d1c22', scale: 0.98, shoe: '#f2f0ea'},
-  wasit: {skin: '#efd2b8', hair: '#5e544c', hairStyle: 'part', outfit: 'tee', kit: 'ref', main: '#26282f', second: '#3b3e48', accent: '#d2b94a', pants: '#1c1d22', wide: 1.04, shoe: '#16161a'},
+  wasit_r1: {skin: '#efd2b8', hair: '#5e544c', hairStyle: 'part', outfit: 'tee', kit: 'ref', main: '#26282f', second: '#3b3e48', accent: '#d2b94a', pants: '#1c1d22', wide: 1.04, shoe: '#16161a'},
   // OBOR podcast (podcast-obor, 2026-12-21): three podcast hosts on two grey sofas, all in black over-ear headphones with corded handheld
   // mics (generic toons, no names / logos): A = big stocky host, short black crop, black tee with a small yellow ribbon mark, black shorts,
   // watch; B = chubby curly-haired host, black-rim glasses, black tee with a big original psychedelic print; C = the guest, slick black
@@ -294,16 +294,16 @@ export const LOOKS: Record<Who, Look> = {
   pel3: {skin: '#c99a72', hair: '#17141c', hairStyle: 'jabrik', hd: true, outfit: 'tee', print: 'garis', main: '#8a4ad0', second: '#ffd23a', accent: '#ffd23a', pants: '#2a2a34', kumis: true, wide: 1.26, shoe: '#2a2530', limbs: {ua: '#8a4ad0', fa: FACE, hand: FACE, thigh: '#2a2a34', shin: '#2a2a34'}},
   pel4: {skin: '#e0b48c', hair: '#17141c', hairStyle: 'poni', hd: true, outfit: 'tee', print: 'plain', main: '#f2c21c', second: '#fff3dc', accent: '#fff3dc', pants: '#35548a', specs: true, wide: 1.12, scale: 0.98, shoe: '#e2312b', limbs: {ua: '#f2c21c', fa: FACE, hand: FACE, thigh: '#35548a', shin: '#35548a'}},
   // GRIND BOYS podcast (podcast-grindboys, 2026-12-22; generic toons, no names / logos; HD paint layer = chars/hdgrind):
-  // gbA = far left, the storyteller (swept side-parted hair, narrow blue-violet sunglasses, black suit, white open collar, silver watch with a
-  // green dial); gbB = second (buzz cut with a skin fade, black wayfarers, navy-charcoal suit, cream shirt, black digital watch); gbC = third
-  // (black cap with our own stitched mark, light moustache + chin tuft, black zip jacket, silver watch); gbD = far right (choppy hair with
+  // gbA_r1 = far left, the storyteller (swept side-parted hair, narrow blue-violet sunglasses, black suit, white open collar, silver watch with a
+  // green dial); gbB_r1 = second (buzz cut with a skin fade, black wayfarers, navy-charcoal suit, cream shirt, black digital watch); gbC_r1 = third
+  // (black cap with our own stitched mark, light moustache + chin tuft, black zip jacket, silver watch); gbD_r1 = far right (choppy hair with
   // sunglasses pushed up, black suit, lavender-white shirt). gbCr / gbBr = C and B at home (sarong / shorts, sandals). bola7 = Cristiano
   // Ronaldo as a toon (asked for by the user: "mirip Cristiano Ronaldo"): Portugal's 2026 World Cup kit, gold CR7 boots (chars/hdcr7), bola7r =
   // the same man at home with a sarong over the shorts. gbIs, gbK1, gbK2 = his wife and kids.
-  gbA: {skin: '#b98258', hair: '#1b1820', hairStyle: 'belah', hd: true, jari: true, outfit: 'suit', hdBody: 'jas', main: '#2b2a33', second: '#fbfaf6', accent: '#fbfaf6', pants: '#1f1e26', cuff: '#fbfaf6', kaca: 'ungu', watch: true, wrist: 'hijau', wide: 1.2, shoe: '#17141b', sepatu: 'pantofel', limbs: {ua: '#2b2a33', fa: '#2b2a33', hand: FACE, thigh: '#26252e', shin: '#26252e'}},
-  gbB: {skin: '#c99a72', hair: '#211e26', hairStyle: 'cepak', hd: true, jari: true, outfit: 'suit', hdBody: 'jas', main: '#2e3450', second: '#f7f0df', accent: '#f7f0df', pants: '#252a40', cuff: '#f7f0df', kaca: 'hitam', watch: true, wrist: 'digital', wide: 1.22, shoe: '#17141b', sepatu: 'pantofel', limbs: {ua: '#2e3450', fa: '#2e3450', hand: FACE, thigh: '#252a40', shin: '#252a40'}},
-  gbC: {skin: '#c99a72', hair: '#211e26', hairStyle: 'cepak', hat: 'topiHD', hatCol: '#2a2931', hatBand: '#cbb89a', hd: true, jari: true, janggut: true, outfit: 'suit', hdBody: 'zip', main: '#29282f', second: '#17141b', accent: '#d9dce8', pants: '#1f1e26', knit: true, watch: true, wrist: 'perak', wide: 1.24, shoe: '#f4f4f4', sepatu: 'sneaker', limbs: {ua: '#29282f', fa: '#29282f', hand: FACE, thigh: '#26252e', shin: '#26252e'}},
-  gbD: {skin: '#d9a77c', hair: '#1b1820', hairStyle: 'tekstur', hd: true, jari: true, outfit: 'suit', hdBody: 'jas', main: '#2d2b36', second: '#efebfd', accent: '#efebfd', pants: '#1f1e26', cuff: '#efebfd', kaca: 'atas', watch: true, wrist: 'perak', wide: 1.28, shoe: '#17141b', sepatu: 'pantofel', limbs: {ua: '#2d2b36', fa: '#2d2b36', hand: FACE, thigh: '#26252e', shin: '#26252e'}},
+  gbA_r1: {skin: '#b98258', hair: '#1b1820', hairStyle: 'belah', hd: true, jari: true, outfit: 'suit', hdBody: 'jas', main: '#2b2a33', second: '#fbfaf6', accent: '#fbfaf6', pants: '#1f1e26', cuff: '#fbfaf6', kaca: 'ungu', watch: true, wrist: 'hijau', wide: 1.2, shoe: '#17141b', sepatu: 'pantofel', limbs: {ua: '#2b2a33', fa: '#2b2a33', hand: FACE, thigh: '#26252e', shin: '#26252e'}},
+  gbB_r1: {skin: '#c99a72', hair: '#211e26', hairStyle: 'cepak', hd: true, jari: true, outfit: 'suit', hdBody: 'jas', main: '#2e3450', second: '#f7f0df', accent: '#f7f0df', pants: '#252a40', cuff: '#f7f0df', kaca: 'hitam', watch: true, wrist: 'digital', wide: 1.22, shoe: '#17141b', sepatu: 'pantofel', limbs: {ua: '#2e3450', fa: '#2e3450', hand: FACE, thigh: '#252a40', shin: '#252a40'}},
+  gbC_r1: {skin: '#c99a72', hair: '#211e26', hairStyle: 'cepak', hat: 'topiHD', hatCol: '#2a2931', hatBand: '#cbb89a', hd: true, jari: true, janggut: true, outfit: 'suit', hdBody: 'zip', main: '#29282f', second: '#17141b', accent: '#d9dce8', pants: '#1f1e26', knit: true, watch: true, wrist: 'perak', wide: 1.24, shoe: '#f4f4f4', sepatu: 'sneaker', limbs: {ua: '#29282f', fa: '#29282f', hand: FACE, thigh: '#26252e', shin: '#26252e'}},
+  gbD_r1: {skin: '#d9a77c', hair: '#1b1820', hairStyle: 'tekstur', hd: true, jari: true, outfit: 'suit', hdBody: 'jas', main: '#2d2b36', second: '#efebfd', accent: '#efebfd', pants: '#1f1e26', cuff: '#efebfd', kaca: 'atas', watch: true, wrist: 'perak', wide: 1.28, shoe: '#17141b', sepatu: 'pantofel', limbs: {ua: '#2d2b36', fa: '#2d2b36', hand: FACE, thigh: '#26252e', shin: '#26252e'}},
   gbCr: {skin: '#c99a72', hair: '#211e26', hairStyle: 'cepak', hat: 'topiHD', hatCol: '#2a2931', hatBand: '#cbb89a', hd: true, jari: true, janggut: true, outfit: 'tee', print: 'plain', main: '#f08a2c', second: '#fff3dc', accent: '#fff3dc', pants: '#f08a2c', sarungHD: ['#2b3a86', '#8a2a5a', '#ffd76a'], lengan: '#fff3dc', wide: 1.2, shoe: '#1f8ad8', shoeB: '#ffd23a', sepatu: 'sandal', limbs: {ua: '#f08a2c', fa: FACE, hand: FACE, thigh: FACE, shin: FACE}},
   gbBr: {skin: '#c99a72', hair: '#211e26', hairStyle: 'cepak', hd: true, jari: true, outfit: 'tee', print: 'garis', main: '#f6c62e', second: '#ffffff', accent: '#ffffff', pants: '#2f56a8', kaca: 'hitam', lengan: '#ffffff', wide: 1.18, shoe: '#d8232e', shoeB: '#ffffff', sepatu: 'sandal', limbs: {ua: '#f6c62e', fa: FACE, hand: FACE, thigh: '#2f56a8', shin: FACE}},
   bola7: {skin: '#d9a77c', hair: '#17141c', hairStyle: 'cr7', cr: true, hd: true, jari: true, outfit: 'suit', hdBody: 'por', main: '#b81f30', second: '#ffffff', accent: '#0d7f79', pants: '#ad1d2d', num: '7', wide: 1.2, scale: 1.1, shoe: '#e0a02c', sepatu: 'nike', limbs: {ua: '#b81f30', fa: '#b81f30', hand: FACE, thigh: '#ad1d2d', shin: FACE, sock: '#b81f30'}},
@@ -467,7 +467,7 @@ export const SHAPES: Record<Who, Shape> = {   // FACES: all heads are balls now 
   paspam1:    {w: 1.05, h: 0.98, jaw: 0.12, sq: 2.4, sk: 0.0, lean: 0.0, tilt: 0.0},          // square-jawed guard
   paspam2:    {w: 1.02, h: 0.99, jaw: 0.08, sq: 2.3, sk: 0.01, lean: 0.0, tilt: 0.0},
   paspam3:    {w: 1.07, h: 0.97, jaw: 0.14, sq: 2.45, sk: 0.0, lean: 0.0, tilt: 0.0},
-  bedulsma:   {w: 0.98, h: 1.0, jaw: 0.02, sq: 2.2, sk: 0.03, lean: -0.02, tilt: 0.0},       // = VP Bedul's face, SMA uniform
+  bedulsma_r1:   {w: 0.98, h: 1.0, jaw: 0.02, sq: 2.2, sk: 0.03, lean: -0.02, tilt: 0.0},       // = VP Bedul's face, SMA uniform
   ade:        {w: 0.96, h: 1.02, jaw: 0.05, sq: 2.3, sk: 0.02, lean: 0.01, tilt: 0.03},       // lean, short crop
   budi:       {w: 1.08, h: 0.96, jaw: 0.0, sq: 2.1, sk: 0.0, lean: 0.0, tilt: 0.0},           // chubby, glasses
   buguru:     {w: 1.04, h: 0.98, jaw: -0.02, sq: 2.1, sk: 0.0, lean: 0.01, tilt: 0.0},        // round, bun + glasses
@@ -480,9 +480,9 @@ export const SHAPES: Record<Who, Shape> = {   // FACES: all heads are balls now 
   bapakade:   {w: 1.0, h: 1.02, jaw: 0.09, sq: 2.3, sk: 0.03, lean: -0.04, tilt: 0.03},       // okem rocker dad, slouchy swagger
   pirang:     {w: 1.07, h: 0.96, jaw: 0.12, sq: 2.2, sk: 0.0, lean: 0.0, tilt: 0.0},          // round broad face, bleached crop (storyteller dad)
   uban:       {w: 1.05, h: 0.97, jaw: 0.08, sq: 2.25, sk: 0.0, lean: 0.0, tilt: 0.0},         // round, grey swept hair, thick frames
-  topi:       {w: 0.96, h: 1.03, jaw: 0.03, sq: 2.25, sk: 0.02, lean: 0.01, tilt: -0.05},     // oval, backwards cap a bit askew
+  topi_r1:       {w: 0.96, h: 1.03, jaw: 0.03, sq: 2.25, sk: 0.02, lean: 0.01, tilt: -0.05},     // oval, backwards cap a bit askew
   kacamata:   {w: 1.0, h: 0.99, jaw: 0.06, sq: 2.3, sk: 0.0, lean: 0.0, tilt: 0.0},           // squarish ball, black quiff, thick frames
-  ustA:       {w: 1.0, h: 0.98, jaw: 0.04, sq: 2.25, sk: 0.0, lean: 0.0, tilt: 0.0},          // Ustad Jojo: white kopiah, thin beard + goatee
+  ustA_r1:       {w: 1.0, h: 0.98, jaw: 0.04, sq: 2.25, sk: 0.0, lean: 0.0, tilt: 0.0},          // Ustad Jojo: white kopiah, thin beard + goatee
   iwanbi:     {w: 1.02, h: 0.99, jaw: 0.08, sq: 2.35, sk: 0.02, lean: -0.01, tilt: 0.0},      // Iwan BI: squarish, black rock crop
   bedulwp:    {w: 1.02, h: 0.99, jaw: 0.06, sq: 2.3, sk: 0.02, lean: -0.01, tilt: 0.0},       // = bedulg face, VP: peci + frames
   bedulf1:    {w: 1.02, h: 0.99, jaw: 0.06, sq: 2.3, sk: 0.02, lean: -0.01, tilt: 0.0},       // = bedulg face, team principal
@@ -514,7 +514,7 @@ export const SHAPES: Record<Who, Shape> = {   // FACES: all heads are balls now 
   mesir3:     {w: 1.0, h: 1.0, jaw: 0.06, sq: 2.25, sk: -0.02, lean: 0.0, tilt: 0.02},
   kipermsr:   {w: 1.04, h: 0.99, jaw: 0.08, sq: 2.3, sk: 0.0, lean: 0.0, tilt: 0.0},
   argb:       {w: 0.99, h: 1.0, jaw: 0.04, sq: 2.2, sk: 0.02, lean: 0.0, tilt: 0.0},
-  wasit:      {w: 1.02, h: 0.99, jaw: 0.06, sq: 2.3, sk: 0.0, lean: 0.0, tilt: 0.0},
+  wasit_r1:      {w: 1.02, h: 0.99, jaw: 0.06, sq: 2.3, sk: 0.0, lean: 0.0, tilt: 0.0},
   podA:       {w: 1.1, h: 0.95, jaw: 0.16, sq: 2.1, sk: 0.0, lean: 0.0, tilt: 0.0},           // OBOR host A: broad round face
   podB:       {w: 1.08, h: 0.96, jaw: 0.14, sq: 2.15, sk: 0.01, lean: 0.0, tilt: 0.02},       // OBOR host B: round, curls + glasses
   podC:       {w: 0.98, h: 1.02, jaw: 0.06, sq: 2.3, sk: 0.02, lean: 0.0, tilt: 0.0},         // OBOR guest C: oval, slick hair
@@ -552,10 +552,10 @@ export const SHAPES: Record<Who, Shape> = {   // FACES: all heads are balls now 
   pel3: {w: 1.08, h: 0.97, jaw: 0.14, sq: 2.2, sk: 0.0, lean: 0.0, tilt: 0.0},
   pel4: {w: 1.02, h: 0.98, jaw: 0.08, sq: 2.15, sk: 0.0, lean: 0.0, tilt: 0.0},
   // GRIND BOYS
-  gbA: {w: 0.98, h: 1.03, jaw: 0.04, sq: 2.2, sk: 0.0, lean: 0.0, tilt: 0.0},
-  gbB: {w: 1.0, h: 1.02, jaw: 0.08, sq: 2.3, sk: 0.0, lean: 0.0, tilt: 0.0},
-  gbC: {w: 1.03, h: 1.0, jaw: 0.1, sq: 2.25, sk: 0.0, lean: 0.0, tilt: 0.0},
-  gbD: {w: 1.09, h: 0.98, jaw: 0.15, sq: 2.15, sk: 0.0, lean: 0.0, tilt: 0.0},
+  gbA_r1: {w: 0.98, h: 1.03, jaw: 0.04, sq: 2.2, sk: 0.0, lean: 0.0, tilt: 0.0},
+  gbB_r1: {w: 1.0, h: 1.02, jaw: 0.08, sq: 2.3, sk: 0.0, lean: 0.0, tilt: 0.0},
+  gbC_r1: {w: 1.03, h: 1.0, jaw: 0.1, sq: 2.25, sk: 0.0, lean: 0.0, tilt: 0.0},
+  gbD_r1: {w: 1.09, h: 0.98, jaw: 0.15, sq: 2.15, sk: 0.0, lean: 0.0, tilt: 0.0},
   gbCr: {w: 1.03, h: 1.0, jaw: 0.1, sq: 2.25, sk: 0.0, lean: 0.0, tilt: 0.0},
   gbBr: {w: 1.0, h: 1.02, jaw: 0.08, sq: 2.3, sk: 0.0, lean: 0.0, tilt: 0.0},
   bola7: {w: 0.9, h: 1.07, jaw: 0.0, sq: 2.2, sk: 0.0, lean: 0.0, tilt: 0.0},
