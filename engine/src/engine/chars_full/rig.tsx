@@ -16,7 +16,7 @@ export type ActName = 'idle' | 'walk' | 'talk' | 'push' | 'point' | 'cross' | 'f
   | 'dansa' | 'goyang' | 'izin' | 'tampol' | 'cekik' | 'gulat' | 'ngopi'
   | 'doa_r1' | 'lipat' | 'gelas' | 'tunduk' | 'dongak' | 'gebrak' | 'bibir' | 'semprot' | 'kipas' | 'piala' | 'gendong' | 'dorong' | 'intip' | 'ajak' | 'meja' | 'pialas' | 'siu'
   | 'pesawat' | 'lompat' | 'lepasbaju' | 'pasangwig' | 'tempel' | 'lalat' | 'sst' | 'pluit' | 'lup' | 'kartu_r1' | 'sodor' | 'tepuk' | 'popcorn' | 'tasdepan' | 'geleng' | 'curiga' | 'silau'
-  | 'pangku' | 'lututk' | 'kibar' | 'kibar2' | 'tunjuk' | 'lemes' | 'mohon' | 'pipi' | 'kasmaran' | 'pencet' | 'pegangdua' | 'tepokp' | 'nyetir' | 'jinjit' | 'guling' | 'ketokjam' | 'angkatb' | 'kibarl' | 'pamer'
+  | 'pangku' | 'lututk' | 'kibar' | 'kibar2' | 'tunjuk' | 'lemes' | 'mohon' | 'pipi' | 'kasmaran' | 'pencet' | 'pegangdua' | 'tepokp' | 'nyetir' | 'jinjit' | 'guling' | 'toahd' | 'ketokjam' | 'angkatb' | 'kibarl' | 'pamer'
   | 'dompet' | 'seruput' | 'keselek' | 'batuk' | 'tameng' | 'lempar'
   // acts from this branch (studio talk shows, kebet, azan, doa, referee / medics ...)
   | 'facepalm' | 'slap' | 'kebet' | 'azan' | 'pusing' | 'ketik' | 'banting' | 'ngecat' | 'usir' | 'gebuk' | 'baca' | 'doa' | 'angkat' | 'kartu' | 'peluit' | 'toa' | 'cidera' | 'kolaps' | 'tendang' | 'tandu';
@@ -52,6 +52,8 @@ export type PersonP = {
   sila?: boolean;
   /** lying on the floor on one side, facing the camera (0 standing .. 1 flat); lieDir 1 = head to the left of frame, -1 = right */
   lie?: number; lieDir?: 1 | -1;
+  /** lowers a lying body by so many metres (slim HD players: 0.05, so the back touches the grass) */
+  rebah?: number;
   /** TENDEAN: lesehan - sitting cross-legged on the floor / a mat (hips ~0.17 m above p, knees out, shins crossed under) */
   floor?: boolean;
   /** TENDEAN: walking up/down stairs or a ladder (y follows the slope): the FLOOR gate skips this person */
@@ -841,6 +843,9 @@ const ACTS: Record<ActName, (c: Ctx) => Pose> = {
     const p = idle(c), e = backOut(c.lf / 6), n = Math.pow(pos(Math.sin(c.f * 0.32 + c.s)), 4); p.aR = blendArm(p.aR, armIK(0.04, 0.335 + 0.016 * n, 1), e); p.hR = 'none'; p.aL = blendArm(p.aL, armIK(0.2, 0.05, 1), e); p.hL = 'flat'; p.tilt = 0; p.x = 0; p.hd = 0.02 * n; p.lookY = -0.004; return p; },
   ketokjam: (c) => {   // tapping the wristwatch: the left forearm lies across the chest, the right index finger taps it
     const p = idle(c), e = backOut(c.lf / 7), n = Math.pow(pos(Math.sin(c.f * 0.5 + c.s)), 3); p.aL = blendArm(p.aL, armIK(0.015, 0.275, 1), e); p.hL = 'fist'; p.aR = blendArm(p.aR, armIK(0.05, 0.322 - 0.02 * n, 1), e); p.hR = 'point'; p.aR[2] = 0.5 * e; p.tilt = 0; p.x = 0; p.hd = 0.02 * n; p.lookY = -0.004; return p; },
+  toahd: (c) => {   // RONALDO TEBET HD: shouting through the HD megaphone (prop 'toa'): the mouthpiece at the corner of the mouth, the elbow out, the other palm thrown up
+    const p = idle(c), e = backOut(c.lf / 6), w = Math.sin(c.f * 0.35 + c.s), q = Math.sin(c.f * 1.1), side = c.view === 'side', sk = siku(0.33, 0.37, 0.118, 0.508 + 0.003 * q); if (!side) p.uvR = [lerp(1, sk.uv[0], e), lerp(1, sk.uv[1], e)];
+    p.aR = blendArm(p.aR, side ? armIK(0.25, 0.52, -1, 'side') : sk.a, e); p.hR = 'fist'; p.aL = blendArm(p.aL, side ? [-0.5, 0.5, 0] : [1.95 + 0.2 * w, 0.4, 0], e); p.hL = 'open'; p.tilt = 0.022 * w; p.tsy = 1.02 + 0.01 * w; p.hd = 0.02 * w; return p; },
   angkatb: (c) => {   // both arms straight up, holding a board over the head (the fourth official), a small proud bounce
     const p = idle(c), e = backOut(c.lf / 8), w = Math.sin(c.f * 0.12 + c.s); p.aR = blendArm(p.aR, [2.68, 0.2, 0], e); p.aL = blendArm(p.aL, [2.68, 0.2, 0], e); p.hL = p.hR = 'grip'; p.sh = 0.02 * e; p.tsy = 1.02; p.y = 0.006 * Math.abs(w); p.tilt = 0.012 * w; p.lookY = 0.004; return p; },
   lemes: (c) => {   // out of energy: the cheek sinks into the fist, the other arm lies on the desk, slow nods
@@ -1066,7 +1071,7 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
   }
   if (view !== 'side' && c.dir === undefined) dir = c.flipF && view === 'front' ? -1 : 1;
   const p = computePose(c, f, view, dir, cam);
-  const side = view === 'side', back = view === 'back', sg = side ? 1 : -1, Z = (c.act === 'facepalm' || c.act === 'peluit' || c.act === 'toa') && view !== 'back' ? {...ZT[view], aL: c.act === 'facepalm' ? 0.06 : ZT[view].aL, aR: 0.066} : ZT[view];   // USTADZ: hands over the face are drawn in front of the head
+  const side = view === 'side', back = view === 'back', sg = side ? 1 : -1, Z = (c.act === 'facepalm' || c.act === 'peluit' || c.act === 'toa' || c.act === 'toahd') && view !== 'back' ? {...ZT[view], aL: c.act === 'facepalm' ? 0.06 : ZT[view].aL, aR: 0.066} : ZT[view];   // USTADZ: hands over the face are drawn in front of the head
   const gtr = !!c.guitar && !!p.gt && !side && !back;   // GITAR: fretting arm behind the guitar, strumming arm in front of it
   setInkFlip(dir);   // LINE-AGENT: mirrored rigs (dir < 0) get textures whose heavy ink side stays at the screen lower-right
   // ---- textures (cached)
@@ -1127,7 +1132,7 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
   const el = (   // LINE-AGENT: built while setInkFlip(dir) is active, then reset
     <group position={c.p} rotation={[0, yaw, 0]}>
       {!c.noLegs && <mesh geometry={blobGeo} material={blobMat} rotation={[-Math.PI / 2, 0, 0]} position={[-(c.lie ?? 0) * (c.lieDir ?? 1) * 0.74 * S, 0.006, 0]} scale={[((sila ? 0.43 : 0.27) + 0.6 * (c.lie ?? 0)) * S, ((sila ? 0.2 : 0.15) + 0.05 * (c.lie ?? 0)) * S, 1]} />}
-      <group rotation={[0, 0, (c.lie ?? 0) * (c.lieDir ?? 1) * Math.PI / 2]} position={[0, (c.lie ?? 0) * 0.27 * S, 0]}><group scale={[dir * S / Math.sqrt(p.sq), S * p.sq, S]}>
+      <group rotation={[0, 0, (c.lie ?? 0) * (c.lieDir ?? 1) * Math.PI / 2]} position={[0, (c.lie ?? 0) * (0.27 - (c.rebah ?? 0)) * S, 0]}><group scale={[dir * S / Math.sqrt(p.sq), S * p.sq, S]}>
         <group position={[0, hipY, 0]} rotation={[0, 0, -(c.roll ?? 0) * dir]}>
           {sila && <Part p={silaTex(L.sila!, L.pants!)} x={0} y={FLOOR_HIP - hipY} z={Z.body + 0.0035} />}
           {!c.noLegs && !sila && leg(p.lL, sg, hipx[0], c.sit && c.sitX && c.flipF && view === 'front' ? Z.body + 0.004 : Z.lL, side)}
