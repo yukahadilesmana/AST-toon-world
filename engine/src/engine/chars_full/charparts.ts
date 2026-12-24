@@ -7,7 +7,7 @@ import {jasHD, zipHD, kitHD, dasterHD, sleeveInner, handPaint, hairGB, capHD, at
 import {porHD, porLengan, porCelana, porKaos, banKapten, plester, nikeHD, rambutCR, telingaCR, wajahCR, senyumCR, berlian, pialaDunia, kepalaCR} from '../chars/hdcr7';   // CR7 toon
 import {jerseyNY, dadaNY, pinggangNY, pantaiNY, wasitNY, fansNY, kriboNY, pirangNY, kerudungNY, botakNY, plesterNY, kumisNY, lalatNY, catPipi, bulatNY, headsetNY, peluitNY, kartuNY, janggutPanjangNY, kainPantai, propNY, PROPNY, type PropNY} from '../chars/hdnyamar';   // PEMAIN NYAMAR
 import {jerseyWL, lenganWL, celanaWL, silaWL, rambutWL, kacaWL, jenggotWL, hachiWL, propWL, ukurWL, isWL, KITWL, type JsyWL, type SilaWL, type HairWL, type PropWL} from '../chars/hdlive';   // LIVE REACTION
-import {rambutBP, veilBP, gitarBP, tubuhBP, isBP, kumisBP, type HairBP, type BodyBP} from '../chars/hdbalap';   // BEDUL BALAPAN
+import {rambutBP, veilBP, gitarBP, taliBP, tubuhBP, isBP, kumisBP, type HairBP, type BodyBP} from '../chars/hdbalap';   // BEDUL BALAPAN
 import {tubuhSK, jubahSK, topengSK, isSK, propSK, PROPSK, isPSK, type BodySK, type PropSK} from '../chars/hdsekut';   // SEKUT
 export const INK = '#2b2920';   // LINE-AGENT: source is olive-brown because the day grade/colour pass pulls dark G down ~15: renders ~#2d2122 like ref (ring median); old #241726 rendered #24092d magenta-black
 
@@ -1097,7 +1097,7 @@ export const crTapeTex = () => mk('limb:crtape', 0.072, 0.056, 0.036, 0.028, 300
 export type PropK = HandProp | 'tumbler' | 'piala' | PropNY | PropWL | PropSK;
 export const propTex = (k: PropK): PartTex => isPSK(k) ? mk('prop:sk:' + k, ...PROPSK[k], k === 'skNampan' || k === 'skNampanK' ? 2000 : 3000, (g) => { rawInk++; propSK(g, k, INK); rawInk--; }) : isWL(k) ? mk((k === 'tunjuk' ? 'skin:prop:' : 'prop:wl:') + k + (k === 'tunjuk' ? ':fill' : ''), ...ukurWL(k), k[0] === 'b' ? 1700 : 3000, (g) => { rawInk++; propWL(g, k, INK); rawInk--; }) : k in PROPNY ? mk('prop:ny:' + k, ...PROPNY[k as PropNY], k === 'wig' ? 1800 : k === 'jersey' || k === 'tas' ? 2300 : 2800, (g) => { rawInk++; propNY(g, k as PropNY, INK); rawInk--; }) : k === 'piala' ? mk('prop:piala', 0.33, 0.52, 0.165, 0.49, 3600, (g) => { rawInk++; pialaDunia(g, INK); rawInk--; }) : k === 'tumbler' ? mk('prop:tumbler', 0.12, 0.2, 0.06, 0.1, 2400, (g) => { rawInk++; tumblerHD(g, INK); rawInk--; }) : mk('prop:' + k, 0.32, 0.46, 0.16, 0.33, 2200, (g) => { rawInk++; propHD(g, k as HandProp, INK); rawInk--; });
 export type HandK = HandG;
-export function handTex(kind0: HandK, big = false, skin = '#f2d6bd', tint?: string, lc?: string): InkFill { const kind = kind0 === 'palm' || kind0 === 'flat' ? 'open' : kind0 === 'grip' || kind0 === 'clasp' || kind0 === 'none' ? 'fist' : kind0;   // tint: SENTAUR white hands
+export function handTex(kind0: HandK, big = false, skin = '#f2d6bd', tint?: string, lc?: string): InkFill { const kind = kind0 === 'palm' || kind0 === 'flat' ? 'open' : kind0 === 'grip' || kind0 === 'clasp' || kind0 === 'none' || kind0 === 'petik' || kind0 === 'kunci' || kind0 === 'jempol' ? 'fist' : kind0;   // tint: SENTAUR white hands
   const r = big ? 0.048 : tint ? 0.037 : 0.03, col = big ? skin : tint ?? lc ?? LIMB;
   const ps: Prim[] = [];
   if (kind === 'fist') ps.push({c: [0, 0.008, r]});
@@ -2696,6 +2696,8 @@ export function clothTex(main: string, stripe: string): PartTex {
 }
 // ---------- WAPRES props (2026-12-09) ----------
 /** small 4-string kentrung (cak): anchor = centre of the body, neck toward -x; the rig rotates it across the belly */
+/** guitar strap over the shoulder (hips = 0,0); lies on the shirt, under the guitar neck */
+export const strapTex = (): PartTex => mk('taliBP', 0.24, 0.4, 0.04, 0.56, 2200, (g) => { rawInk++; taliBP(g, INK); rawInk--; });
 export function guitarTex(hd = false): PartTex {
   if (hd) return mk('gitarBP', 1.0, 0.46, 0.66, 0.23, 1900, (g) => { rawInk++; gitarBP(g, INK); rawInk--; });   // BEDUL BALAPAN
   return mk('kentrung', 0.7, 0.26, 0.5, 0.13, 900, (g) => {
