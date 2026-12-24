@@ -475,7 +475,8 @@ const Chain: React.FC<{m: KampungMats; a: V3; b: V3}> = ({m, a, b}) => {
     const qq = r2.multiply(q); return <mesh key={i} position={p} quaternion={qq} material={i % 2 ? m.steel : m.steelDark} scale={[1, 1.5, 1]}><torusGeometry args={[0.022, 0.0075, 5, 10]} /></mesh>; })}</>);
 };
 
-export const KampungSet: React.FC<{m: KampungMats; f: number; st: KampungState; cam: THREE.Vector3}> = ({m, f, st, cam}) => {
+/** gangOnly (OBOR 2026-12-21): skip the PIK waterfront and the estate gate (their towers peeked over the alley's far end) */
+export const KampungSet: React.FC<{m: KampungMats; f: number; st: KampungState; cam: THREE.Vector3; gangOnly?: boolean}> = ({m, f, st, cam, gangOnly}) => {
   const inGang = cam.x > GANG.x0 - 14 && cam.x < GANG.x1 + 6, showFront = inGang && cam.z < GANG.zFront - 0.2;
   const gang = signMat(m, 'g', st.gangText, '#2f8f5a', '#ffffff', '#ffd23a'), gate = signMat(m, 'a', st.gateText, '#163a4a', '#ffe9a8', '#f2c230');
   return (<>
@@ -546,7 +547,7 @@ export const KampungSet: React.FC<{m: KampungMats; f: number; st: KampungState; 
       <Box p={[0, 0, 0]} s={[0.3, 0.4, 0.03]} m={m.col('#2f6fd0')} /><mesh position={[0, 0.04, 0.017]} material={m.col('#ffffff')}><planeGeometry args={[0.2, 0.1]} /></mesh></group>}
 
     {/* ================= PIK ================= */}
-    <group>
+    {!gangOnly && <group>
       <Plane p={[PIK_X, 0, 4]} s={[50, 22]} m={m.plaza} r={FLOOR} />
       <Plane p={[PIK_X, -0.02, -30]} s={[140, 48]} m={m.sea} r={FLOOR} />
       <Box p={[PIK_X, 0.15, -7.1]} s={[50, 0.3, 0.3]} m={m.col('#ffffff')} />
@@ -560,10 +561,10 @@ export const KampungSet: React.FC<{m: KampungMats; f: number; st: KampungState; 
         <Box p={[0, 0.4, 0]} s={[6, 0.8, 1.8]} m={m.col('#ffffff')} /><Box p={[-0.4, 1.1, 0]} s={[3.2, 0.6, 1.4]} m={m.col('#e8eef6')} /><Box p={[-0.4, 1.12, 0.71]} s={[2.8, 0.25, 0.02]} m={m.col('#1e2a4a')} cast={false} /></group>)}
       {/* lamp posts */}
       {[-15, -5, 5, 15].map((x) => <group key={x} position={[PIK_X + x, 0, 1.5]}><Cyl p={[0, 1.6, 0]} r={0.06} h={3.2} m={m.col('#2a2a30')} /><Ball p={[0, 3.3, 0]} r={0.2} m={m.col('#fff2c0')} /></group>)}
-    </group>
+    </group>}
 
     {/* ================= ESTATE GATE ================= */}
-    <group>
+    {!gangOnly && <group>
       <Plane p={[GATE_X, 0, 2]} s={[44, 24]} m={m.grass} r={FLOOR} />
       <Plane p={[GATE_X, 0.01, 4]} s={[8, 20]} m={m.plaza} r={FLOOR} ro={1} />
       {[-1, 1].map((s) => <group key={s} position={[GATE_X + s * 4.6, 0, -2]}>
@@ -582,7 +583,7 @@ export const KampungSet: React.FC<{m: KampungMats; f: number; st: KampungState; 
       {[[-6.5, 4], [6.5, 4]].map(([x, z], i) => <group key={i} position={[GATE_X + x, 0, z]}>{[-1, 0, 1].map((k) => <Ball key={k} p={[k * 0.7, 0.3, 0]} r={0.35} m={m.col(['#ff5f96', '#ffd23a', '#ff8a3d'][k + 1])} />)}</group>)}
       {GATE_PALMS.map(([x, z], i) => <Palm key={i} m={m} x={GATE_X + x - 80} z={z} f={f} i={i + 3} />)}
       {[[-22, -60, 8, 40, 8], [-6, -70, 10, 56, 10, 1], [12, -62, 8, 46, 8], [28, -72, 9, 60, 9, 1]].map(([x, z, w, h, d, a], i) => <Tower key={i} m={m} p={[GATE_X + x, 0, z]} w={w} h={h} d={d} alt={!!a} />)}
-    </group>
+    </group>}
 
     {/* ================= FX ================= */}
     <Bill p={st.tag.p} m={m.tag} w={0.9 * (st.tag.s ?? 1)} h={0.42 * (st.tag.s ?? 1)} cam={cam} k={st.tag.k} rz={st.tag.rz ?? 0} ro={40} />

@@ -73,6 +73,17 @@ float premCookieAt(vec3 p) {
 }
 `;
 
+/** clean soft shadow edge (2026-12-22): 16 fixed taps + a gentle curve instead of three's 5 taps rotated per pixel, which left a dotted pattern in every
+ *  penumbra (visible on the ground and on white parts at 1080 px) */
+const SOFT_SHADOW = /* glsl */ `
+#if defined( USE_SHADOWMAP ) && defined( SHADOWMAP_TYPE_PCF )
+float softShadow(sampler2DShadow sm, vec2 sz, float si, float bias, float rad, vec4 c) { c.xyz /= c.w; c.z += bias;
+  if (c.x < 0.0 || c.x > 1.0 || c.y < 0.0 || c.y > 1.0 || c.z > 1.0) return 1.0;
+  vec2 r = max(rad * 0.8, 1.5) / sz; float s = 0.0;
+  for (int i = 0; i < 16; i++) { float a = float(i) * 2.39996, q = sqrt((float(i) + 0.5) / 16.0); s += texture(sm, vec3(c.xy + vec2(cos(a), sin(a)) * q * r, c.z)); }
+  return mix(1.0, smoothstep(0.12, 0.88, s / 16.0), si); }
+#endif
+`;
 /** compile the premium world-space terms into a MeshToon material (idempotent). gloss: 0 matte .. 1 car paint .. 1.5 chrome */
 export function patchToon<T extends THREE.Material>(m: T, gloss = 0): T {
   if ((m as any).userData.premium) return m;
@@ -105,8 +116,9 @@ export function patchToon<T extends THREE.Material>(m: T, gloss = 0): T {
       `vDirectionalShadowCoord[ i ] ) : 1.0;
 		directLight.color *= premSunK;
 		if (premGloss > 0.0) { vec3 hh = normalize(directLight.direction + geometryViewDir); float sp = pow(saturate(dot(geometryNormal, hh)), 40.0); premSpec += directLight.color * smoothstep(0.35, 0.6, sp) * 0.55; }`));
+    sh.fragmentShader = sh.fragmentShader.replace('#include <shadowmap_pars_fragment>', '#include <shadowmap_pars_fragment>\n' + SOFT_SHADOW).replace(/getShadow\( (directional|spot)ShadowMap\[ i \]/g, 'softShadow( $1ShadowMap[ i ]');
   };
-  m.customProgramCacheKey = () => 'prem1';
+  m.customProgramCacheKey = () => 'prem2';
   m.needsUpdate = true;
   return m;
 }

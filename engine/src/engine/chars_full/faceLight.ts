@@ -28,6 +28,12 @@ export const FACE_LIGHT: Record<Tod | 'night', {lit: M3; rim: M3; cast: M3; cast
   // ref night (rc2_035 / rc2_045): lilac-pink face L ~84-90 a* +17..22
   indoor: {lit: [1.02, 1.02, 0.92], rim: [0.68, 0.62, 0.6], cast: [0.78, 0.73, 0.71], castRim: [0.66, 0.6, 0.58], shape: [-0.7, 0.5, 0.5, 0.5]},   // engine v2: daylight interior = day face light
   night: {lit: [0.93, 0.92, 0.98], rim: [0.74, 0.72, 0.84], cast: [0.7, 0.68, 0.8], castRim: [0.6, 0.58, 0.72], shape: [-0.7, 0.5, 0.5, 0.5]},   // engine v2: cool moonlight, NOT purple (old night preset turned faces violet)
+  // CINE v1 (2026-12-18): calm film looks (look.ts 'cine*'): neutral-warm cores, grey-blue (not lilac) shade
+  cine: {lit: [1.01, 1.0, 0.95], rim: [0.7, 0.68, 0.68], cast: [0.78, 0.76, 0.76], castRim: [0.66, 0.64, 0.65], shape: [-0.6, 0.45, 0.5, 0.5]},
+  cinewarm: {lit: [1.02, 0.97, 0.9], rim: [0.72, 0.64, 0.62], cast: [0.76, 0.7, 0.68], castRim: [0.63, 0.57, 0.56], shape: [-0.5, 0.2, 0.5, 0.5]},
+  cinegold: {lit: [1.02, 0.94, 0.85], rim: [0.72, 0.6, 0.58], cast: [0.74, 0.64, 0.62], castRim: [0.6, 0.5, 0.5], shape: [-0.45, 0.05, 0.5, 0.5]},
+  cinein: {lit: [1.0, 0.98, 0.94], rim: [0.74, 0.72, 0.74], cast: [0.74, 0.72, 0.74], castRim: [0.6, 0.58, 0.62], shape: [-0.55, 0.3, 0.45, 0.5]},
+  cinenight: {lit: [0.95, 0.9, 0.84], rim: [0.66, 0.68, 0.8], cast: [0.64, 0.64, 0.74], castRim: [0.52, 0.52, 0.64], shape: [-0.55, 0.3, 0.45, 0.5]},
 };
 /** lamp used as the face key light in practical-lit interiors (Cart.tsx Lights: IN spot) */
 const WORKSHOP_LAMP: M3 = [11.7, 2.3, -0.4];

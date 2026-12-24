@@ -21,10 +21,16 @@ const webpackOverride = (c) => {
 const serveUrl = await bundle({entryPoint: path.join(here, 'src/index.ts'), webpackOverride, publicDir: path.join(here, 'public')});
 // browser: TOON_BROWSER or REMOTION_BROWSER, else the Chrome headless shell pre-installed on cloud machines, else Remotion downloads one
 const browserExecutable = process.env.TOON_BROWSER || process.env.REMOTION_BROWSER || (fs.existsSync('/opt/pw-browsers/chromium_headless_shell') ? '/opt/pw-browsers/chromium_headless_shell' : null);
-const opts = {...(browserExecutable ? {browserExecutable} : {}), chromiumOptions: process.platform === 'darwin' ? {gl: 'angle'} : {}, timeoutInMilliseconds: 600000, inputProps: {voice: false, ...JSON.parse(process.env.TOON_PROPS || '{}')}, ...(process.env.TOON_LOG ? {onBrowserLog: (l) => console.log('[browser]', l.text)} : {})};   // TOON_LOG=1: print the page's console (z-fight audit)   // TOON_PROPS: extra input props (treel.py cover)
+const opts = {...(browserExecutable ? {browserExecutable} : {}), chromiumOptions: process.platform === 'darwin' ? {gl: 'angle'} : {}, timeoutInMilliseconds: 600000, inputProps: {voice: false, ...(process.env.TOON_EXP ? {exp: process.env.TOON_EXP} : {}), ...JSON.parse(process.env.TOON_PROPS || '{}')}, ...(process.env.TOON_LOG ? {onBrowserLog: (l) => console.log('[browser]', l.text)} : {})};   // TOON_LOG=1: print the page's console (z-fight audit)   // TOON_PROPS: extra input props (treel.py cover)
 const composition = await selectComposition({serveUrl, id: 'Video', ...opts});
-for (const f of frames.split(',').map(Number)) {
-  const t = Date.now(), fr = Math.max(0, Math.min(composition.durationInFrames - 1, f));
-  await renderStill({composition, serveUrl, output: path.join(out, `f${String(fr).padStart(5, '0')}.png`), frame: fr, scale: Number(scale), ...opts});
-  console.log('frame', fr, ((Date.now() - t) / 1000).toFixed(1) + 's');
+// FIX 2026-12-18: bundle() writes a ~320 MB webpack bundle to the OS temp dir on every run and nothing removed it:
+// 193 stale bundles (38 GB) filled a cloud session's disk. Remove this run's bundle when the stills are done (or fail).
+try {
+  for (const f of frames.split(',').map(Number)) {
+    const t = Date.now(), fr = Math.max(0, Math.min(composition.durationInFrames - 1, f));
+    await renderStill({composition, serveUrl, output: path.join(out, `f${String(fr).padStart(5, '0')}.png`), frame: fr, scale: Number(scale), ...opts});
+    console.log('frame', fr, ((Date.now() - t) / 1000).toFixed(1) + 's');
+  }
+} finally {
+  if (path.basename(serveUrl).startsWith('remotion-webpack-bundle')) fs.rmSync(serveUrl, {recursive: true, force: true});
 }

@@ -7,6 +7,9 @@ import type {GradeParams} from './ink';
 import {patchToon, type ColourOpts} from './premium';
 import {TOD} from '@story/look';
 import * as STORY_LOOK from '@story/look';
+/** CINE v1 (2026-12-18): a story can export `CALM = true` from its look.ts: authored colours are no longer pushed louder
+ *  (no accent saturation boost) but eased a little toward neutral, for calm, realistic palettes (the 'cine*' times of day). */
+export const CALM = (STORY_LOOK as unknown as {CALM?: boolean}).CALM === true;
 
 /** A/B switch for look experiments: render with --props='{"exp":"noink+nobloom"}'. X('noink') is true for that render only.
  *  A story can also set its own always-on flags: `export const EXP = 'nolens+nobloom'` in its look.ts (HAJI BOLOT: no blur at all). */
@@ -21,7 +24,10 @@ export const V5 = V4 || X('v5');
 
 /** time of day / light setup per story beat (todAt): day street, golden-hour street (later beats), practical-lit workshop interior */
 /** indoor (ENGINE v1.1): daylight interior (the grocery) - day rig, calmer colour so teal/blue tiles and shelves do not clip */
-export type Tod = 'day' | 'golden' | 'workshop' | 'indoor';
+export type Tod = 'day' | 'golden' | 'workshop' | 'indoor'
+  /** CINE v1 (2026-12-18): calm, realistic film looks. cine = hazy tropical midday, cinewarm = late afternoon, cinegold = sunset,
+   *  cinein = a daylight interior lit through its windows + practicals, cinenight = night interior / city lights. */
+  | 'cine' | 'cinewarm' | 'cinegold' | 'cinein' | 'cinenight';
 
 /** soft 5-step toon ramp (linear filtered): deep, slightly cool core shadow -> clean white. Replaces v3 `ramp` (0.47/0.75/1.0 nearest). */
 export const LOOK_RAMP = (() => {
@@ -151,7 +157,7 @@ export function lookColor(c: THREE.ColorRepresentation): THREE.Color {
   if (l > 0.82) s *= 0.55;                                              // creams -> clean warm white
   else if (deg > 15 && deg < 60 && s < 0.6 && l < 0.6) { s *= 0.82; l = Math.max(l, 0.3); }   // muddy browns/khaki
   else if (deg >= 60 && deg < 100 && s < 0.5) { h += 20 / 360; s *= 0.8; }  // olive -> fresher green
-  else if (s > 0.45) s = Math.min(1, s * (V5 ? 1.08 : 1.14));            // accents (Colour v2: 1.08 -> 1.14)
+  else if (s > 0.45) s = Math.min(1, s * (CALM ? 0.9 : V5 ? 1.08 : 1.14));   // accents (Colour v2: 1.08 -> 1.14; CALM: eased toward neutral)
   if (l < 0.16) l = 0.16 + (l - 0.16) * 0.4;                            // value floor (ink is drawn by the ink pass)
   return col.setHSL(h, s, l);
 }
@@ -241,4 +247,59 @@ export const todAt = (f: number): Tod => {
   for (const [a, k] of TOD) if (t >= a) r = k;
   if (r === 'workshop') return r;
   return X('allgold') ? 'golden' : r;
+};
+
+// ================= CINE v1 (2026-12-18, "Bedul di-blacklist dari Jalan Tendean" v2: "lebih kalem, real, sinematis") =================
+// Five film looks for stories that ask for calm, realistic colour instead of the bright house look. Rule: muted, natural surfaces
+// (concrete, asphalt, glass, foliage) under one clear light per scene; a gentle filmic S-curve with lifted blacks and rolled highlights;
+// teal-leaning shadows and warm highlights (split tone, never candy); 15-25 % less saturation; deeper vignette, a little more grain,
+// a touch more lens blur and softer, warm-grey world ink. Pair with `export const CALM = true` in the story's look.ts.
+type Rig = typeof DAY_C2;
+const CINE_LIGHT: Record<'cine' | 'cinewarm' | 'cinegold' | 'cinein' | 'cinenight', Rig> = {
+  // hazy tropical midday: high, slightly warm sun, neutral blue-grey sky fill, grey asphalt bounce
+  cine: {sun: '#fff0dc', sunI: 5.9, sunOff: [7.5, 9.6, 6.6], skyFill: '#a7b4c4', groundFill: '#8c857b', hemiI: 1.32, amb: '#b6bcc6', ambI: 0.2, rim: '#e6ebf2', rimI: 0.62, bounce: '#ddcab4', bounceI: 0.2, shadowRadius: XV('shr', 10)},
+  // late afternoon (~4 pm): lower warm sun, long soft shadows, honey bounce
+  cinewarm: {sun: '#ffd9a6', sunI: 5.7, sunOff: [11, 5.8, 5.2], skyFill: '#a1abc0', groundFill: '#9a8670', hemiI: 1.2, amb: '#b8b2bc', ambI: 0.18, rim: '#ffe0bc', rimI: 0.85, bounce: '#efc898', bounceI: 0.26, shadowRadius: XV('shr', 11)},
+  // sunset: low orange sun from the side, violet-grey sky fill, long shadows
+  cinegold: {sun: '#ffb06c', sunI: 5.6, sunOff: [12, 3.7, 4.2], skyFill: '#8c93b6', groundFill: '#a87c66', hemiI: 1.1, amb: '#a69db8', ambI: 0.16, rim: '#ffc896', rimI: 1.0, bounce: '#ffb47c', bounceI: 0.3, shadowRadius: XV('shr', 12)},
+  // interior by day: the sun comes in through the window wall behind the subject (-z), cool window fill, low ambient
+  cinein: {sun: '#fff2e0', sunI: 7.2, sunOff: [-4.5, 5.2, -10], skyFill: '#a4b4ca', groundFill: '#4e4844', hemiI: 1.25, amb: '#aab4c4', ambI: 0.26, rim: '#e2ebf8', rimI: 0.75, bounce: '#d8c0a2', bounceI: 0.14, shadowRadius: XV('shr', 6)},
+  // night interior: blue city glow through the window, warm practical lamp
+  cinenight: {sun: '#9fb6e6', sunI: 1.4, sunOff: [-4.5, 5.2, -10], skyFill: '#3a4a6c', groundFill: '#2a2420', hemiI: 0.7, amb: '#2c3550', ambI: 0.18, rim: '#86a2d8', rimI: 0.55, bounce: '#ffb070', bounceI: 0.08, shadowRadius: XV('shr', 6)},
+};
+Object.assign(LOOK_LIGHT, CINE_LIGHT);
+Object.assign(LOOK_FOG, {
+  cine: {color: '#c3cbd3', near: 42, far: 270}, cinewarm: {color: '#d4c6b8', near: 40, far: 250}, cinegold: {color: '#dcb594', near: 36, far: 230},
+  cinein: {color: '#c3cbd3', near: 60, far: 320}, cinenight: {color: '#1b2132', near: 40, far: 220},
+});
+Object.assign(LOOK_SKY, {cine: LOOK_SKY.day, cinewarm: LOOK_SKY.day, cinegold: LOOK_SKY.golden, cinein: LOOK_SKY.day, cinenight: LOOK_SKY.golden});
+// characters are unlit cards: tint them with the light of the scene (neutral by day, honey in the afternoon, cool at night)
+Object.assign(LOOK_CHAR_TINT, {cine: '#fbf9f5', cinewarm: '#fff1e2', cinegold: '#ffe6cf', cinein: '#f4f1ec', cinenight: '#c9d1e6'});
+// almost no halo: a glowing rim behind every person reads as a cartoon, not a lens
+Object.assign(LOOK_HALO, {cine: {color: '#ffffff', opacity: 0.05}, cinewarm: {color: '#ffe2c0', opacity: 0.07}, cinegold: {color: '#ffd2a0', opacity: 0.09},
+  cinein: {color: '#e8eef8', opacity: 0.05}, cinenight: {color: '#8aa0d0', opacity: 0.06}});
+Object.assign(LOOK_BG, {cine: '#c3cbd3', cinewarm: '#d4c6b8', cinegold: '#dcb594', cinein: '#24211e', cinenight: '#1b2132'});   // cinein dark: any leak past an interior set reads as shadow, not a pale void
+/** filmic grade: S-curve with lifted blacks + rolled highlights, neutral-to-gentle saturation (v2.1: the calm kit colours + 15-25 % less read grey, SATAVG 9), teal shadows / warm highlights, deeper vignette */
+const CINE_CURVE = [0.022, 0.088, 0.228, 0.5, 0.765, 0.895, 0.968];
+Object.assign(LOOK_GRADE, {
+  cine: {ky: CINE_CURVE, sat: [1.0, 1.1, 0.96], tintS: [0.012, -0.011], tintM: [0.0, -0.002], tintH: [-0.012, 0.007], vig: [0.42, 0.36]},
+  cinewarm: {ky: CINE_CURVE, sat: [1.0, 1.12, 1.0], tintS: [0.012, -0.008], tintM: [-0.004, 0.004], tintH: [-0.018, 0.012], vig: [0.44, 0.36]},
+  cinegold: {ky: [0.024, 0.092, 0.235, 0.505, 0.77, 0.9, 0.97], sat: [1.02, 1.14, 1.04], tintS: [0.016, -0.004], tintM: [-0.006, 0.008], tintH: [-0.022, 0.016], vig: [0.48, 0.34]},
+  cinein: {ky: [0.018, 0.078, 0.215, 0.49, 0.76, 0.895, 0.968], sat: [0.98, 1.08, 0.94], tintS: [0.014, -0.012], tintM: [0.0, 0.0], tintH: [-0.01, 0.008], vig: [0.5, 0.32]},
+  cinenight: {ky: [0.02, 0.07, 0.19, 0.46, 0.74, 0.885, 0.965], sat: [1.0, 1.1, 0.98], tintS: [0.02, -0.012], tintM: [0.01, -0.004], tintH: [-0.016, 0.012], vig: [0.55, 0.3]},
+});
+/** hue-aware colour: a gentle vibrance on mid-chroma colours (v2.1); pinks / greens / reds pulled back so foliage, signs and clothes stay natural */
+if (LOOK_COLOUR) Object.assign(LOOK_COLOUR, {
+  cine: {vib: [0.12, 0.08, 0.3, 0.5], hue: [-0.08, 0.04, -0.12, -0.5], hue2: [-0.28, 0.88]},
+  cinewarm: {vib: [0.12, 0.08, 0.3, 0.5], hue: [-0.12, 0.06, -0.1, -0.45], hue2: [-0.3, 0.86]},
+  cinegold: {vib: [0.1, 0.08, 0.3, 0.5], hue: [-0.15, 0.0, -0.08, -0.35], hue2: [-0.3, 0.84]},
+  cinein: {vib: [0.1, 0.08, 0.3, 0.5], hue: [-0.1, 0.0, -0.1, -0.5], hue2: [-0.3, 0.86]},
+  cinenight: {vib: [0.08, 0.08, 0.3, 0.5], hue: [0.0, -0.05, -0.05, -0.4], hue2: [-0.2, 0.86]},
+});
+/** per time-of-day post extras (Video.tsx Post): grain, lens-blur scale, bloom, world ink. Absent = the house values. */
+export type PostT = {noise?: number; dof?: number; bloom?: {intensity: number; threshold: number}; ink?: {strength?: number; color?: string; widthNear?: number; widthFar?: number; farOpacity?: number; fadeNear?: number; fadeFar?: number}};
+const CINE_POST: PostT = {noise: 0.06, dof: 0.62, bloom: {intensity: 0.36, threshold: 0.86}, ink: {strength: 0.72, color: '#17130f', widthNear: 3.1, widthFar: 2.3, farOpacity: 0.42, fadeNear: 10, fadeFar: 34}};
+export const LOOK_POST_T: Partial<Record<Tod, PostT>> = {
+  cine: CINE_POST, cinewarm: CINE_POST, cinegold: {...CINE_POST, bloom: {intensity: 0.46, threshold: 0.82}},
+  cinein: {...CINE_POST, dof: 0.7}, cinenight: {...CINE_POST, noise: 0.07, bloom: {intensity: 0.55, threshold: 0.78}},
 };

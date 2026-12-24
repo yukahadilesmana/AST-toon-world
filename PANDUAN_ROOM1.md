@@ -1,0 +1,88 @@
+# Panduan Room 1 (baca ini dulu sebelum kerja)
+
+Ditulis 23 Des 2026, merangkum cara kerja dan selera user di session "room 1", supaya session baru hasilnya sama.
+Kalau panduan ini beda dengan `SKILL.md`, ikuti panduan ini. Kalau user minta lain di chat, ikuti user.
+
+## 1. Cara ngobrol
+- Bahasa Indonesia santai (gue/lo), jawaban singkat.
+- Kasih update pendek tiap mau jalanin sesuatu yang agak lama.
+- Ada yang nggak jelas (kata di audio, siapa yang ngomong, logo): tanya dulu, sebut detiknya. Sudah jelas semua: langsung render (storyboard dibuat, dicek sendiri, disetujui sendiri, lalu render).
+- Video jadi: langsung kirim. Sesudah itu langsung bikin 3 thumbnail TikTok.
+
+## 2. Gaya video
+- 9:16, 1080×1920, 30 fps, HD. **Tanpa blur sama sekali** (dof 0 di semua key kamera).
+- Objek dan karakter detail dan bertekstur, garis tegas.
+- Warna kulit muka, tangan, dan kaki tiap orang **harus sama**.
+- Anatomi wajar: kaki dan lengan nggak boleh kelihatan patah atau nyilang aneh.
+- Video podcast: orang dan setup studio dibikin semirip klip aslinya, ditambah adegan animasi dari ceritanya, efek animasi, dan SFX.
+- Suara = audio klip kiriman user. Nggak pakai suara AI atau gambar AI. Semua gratis dan lokal.
+- Subtitle 1–3 kata, huruf kecil, **persis** yang diucapkan; kata kasar disensor (a***ng).
+- Tanpa SFX ketawa (ketawa asli di rekaman dibiarkan).
+- Buang: QR code, watermark akun/editor lain yang nempel di klip sumber, overlay donasi, judul/subtitle bawaan editor, watermark "SC: YT Podkesmas".
+- Teks bikinan sendiri di set pakai **"yapper studio"** (bukan "gas terus").
+- Logo/merek/tokoh asli hanya kalau user minta. Jangan pakai nama asli sebagai label di layar.
+- Tulisan tercetak jangan pernah di-mirror. Nggak ada anak kecil dalam konteks pernikahan.
+
+## 3. Thumbnail TikTok
+- 3 konsep, gaya poster film komedi Hollywood: cinematic, elegan, kelihatan mahal, tetap lucu.
+- Tulisan cuma yang penting, besar, dan kebaca di HP.
+- Aman TikTok (kanvas 1080×1920): teks dan muka di y 240–1500; hindari x>960 pada y 900–1600; ±22% bawah ketutup UI; grid profil memotong y 240–1680.
+- Cara bikin: render "plate" karakter/latar dari engine, lalu susun HTML/CSS/SVG → PNG pakai Playwright. Contoh: `scripts/thumbs_contoh/`.
+
+## 4. Sesudah kirim hasil
+Ingatkan: download (server sementara); kredit suara (nama file audio kiriman user) dan sumber podcast aslinya; nyalakan upload HD di TikTok.
+
+## 5. Aturan file dan privasi
+- Jangan hapus versi lama; nomor versi selalu naik; backup sebelum mengubah file.
+- Email pribadi user **jangan pernah** dikirim ke layanan luar atau ditulis di file/commit.
+
+## 6. Teknis (pelajaran dari room 1)
+- Set di shell yang sama sebelum `treel.py`:
+  `export TOON_BROWSER=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell`
+  (kalau nomor folder beda, cek `ls /opt/pw-browsers`).
+- Mesin 4 core / 16 GB: render 3 worker, kira-kira 1,1 detik per frame.
+- Perbaikan sebagian: `scripts/patch_par.py PROJECT OUTDIR a-b,...` lalu `scripts/splice.py PROJECT PATCHDIR OUT.mp4 --verify`.
+  Potongan mulai/berakhir di keyframe chunk lama; hard-link chunk lama ke folder hash yang baru.
+- Jangan render still 3D atau ekspor poster saat worker video jalan (kehabisan memori).
+- Shot pertama tiap beat harus mulai di frame kamera pindah (`span(beat)[0]*30`), bukan `Math.round(t*30)`.
+- Aksi guling: `roll` 0,76–1,36 supaya kepala nggak tenggelam. Papan tulisan kasih lebar lebih ±20%. Panah: cek ujungnya kena benda yang dimaksud.
+- Cek hasil sebelum kirim: `scripts/check/` (`chunk_sheet.py` frame tiap 0,5 dtk, `runtun.py` frame berurutan di pergantian adegan, `kedip.py` glitch 1 frame, `tiga.py`, `besar.py`, `kembar.py`, `check_av.py` sinkron suara). Loudness sekitar −14 LUFS.
+- Sebagian script di `check/` dan `thumbs_contoh/` masih berisi path proyek lama; sesuaikan dulu.
+- Katalog karakter: `library/characters/CHARACTERS.md`. Katalog set: `library/environments/ENVIRONMENTS.md`.
+
+## 7. Siapkan session baru
+1. Pasang repo ini (branch `claude/room1-animasi`), lalu `ln -sfn <folder repo> ~/.claude/skills/ast-toon-world`.
+2. `python3 ~/.claude/skills/ast-toon-world/scripts/treel.py setup`; kalau paket engine belum ada, `setup --install` (±600 MB).
+3. Transkripsi di room 1 pakai faster-whisper (model diunduh dari huggingface.co; host ini sudah diizinkan di environment user).
+
+## 8. Ada kerjaan room lain (belum digabung)
+Branch `claude/ustadz-majelis` di GitHub berisi kerjaan session lain (majelis, nongkrong, sofapod, laga, bertamu, dll).
+Kalau digabung, hati-hati: nama karakter `bedulsma gbA gbB gbC gbD topi ustA wasit` dipakai dua-duanya, dan `kits/sekolah`, `kits/kampung`,
+`charparts.ts`, `rig.tsx`, `camera.ts`, `look.ts`, `Video.tsx`, `stills.mjs`, serta dua file library sama-sama diubah.
+`main` juga punya fitur cover TikTok (9 Des) yang belum ada di branch room 1.
+
+## 9. Standar kualitas (wajib, samakan dengan hasil Room 1)
+- Patokan: studio `kits/taburai` + karakter `tbA` / `tbB` / `tbC`. Dites 23 Des di session lain: tekstur dan detailnya setara frame Room 1
+  (look `lite`, TOD `'day'` bawaan template, `dof: 0` di key kamera).
+- Karakter baru: `hd: true` (lapisan lukis `chars/hd*.ts`), rambut bergaris, detail baju, tangan dan sepatu. Kalau duduk, kaki lengkap kelihatan.
+- Set baru: tekstur canvas (kain, karpet, dinding, kayu) seperti `kits/taburai/draw.ts`; perabot jangan warna polos rata; poster dan prop detail.
+- Belum cukup: set polos, karakter datar tanpa kaki, orang kecil di tengah ruangan kosong.
+- Di tes, `--look full` bikin garis dobel tebal di kepala karakter HD berambut panjang; pakai `lite` kecuali sudah dicek.
+- Sebelum render penuh: render satu still per adegan, zoom, bandingkan dengan patokan.
+
+## 10. Pelajaran dari video "reuni di warung kopi" (23 Des 2026)
+- Posisi di meja podcast: **Bedul di kanan, mantannya di kiri** (permintaan user), di video dan di thumbnail.
+- Kata serapan dari bahasa Inggris ditulis pakai ejaan Inggris di subtitle (focus, team, surprise, moment).
+- Kamera bebas per adegan (`kam.ts` + tabel `look.ts`): semua set, staging, cahaya, dan kamera baca satu tabel waktu, jadi pindah adegan selalu di frame yang sama.
+- Alat cepat di `scripts/cepat/`: `foto.mjs` (still banyak frame, bundle sekali), `render.mjs` (render per 72 frame, 3 browser, 1.800 frame ±35 menit, potongan jadi bisa langsung dicek),
+  `cek_potong.py` (sheet + deteksi frame rusak), `cek_akhir.py` (sinkron suara, kedip, frame kosong).
+- Lengan tampak depan yang tangannya dekat dada, leher, atau mulut: pakai `siku()` di `rig.tsx`, jangan `armIK` (kelihatan patah).
+- Warna yang harus tetap kuat (tulisan emas, hati, spanduk) pakai material tanpa cahaya; tulisan emas di tembok terang butuh papan gelap di belakangnya.
+- SFX dan musik: tahan pita 260–4400 Hz waktu orang ngomong (±8 dB), hasil akhir −14 LUFS, lalu transkrip ulang mix-nya buat mastiin semua kata masih kebaca.
+- Render di belakang layar kepotong kalau lewat batas waktu bawaan (30 menit): kasih `timeout` paling panjang, dan selalu render per potongan supaya yang sudah jadi nggak hilang.
+- Pita atau asap yang "kesedot" ke hidung: kecilin lebarnya sampai hilang, jangan cuma dipendekin (sisa pendeknya jadi bentuk aneh di pipi).
+- Sinar lampu sorot ditaruh di belakang papan tulisan, jangan di depannya (tulisan jadi abu-abu).
+- Garis tepi rambut HD harus ngikutin bentuk rambut: fungsi rambut manggil `inkEdge(P)` dengan path-nya sendiri. Dulu yang ditebelin lingkaran kepalanya, jadi kelihatan nembus rambut dari belakang (sudah diperbaiki di `hdpaint.ts`, `hdgrind.ts`, `hdcr7.ts`).
+- Pose buat poster: act `pipi` (dua tangan nempel di pipi) + ekspresi `teriak` (mulut nganga lebar). Di poster kopi muncrat, mic dipindah rendah ke depan panci (`tanpaMik: 'LR'` + `MikMeja`) supaya muka nggak ketutup.
+- Thumbnail gaya poster film komedi: pakai `scripts/thumbs_contoh/poster_alat.py` (judul emas dan putih, mahkota, cipratan kopi, tumpukan koin / biji kopi / hati retak, petir, cek area aman TikTok), `poster_senja.py` (langit biru jadi senja), `poster_pisah.py` (pisahin orang dari latar biar bisa dikasih cahaya tepi). Urutannya: muka besar di atas, judul 2 baris di y 1050 sampai 1500, bagian bawah diisi tumpukan benda yang nyambung sama ceritanya, jangan dibiarin gelap kosong.
+- Bintang kilau dan cipratan jangan nutup huruf judul. Tulisan gedung yang kena bayangan diterangin dulu biar kebaca.

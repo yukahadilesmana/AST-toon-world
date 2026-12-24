@@ -24,6 +24,9 @@ description: >-
 
 Assume the user is a beginner: say in one or two plain sentences what each step does and what comes next, always give full paths, and end every stop with exactly what you need from them.
 
+## This user
+Before anything else, read `SKILL_DIR/PANDUAN_ROOM1.md` (their taste, how they like to be asked, and technical lessons) and the extra notes at the end of `SKILL_DIR/CLAUDE.md`. Where they differ from a step below, the user's guide wins.
+
 ## Hard rules
 1. **The voice is always the user's own recording.** Never generate or clone a voice. `transcribe` only loudness-matches it (−14 LUFS). Without a recording, stop after the script.
 2. **Storyboard first, render last.** After every change: `check` → `storyboard` → show the image + table → **stop**. Only after the user's OK: `approve` → `render`. `render` refuses if the story changed since the approved storyboard.

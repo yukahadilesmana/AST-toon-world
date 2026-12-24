@@ -59,6 +59,7 @@ export function check(step = 2, from = 0, to = TOTAL, v2 = false) {
     const CARS: Box[] = st.cars.map((k, j) => { const r = k.ry ?? 0, hx = Math.abs(2.16 * Math.cos(r)) + Math.abs(0.95 * Math.sin(r)), hz = Math.abs(2.16 * Math.sin(r)) + Math.abs(0.95 * Math.cos(r)); return [k.p[0] - hx, k.p[0] + hx, 0, 1.6, k.p[2] - hz, k.p[2] + hz, 'car ' + j] as Box; });
     for (const b of CARS) if (inside(c.p, b, 0.05)) add('CAMIN', `camera inside ${b[6]}`);
     if (moving) continue;   // takes v4: travelling between two subjects - only the camera-position checks apply
+    if (s.free) continue;   // BALAPAN: the story flies the camera; its subject is only a placeholder (every such shot is checked on stills)
     const MET: Box[] = st.meters.map((m, j) => [m.p[0] - 0.12, m.p[0] + 0.12, 0, 1.45, m.p[2] - 0.1, m.p[2] + 0.1, 'meter ' + j] as Box);
     const subjChars = new Set<number>(); const subjCarts = new Set<number>();
     const single = s.sub.length === 1 && !s.sub[0].includes(':');
@@ -88,6 +89,11 @@ export function check(step = 2, from = 0, to = TOTAL, v2 = false) {
         }
         const ep = P(q.eyes), dEye = q.eyes.distanceTo(c.p);
         st.people.forEach((o, j) => { if (j === i) return; const r = charPts(o, f, c.p, vel[j]); if (r.head.distanceTo(c.p) > dEye - 0.15) return; const fw = new THREE.Vector3(); cam.getWorldDirection(fw); if (r.head.clone().sub(c.p).dot(fw) < 0.2) return;
+          // ENGINE v4.3: a person standing beside the camera, near its plane, projects far outside the frame with a grazing (huge) silhouette:
+          // measure that with the true size (0.4 m around the head / shoulders / hips) and skip it when all of it lies outside the frame
+          const Tt = Math.tan(cam.fov * Math.PI / 360), offF = (v: THREE.Vector3) => { const dd = Math.max(0.05, v.clone().sub(c.p).dot(fw)), n = P(v);
+            return Math.abs(n.x) - 0.4 / (dd * Tt * ASPECT) > 1.02 || Math.abs(n.y) - 0.4 / (dd * Tt) > 1.02; };
+          if (offF(r.head) && offF(r.shoulders) && offF(r.hips)) return;
           // occluder silhouette: head ellipse + torso box (stick arms / legs are too thin to hide a face)
           const hc = P(r.head), hl = P(r.cheekL), hr = P(r.cheekR), t = P(r.top), ch = P(r.chin), rxs = Math.abs(hr.x - hl.x) / 2, rys = Math.max(1e-4, (t.y - ch.y) / 2);
           const inHead = hc.z < 1 && ((ep.x - hc.x) / Math.max(rxs, 1e-4)) ** 2 + ((ep.y - (t.y + ch.y) / 2) / rys) ** 2 < 1;
@@ -127,7 +133,9 @@ export function check(step = 2, from = 0, to = TOTAL, v2 = false) {
         const pts = [r.top, r.chin, r.cheekL, r.cheekR].map(P), nin = pts.filter((n) => isIn(n)).length;
         const still = !vel[j] || Math.hypot(vel[j]!.x, vel[j]!.z) < 0.004;   // walkers entering / leaving the frame are fine
         if (still && nin > 0 && nin < 4 && dz < subjD * 1.6) add('EDGE', `${o.who} face cut by the frame edge`);
-        if (dz < subjD - 0.3 && !(o.bg && dz > 8)) { const ys = [r.top, r.feet].map(P), xs = [r.cheekL, r.cheekR].map(P); const x0 = Math.max(-1, Math.min(xs[0].x, xs[1].x)), x1 = Math.min(1, Math.max(xs[0].x, xs[1].x)), y0 = Math.max(-1, ys[1].y), y1 = Math.min(1, ys[0].y);
+        // WAPRES: a person beside the camera (head far outside the frame sideways) cannot cover it; near the camera plane one cheek can fall behind
+        // the camera and its flipped projection looked like a 100 % block
+        if (dz < subjD - 0.3 && !(o.bg && dz > 8) && Math.abs(P(r.head).x) < 2.5) { const ys = [r.top, r.feet].map(P), xs = [r.cheekL, r.cheekR].map(P); const x0 = Math.max(-1, Math.min(xs[0].x, xs[1].x)), x1 = Math.min(1, Math.max(xs[0].x, xs[1].x)), y0 = Math.max(-1, ys[1].y), y1 = Math.min(1, ys[0].y);
           const area = Math.max(0, x1 - x0) * Math.max(0, y1 - y0) / 4, an = P(c.anchor), covers = an.x > x0 && an.x < x1 && an.y > y0 && an.y < y1;
           if (area > 0.12 && covers) add('FGBLOCK', `${o.who} in the foreground covers the subject (${(area * 100).toFixed(0)}% of the frame)`); } }); }
     // group / prop framing: bbox of the subject should fill a sensible part of the frame and be roughly centred

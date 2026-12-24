@@ -3,7 +3,8 @@ __pycache__/
 *.pyc
 engine/node_modules/
 engine/out/
-engine/public/
+engine/public/*
+!engine/public/kit_*/
 engine/src/videos/*
 !engine/src/videos/_template/
 !engine/src/videos/01_example/
