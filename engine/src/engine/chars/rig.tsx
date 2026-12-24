@@ -604,8 +604,8 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
   const p = computePose(c, f, view, dir, cam);
   const side = view === 'side', back = view === 'back', sg = side ? 1 : -1, Z = (c.act === 'facepalm' || c.act === 'peluit' || c.act === 'toa') && view !== 'back' ? {...ZT[view], aL: c.act === 'facepalm' ? 0.06 : ZT[view].aL, aR: 0.066} : ZT[view];   // USTADZ: hands over the face are drawn in front of the head
   // ---- textures (cached)
-  const thigh = limbTex('leg', SK.T, undefined, L.limbs), shin = limbTex('shin', SK.S, undefined, L.limbs),   /* SHAPE: tapered lower segments */ foot = footTex(side ? 'side' : 'front', L.shoe ?? '#2a1d1a', L.outfit === 'dress');
-  const ua = limbTex(big ? 'bigU' : 'arm', SK.UA, FACE, L.limbs), fa = limbTex(big ? 'bigF' : 'fore', SK.FA, FACE, L.limbs);
+  const thigh = limbTex('leg', SK.T, undefined, L.limbCol), shin = limbTex('shin', SK.S, undefined, L.limbCol),   /* SHAPE: tapered lower segments */ foot = footTex(side ? 'side' : 'front', L.shoe ?? '#2a1d1a', L.outfit === 'dress');
+  const ua = limbTex(big ? 'bigU' : 'arm', SK.UA, FACE, L.limbCol), fa = limbTex(big ? 'bigF' : 'fore', SK.FA, FACE, L.limbCol);
   const ex = EXPR[p.expr], eyeK = p.blink && ex.e !== 'closed' && ex.e !== 'happy' ? (ex.e === 'wink' ? 'wink' : 'blink') : ex.e;
   // ---- ground solve: the lower foot stays on the floor
   const drop = (l: Leg) => SK.T * (1 - l[3]) * Math.cos(l[0]) + SK.S * Math.cos(l[0] + l[1]) + SK.FH;
@@ -620,7 +620,7 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
       </group>
     </group>);
   const arm = (a: Arm, s: number, x: number, z: number, far: boolean, st: number, hand: HandK, basket: boolean, watch = false, cloth = false, held?: HeldK) => {
-    const ht = handTex(hand, big, FACE, L.limbs), comp = -(torsoRot + s * (a[0] + a[1] + a[2]));
+    const ht = handTex(hand, big, FACE, L.limbCol), comp = -(torsoRot + s * (a[0] + a[1] + a[2]));
     return (
       <group position={[x, SK.SY * p.tsy + p.sh, z]} rotation={[0, 0, s * a[0]]}>
         <IF t={ua} sy={st} far={far} />
@@ -628,7 +628,7 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
         <group position={[0, -SK.UA * st, 0]} rotation={[0, 0, s * a[1]]}>
           <IF t={fa} sy={st} far={far} />
           {L.cuff && <Part p={cuffTex(L.cuff)} y={-SK.FA * st * 0.93} far={far} z={0.0035} />}
-          {watch && L.watch && <Part p={watchTex(L.watch)} y={-SK.FA * st * (L.cuff ? 0.78 : 0.86)} far={far} z={0.004} />}
+          {watch && L.watchCol && <Part p={watchTex(L.watchCol)} y={-SK.FA * st * (L.cuff ? 0.78 : 0.86)} far={far} z={0.004} />}
           <group position={[0, -SK.FA * st, 0]} rotation={[0, 0, s * a[2]]}>
             <IF t={ht} far={far} z={0.0004} />
             {held && <group rotation={[0, 0, comp]}><Part p={heldTex(held)} y={held === 'phone' ? 0.04 : held === 'whistle' || held === 'toa' ? 0 : 0.03} z={held === 'phone' || held === 'whistle' || held === 'toa' ? 0.003 : -0.0012} far={far} /></group>}
