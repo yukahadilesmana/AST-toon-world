@@ -241,6 +241,13 @@ No lens blur; free camera from the story's own table (`free` key). Each place is
 - `fx.tsx`: `HatiBelah` (3D heart: `retak`, `pecah`, `jatuh`), `Ngengat` (moth from an empty wallet), `Pita` (perfume ribbon along a path, tapered ends: a ribbon with a blunt end on a face looks like a tongue), `TetesKopi`, `Koin`, `Jerami`, `Tanya`, `Huruf3` (letters that fall one by one).
 - Colours that must stay strong (gold letters, hearts, banners) use unlit painted textures (`nyala`, `em`, `MeshBasicMaterial`): lit gloss goes pale under room lights. Gold letters on a bright facade need a dark board behind them.
 
+## 27 · GRIND BALL studio + final stadium with a big screen, Euro night, PSPT Tebet pitch with a campaign truck (`kits/tebet/`: `tebet.tsx`, `lapangan.tsx`, `dasar.tsx`, `draw.ts`, `draw2.ts`, made for "Final dihentiin, lapangan mau dipakai PSPT Tebet", 2026-12-24)
+- Four places far apart on x: `GST` 800 studio (four seats `SEATS`, long oak table with mics, SEKUT sign, laptop, recorder; brush letters GRIND BALL under stadium lamps), `FNL` 1700 the World Cup final (crowd stand on 5 rows, LED boards, big screen, podium, stage fountains), `EUR` 1800 the same ground at Euro night (blue, fireworks), `TBT` 1900 the neighbourhood pitch (goal with net, mural, tiled roofs, laundry, kites, hen, schedule board, sign LAPANGAN PSPT TEBET).
+- One state object drives everything: `TB0()` then set `layar` (24 screen pictures: `final merah juara kalah jam39:58 jam40:00 medis euro ganti skor inj stop` ...), `podium`, `konf`, `percik`, `kembang` (firework clock), `a / b` = mood of the left / right half of the stand (`sorak kaget doa diam`), `lubang` (a free seat for a real character), `amb` (ambulance on wheels), `tandu`, `truk` (campaign pickup with a stage: `goyang`, `sebar` = flyers), `kerucut`, `bola`.
+- The crowd is baked once: `node scripts/cepat/bake_penonton.mjs kit_tebet look,look,...` makes `public/kit_tebet/crowd*.webp` + `crowdmap.ts` from real HD characters, so 100 people cost four textures.
+- Effects are flat cards at real places: `fx.push({id, p, k, s | lebar})`: hits, turf, bolts, waves, speed and focus lines, winged cup, thought clouds with your own drawing (`awanRT(key, (g) => ...)`), comic words (`burst pil cap teks`, any text). `lebar` = width in metres, use it with `layar(t, u, v)` of the story to pin a card to a place on the screen.
+- Look: TOD `day` everywhere (golden light turns signs orange). A low camera (height 0.35-0.5 m, looking up 8-14 degrees) shows runner, crowd and big screen in one 9:16 frame.
+
 ## Palette (base, flat — not the premium light/grade)
 | use | colours |
 |---|---|

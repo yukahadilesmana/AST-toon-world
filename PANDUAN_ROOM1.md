@@ -101,3 +101,12 @@ Kalau ganti nama karakter atau gerakan, cari nama lamanya di semua `kits/` juga 
 - Orang megang alat (gitar, mic, HP): atur kamera supaya **kedua tangannya ada di atas subtitle**, dan petir / not / asap nggak nutup tangan, alatnya, atau muka.
 - Sebelum kirim, zoom frame pertama tiap adegan dan cek cara tiap orang megang barang; salah pegang di detik pertama langsung kelihatan.
 - Orang yang berdiri rapat jangan pakai pose tangan rentang (`pesawat`, `sorak`): tangannya nutupin muka orang di sebelahnya. Buat yang mabuk wangi / kesengsem pakai act `kasmaran` (dua tangan nempel di pipi, badan ngayun pelan, kaki ngegantung).
+
+## 11. Pelajaran dari video "Ronaldo di Tebet" versi HD (24 Des 2026)
+- Set baru `kits/tebet` (studio GRIND BALL, stadion final + Euro 2016, lapangan kampung PSPT, truk kampanye) dan orangnya di `chars/hdtebet.ts`: daftar lengkap di `library/`. Penonton stadion dipanggang dulu jadi gambar (`scripts/cepat/bake_penonton.mjs`), jadi 200 orang tetap ringan.
+- **Cek kedip sebelum render, 1 detik:** `cd engine && npx tsx --tsconfig src/videos/<slug>/tsconfig.json src/engine/check/loncat.ts`. Nemuin pose / muka / layar yang berubah cuma 1–3 frame sebelum atau sesudah pindah adegan, dan orang atau barang yang loncat. Obatnya: jepit waktu pose ke frame potongannya (fungsi `jepit` di `stage.ts` video ini).
+- **Lihat gerak sebelum render penuh:** `scripts/cepat/pratinjau.mjs` (tiap 4 frame, seluruh video ±10 menit) + `lembar_gerak.py` (sheet per adegan). Masalah yang cuma kelihatan waktu bergerak: subtitle nutup muka di awal kamera naik, tulisan jam bolak-balik, barang meja terbang ke muka.
+- Kamera naik dari bawah (stadion, truk): di frame pertamanya muka orang harus sudah di atas garis subtitle (y 0,70). Kurangi miringnya, jangan geser subtitle.
+- Suara: `scripts/cepat/campur.py VOICE SFX OUT -4 8 -14 words.tsv` → efek turun waktu orang ngomong, dan tiap kata minimal 11 dB di atas efek (kata pelan di tengah sorakan tetap jelas).
+- Highlight di depan + rewind + PLAY: `scripts/cepat/highlight.py MASTER MIX A B OUT` (A dan B = frame potongan kamera).
+- Pose toa pakai `toahd` (muka nggak ketutup corong), orang tergeletak pakai `lie: 1, rebah: .05`, kartu efek yang harus selebar layar pakai `lebar` (meter).
