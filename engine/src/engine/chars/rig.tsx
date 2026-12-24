@@ -13,8 +13,8 @@ export type ActName = 'idle' | 'walk' | 'talk' | 'push' | 'point' | 'cross' | 'f
   | 'sholat' | 'torch' | 'peer' | 'sprawl' | 'chest' | 'nyender'
   | 'gigil' | 'tutup' | 'peluk' | 'potong' | 'gambreng' | 'jabat' | 'makan' | 'kendali'
   | 'dansa' | 'goyang' | 'izin' | 'tampol' | 'cekik' | 'gulat' | 'ngopi'
-  | 'doa' | 'lipat' | 'gelas' | 'tunduk' | 'dongak' | 'gebrak' | 'bibir' | 'semprot' | 'kipas' | 'piala' | 'gendong' | 'dorong' | 'intip' | 'ajak' | 'meja' | 'pialas' | 'siu'
-  | 'pesawat' | 'lompat' | 'lepasbaju' | 'pasangwig' | 'tempel' | 'lalat' | 'sst' | 'pluit' | 'lup' | 'kartu' | 'sodor' | 'tepuk' | 'popcorn' | 'tasdepan' | 'geleng' | 'curiga' | 'silau'
+  | 'doa_r1' | 'lipat' | 'gelas' | 'tunduk' | 'dongak' | 'gebrak' | 'bibir' | 'semprot' | 'kipas' | 'piala' | 'gendong' | 'dorong' | 'intip' | 'ajak' | 'meja' | 'pialas' | 'siu'
+  | 'pesawat' | 'lompat' | 'lepasbaju' | 'pasangwig' | 'tempel' | 'lalat' | 'sst' | 'pluit' | 'lup' | 'kartu_r1' | 'sodor' | 'tepuk' | 'popcorn' | 'tasdepan' | 'geleng' | 'curiga' | 'silau'
   | 'pangku' | 'lututk' | 'kibar' | 'kibar2' | 'tunjuk' | 'lemes' | 'mohon' | 'pipi' | 'pencet' | 'pegangdua' | 'tepokp' | 'nyetir' | 'jinjit' | 'guling' | 'ketokjam' | 'angkatb' | 'kibarl' | 'pamer'
   | 'dompet' | 'seruput' | 'keselek' | 'batuk' | 'tameng' | 'lempar';
 export type PersonP = {
@@ -318,7 +318,7 @@ const ACTS: Record<ActName, (c: Ctx) => Pose> = {
     const p = idle(c), e = backOut(c.lf / 6), q = Math.sin(c.f * 1.9); p.aR = blendArm(p.aR, armIK(0.135, 0.515, -1), e); p.hR = 'fist'; p.aL = blendArm(p.aL, [1.55, 0.12, 0], e); p.hL = 'open'; p.hd = 0.012 * q; p.hy = 0.004 * q; p.lean = -0.04 * e; p.brow = -0.006; return p; },
   lup: (c) => {   // a magnifier held in front of the eye (prop 'kaca' / 'kacam'), leaning in
     const p = idle(c), e = sm(c.lf / 7), side = c.view === 'side', u = 0.02 * Math.sin(c.t * 2.1 + c.s); p.aR = blendArm(p.aR, side ? armIK(0.3, 0.47 + u, -1, 'side') : armIK(0.075 + u, 0.49, -1), e); p.hR = 'fist'; p.aL = side ? [-0.5, -0.5, 0] : HIP_HAND; if (side) p.lean = 0.2 * e; else p.hd = -0.06 * e; p.brow = 0.012; return p; },
-  kartu: (c) => {   // the card: pointUp 0 = the hand in the chest pocket .. 1 = the card high over the head
+  kartu_r1: (c) => {   // the card: pointUp 0 = the hand in the chest pocket .. 1 = the card high over the head
     const p = idle(c), k = sm(c.pointUp), st = lerp(1, 1.72, k), side = c.view === 'side'; p.aR = blendArm(side ? armIK(0.1, 0.26, -1, 'side') : armIK(0.075, 0.27, 1), [side ? 2.7 : 2.86, 0.06, 0], k); p.stR = st; p.hR = 'fist'; p.aL = HIP_HAND; if (side) p.aL = [-0.35, -0.4, 0]; p.tsy = 1 + 0.03 * k; p.lean = -0.05 * k; p.hd = -0.03 * k; p.brow = -0.006; return p; },
   sodor: (c) => {   // holding a card out to somebody at the side (screen right; dir -1 = left), leaning over
     const p = idle(c), e = backOut(c.lf / 6); p.aR = blendArm(p.aR, c.view === 'side' ? [1.72, 0.08, 0] : [1.86, 0.1, 0], e); p.stR = 1 + 0.3 * e; p.hR = 'fist'; p.aL = HIP_HAND; if (c.view === 'side') p.aL = [-0.4, -0.35, 0]; p.tilt = -0.09 * e; p.look = 0.9 * e; p.turn = 0.4 * e; p.lean = 0.05 * e; return p; },
@@ -510,7 +510,7 @@ const ACTS: Record<ActName, (c: Ctx) => Pose> = {
   ngopi: (c) => {   // nongkrong: a cup in the right hand near the mouth, the other arm loose, now and then a sip
     const p = idle(c), u = 0.5 + 0.5 * Math.sin(c.t * 1.5 + c.s), k = sm((u - 0.6) / 0.3); p.aR = c.view === 'side' ? armIK(0.24 - 0.06 * k, 0.28 + 0.15 * k, -1, 'side') : armIK(0.15 - 0.05 * k, 0.24 + 0.17 * k, -1); p.hR = 'fist'; p.hd += -0.05 * k; return p; },
   // ---- GRIND BOYS (2026-12-22) ----
-  doa: (c) => {   // hands raised in prayer: open palms in front of the chest, the head a little bowed, a slow breath
+  doa_r1: (c) => {   // hands raised in prayer: open palms in front of the chest, the head a little bowed, a slow breath
     const p = idle(c), e = sm(c.lf / 9), b = Math.sin(c.t * 2.2 + c.s), a = armIK(0.082, 0.322 + 0.006 * b, 1); a[2] = -Math.PI - 0.16 - a[0] - a[1];
     p.aR = blendArm(p.aR, a, e); p.aL = blendArm(p.aL, a, e); p.hR = p.hL = 'palm'; p.hy = -0.012 * e; p.lookY = -0.006 * e; p.hd *= 0.5; p.tilt *= 0.4; return p; },
   lipat: (c) => {   // hands folded on the table (upright clasp in the middle)
