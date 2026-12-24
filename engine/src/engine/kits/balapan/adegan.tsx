@@ -50,6 +50,9 @@ export const TaliLampu: React.FC<{a: V3; b: V3; sag?: number; n?: number; f: num
 /** guitar lead: from the amplifier over the floor up to the plug at `ke` (x measured from XT); it hangs from the guitar while the player is in the air */
 const KabelGitar: React.FC<{ke: V3}> = ({ke: [x, y, z]}) => { const g = React.useMemo(() => pipa([[-1.55, 1.8, -1.28], [-1.37, 0.72, -0.96], [-1.2, 0.03, -0.62], [-0.98, 0.0125, -0.1], [-0.68, 0.0125, 0.2], [x - 0.24, 0.0125, z + 0.2], [x - 0.1, 0.02 + 0.14 * y, z + 0.1], [x - 0.03, 0.55 * y, z + 0.025], [x, y, z]], 0.0115, 120), [x, y, z]);
   React.useEffect(() => () => g.dispose(), [g]); return <mesh geometry={g} material={warna('#1a1922', 0.04, 0.4)} castShadow receiveShadow />; };
+/** `colok` for a player in the act 'gitaris' (his guitar lies flatter than in 'strum', so its plug sits elsewhere): p = his feet in the world. Recompute it every frame: the lead then follows him when he jumps.
+ *  (-0.223, 0.243) = the plug of the guitar texture placed with GTR of rig.tsx, seen from his feet; 0.006 = just behind the guitar */
+export const colokGitaris = (p: V3, cam: THREE.Vector3): V3 => { const w = Math.atan2(cam.x - p[0], cam.z - p[2]), c = Math.cos(w), s = Math.sin(w); return [p[0] - XT - 0.223 * c + 0.006 * s, p[1] + 0.243, p[2] + 0.223 * s + 0.006 * c]; };
 export const TembokPunk: React.FC<{f: number; cam: THREE.Vector3; colok?: V3}> = ({f, cam, colok = [-0.17, 0.3, 0.06]}) => (<><Langit cam={cam} f={f} nada="sore" /><group position={[XT, 0, 0]}><Rakit k="tembok" f={tembok} /><KabelGitar ke={colok} /><group position={[-15, -7, -60]}><GedungTans /></group><group position={[17, -7, -66]}><MenaraAllodul /></group><TaliLampu a={[-4.95, 5.2, -1.1]} b={[4.9, 4.9, -1.9]} f={f} sag={0.42} n={17} /><Pl p={[-4.2, 5.6, -0.7]} s={[1.6, 1.6]} m={glow('255,220,140')} /></group></>);
 
 // ================================================================ wedding

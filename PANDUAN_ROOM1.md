@@ -69,6 +69,7 @@ Branch `claude/ustadz-majelis` memuat kerjaan ketiga room. Nama yang bentrok: ve
 Gitar: `strum` = gitar umum (versi room 3), `gitaris` = gitar listrik Bedul di balapan (versi room 1, tangan `petik_r1`).
 **Sync antar room: ikuti `SYNC.md`** (ambil sebelum kerja, kirim sesudah ada hal baru).
 Video lama room 2 pakai `FEET_AT_ZERO = true` di `takes.ts` supaya kameranya tidak berubah; video baru tidak perlu.
+Kalau ganti nama karakter atau gerakan, cari nama lamanya di semua `kits/` juga (poster, kursi, kartu). Cara cepat nemuin yang kelewat: render 3 gambar storyboard video lama di versi lama dan versi gabungan, lalu bandingkan.
 
 ## 9. Standar kualitas (wajib, samakan dengan hasil Room 1)
 - Patokan: studio `kits/taburai` + karakter `tbA` / `tbB` / `tbC`. Dites 23 Des di session lain: tekstur dan detailnya setara frame Room 1
@@ -96,6 +97,7 @@ Video lama room 2 pakai `FEET_AT_ZERO = true` di `takes.ts` supaya kameranya tid
 - Thumbnail gaya poster film komedi: pakai `scripts/thumbs_contoh/poster_alat.py` (judul emas dan putih, mahkota, cipratan kopi, tumpukan koin / biji kopi / hati retak, petir, cek area aman TikTok), `poster_senja.py` (langit biru jadi senja), `poster_pisah.py` (pisahin orang dari latar biar bisa dikasih cahaya tepi). Urutannya: muka besar di atas, judul 2 baris di y 1050 sampai 1500, bagian bawah diisi tumpukan benda yang nyambung sama ceritanya, jangan dibiarin gelap kosong.
 - Bintang kilau dan cipratan jangan nutup huruf judul. Tulisan gedung yang kena bayangan diterangin dulu biar kebaca.
 - Megang gitar (koreksi user, 24 Des): act `strum` + `guitar: true` sekarang pose gitaris beneran dilihat dari depan: badan gitar di perut, leher gitar naik ke kanan layar, tangan di leher mencengkeram dari bawah (jari di depan leher, jempol nongol di atas), tangan satunya megang pick di atas senar, ada tali gitar. Jangan pernah balik ke pose lama (leher ke kiri, lengan nyilang di dada, siku ke atas). `pointUp: 1` = lagi loncat, `lf` kelipatan 6,4 = pas jreng.
+- Kabel gitar di `TembokPunk`: ujungnya (`colok`) harus ikut gitarnya. Buat act `gitaris` pakai `colokGitaris(p, cam)` tiap frame, biar tetap nyolok waktu orangnya loncat.
 - Orang megang alat (gitar, mic, HP): atur kamera supaya **kedua tangannya ada di atas subtitle**, dan petir / not / asap nggak nutup tangan, alatnya, atau muka.
 - Sebelum kirim, zoom frame pertama tiap adegan dan cek cara tiap orang megang barang; salah pegang di detik pertama langsung kelihatan.
 - Orang yang berdiri rapat jangan pakai pose tangan rentang (`pesawat`, `sorak`): tangannya nutupin muka orang di sebelahnya. Buat yang mabuk wangi / kesengsem pakai act `kasmaran` (dua tangan nempel di pipi, badan ngayun pelan, kaki ngegantung).
