@@ -67,6 +67,7 @@ Ingatkan: download (server sementara); kredit suara (nama file audio kiriman use
 Branch `claude/ustadz-majelis` memuat kerjaan ketiga room. Nama yang bentrok: versi room 1/3 dapat akhiran `_r1`
 (karakter `bedulsma gbA gbB gbC gbD topi ustA wasit`, gerakan `doa kartu`, print `retro`); `kits/sekolah` versi mereka jadi `kits/sma`.
 Gitar: `strum` = gitar umum (versi room 3), `gitaris` = gitar listrik Bedul di balapan (versi room 1, tangan `petik_r1`).
+**Sync antar room: ikuti `SYNC.md`** (ambil sebelum kerja, kirim sesudah ada hal baru).
 Video lama room 2 pakai `FEET_AT_ZERO = true` di `takes.ts` supaya kameranya tidak berubah; video baru tidak perlu.
 
 ## 9. Standar kualitas (wajib, samakan dengan hasil Room 1)
