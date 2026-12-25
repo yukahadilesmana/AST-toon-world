@@ -253,6 +253,15 @@ No lens blur; free camera from the story's own table (`free` key). Each place is
 - `HB0()` then set: `waktu` `subuh fajar pagi siang` (tints every yard material at once: always make yard materials with `nd(...)`), `surya` {x, y, k: 0 plain, 1 sleepy in a night cap, 2 shocked}, film gear `boom tongkat kamera kursi monitor kopi`, `barbel` (iron balls with any number, rolls with `ga / gb`), `besi` (small ones on the ground), `pagar` + `jago` + `bulu` (rooster on the fence and its feathers), `selimut`, `telpon`, `tangan` (groping arm), `kal` {n, sobek 0..1 = the page flies past the lens, lingkar 0..1 = red marker ring}, `hp`, `mini` (little runners round a head), `tanya`.
 - Backdrops close to the lens must be flat pictures, not a sky ball: a 2048 px ball shows 230 px over the whole 9:16 frame and looks blurred; a flat 2016 x 3276 px picture 6 m behind the actor is sharp.
 
+## 29 · Floor podcast room with a woven wall + open-air festival, backstage, spy vault, quiz stage (`kits/mc/`: `mc.tsx`, `draw.ts`, `draw2.ts`, `crowdmap.ts`, made for "Wancoy jadi MC", 2026-12-25)
+Five places, 100 m or more apart on x, one `<McSet>` + `<McFx>`; state = `McState` (`MC0()` = everything calm). Camera on +z looking to -z everywhere; the festival also works from the stage towards the lawn.
+- **STM (x 4000) podcast room:** charcoal wall of woven boards, slate side walls, rug with diagonal lines, low pine table (top y 0.34), mugs, tissue box, cushions (people sit with `floor: true` on y 0.05). Seats x -0.9 / 0 / 0.9.
+- **FST (4200) festival at sunset:** stage with the deck at y 1.0, truss, drum kit, speakers, monitors, fence, lawn, red carpet, city skyline. The LED wall takes any key of `ledHD`: `fest0-2`, `selamat`, `siaga0/1`, `tanya`, `topeng`, `medan`, `jakarta`, `polos0-3` (no words), any other text is written big on blue (`'HAH?!'`), each with `@scale,dx` to fit the words into a close shot. `led`, `led2` + `balik` 0..1 turn the picture like a departure board (two half flaps, the wall is never dark). `sorot` = spot cones, always BEHIND the person (z a little further back) or the face turns yellow.
+- **Crowd:** `kit_mc/crowd0-3.webp`, baked with `BAKE_PLUS=1 node scripts/cepat/bake_penonton.mjs` (front, side, back view, sitting on the grass). `gaya` = mood, `zona: [z0, z1]` keeps only the rows between two z, so that no head stands in front of the lens.
+- **BKS (4400) backstage:** costume rack, bulb mirror, crew door, slot machine MAU JADI APA? (`rol`, `tuas`, `menang`), wall of rubber masks.
+- **LSR (4500) vault:** steel wall, round door, lasers (`nLaser`, `laser`, `alarm`), rope, mask under a painted glass dome (`kubah`).
+- **KUI (4600) quiz stage:** big board that flips from the survey to 100 (`papan`), sign, chequered floor, desks from the story (`meja`).
+
 ## Palette (base, flat — not the premium light/grade)
 | use | colours |
 |---|---|

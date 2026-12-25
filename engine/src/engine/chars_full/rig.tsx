@@ -5,6 +5,7 @@
 import React from 'react';
 import * as THREE from 'three';
 import {faceMaterial, type FaceDims} from './faceLight';   // FACE-AGENT
+import {kupasTex, lemasTex, melarTex, pegangKupas, pegangMelar} from '../chars/topengmc';   // WANCOY MC: rubber masks
 import {CART_K, SHAPES, SK, LOOKS, FACE, HURUF, Who, View, Expr, Vis, HandK, EXPR, PartTex, InkFill, limbTex, sleeveTex, elbowTex, handTex, footTex, bodyTex, headTex, hatTex, taliTex, hbLimbTex, eyesTex, browsTex, mouthTex, accTex, basketTex, sweatTex, guitarTex, watchTex, phoneTex, bottleTex, roboTex, phonesTex, micTex, oborTex, axeTex, patchTex, cushionTex, hdLimbTex, hdSkinTex, hdSleeveTex, hdHandTex, hdShoeTex, sarungTex, propTex, PropK, crLimbTex, crShinTex, nikeTex, crBandTex, crTapeTex, setInkFlip, tempelTex, pinggangTex, wlSleeveTex, wlLegTex, silaTex, clothTex, lapTex, heldTex, overTex, armbandTex, type HeldK, type OverK, cuffTex, shineTex, watchColTex, strapTex} from './charparts';   // LINE-AGENT: setInkFlip
 
 type V3 = [number, number, number];
@@ -21,7 +22,9 @@ export type ActName = 'idle' | 'walk' | 'talk' | 'push' | 'point' | 'cross' | 'f
   // acts from this branch (studio talk shows, kebet, azan, doa, referee / medics ...)
   | 'facepalm' | 'slap' | 'kebet' | 'azan' | 'pusing' | 'ketik' | 'banting' | 'ngecat' | 'usir' | 'gebuk' | 'baca' | 'doa' | 'angkat' | 'kartu' | 'peluit' | 'toa' | 'cidera' | 'kolaps' | 'tendang' | 'tandu'
   // HAJI BOLOT HD
-  | 'serut' | 'denger' | 'silat' | 'nguap';
+  | 'serut' | 'denger' | 'silat' | 'nguap'
+  // WANCOY MC
+  | 'gotong' | 'kupas' | 'tarik' | 'pamertopeng' | 'pungut' | 'misi' | 'tuasin';
 export type PersonP = {
   who: Who; p: V3; act?: ActName; expr?: Expr;
   from?: {act: ActName; expr?: Expr}; k?: number;     // cross-fade from a previous action (k: 0 = from, 1 = act)
@@ -68,6 +71,15 @@ export type PersonP = {
   /** PEMAIN NYAMAR: things stuck on the face (scales 0..1): the fake moustache (kumisR = tilt, kumisY = how far it has slipped, m), the two fake moles,
    *  a whistle in the mouth, a card stuck on the forehead, a beard (0..1 = length, 1 = down to the floor) */
   tempel?: {kumis?: number; kumisR?: number; kumisY?: number; lalat?: [number, number]; peluit?: number; kartu?: number; janggut?: number};
+  /** WANCOY MC: a rubber mask over the whole head, peeled off by k 0..1 (chars/topengmc; front view): who = the face on the mask, his own head comes out underneath.
+   *  Act 'kupas' with the same pointUp moves the hand along. At k >= 1 the mask is gone: hand it over to `lemas` */
+  topeng?: {who: Who; k: number; expr?: Expr; kumis?: number};
+  /** WANCOY MC: his right cheek pulled out like rubber by k 0..1 (front view); the puller stands next to him with act 'tarik' */
+  melar?: number;
+  /** the whole person drawn smaller (0..1 = share of the normal size): shrinking with shame or fear */
+  kecil?: number;
+  /** WANCOY MC: a limp mask hanging from the right fist */
+  lemas?: {who: Who; sway?: number; expr?: Expr; kumis?: number};
   /** background extra (culled far from camera) / sitting inside a car (checker: exempt from person-car overlap) */
   bg?: boolean; inCar?: boolean;
   /** cart held with both hands: world cart centre p, yaw ry (handle at local x=-0.3), scale sc, id = index in carts[], k = grip weight 0..1 */
@@ -128,7 +140,7 @@ function blend(a: Pose, b: Pose, k: number): Pose {
   return o;
 }
 
-type Ctx = {f: number; t: number; lf: number; s: number; view: View; pace: number; dir: number; pointUp: number; scale: number; micL?: boolean; satu?: boolean};
+type Ctx = {f: number; t: number; lf: number; s: number; view: View; pace: number; dir: number; pointUp: number; scale: number; micL?: boolean; satu?: boolean; who?: Who};
 const blinkAt = (f: number, s: number) => {
   const per = 78 + Math.floor(hash(s * 3.1) * 64), ph = (f + Math.floor(hash(s + 9) * per)) % per, cyc = Math.floor((f + Math.floor(hash(s + 9) * per)) / per);
   return ph < 3 || (hash(cyc * 1.7 + s) > 0.65 && ph >= 6 && ph < 8);
@@ -348,6 +360,21 @@ const ACTS: Record<ActName, (c: Ctx) => Pose> = {
     const p = idle(c), e = backOut(c.lf / 6); p.aR = blendArm(p.aR, c.view === 'side' ? [1.72, 0.08, 0] : [1.86, 0.1, 0], e); p.stR = 1 + 0.3 * e; p.hR = 'fist'; p.aL = HIP_HAND; if (c.view === 'side') p.aL = [-0.4, -0.35, 0]; p.tilt = -0.09 * e; p.look = 0.9 * e; p.turn = 0.4 * e; p.lean = 0.05 * e; return p; },
   tepuk: (c) => {   // clapping in front of the chest
     const p = idle(c), q = Math.abs(Math.sin(c.f * 0.62 + c.s)), a = armIK(0.028 + 0.11 * q, 0.34, 1); a[2] = -Math.PI + 0.5 - a[0] - a[1]; p.aR = a; p.aL = [...a] as Arm; p.hR = p.hL = 'open'; p.y = 0.012 * (1 - q); p.hd = 0.03 * Math.sin(c.f * 0.31); return p; },
+  gotong: (c) => {   // a heavy road case carried in front of the belly by its handles (prop 'mcBoks'): bent knees, leaning back, trembling arms; pointUp 0..1 = how high; walks while pace > 0
+    const side = c.view === 'side', p = (c.pace ?? 0) > 0.05 ? walk(c, side ? 0.62 : 0.8) : idle(c), k = c.pointUp, j = 0.004 * Math.sin(c.f * 1.7 + c.s) + 0.003 * Math.sin(c.f * 2.3), hy = lerp(0.055, 0.2, k) + j; if (side) { const a = armIK(0.2, hy + 0.02, -1, 'side'); p.aR = a; p.aL = [...a] as Arm; p.lean = -0.13; } else { const a = siku(0.215, 0.19, 0.262, hy); p.aR = [...a.a] as Arm; p.uvR = a.uv; p.aL = [...a.a] as Arm; p.uvL = a.uv; }
+    p.hR = p.hL = side ? 'fist' : 'none'; p.y -= 0.004; p.sh += j; p.hd += 0.02 * Math.sin(c.f * 0.9); return p; },
+  kupas: (c) => {   // pulling his own rubber mask off from the chin upwards: pointUp = the k of PersonP.topeng (0 .. about 0.8, then hand the mask over to `lemas`); the hand follows the mask
+    const p = idle(c), k = cl(c.pointUp, 0, 1), h = pegangKupas(k, c.who ?? 'mcJ'), hx = h[0], hy = SK.NECK + SK.HC + h[1], u = sm(k / 0.5), v = sm((k - 0.45) / 0.4), a = siku(lerp(lerp(0.1, 0.31, u), 0.32, v), lerp(lerp(0.27, 0.5, u), 0.72, v), hx, hy); p.aR = a.a; p.uvR = a.uv; p.hR = 'fist'; p.aL = HIP_HAND; p.hd = -0.07 * Math.sin(k * Math.PI) + 0.012 * Math.sin(c.f * 1.6) * Math.sin(k * Math.PI); p.lean = -0.04 * k; p.tsy = 1 + 0.02 * k; p.blink = false; return p; },
+  tuasin: (c) => {   // pulling a big lever that stands at his side (screen right; flipF = left): the fist holds the knob, pointUp 1 = up .. 0 = pulled down (0.365 m travel), the body goes along
+    const p = idle(c), k = c.pointUp, a = armIK(0.385, lerp(0.285, 0.65, k), -1); p.aR = a; p.hR = 'fist'; p.aL = HIP_HAND; p.tilt = lerp(-0.13, 0.05, k); p.hy = lerp(-0.035, 0, k); p.look = 0.85; p.turn = 0.4; p.lL = [0.12, -0.24 * (1 - k), 0, 0]; p.lR = [0.12, -0.24 * (1 - k), 0, 0]; p.brow = -0.006; return p; },
+  misi: (c) => {   // hanging face down on a rope over something precious (view 'side' + roll ~1.5): both arms reach "forward" (= down after the roll), fingers spread and trembling, legs apart; pointUp 0..1 = how far the hands reach
+    const p = idle(c), k = c.pointUp, q = 0.018 * Math.sin(c.f * 0.95), w = Math.sin(c.t * 2.1); p.aR = [1.5 + q + 0.05 * w, 0.12, 0]; p.aL = [1.24 - q - 0.05 * w, 0.24, 0]; p.stR = p.stL = lerp(0.8, 1.3, k); p.hR = p.hL = 'open'; p.lL = [-0.34 + 0.05 * w, -0.3, -0.5, 0]; p.lR = [0.16 - 0.05 * w, -0.24, -0.5, 0]; p.hd = 0.12 + 0.03 * w; p.brow = -0.004; return p; },
+  tarik: (c) => {   // pinching the cheek of the neighbour (screen right; dir -1 = left) and pulling: pointUp = the k of his `melar`
+    const p = idle(c), k = c.pointUp, e = backOut(c.lf / 6); if (c.view === 'side') { p.aR = blendArm(p.aR, armIK(lerp(0.4, 0.3, k), 0.62, -1, 'side'), e); p.stR = 1.05; p.aL = [-0.5, -0.5, 0]; p.lean = 0.1 - 0.34 * k; p.lL = [0.42, -0.12, 0, 0]; p.lR = [-0.24, -0.1, 0, 0]; } else { p.aR = blendArm(p.aR, [1.98, 0.08, 0], e); p.stR = 1.05; p.aL = HIP_HAND; p.tilt = lerp(-0.1, 0.16, k) * e; p.look = 0.9; p.turn = 0.42; } p.hR = 'fist'; p.sh = 0.003 * Math.sin(c.f * 1.9) * k; return p; },
+  pamertopeng: (c) => {   // showing the limp mask (PersonP.lemas) next to his own head: the fist up at the side; pointUp 0..1 = how high
+    const p = idle(c), e = backOut(c.lf / 7), k = c.pointUp, a = siku(0.33, 0.3, lerp(0.34, 0.47, k), lerp(0.42, 0.72, k)); p.aR = blendArm(p.aR, a.a, e); p.uvR = [lerp(1, a.uv[0], e), lerp(1, a.uv[1], e)]; p.hR = 'fist'; p.aL = HIP_HAND; p.tilt += 0.04 * e; p.look = 0.25 + 0.35 * Math.sin(c.t * 2.1); p.hd += 0.04 * Math.sin(c.t * 3.1); return p; },
+  pungut: (c) => {   // bent down with both hands on something low in front of him (picking up a case); pointUp 0 = down .. 1 = standing
+    const p = idle(c), k = sm(c.pointUp), side = c.view === 'side'; if (side) { p.lean = lerp(0.95, 0, k); p.aR = blendArm([1.35, 0.1, 0], armIK(0.2, 0.08, -1, 'side'), k); p.aL = [...p.aR] as Arm; p.lL = [lerp(0.7, 0.1, k), lerp(-1.1, -0.1, k), 0, 0]; p.lR = [lerp(0.5, -0.1, k), lerp(-1.0, -0.1, k), 0, 0]; } else { p.lean = 0; p.tsy = lerp(0.78, 1, k); p.lL = p.lR = [lerp(0.4, 0.03, k), 0, 0, lerp(0.42, 0, k)]; const a = siku(0.22, 0.14, 0.262, lerp(-0.2, 0.055, k)); p.aR = [...a.a] as Arm; p.uvR = a.uv; p.aL = [...a.a] as Arm; p.uvL = a.uv; } p.hR = p.hL = side ? 'fist' : 'none'; return p; },
   popcorn: (c) => {   // eating popcorn: the left arm hugs the bucket (prop 'popcorn' at the belly), the right hand goes bucket -> mouth
     const p = idle(c), u = Math.pow(0.5 - 0.5 * Math.cos(c.f * 0.2 + c.s), 1.4), l = armIK(-0.02, 0.17, 1); p.aL = l; p.hL = 'open'; p.aR = armIK(lerp(0.05, 0.03, u), lerp(0.33, 0.5, u), 1); p.hR = 'fist'; p.hd = 0.03 * Math.sin(c.f * 0.2); p.lookY = -0.004; return p; },
   tasdepan: (c) => {   // the duffel bag held by its handles in front of the body (prop 'tas'); pointUp 0..1 = how high
@@ -963,7 +990,7 @@ export const tanganDi = (p: Pose, s: 1 | -1): [number, number] => { const a = s 
 export const taliDi = (p: Pose, c: PersonP, f: number): {n: [number, number]; e: [number, number]; r: number; L: number; kepal: boolean}[] => ([-1, 1] as const).map((s) => { const hs: 1 | -1 | 0 = c.act === 'serut' ? (c.mic ? (c.mic === 'L' ? 1 : -1) : s) : 0, n: [number, number] = [s * 0.05, 0.392 + p.hy], q: [number, number] = [s * 0.06 + 0.006 * Math.sin(f * 0.11 + s), 0.262 + p.hy], h = hs ? tanganDi(p, hs) : q, k = hs ? cl((typeof c.pointUp === 'number' ? c.pointUp : 1) * 4) : 0, e: [number, number] = [lerp(q[0], h[0], k), lerp(q[1], h[1], k)], dx = e[0] - n[0], dy = e[1] - n[1]; return {n, e, r: Math.atan2(dx, -dy), L: Math.hypot(dx, dy), kepal: k > 0.5}; });
 export function computePose(c: PersonP, f: number, view: View, dir: number, cam?: THREE.Vector3): Pose {
   const L = LOOKS[c.who], s = c.seed ?? (c.who.length * 1.37 + c.p[0] * 3.1 + c.p[2] * 1.7);
-  const ctx: Ctx = {f, t: f / 30, lf: c.lf ?? f, s, view, pace: c.pace ?? 1.45, dir, pointUp: typeof c.pointUp === 'number' ? c.pointUp : c.pointUp ? 1 : 0, scale: L.scale ?? 1, micL: c.mic === 'L' && !!L.limbs, satu: !!c.mic};
+  const ctx: Ctx = {f, t: f / 30, lf: c.lf ?? f, s, view, pace: c.pace ?? 1.45, dir, pointUp: typeof c.pointUp === 'number' ? c.pointUp : c.pointUp ? 1 : 0, scale: L.scale ?? 1, micL: c.mic === 'L' && !!L.limbs, satu: !!c.mic, who: c.topeng?.who ?? c.who};
   let p = ACTS[c.act ?? 'idle'](ctx); p.expr = c.expr ?? 'neutral';
   if (c.from && (c.k ?? 1) < 1) {
     const q = ACTS[c.from.act]({...ctx, lf: 999}); q.expr = c.from.expr ?? p.expr;
@@ -1078,9 +1105,9 @@ const ZT: Record<View, {lL: number; lR: number; body: number; aL: number; aR: nu
 /** PEMAIN NYAMAR: acts whose right hand is drawn in front of the face / whose prop is drawn between both hands */
 /** trophies carried between both hands (act 'piala' / 'pialas') */
 export const PIALA = (k?: string) => k === 'piala' || k === 'rtPialaE';
-export const DEPAN = new Set(['pipi', 'kasmaran', 'tunjuk', 'mohon', 'lepasbaju', 'pasangwig', 'tempel', 'lalat', 'sst', 'pluit', 'lup', 'popcorn', 'silau', 'seruput', 'keselek', 'nguap']), DUA = new Set(['lepasbaju', 'pasangwig', 'popcorn', 'tasdepan', 'dompet']);
+export const DEPAN = new Set(['pipi', 'kasmaran', 'tunjuk', 'mohon', 'lepasbaju', 'pasangwig', 'tempel', 'lalat', 'sst', 'pluit', 'lup', 'popcorn', 'silau', 'seruput', 'keselek', 'nguap', 'kupas']), DUA = new Set(['lepasbaju', 'pasangwig', 'popcorn', 'tasdepan', 'dompet', 'gotong', 'pungut']);
 export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel?: THREE.Vector3 | null}> = ({c, f, cam, vel}) => {
-  const L = LOOKS[c.who], S = L.scale ?? 1, hk = L.headK ?? 1, big = !!L.bigArms;
+  const L = LOOKS[c.who], S = (L.scale ?? 1) * (c.kecil ?? 1), hk = L.headK ?? 1, big = !!L.bigArms;
   const yaw = Math.atan2(cam.x - c.p[0], cam.z - c.p[2]);
   // ---- view from motion relative to the camera: across = side view (facing the way it moves), toward = front, away = back
   let view: View = c.view && c.view !== 'auto' ? c.view : 'front', dir = c.dir ?? 1;
@@ -1134,12 +1161,13 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
           <group position={[0, -SK.FA * st * vk, 0]} rotation={[0, 0, s * a[2]]}>
             {prop && <group rotation={[0, 0, comp + p.swing]}><Part p={propTex(prop)} z={0.0029} far={far} /></group>}
             {!mf && hand !== 'none' && (HF ? <group scale={[hm, 1, 1]}><IF t={ht} far={far} z={0.0032} /></group> : <IF t={ht} far={far} z={!lc ? 0.0004 : bareA ? 0.0014 : 0.0027} />)}
+            {ourW && c.lemas && <group rotation={[0, 0, comp + p.swing]}><Part p={lemasTex(c.lemas.who, c.lemas.sway ?? 0, c.lemas.expr ?? 'sad', {kumis: c.lemas.kumis})} y={0.012} z={0.0028} /></group>}
             {held && <group rotation={[0, 0, comp]}><Part p={heldTex(held)} y={held === 'phone' ? 0.04 : held === 'whistle' || held === 'toa' ? 0 : 0.03} z={held === 'phone' || held === 'whistle' || held === 'toa' ? 0.003 : -0.0012} far={far} /></group>}
             {basket && <group rotation={[0, 0, comp + p.swing]}><Part p={basketTex()} z={-0.0012} far={far} /></group>}
             {cloth && L.held && <group rotation={[0, 0, comp + p.clothA]}><Part p={clothTex(L.held[0], L.held[1])} z={-0.0008} far={far} /></group>}
             {phone && <group rotation={[0, 0, comp]}><Part p={phoneTex()} y={0.01} z={0.0012} far={far} /></group>}
             {bottle === 2 && <group rotation={[0, 0, comp]}><Part p={bottleTex(2)} y={0.0} z={0.0012} far={far} /></group>}
-            {mic !== 0 && <group rotation={[0, 0, comp + mic]}><Part p={micTex(!!lc, !c.bantal, !!L.hd)} z={0.046} /></group>}
+            {mic !== 0 && <group rotation={[0, 0, comp + mic]}><Part p={micTex(!!lc, !c.bantal, !!L.hd, L.mikMC)} z={0.046} /></group>}
             {obor && <group rotation={[0, 0, comp + (side ? 0.12 : 0.06)]}><Part p={oborTex(Math.floor(f / 2) % 3)} z={0.0014} far={far} /></group>}
             {axe && <Part p={axeTex()} z={-0.0012} far={far} />}
           </group>
@@ -1150,6 +1178,8 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
   const shx = side ? [-0.025, 0.02] : [-SK.SX, SK.SX], hipx = side ? [-0.012, 0.012] : [-SK.HX, SK.HX];
   const turn = side ? 1.15 : p.turn, rx = SK.RX * hk, ry = SK.RY * hk;
   const hat = hatTex(c.who, view, c.tudung);
+  // WANCOY MC: the whole head as one picture: a mask that is being peeled, or a cheek pulled like rubber
+  const penuh = side || back ? null : c.topeng && c.topeng.k < 0.999 ? kupasTex(c.topeng.who, c.topeng.k, c.topeng.expr ?? 'happy', {kumis: c.topeng.kumis}, {who: c.who, expr: p.expr}) : (c.melar ?? 0) > 0.02 ? melarTex(c.who, c.melar!, p.expr, {kumis: c.tempel?.kumis}) : null;
   const drip = (f * 0.004) % 0.09;
   const el = (   // LINE-AGENT: built while setInkFlip(dir) is active, then reset
     <group position={c.p} rotation={[0, yaw, 0]}>
@@ -1172,6 +1202,7 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
             {L.hat === 'hoodHD' && view === 'front' && taliDi(p, c, f).map((t, i) => (<React.Fragment key={'tali' + i}><group position={[t.n[0], t.n[1], 0.0472]} rotation={[0, 0, t.r]}><Part p={taliTex('tali')} sy={t.L / 0.2} />{!t.kepal && <Part p={taliTex('ujung')} y={-t.L} z={0.0006} />}</group>{t.kepal && <group position={[t.e[0], t.e[1], 0.0472]} rotation={[0, 0, 0.12 * (i ? 1 : -1)]}><Part p={taliTex('tali')} sy={0.34} /><Part p={taliTex('ujung')} y={-0.068} z={0.0006} /></group>}<Part p={taliTex('mata')} x={t.n[0]} y={t.n[1]} z={0.0479} /></React.Fragment>))}
             {c.prop === 'jersey' && c.act === 'lepasbaju' && <Part p={propTex('jersey')} y={lerp(0.36, 1.23, sm(typeof c.pointUp === 'number' ? c.pointUp : 1))} z={back ? 0.001 : 0.0475} />}
             {c.prop === 'wig' && c.act === 'pasangwig' && <Part p={propTex('wig')} y={lerp(SK.NECK + SK.HC, 1.38, sm(typeof c.pointUp === 'number' ? c.pointUp : 1))} z={0.0475} />}
+            {(c.prop === 'mcBoks' || c.prop === 'mcBoksK') && (c.act === 'gotong' || c.act === 'pungut') && !back && (() => { const yb = (c.act === 'pungut' ? lerp(-0.2, 0.055, sm(typeof c.pointUp === 'number' ? c.pointUp : 1)) : lerp(0.055, 0.2, typeof c.pointUp === 'number' ? c.pointUp : c.pointUp ? 1 : 0)) + p.sh; return <><Part p={propTex(c.prop)} x={side ? 0.29 : 0} y={yb - 0.035} z={side ? 0.0245 : 0.0312} />{!side && [-1, 1].map((q) => <group key={q} position={[q * 0.262, yb, 0.0318]} scale={[q < 0 ? -1 : 1, 1, 1]}><IF t={HF ? hdHandTex('fist') : handTex('fist', big, FACE, lc?.hand, L.limbCol)} /></group>)}</>; })()}
             {c.prop === 'popcorn' && c.act === 'popcorn' && !back && <Part p={propTex('popcorn')} x={side ? 0.17 : 0.0} y={0.2} z={Z.body + 0.004} />}
             {(c.prop === 'skDompet' || c.prop === 'skKado') && c.act === 'dompet' && !back && <group position={[side ? 0.16 : 0, lerp(0.175, 0.4, typeof c.pointUp === 'number' ? c.pointUp : 0) + 0.004 * Math.sin(f * 0.16 + (c.seed ?? 0)), Z.body + 0.006]} rotation={[0, 0, p.swing]}><Part p={propTex(c.prop)} sx={side ? 0.5 : 1} /></group>}
             {c.prop === 'tas' && c.act === 'tasdepan' && <Part p={propTex('tas')} x={side ? 0.14 : 0} y={lerp(0.2, 0.42, typeof c.pointUp === 'number' ? c.pointUp : 1)} z={Z.body + 0.006} />}
@@ -1179,6 +1210,7 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
             {PIALA(c.prop) && <Part p={propTex(c.prop!)} x={c.act === 'pialas' ? 0.405 : 0} y={c.act === 'pialas' ? 0.6 + p.swing : lerp(0.02, 1.085, sm(typeof c.pointUp === 'number' ? c.pointUp : 1))} z={c.act === 'pialas' ? Z.aR - 0.001 : 0.0475} />}
             <group position={[0, SK.NECK * p.tsy + p.sh * 0.6 + p.hy, Z.head]} rotation={[0, 0, p.hd]}>
               <group position={[0, SK.HC * hk + (CR ? 0.036 : 0), 0]}>
+                {penuh ? <Part p={penuh} z={0.002} /> : <>
                 <Part p={headTex(c.who, view)} />
                 {/* FACES: 3/4 turn - features slide up to ~0.16 m*turn toward the look side and compress; eyes sit low and close under the brows */}
                 {!back && <group position={[(side ? 0.12 : 0.16) * turn * hk, p.lookY * hk, 0.002]} scale={[hk * (1 - 0.22 * Math.min(1, Math.abs(turn))), hk, 1]}>
@@ -1196,6 +1228,7 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
                 </group>}
                 {hat && <Part p={hat} y={L.hat === 'hoodHD' ? 0 : p.hat} x={side ? 0.01 : 0} z={0.006} />}
                 {L.phones && <Part p={phonesTex(c.who, view)} z={0.007} />}
+                </>}
                 {p.sweat > 0.5 && !back && <Part p={sweatTex()} x={rx * 0.92} y={ry * 0.45 - drip} z={0.008} />}
               </group>
             </group>

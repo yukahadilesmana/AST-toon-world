@@ -128,3 +128,14 @@ Kalau ganti nama karakter atau gerakan, cari nama lamanya di semua `kits/` juga 
 - Pose yang mulai tepat di potongan masih bercampur 6 frame dengan pose sebelumnya (tangan bisa hilang di balik badan). Mulai posenya sekitar 0,2 detik SEBELUM potongan kalau orangnya harus langsung siap, dan jangan ganti pose di awal gerakan jatuh.
 - Benda yang muter di sekitar kepala: taruh di atas kepala, jangan lewat depan muka.
 - Poster: latar kosong = still dari salinan cerita sementara (`engine/src/videos/<slug>_latar`, orang dan efek dikosongkan, subtitle dikosongkan), hapus salinannya sesudahnya. Contoh daftar `tokoh_bolot_hd.ts`, tata letak `poster_bolot_hd.py` (tumpukan barang cerita di bawah = fungsi `tumpuk`).
+
+## 13. Pelajaran dari video "Wancoy jadi MC" (25 Des 2026)
+- Studio lesehan dinding anyaman, panggung festival, backstage, brankas, dan panggung kuis = `kits/mc`, orangnya di `chars/hdmc.ts` + `chars/topengmc.ts` (topeng karet yang bisa dikupas): daftar lengkap di `library/`.
+- **Tokoh publik di cerita:** netral dan ramah, cuma main hal yang memang diucapkan di podcast. Nggak ada label nama di layar.
+- **Lampu sorot jangan di depan muka:** bidang cahayanya taruh sedikit di belakang orangnya. Di depan, mukanya jadi kuning tembus pandang.
+- **Dua permukaan jangan persis di bidang yang sama** (pintu di kusen, papan di meja): di satu sudut kamera barangnya hilang jadi putih. Kasih jarak minimal 2-3 cm.
+- **Layar yang ganti gambar** pakai dua kepingan yang jatuh (`Lipat` di `kits/mc/mc.tsx`), bukan dipipihkan: kalau dipipihkan, layarnya kosong gelap 3 frame dan kelihatan kayak kedip.
+- Tulisan di layar panggung harus muat di gambar: `pas(n, key)` di `stage.ts` video ini mengecilkan dan menggeser tulisannya sesuai lebar kamera tiap potongan.
+- Subtitle ada di y 0,69: angka papan skor, tulisan meja, dan tulisan ledakan jangan di garis itu. Geser titik tengah kameranya di `kam.ts`.
+- Lantai harus dipanjangin sampai di belakang kamera, kalau tidak ada garis langit di tepi bawah waktu kamera mundur.
+- Cache build Remotion (`engine/node_modules/.cache/webpack`) bisa membengkak sampai 16 GB. Hapus isinya yang lama kalau disk penuh; aman, dibuat ulang otomatis.
