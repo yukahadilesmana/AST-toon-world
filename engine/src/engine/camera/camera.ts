@@ -15,27 +15,32 @@ import {stage, velocities} from '../core/staging';
 import {computePose, PersonP} from '../chars/rig';
 import {SK, LOOKS, CART_K} from '../chars/charparts';
 import {TAKES, PROPS, KICKS, WHIPS, FLASHES} from '@story/takes';
+import * as STORY_TAKES from '@story/takes';
+/** Framing, contact shadow and halo sit at the person's own floor (p[1]: roofs, decks, sidewalks). Stories made before that rule (riders,
+ *  people raised on a prop) keep their old look with `export const FEET_AT_ZERO = true` in their takes.ts. */
+export const FEET_AT_ZERO = (STORY_TAKES as unknown as {FEET_AT_ZERO?: boolean}).FEET_AT_ZERO === true;
 import type {Size, Setup, Move, Take} from './takes_api';
 export type {Size, Setup, Move, Take};
 export {TAKES, PROPS, KICKS, WHIPS, FLASHES, oldF, realOf, span, shotEndReal, T};
 const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 const UPW = V(0, 1, 0);
 
-const HAT_TOP: Record<string, number> = {fedora: 0.34, boater: 0.3, cloche: 0.33, cap: 0.29, khan: 0.39, helm: 0.48, blangkon: 0.3, straw: 0.35, fur: 0.42, band: 0.27, peci: 0.3, lamp: 0.33};
-const HAT_W: Record<string, number> = {fedora: 1.4, boater: 1.32, cloche: 1.2, cap: 1.15, khan: 1.16, helm: 1.1, blangkon: 1.06, straw: 1.55, fur: 1.0, band: 1.3, peci: 1.0, lamp: 1.08};
+const HAT_TOP: Record<string, number> = {fedora: 0.34, boater: 0.3, cloche: 0.33, cap: 0.29, khan: 0.39, helm: 0.48, blangkon: 0.3, straw: 0.35, fur: 0.42, band: 0.27, peci: 0.3, lamp: 0.33, kopiah: 0.31, turban: 0.41, phones: 0.29, aband: 0.27, hood: 0.36, udeng: 0.38, beanie: 0.31, joki: 0.31};
+const HAT_W: Record<string, number> = {fedora: 1.4, boater: 1.32, cloche: 1.2, cap: 1.15, khan: 1.16, helm: 1.1, blangkon: 1.06, straw: 1.55, fur: 1.0, band: 1.3, peci: 1.0, lamp: 1.08, kopiah: 1.0, turban: 1.2, phones: 1.22, aband: 1.0, hood: 1.32, udeng: 1.06, beanie: 1.06, joki: 1.12};
 export type CharPts = {head: THREE.Vector3; top: THREE.Vector3; chin: THREE.Vector3; cheekL: THREE.Vector3; cheekR: THREE.Vector3; eyes: THREE.Vector3; mouth: THREE.Vector3;
   shoulders: THREE.Vector3; hips: THREE.Vector3; feet: THREE.Vector3; footL: THREE.Vector3; footR: THREE.Vector3; handL: THREE.Vector3; handR: THREE.Vector3; basket?: THREE.Vector3; rx: number};
 /** same view / facing logic as Character in rig.tsx */
 export function viewOf(c: PersonP, cam: THREE.Vector3, vel?: THREE.Vector3 | null) {
   const yaw = Math.atan2(cam.x - c.p[0], cam.z - c.p[2]);
   let view = (c.view && c.view !== 'auto' ? c.view : 'front') as 'front' | 'side' | 'back', dir = c.dir ?? 1;
+  if (c.face !== undefined && (!c.view || c.view === 'auto')) { const r = c.face - yaw, fx = Math.sin(r), fz = Math.cos(r); view = Math.abs(fx) > 0.6 ? 'side' : fz >= 0 ? 'front' : 'back'; if (c.dir === undefined) dir = fx >= 0 ? 1 : -1; }   // ROBOT: standing / seated facing a world yaw
   const sp = vel ? Math.hypot(vel.x, vel.z) : 0;
   if (vel && sp > 0.0015) {
     const vx = (vel.x * Math.cos(yaw) - vel.z * Math.sin(yaw)) / sp, vz = (vel.x * Math.sin(yaw) + vel.z * Math.cos(yaw)) / sp;
     if (!c.view || c.view === 'auto') view = Math.abs(vx) > 0.6 ? 'side' : vz >= 0 ? 'front' : 'back';
     if (c.dir === undefined) dir = vx >= 0 ? 1 : -1;
   }
-  if (view !== 'side' && c.dir === undefined) dir = 1;
+  if (view !== 'side' && c.dir === undefined) dir = c.flipF && view === 'front' ? -1 : 1;
   return {yaw, view, dir};
 }
 export function charPts(c: PersonP, f: number, cam: THREE.Vector3, vel?: THREE.Vector3 | null): CharPts {
@@ -62,11 +67,12 @@ export function charPts(c: PersonP, f: number, cam: THREE.Vector3, vel?: THREE.V
   };
   const hR = arm(p.aR, 1, shx[1], p.stR), hL = arm(p.aL, sg, shx[0], p.stL);
   const right = V(Math.cos(yaw), 0, -Math.sin(yaw)), sx = dir * S / Math.sqrt(p.sq), sy = S * p.sq;
-  const W = (q: [number, number]) => V(c.p[0], c.p[1], c.p[2]).addScaledVector(right, q[0] * sx).add(V(0, q[1] * sy, 0));
+  const la = (c.lie ?? 0) * (c.lieDir ?? 1) * Math.PI / 2, lc = Math.cos(la), ls = Math.sin(la), ly = (c.lie ?? 0) * 0.27 * S;   // the rig's lie group: tilt in the card plane + lift
+  const W = (q: [number, number]) => { const x = q[0] * sx, y = q[1] * sy; return V(c.p[0], c.p[1], c.p[2]).addScaledVector(right, x * lc - y * ls).add(V(0, x * ls + y * lc + ly, 0)); };
   return {
     head: W(head), top: W(hp(0, topL)), chin: W(hp(0, -ry - 0.01)), cheekL: W(hp(-wHalf, 0)), cheekR: W(hp(wHalf, 0)),
     eyes: W(hp(turn * 0.12 * hk, 0.01)), mouth: W(hp(turn * 0.12 * hk, -0.105 * hk)),
-    shoulders: W(add(to, rot(0, SK.SY, tr))), hips: W(to), feet: V(c.p[0], 0, c.p[2]),
+    shoulders: W(add(to, rot(0, SK.SY, tr))), hips: W(to), feet: V(c.p[0], FEET_AT_ZERO ? 0 : c.p[1] || 0, c.p[2]),   // FIX v4.2: feet at the person's own floor (roofs, decks, sidewalks), was always y 0
     footL: W([-0.1, 0]), footR: W([0.1, 0]), handL: W(hL), handR: W(hR), basket: c.basket ? W([hR[0], hR[1] - 0.34]) : undefined, rx: wHalf * S,
   };
 }
@@ -229,6 +235,8 @@ type Solved = {p: THREE.Vector3; fwd: THREE.Vector3; fov: number; anchor: THREE.
 /** one key held (no travel): position + aim, incl. its own push creep / arc / tripod pan */
 function heldAt(tk: (typeof TK)[number], j: number, rt: number): Solved {
   const k = tk.ks[j], s = k.s, t1 = j + 1 < tk.ks.length ? tk.ks[j + 1].ts : tk.t1, shot = shotAt(oldF(rt)).name;
+  if (s.free) { const q = s.free(rt), p = V(...q.p), l = V(...q.l), fwd = l.clone().sub(p), d = fwd.length(); fwd.normalize();   // BALAPAN: free camera
+    return {p, fwd, fov: q.fov, anchor: l, az: Math.atan2(-fwd.x, -fwd.z) / D2R, el: Math.asin(-fwd.y) / D2R + 0 * d}; }
   const u = (rt - k.ts) / Math.max(1 / 30, t1 - k.ts), lt = rt - k.ts;
   let F = frameAt(s, rt, u, lt, shot);
   let p = F.C.clone(), fwd = F.B.fwd.clone();
@@ -272,14 +280,39 @@ export function camAt(rt: number): Cam {
   const {tk, j, moving, u} = takeState(rt), s = tk.ks[j].s;
   const n = moving ? (s.smooth ?? 5) : Math.min(s.smooth ?? 5, (j + 1 < tk.ks.length && tk.ks[j + 1].s.move === 'whip') ? 2 : 5);
   let p = V(0, 0, 0), fwd = V(0, 0, 0), fovS = 0, anchor = V(0, 0, 0), ws = 0;
-  for (let q = -n; q <= n; q++) { const t = cl(rt + q / 30, tk.t0, tk.t1 - 1 / 30), w = n + 1 - Math.abs(q), z = solvedAt(t);
+  // ENGINE v4.1 (2026-12-18): a whip is a hidden edit: held frames never average across it (the frame before a whip and the landing frames
+  // after it used to pick up the whip motion -> a one-frame jerk / subject thrown out of frame)
+  const ks = tk.ks, nextWhip = !moving && j + 1 < ks.length && ks[j + 1].s.move === 'whip', onWhip = !moving && j > 0 && ks[j].s.move === 'whip';
+  const tLo = onWhip ? ks[j].te : tk.t0, tHi = nextWhip ? ks[j + 1].ts - 1 / 60 : tk.t1 - 1.5 / 30;   // 1.5 frames: float error at t1 - 1/30 can land in the next beat's staging (another room)
+  for (let q = -n; q <= n; q++) { const t = cl(rt + q / 30, tLo, Math.max(tLo, tHi)), w = n + 1 - Math.abs(q), z = solvedAt(t);
     p.addScaledVector(z.p, w); fwd.addScaledVector(z.fwd, w); fovS += z.fov * w; anchor.addScaledVector(z.anchor, w); ws += w; }
   p.multiplyScalar(1 / ws); fwd.normalize(); anchor.multiplyScalar(1 / ws);
   const F = {fov: fovS / ws, anchor};
+  // ENGINE v4.3 (CINE): closed rooms. A key with `box` keeps the camera inside it: a camera that would stand behind a wall steps forward
+  // along its own view (the subject stays where it is on screen) and widens the lens by the depth ratio, like an operator backed into a wall.
+  const bx = s.box ?? (moving ? tk.ks[Math.max(0, j - 1)].s.box : undefined);
+  if (bx) {
+    const dA = Math.max(0.35, anchor.clone().sub(p).dot(fwd)), P = [p.x, p.y, p.z], Fw = [fwd.x, fwd.y, fwd.z], M = 0.02;
+    let step = 0;
+    for (let a = 0; a < 3; a++) { const lo = bx[a * 2] + M, hi = bx[a * 2 + 1] - M;
+      if (P[a] < lo && Fw[a] > 0.08) step = Math.max(step, (lo - P[a]) / Fw[a]);
+      if (P[a] > hi && Fw[a] < -0.08) step = Math.max(step, (hi - P[a]) / Fw[a]); }
+    step = Math.min(step, dA - 0.35);
+    if (step > 0) { p.addScaledVector(fwd, step); F.fov = 2 * Math.atan(Math.tan(F.fov * D2R / 2) * dA / (dA - step)) / D2R; }
+    p.set(cl(p.x, bx[0], bx[1]), cl(p.y, bx[2], bx[3]), cl(p.z, bx[4], bx[5]));   // an axis the view cannot fix (looking along a wall): slide
+  }
   const l = p.clone().addScaledVector(fwd, 10);
-  const roll = ((s.roll ?? 0) + ((s.roll1 ?? s.roll ?? 0) - (s.roll ?? 0)) * easeF(s.ease, moving ? 0 : 1)) * D2R;
+  // ENGINE v4.2 (CINE): roll animates roll -> roll1 over the hold (like fov1 / push); during a move it blends from the previous key's end roll
+  const pk = tk.ks[Math.max(0, j - 1)].s, rEnd = (q: Setup) => q.roll1 ?? q.roll ?? 0;
+  const t1h = j + 1 < tk.ks.length ? tk.ks[j + 1].ts : tk.t1, uh = moving ? 0 : cl((rt - tk.ks[j].ts) / Math.max(1 / 30, t1h - tk.ks[j].ts));
+  const rollF = s.free ? (s.free(rt).roll ?? 0) * D2R : 0;
+  const rollDeg = moving ? rEnd(pk) + ((s.roll ?? 0) - rEnd(pk)) * easeF('ref', u) : (s.roll ?? 0) + (rEnd(s) - (s.roll ?? 0)) * easeF(s.ease ?? 'io', uh);
+  // ENGINE v4.2 (CINE): handheld operator (hand = degrees of sway): three incommensurate sines per axis = breathing body, no jitter
+  const hd = (moving ? (pk.hand ?? 0) + ((s.hand ?? 0) - (pk.hand ?? 0)) * easeF('ref', u) : (s.hand ?? 0)) * D2R;
+  const hs = (f: number[], ph: number) => f.reduce((a, fr, i) => a + [0.56, 0.3, 0.14][i] * Math.sin(rt * 2 * Math.PI * fr + ph * (i + 1.7)), 0);
+  const roll = rollF + rollDeg * D2R + hd * 0.45 * hs([0.31, 0.83, 1.71], 2.1);
   // micro drift (reference: no handheld jitter), kicks on hits only
-  let yaw = 0.0009 * Math.sin(rt * 2 * Math.PI / 5.3), pitch = 0.0007 * Math.sin(rt * 2 * Math.PI / 6.1 + 1), fz = 1;
+  let yaw = 0.0009 * Math.sin(rt * 2 * Math.PI / 5.3) + hd * hs([0.37, 0.91, 2.03], 0.4), pitch = 0.0007 * Math.sin(rt * 2 * Math.PI / 6.1 + 1) + hd * 0.8 * hs([0.29, 0.77, 1.83], 1.3), fz = 1;
   const Tt = Math.tan(F.fov * D2R / 2);
   for (const q of KICKS) { const d = (rt - q.t) * 30; if (d < 0 || d > 9) continue; const dec = Math.exp(-d / 2.6);
     pitch += Math.sin(d * 2.3) * q.a * (8 / 960) * Tt * dec; yaw += Math.sin(d * 1.9 + 1) * q.a * (4 / 960) * Tt * dec; fz *= 1 - q.z * dec; }

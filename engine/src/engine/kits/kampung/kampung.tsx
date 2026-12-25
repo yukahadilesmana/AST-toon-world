@@ -40,10 +40,12 @@ export type KampungState = {
   sparks: Fx[];
   hearts: Fx[];
   wind: Fx[];
+  moto: {p: V3; ry: number; vis?: boolean; s?: number};   // the motorbike (story can move it / hide it)
+  penjor: V3 | null;        // Balinese penjor (tall arched bamboo pole with palm-leaf tassels) at a doorstep
 };
 const F0 = (): Fx => ({p: [0, 0, 0], k: 0});
 export const KAMPUNG0 = (): KampungState => ({doors: [], folder: null, cat: null, chain: null, chickFlee: 0, glam: 0, pikText: 'PIK', gangText: 'GG. MINANG', gateText: 'ALAM SUTERA',
-  tag: F0(), label: F0(), dream: F0(), phone: F0(), cash: [], patungan: F0(), q: [], proposal: F0(), bills: [], dog: [], meong: F0(), bursts: [], asli: [], sparks: [], hearts: [], wind: []});
+  tag: F0(), label: F0(), dream: F0(), phone: F0(), cash: [], patungan: F0(), q: [], proposal: F0(), bills: [], dog: [], meong: F0(), bursts: [], asli: [], sparks: [], hearts: [], wind: [], moto: {p: [14.6, 0, 2.6], ry: 0.2}, penjor: null});
 
 // ---------- layout ----------
 export const PIK_X = -140;
@@ -372,8 +374,8 @@ const Palm: React.FC<{m: KampungMats; x: number; z: number; f: number; i: number
         <Box p={[1.1, 0, 0]} s={[2.3, 0.06, 0.5]} m={m.col(k % 2 ? '#2fae4a' : '#4ad05a')} /></group></group>)}
       <Ball p={[0, -0.15, 0.12]} r={0.13} m={m.col('#8a5a2a')} /><Ball p={[0.14, -0.18, -0.1]} r={0.13} m={m.col('#8a5a2a')} /></group></group></group>);
 };
-const Moto: React.FC<{m: KampungMats; p: V3; ry: number}> = ({m, p, ry}) => (
-  <group position={p} rotation={[0, ry, 0]}>
+const Moto: React.FC<{m: KampungMats; p: V3; ry: number; s?: number}> = ({m, p, ry, s = 1}) => (
+  <group position={p} rotation={[0, ry, 0]} scale={s}>
     {[-0.62, 0.62].map((x) => <mesh key={x} position={[x, 0.3, 0]} material={m.col('#1e1c22')} castShadow><torusGeometry args={[0.25, 0.07, 8, 18]} /></mesh>)}
     <Box p={[0, 0.48, 0]} s={[1.0, 0.26, 0.26]} m={m.col('#e2312b')} />
     <Box p={[-0.2, 0.68, 0]} s={[0.66, 0.1, 0.3]} m={m.col('#2a2a30')} />
@@ -381,6 +383,22 @@ const Moto: React.FC<{m: KampungMats; p: V3; ry: number}> = ({m, p, ry}) => (
     <Box p={[0.62, 1.0, 0]} s={[0.06, 0.06, 0.62]} m={m.col('#c8ccd6')} />
     <Ball p={[0.74, 0.86, 0]} r={0.08} m={m.col('#ffe9a8')} />
   </group>);
+/** BALI penjor: a tall bamboo pole arching over at the top, a hanging tassel of yellow palm leaf, a little offering shelf */
+const Penjor: React.FC<{m: KampungMats; p: V3; f: number}> = ({m, p, f}) => {
+  const geo = useMemo(() => { const c = new THREE.QuadraticBezierCurve3(new THREE.Vector3(0, 0, 0), new THREE.Vector3(0, 5.2, 0), new THREE.Vector3(0.9, 4.6, 0.6));
+    return new THREE.TubeGeometry(c, 24, 0.05, 6, false); }, []);
+  const sw = Math.sin(f * 0.05) * 0.08;
+  return (<group position={p}>
+    <mesh geometry={geo} material={m.col('#e8c46a')} castShadow />
+    <group position={[0.9, 4.6, 0.6]} rotation={[0, 0, sw]}>
+      {[0, 1, 2, 3, 4].map((i) => <mesh key={i} position={[0, -0.3 - i * 0.18, 0]} material={m.col(i % 2 ? '#ffe066' : '#f2b234')}><coneGeometry args={[0.16 - i * 0.015, 0.3, 6]} /></mesh>)}
+      <Ball p={[0, -1.25, 0]} r={0.09} m={m.col('#e2312b')} />
+    </group>
+    {[1.2, 1.9, 2.6, 3.3].map((y, i) => <mesh key={y} position={[0, y, 0.06]} rotation={[0, 0, i % 2 ? 0.5 : -0.5]} material={m.col(i % 2 ? '#ffe066' : '#3fb86a')}><boxGeometry args={[0.36, 0.05, 0.02]} /></mesh>)}
+    <Box p={[0, 1.0, 0.14]} s={[0.36, 0.04, 0.28]} m={m.col('#b88a4a')} />
+    <Box p={[0, 1.08, 0.14]} s={[0.2, 0.1, 0.16]} m={m.col('#ff5f96')} />
+  </group>);
+};
 /** wire / cable along a sagging curve */
 const Wire: React.FC<{a: V3; b: V3; sag: number; m: THREE.Material; r?: number}> = ({a, b, sag, m, r = 0.018}) => {
   const geo = useMemo(() => { const mid = new THREE.Vector3((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 - sag, (a[2] + b[2]) / 2);
@@ -457,7 +475,8 @@ const Chain: React.FC<{m: KampungMats; a: V3; b: V3}> = ({m, a, b}) => {
     const qq = r2.multiply(q); return <mesh key={i} position={p} quaternion={qq} material={i % 2 ? m.steel : m.steelDark} scale={[1, 1.5, 1]}><torusGeometry args={[0.022, 0.0075, 5, 10]} /></mesh>; })}</>);
 };
 
-export const KampungSet: React.FC<{m: KampungMats; f: number; st: KampungState; cam: THREE.Vector3}> = ({m, f, st, cam}) => {
+/** gangOnly (OBOR 2026-12-21): skip the PIK waterfront and the estate gate (their towers peeked over the alley's far end) */
+export const KampungSet: React.FC<{m: KampungMats; f: number; st: KampungState; cam: THREE.Vector3; gangOnly?: boolean}> = ({m, f, st, cam, gangOnly}) => {
   const inGang = cam.x > GANG.x0 - 14 && cam.x < GANG.x1 + 6, showFront = inGang && cam.z < GANG.zFront - 0.2;
   const gang = signMat(m, 'g', st.gangText, '#2f8f5a', '#ffffff', '#ffd23a'), gate = signMat(m, 'a', st.gateText, '#163a4a', '#ffe9a8', '#f2c230');
   return (<>
@@ -499,7 +518,8 @@ export const KampungSet: React.FC<{m: KampungMats; f: number; st: KampungState; 
       <Cyl p={[0, 0.42, 0]} r={0.3} h={0.84} m={m.col(c === 'b' ? '#2f8fe8' : '#3fb86a')} /><Cyl p={[0, 0.85, 0]} r={0.31} h={0.04} m={m.col('#1e5aa8')} /></group>)}
     <group position={[10.4, 0, 1.9]}><Cyl p={[0, 0.16, 0]} r={0.16} rr={0.2} h={0.32} m={m.col('#ff8a3d')} /><Cyl p={[0, 0.25, 0.4]} r={0.2} rr={0.24} h={0.5} m={m.col('#ff5f96')} /></group>
     {/* motorbike, Pak RT sign, warung, plastic chair */}
-    <Moto m={m} p={[14.6, 0, 2.6]} ry={0.2} />
+    {st.moto.vis !== false && <Moto m={m} p={st.moto.p} ry={st.moto.ry} s={st.moto.s} />}
+    {st.penjor && <Penjor m={m} p={st.penjor} f={f} />}
     <group position={[HOUSES[RT_HOUSE].x - 1.3, 0, GANG.zBack + 0.15]}><Cyl p={[0, 0.8, 0]} r={0.03} h={1.6} m={m.col('#5a5e6a')} />
       <mesh position={[0, 1.7, 0.03]} material={m.rtSign}><planeGeometry args={[0.9, 0.24]} /></mesh></group>
     <group position={[WARUNG_X, 0, -3]}>
@@ -527,7 +547,7 @@ export const KampungSet: React.FC<{m: KampungMats; f: number; st: KampungState; 
       <Box p={[0, 0, 0]} s={[0.3, 0.4, 0.03]} m={m.col('#2f6fd0')} /><mesh position={[0, 0.04, 0.017]} material={m.col('#ffffff')}><planeGeometry args={[0.2, 0.1]} /></mesh></group>}
 
     {/* ================= PIK ================= */}
-    <group>
+    {!gangOnly && <group>
       <Plane p={[PIK_X, 0, 4]} s={[50, 22]} m={m.plaza} r={FLOOR} />
       <Plane p={[PIK_X, -0.02, -30]} s={[140, 48]} m={m.sea} r={FLOOR} />
       <Box p={[PIK_X, 0.15, -7.1]} s={[50, 0.3, 0.3]} m={m.col('#ffffff')} />
@@ -541,10 +561,10 @@ export const KampungSet: React.FC<{m: KampungMats; f: number; st: KampungState; 
         <Box p={[0, 0.4, 0]} s={[6, 0.8, 1.8]} m={m.col('#ffffff')} /><Box p={[-0.4, 1.1, 0]} s={[3.2, 0.6, 1.4]} m={m.col('#e8eef6')} /><Box p={[-0.4, 1.12, 0.71]} s={[2.8, 0.25, 0.02]} m={m.col('#1e2a4a')} cast={false} /></group>)}
       {/* lamp posts */}
       {[-15, -5, 5, 15].map((x) => <group key={x} position={[PIK_X + x, 0, 1.5]}><Cyl p={[0, 1.6, 0]} r={0.06} h={3.2} m={m.col('#2a2a30')} /><Ball p={[0, 3.3, 0]} r={0.2} m={m.col('#fff2c0')} /></group>)}
-    </group>
+    </group>}
 
     {/* ================= ESTATE GATE ================= */}
-    <group>
+    {!gangOnly && <group>
       <Plane p={[GATE_X, 0, 2]} s={[44, 24]} m={m.grass} r={FLOOR} />
       <Plane p={[GATE_X, 0.01, 4]} s={[8, 20]} m={m.plaza} r={FLOOR} ro={1} />
       {[-1, 1].map((s) => <group key={s} position={[GATE_X + s * 4.6, 0, -2]}>
@@ -563,7 +583,7 @@ export const KampungSet: React.FC<{m: KampungMats; f: number; st: KampungState; 
       {[[-6.5, 4], [6.5, 4]].map(([x, z], i) => <group key={i} position={[GATE_X + x, 0, z]}>{[-1, 0, 1].map((k) => <Ball key={k} p={[k * 0.7, 0.3, 0]} r={0.35} m={m.col(['#ff5f96', '#ffd23a', '#ff8a3d'][k + 1])} />)}</group>)}
       {GATE_PALMS.map(([x, z], i) => <Palm key={i} m={m} x={GATE_X + x - 80} z={z} f={f} i={i + 3} />)}
       {[[-22, -60, 8, 40, 8], [-6, -70, 10, 56, 10, 1], [12, -62, 8, 46, 8], [28, -72, 9, 60, 9, 1]].map(([x, z, w, h, d, a], i) => <Tower key={i} m={m} p={[GATE_X + x, 0, z]} w={w} h={h} d={d} alt={!!a} />)}
-    </group>
+    </group>}
 
     {/* ================= FX ================= */}
     <Bill p={st.tag.p} m={m.tag} w={0.9 * (st.tag.s ?? 1)} h={0.42 * (st.tag.s ?? 1)} cam={cam} k={st.tag.k} rz={st.tag.rz ?? 0} ro={40} />

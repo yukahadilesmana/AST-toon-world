@@ -362,3 +362,5 @@ export function studioSolids(): B[] {
   ];
 }
 export const studioLogicSolids = (): B[] => studioSolids();
+// shared with other kits (majelis): canvas helpers, comic cards, set pieces
+export {cv, tx, INK, FONT, rrect, fitFont, outlined, ink, note, drawTag, drawBurst, drawText, drawQ, drawTear, drawStar, drawSweat, drawGlow, drawLeaf, drawOnAir, Bill, Box, Cyl, Plane, Plant};

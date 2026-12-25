@@ -254,5 +254,549 @@
   "costume": "black kid hair, teal tee, red shoes",
   "shape": "small 0.6, big head",
   "code": "code/engine/chars/charparts.ts → LOOKS['anakw'], SHAPES['anakw']"
+ },
+ {
+  "id": "chairil",
+  "role": "Tycoon father of pacar (NakGofar Mansion owner)",
+  "age": "middle-aged man",
+  "costume": "slick black hair, royal-blue suit, cream shirt, gold tie, mustache",
+  "shape": "squarish boss jaw, wide (1.1)",
+  "code": "code/engine/chars/charparts.ts → LOOKS['chairil'], SHAPES['chairil']"
+ },
+ {
+  "id": "chairilt",
+  "role": "chairil years later (same face)",
+  "age": "older man",
+  "costume": "grey hair, round glasses, the same blue suit with a red tie, mustache",
+  "shape": "squarish, wide (1.12)",
+  "code": "code/engine/chars/charparts.ts → LOOKS['chairilt'], SHAPES['chairilt']"
+ },
+ {
+  "id": "bedulp",
+  "role": "Punk Bedul (anak punk), same face as bedulg",
+  "age": "young man",
+  "costume": "hot-pink mohawk, black shades, black jacket full of silver studs, red tie, blue jeans",
+  "shape": "wide ball",
+  "code": "code/engine/chars/charparts.ts → LOOKS['bedulp'], SHAPES['bedulp']"
+ },
+ {
+  "id": "bedulvm",
+  "role": "Bedul as vice-president, still with the pink mohawk",
+  "age": "young man",
+  "costume": "pink mohawk, black shades, black luxe state suit (gold tie, gold pocket square, red-white pin), chunky gold watch on the left wrist (no brand)",
+  "shape": "= bedulp",
+  "code": "code/engine/chars/charparts.ts → LOOKS['bedulvm'], SHAPES['bedulvm']"
+ },
+ {
+  "id": "bedulvp",
+  "role": "Bedul as vice-president after the pomade",
+  "age": "young man",
+  "costume": "glossy black Elvis pompadour, black shades, luxe state suit + gold watch",
+  "shape": "= bedulp",
+  "code": "code/engine/chars/charparts.ts → LOOKS['bedulvp'], SHAPES['bedulvp']"
+ },
+ {
+  "id": "paspam1",
+  "role": "Presidential guard (Paspampres)",
+  "age": "adult man",
+  "costume": "black crop, black shades, black suit, white shirt, black tie, earpiece with coiled wire",
+  "shape": "square jaw, wide (1.14)",
+  "code": "code/engine/chars/charparts.ts → LOOKS['paspam1'], SHAPES['paspam1']"
+ },
+ {
+  "id": "paspam2",
+  "role": "Presidential guard (Paspampres)",
+  "age": "adult man",
+  "costume": "as paspam1, darker skin",
+  "shape": "wide (1.1)",
+  "code": "code/engine/chars/charparts.ts → LOOKS['paspam2'], SHAPES['paspam2']"
+ },
+ {
+  "id": "paspam3",
+  "role": "Presidential guard (Paspampres)",
+  "age": "adult man",
+  "costume": "as paspam1, lighter skin",
+  "shape": "widest jaw, wide (1.18)",
+  "code": "code/engine/chars/charparts.ts → LOOKS['paspam3'], SHAPES['paspam3']"
+ },
+ {
+  "id": "ustA_r1",
+  "role": "Ustad Jojo, storyteller ustadz (Konter Pulsa Buaya Bang Iwan BI)",
+  "age": "adult man",
+  "costume": "white knitted kopiah, white koko, cream trousers, black goatee + mustache",
+  "shape": "round (1.0)",
+  "code": "code/engine/chars/charparts.ts → LOOKS['ustA_r1'], SHAPES['ustA_r1']"
+ },
+ {
+  "id": "iwanbi",
+  "role": "Bang Iwan BI, phone-credit shop owner",
+  "age": "adult man",
+  "costume": "black spiky rock crop, short-sleeve black work shirt (two stitched flap pockets, yellow bolt pin), jeans, black belt",
+  "shape": "squarish jaw, wide (1.06)",
+  "code": "code/engine/chars/charparts.ts → LOOKS['iwanbi'], SHAPES['iwanbi']"
+ },
+ {
+  "id": "bapakade",
+  "role": "Bapak Ade, Ade's father and wali (okem rocker dad)",
+  "age": "adult man",
+  "costume": "black fedora with red band, black mullet, red-ringed bloodshot eyes, thin mustache, turquoise plaid flannel open to mid-chest (bare V + chest hair), gold chain, dark jeans, brown boots",
+  "shape": "slouchy swagger, wide (1.06), tall (1.05)",
+  "code": "code/engine/chars/charparts.ts → LOOKS['bapakade'], SHAPES['bapakade']"
+ },
+ {
+  "id": "bedulwp",
+  "role": "BEDUL WAPRES (VP), \"Bedul Team Principal Ferrari\"",
+  "age": "adult man",
+  "costume": "black peci, slick black hair, thick black frames (`specs`), black state suit with red tie + gold garuda-style pin (`lux`)",
+  "shape": "= `bedulg` face, wide (1.06)",
+  "code": "code/engine/chars/charparts.ts → LOOKS['bedulwp'], SHAPES['bedulwp']"
+ },
+ {
+  "id": "bedulf1",
+  "role": "BEDUL TEAM PRINCIPAL (SEKUTDERIA)",
+  "age": "adult man",
+  "costume": "black pompadour, thick frames, red team polo (`team`: collar, sponsor patch, generic shield, SEKUT chest badge), gold watch, dark trousers",
+  "shape": "= `bedulg` face, wide (1.06)",
+  "code": "code/engine/chars/charparts.ts → LOOKS['bedulf1'], SHAPES['bedulf1']"
+ },
+ {
+  "id": "bedulrh",
+  "role": "BEDUL with the Rahayu hatchback (the old photo)",
+  "age": "adult man",
+  "costume": "black pompadour, thick frames, black tee with a band print, gold watch",
+  "shape": "= `bedulg` face, wide (1.06)",
+  "code": "code/engine/chars/charparts.ts → LOOKS['bedulrh'], SHAPES['bedulrh']"
+ },
+ {
+  "id": "putriwp",
+  "role": "TUAN PUTRI as the VP's wife",
+  "age": "adult woman",
+  "costume": "wavy dark hair, lilac kebaya dress with lace + dots, gold belt",
+  "shape": "= `putri` face, (0.97)",
+  "code": "code/engine/chars/charparts.ts → LOOKS['putriwp'], SHAPES['putriwp']"
+ },
+ {
+  "id": "putric",
+  "role": "TUAN PUTRI casual (paddock)",
+  "age": "adult woman",
+  "costume": "wavy dark hair, pink plaid flannel open over a white top, blue jeans, white shoes",
+  "shape": "= `putri` face, (0.97)",
+  "code": "code/engine/chars/charparts.ts → LOOKS['putric'], SHAPES['putric']"
+ },
+ {
+  "id": "leclerc",
+  "role": "Driver #16 (generic toon, never a real likeness)",
+  "age": "adult man",
+  "costume": "light-brown pompadour, red race suit with a white number 16 (`race`)",
+  "shape": "(0.98 w)",
+  "code": "code/engine/chars/charparts.ts → LOOKS['leclerc'], SHAPES['leclerc']"
+ },
+ {
+  "id": "hamilton",
+  "role": "Driver #44 (generic toon, never a real likeness)",
+  "age": "adult man",
+  "costume": "braided rows into a bun (`rows`), goatee + mustache, red race suit with a white number 44",
+  "shape": "(1.0)",
+  "code": "code/engine/chars/charparts.ts → LOOKS['hamilton'], SHAPES['hamilton']"
+ },
+ {
+  "id": "tifosi1",
+  "role": "Tifoso fan (also tifosi2, tifosi3: other hair / cap / colours)",
+  "age": "adult",
+  "costume": "red cap, red team tee, jeans",
+  "shape": "wide (1.12)",
+  "code": "code/engine/chars/charparts.ts → LOOKS['tifosi1'], SHAPES['tifosi1']"
+ },
+ {
+  "id": "mekanik",
+  "role": "Pit mechanic",
+  "age": "adult man",
+  "costume": "black crop, red-and-black mechanic overalls (`flight`)",
+  "shape": "wide (1.08)",
+  "code": "code/engine/chars/charparts.ts → LOOKS['mekanik'], SHAPES['mekanik']"
+ },
+ {
+  "id": "bostower",
+  "role": "BOS TOWER, the tower owner (\"Bedul di-blacklist dari Jalan Tendean\"; generic tycoon, never a likeness)",
+  "age": "adult man",
+  "costume": "side-parted black hair, charcoal suit, white shirt, maroon tie",
+  "shape": "squarish tycoon jaw, wide (1.14)",
+  "code": "code/engine/chars/charparts.ts → LOOKS['bostower'], SHAPES['bostower']"
+ },
+ {
+  "id": "vincent",
+  "role": "VINCENT, the storyteller friend (generic toon)",
+  "age": "adult man",
+  "costume": "short crop, round glasses, teal flannel over a white tee, blue jeans, white shoes",
+  "shape": "(1.04 w), tall (1.03)",
+  "code": "code/engine/chars/charparts.ts → LOOKS['vincent'], SHAPES['vincent']"
+ },
+ {
+  "id": "preman1",
+  "role": "Mercenary in street-thug clothes: SNIPER 1 (Tower Allo Dul roof)",
+  "age": "adult man",
+  "costume": "black knitted `beanie`, black shades, goatee, black leather jacket (`leather`) over a red shirt",
+  "shape": "wide (1.12)",
+  "code": "code/engine/chars/charparts.ts → LOOKS['preman1'], SHAPES['preman1']"
+ },
+ {
+  "id": "preman2",
+  "role": "Mercenary: SNIPER 2 (Gedung Trains roof)",
+  "age": "adult man",
+  "costume": "red headband (`hat: band`), side part, shades, mustache, denim-blue vest, gold chain",
+  "shape": "wide (1.1)",
+  "code": "code/engine/chars/charparts.ts → LOOKS['preman2'], SHAPES['preman2']"
+ },
+ {
+  "id": "preman3",
+  "role": "Mercenary: SNIPER 3 (flyover deck), the one with the gold watch",
+  "age": "adult man",
+  "costume": "black `mullet`, shades, mustache, brown leather jacket over a mustard shirt, gold chain + gold watch",
+  "shape": "wide (1.12)",
+  "code": "code/engine/chars/charparts.ts → LOOKS['preman3'], SHAPES['preman3']"
+ },
+ {
+  "id": "preman4",
+  "role": "Mercenary gate guard (big arms)",
+  "age": "adult man",
+  "costume": "black crop, shades, goatee, black scrawl-print tee, `bigArms`, chain",
+  "shape": "very wide (1.24)",
+  "code": "code/engine/chars/charparts.ts → LOOKS['preman4'], SHAPES['preman4']"
+ },
+ {
+  "id": "preman5",
+  "role": "Mercenary gate guard",
+  "age": "adult man",
+  "costume": "orange cap worn backwards, shades, green retro-print tee",
+  "shape": "(1.08)",
+  "code": "code/engine/chars/charparts.ts → LOOKS['preman5'], SHAPES['preman5']"
+ },
+ {
+  "id": "preman6",
+  "role": "Mercenary gate guard",
+  "age": "adult man",
+  "costume": "black headband, red flannel, mustache + goatee",
+  "shape": "wide (1.12)",
+  "code": "code/engine/chars/charparts.ts → LOOKS['preman6'], SHAPES['preman6']"
+ },
+ {
+  "id": "preman7",
+  "role": "Mercenary gate guard (big arms)",
+  "age": "adult man",
+  "costume": "pink knitted `beanie`, shades, black vest over a white tee, `bigArms`, chain",
+  "shape": "wide (1.16)",
+  "code": "code/engine/chars/charparts.ts → LOOKS['preman7'], SHAPES['preman7']"
+ },
+ {
+  "id": "preman8",
+  "role": "Mercenary (extra)",
+  "age": "adult man",
+  "costume": "long hair (`gondrong`), shades, mustache, purple leather jacket",
+  "shape": "wide (1.1)",
+  "code": "code/engine/chars/charparts.ts → LOOKS['preman8'], SHAPES['preman8']"
+ },
+ {
+  "id": "bedulsu",
+  "role": "BEDUL in a black suit (flashback with the boss's daughter)",
+  "age": "adult man",
+  "costume": "black pompadour, no frames, black suit, white shirt, red tie (`lux`)",
+  "shape": "= `bedulg` face, wide (1.06)",
+  "code": "code/engine/chars/charparts.ts → LOOKS['bedulsu'], SHAPES['bedulsu']"
+ },
+ {
+  "id": "messi",
+  "role": "MESSI-style #10 striker (\"Messi dipanggil pulang magrib\"; generic toon, never a likeness, no name on the shirt)",
+  "age": "adult man",
+  "costume": "brown crop, trimmed beard (`beard` + `trim`), generic Argentina-style home kit (`kit: arg`): white with sky-blue stripes, navy 10, three gold stars on a plain shield, black shorts, gold boots",
+  "shape": "compact (0.95)",
+  "code": "code/engine/chars/charparts.ts → LOOKS['messi'], SHAPES['messi']"
+ },
+ {
+  "id": "ibumessi",
+  "role": "The striker's mother (imagined at the touchline)",
+  "age": "older woman",
+  "costume": "ash-blonde shoulder-length wavy hair, plain purple top (`print: plain`), dark trousers",
+  "shape": "smaller (0.92)",
+  "code": "code/engine/chars/charparts.ts → LOOKS['ibumessi'], SHAPES['ibumessi']"
+ },
+ {
+  "id": "bekmesir",
+  "role": "Egypt-style centre-back #2 (the voice imitator)",
+  "age": "adult man",
+  "costume": "black short crop, light `stubble`, generic red patterned Egypt-style kit (`kit: egy`), black collar, white shorts",
+  "shape": "wide (1.06), tall (1.04)",
+  "code": "code/engine/chars/charparts.ts → LOOKS['bekmesir'], SHAPES['bekmesir']"
+ },
+ {
+  "id": "mesir2",
+  "role": "Egypt-style #6 (team-mate)",
+  "age": "adult man",
+  "costume": "slick black hair, mustache, red `kit: egy`",
+  "shape": "(1.0)",
+  "code": "code/engine/chars/charparts.ts → LOOKS['mesir2'], SHAPES['mesir2']"
+ },
+ {
+  "id": "mesir3",
+  "role": "Egypt-style #17 (team-mate)",
+  "age": "adult man",
+  "costume": "slick hair, red `kit: egy`",
+  "shape": "(1.0)",
+  "code": "code/engine/chars/charparts.ts → LOOKS['mesir3'], SHAPES['mesir3']"
+ },
+ {
+  "id": "kipermsr",
+  "role": "Egypt-style goalkeeper #1",
+  "age": "adult man",
+  "costume": "slick black hair, green keeper kit (`kit: gk`)",
+  "shape": "wide (1.08), tall (1.08)",
+  "code": "code/engine/chars/charparts.ts → LOOKS['kipermsr'], SHAPES['kipermsr']"
+ },
+ {
+  "id": "argb",
+  "role": "Argentina-style #7 (team-mate)",
+  "age": "adult man",
+  "costume": "mullet, `kit: arg` number 7",
+  "shape": "(1.0)",
+  "code": "code/engine/chars/charparts.ts → LOOKS['argb'], SHAPES['argb']"
+ },
+ {
+  "id": "wasit_r1",
+  "role": "Referee",
+  "age": "adult man",
+  "costume": "black-grey referee shirt with pocket + gold badge (`kit: ref`), black shorts",
+  "shape": "(1.0)",
+  "code": "code/engine/chars/charparts.ts → LOOKS['wasit_r1'], SHAPES['wasit_r1']"
+ },
+ {
+  "id": "bedulmsr",
+  "role": "Bedul as Egypt #2 (Messi v2: the one who fakes the mother voice)",
+  "age": "adult man",
+  "costume": "Bedul face (pompadour, glasses, no beard) in the red `kit: egy` number 2",
+  "shape": "wide (1.06)",
+  "code": "code/engine/chars/charparts.ts → LOOKS['bedulmsr'], SHAPES['bedulmsr']"
+ },
+ {
+  "id": "podA",
+  "role": "PODCAST SEMINGGU host A, the one asking \"bangun jam berapa?\" (\"Subuh jam 10 bawa obor\"; generic toon, never a likeness)",
+  "age": "adult man",
+  "costume": "black crop, black tee with a small yellow ribbon mark (`print: mark`), black trousers, watch, studio headphones (`phones`)",
+  "shape": "broad round face, very wide (1.24)",
+  "code": "code/engine/chars/charparts.ts → LOOKS['podA'], SHAPES['podA']"
+ },
+ {
+  "id": "podB",
+  "role": "PODCAST SEMINGGU host B, curls + glasses",
+  "age": "adult man",
+  "costume": "black curly hair, thick frames (`specs`), black tee with a psychedelic print (`psyche`), watch, headphones (`phones`), white shoes",
+  "shape": "round, very wide (1.2)",
+  "code": "code/engine/chars/charparts.ts → LOOKS['podB'], SHAPES['podB']"
+ },
+ {
+  "id": "podC",
+  "role": "Guest C, the storyteller who \"subuh jam 10\"",
+  "age": "adult man",
+  "costume": "slick black hair, army-green jacket (`flannel` + `utility` pockets) over a white tee, black trousers, headphones (`phones`)",
+  "shape": "oval (1.04 w)",
+  "code": "code/engine/chars/charparts.ts → LOOKS['podC'], SHAPES['podC']"
+ },
+ {
+  "id": "podCh",
+  "role": "Guest C in the cutaways (bedroom, kampung)",
+  "age": "adult man",
+  "costume": "= `podC` face, black peci, white koko/gamis (`koko`), white trousers, brown sandals; carries the obor (`obor: true`)",
+  "shape": "oval (1.04 w)",
+  "code": "code/engine/chars/charparts.ts → LOOKS['podCh'], SHAPES['podCh']"
+ },
+ {
+  "id": "warga1",
+  "role": "Kampung neighbour walking to subuh",
+  "age": "adult man",
+  "costume": "black peci, mint koko, plum sarung (`sarung`), part hair",
+  "shape": "(1.06 w)",
+  "code": "code/engine/chars/charparts.ts → LOOKS['warga1'], SHAPES['warga1']"
+ },
+ {
+  "id": "warga2",
+  "role": "Older kampung neighbour",
+  "age": "older man",
+  "costume": "grey part hair, white kopiah, cream koko, blue sarung, mustache",
+  "shape": "(0.97)",
+  "code": "code/engine/chars/charparts.ts → LOOKS['warga2'], SHAPES['warga2']"
+ },
+ {
+  "id": "monH",
+  "role": "MONYET podcast: green cap + glasses (opens the topic, answers \"kuli\" first; generic toon, never a likeness)",
+  "age": "adult man",
+  "costume": "dark-green cap with a white band, glasses, black tee with a white scrawl print, watch, headphones (`phones`)",
+  "shape": "(1.12 w)",
+  "code": "code/engine/chars/charparts.ts → LOOKS['monH'], SHAPES['monH']"
+ },
+ {
+  "id": "monT",
+  "role": "MONYET podcast: the older one, skull tee",
+  "age": "older man",
+  "costume": "black crop, black tee with an orange-sun skull + crossed bones print (`print: skull`, no lettering), headphones",
+  "shape": "broad round face, very wide (1.26)",
+  "code": "code/engine/chars/charparts.ts → LOOKS['monT'], SHAPES['monT']"
+ },
+ {
+  "id": "monG",
+  "role": "MONYET podcast: the storyteller, long hair + glasses",
+  "age": "adult man",
+  "costume": "black long hair (`gondrong`), thick frames (`specs`), black tee with a small square mark (`print: box`), watch, headphones",
+  "shape": "oval (1.04 w)",
+  "code": "code/engine/chars/charparts.ts → LOOKS['monG'], SHAPES['monG']"
+ },
+ {
+  "id": "monP",
+  "role": "MONYET podcast: white kopiah + beard",
+  "age": "adult man",
+  "costume": "white kopiah, maroon long-sleeve koko, beard + mustache, watch, headphones",
+  "shape": "(1.08 w)",
+  "code": "code/engine/chars/charparts.ts → LOOKS['monP'], SHAPES['monP']"
+ },
+ {
+  "id": "monGs",
+  "role": "= monG at school (flashback)",
+  "age": "teen",
+  "costume": "monG face/hair/glasses in the SMA uniform (white shirt, grey trousers)",
+  "shape": "(1.04 w)",
+  "code": "code/engine/chars/charparts.ts → LOOKS['monGs'], SHAPES['monGs']"
+ },
+ {
+  "id": "wanda",
+  "role": "= monT at school, plays \"Wanda\" who asks the riddle",
+  "age": "teen",
+  "costume": "monT face + crop in the SMA uniform",
+  "shape": "(1.26 w)",
+  "code": "code/engine/chars/charparts.ts → LOOKS['wanda'], SHAPES['wanda']"
+ },
+ {
+  "id": "monHs",
+  "role": "= monH at school",
+  "age": "teen",
+  "costume": "green cap + glasses in the SMA uniform",
+  "shape": "(1.12 w)",
+  "code": "code/engine/chars/charparts.ts → LOOKS['monHs'], SHAPES['monHs']"
+ },
+ {
+  "id": "monPs",
+  "role": "= monP at school",
+  "age": "teen",
+  "costume": "white kopiah, beard + mustache in the SMA uniform",
+  "shape": "(1.08 w)",
+  "code": "code/engine/chars/charparts.ts → LOOKS['monPs'], SHAPES['monPs']"
+ },
+ {
+  "id": "kuli1",
+  "role": "Construction worker leaning on the truck, chases the kids with an axe (`axe: true`, act `nyender`)",
+  "age": "adult man",
+  "costume": "black crop, off-white tee, olive work trousers, big arms, mustache",
+  "shape": "square jaw, wide (1.2)",
+  "code": "code/engine/chars/charparts.ts → LOOKS['kuli1'], SHAPES['kuli1']"
+ },
+ {
+  "id": "kuli2",
+  "role": "Construction worker on the cement bags",
+  "age": "adult man",
+  "costume": "straw hat, orange tee, big arms",
+  "shape": "(1.12 w)",
+  "code": "code/engine/chars/charparts.ts → LOOKS['kuli2'], SHAPES['kuli2']"
+ },
+ {
+  "id": "kuli3",
+  "role": "Construction worker on the cement bags",
+  "age": "adult man",
+  "costume": "red cap worn backwards (`capBack`), blue tee",
+  "shape": "(1.08 w)",
+  "code": "code/engine/chars/charparts.ts → LOOKS['kuli3'], SHAPES['kuli3']"
+ },
+ {
+  "id": "snC",
+  "role": "PODCAST SEMINGGU guest C, the horse-owner storyteller (\"Saya punya kuda, bapak punya anak\"; generic toon, never a likeness)",
+  "age": "adult man",
+  "costume": "wavy black hair (hairStyle: ikal), moustache + chin tuft, black long-sleeved tee with a red elbow patch, light-blue jeans, headphones",
+  "shape": "oval, slim (1.04)",
+  "code": "code/engine/chars/charparts.ts → LOOKS['snC'], SHAPES['snC']"
+ },
+ {
+  "id": "snA",
+  "role": "PODCAST SEMINGGU host A (couch, left)",
+  "age": "adult man",
+  "costume": "black crop, black tee, bare forearms, grey-blue shorts, black watch, headphones",
+  "shape": "broad round face, very wide (1.26)",
+  "code": "code/engine/chars/charparts.ts → LOOKS['snA'], SHAPES['snA']"
+ },
+ {
+  "id": "snB",
+  "role": "PODCAST SEMINGGU host B (couch, right)",
+  "age": "adult man",
+  "costume": "black curls + glasses, black tee, bare forearms, black shorts, dark ankle socks, white shoes, headphones",
+  "shape": "round, very wide (1.24)",
+  "code": "code/engine/chars/charparts.ts → LOOKS['snB'], SHAPES['snB']"
+ },
+ {
+  "id": "snCk",
+  "role": "C in the daydreams (no headphones, stands and walks)",
+  "age": "adult man",
+  "costume": "as snC",
+  "shape": "(1.04 w)",
+  "code": "code/engine/chars/charparts.ts → LOOKS['snCk'], SHAPES['snCk']"
+ },
+ {
+  "id": "snAk",
+  "role": "A in the daydreams",
+  "age": "adult man",
+  "costume": "as snA",
+  "shape": "(1.26 w)",
+  "code": "code/engine/chars/charparts.ts → LOOKS['snAk'], SHAPES['snAk']"
+ },
+ {
+  "id": "snBk",
+  "role": "B in the daydreams",
+  "age": "adult man",
+  "costume": "as snB",
+  "shape": "(1.24 w)",
+  "code": "code/engine/chars/charparts.ts → LOOKS['snBk'], SHAPES['snBk']"
+ },
+ {
+  "id": "bapakk",
+  "role": "The \"bapak\" who has a child but no horse",
+  "age": "middle-aged man",
+  "costume": "black peci, moustache, orange koko shirt, teal checked sarung",
+  "shape": "(1.14 w)",
+  "code": "code/engine/chars/charparts.ts → LOOKS['bapakk'], SHAPES['bapakk']"
+ },
+ {
+  "id": "anakk",
+  "role": "The bapak's child",
+  "age": "child",
+  "costume": "blue tee, red shorts, red shoes",
+  "shape": "small (scale 0.62)",
+  "code": "code/engine/chars/charparts.ts → LOOKS['anakk'], SHAPES['anakk']"
+ },
+ {
+  "id": "jokik",
+  "role": "The kid jockey",
+  "age": "child",
+  "costume": "red helmet with goggles (hat: joki), red + yellow racing silks (print: silks), white breeches",
+  "shape": "small (scale 0.66)",
+  "code": "code/engine/chars/charparts.ts → LOOKS['jokik'], SHAPES['jokik']"
+ },
+ {
+  "id": "salesm",
+  "role": "The car-showroom salesman",
+  "age": "adult man",
+  "costume": "slick hair, blue suit, red tie",
+  "shape": "(1.0 w)",
+  "code": "code/engine/chars/charparts.ts → LOOKS['salesm'], SHAPES['salesm']"
+ },
+ {
+  "id": "sentaur",
+  "role": "The centaur: upper body only (`noLegs: true`), put it on `horsePts(h).waist` of a `headless` horse",
+  "age": "adult man",
+  "costume": "long black hair, moustache + chin tuft, white suit waistcoat, red tie, watch",
+  "shape": "(1.12 w)",
+  "code": "code/engine/chars/charparts.ts → LOOKS['sentaur'], SHAPES['sentaur']"
  }
 ]

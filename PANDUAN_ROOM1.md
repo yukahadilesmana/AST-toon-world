@@ -1,0 +1,167 @@
+# Panduan Room 1 (baca ini dulu sebelum kerja)
+
+Ditulis 23 Des 2026 (ditambah 24 Des: pelajaran dari "Bedul Balapan"), merangkum cara kerja dan selera user di session "room 1", supaya session baru hasilnya sama.
+Kalau panduan ini beda dengan `SKILL.md`, ikuti panduan ini. Kalau user minta lain di chat, ikuti user.
+
+## 1. Cara ngobrol
+- Bahasa Indonesia santai (gue/lo), jawaban singkat.
+- Kasih update pendek tiap mau jalanin sesuatu yang agak lama.
+- Ada yang nggak jelas (kata di audio, siapa yang ngomong, logo): tanya dulu, sebut detiknya. Sudah jelas semua: langsung render (storyboard dibuat, dicek sendiri, disetujui sendiri, lalu render).
+- Video jadi: langsung kirim. Sesudah itu langsung bikin 3 thumbnail TikTok.
+
+## 2. Gaya video
+- 9:16, 1080×1920, 30 fps, HD. **Tanpa blur sama sekali** (dof 0 di semua key kamera).
+- Objek dan karakter detail dan bertekstur, garis tegas.
+- Warna kulit muka, tangan, dan kaki tiap orang **harus sama**.
+- Anatomi wajar: kaki dan lengan nggak boleh kelihatan patah atau nyilang aneh.
+- Video podcast: orang dan setup studio dibikin semirip klip aslinya, ditambah adegan animasi dari ceritanya, efek animasi, dan SFX.
+- Suara = audio klip kiriman user. Nggak pakai suara AI atau gambar AI. Semua gratis dan lokal.
+- Subtitle 1–3 kata, huruf kecil, **persis** yang diucapkan; kata kasar disensor (a***ng).
+- Tanpa SFX ketawa (ketawa asli di rekaman dibiarkan).
+- Buang: QR code, watermark akun/editor lain yang nempel di klip sumber, overlay donasi, judul/subtitle bawaan editor, watermark "SC: YT Podkesmas".
+- Teks bikinan sendiri di set pakai **"yapper studio"** (bukan "gas terus", bukan "setia rahayu").
+- Tulis **"finish"**, bukan "finis" (subtitle dan tulisan di set).
+- **Cerita harus masuk akal di tempatnya.** Balapan harus keliling satu putaran sirkuit (start, tikungan, lurusan, jembatan, tikungan pasir, finish), jangan di garis start terus.
+- **Tangan harus benar-benar memegang bendanya.** Gitar listrik: act `gitaris` (kiri di neck, kanan metik senar). Bendera: act `kibarb` (kepalan di samping kepala, tiang di dalam kepalan). Cek dari dekat sebelum render.
+- Logo/merek/tokoh asli hanya kalau user minta. Jangan pakai nama asli sebagai label di layar.
+- Tulisan tercetak jangan pernah di-mirror. Nggak ada anak kecil dalam konteks pernikahan.
+
+## 3. Thumbnail TikTok
+- 3 konsep, gaya poster film komedi Hollywood: cinematic, elegan, kelihatan mahal, tetap lucu.
+- Tulisan cuma yang penting, besar, dan kebaca di HP.
+- Aman TikTok (kanvas 1080×1920): teks dan muka di y 240–1500; hindari x>960 pada y 900–1600; ±22% bawah ketutup UI; grid profil memotong y 240–1680.
+- Cara bikin: render "plate" karakter/latar dari engine, lalu susun HTML/CSS/SVG → PNG pakai Playwright. Contoh: `scripts/thumbs_contoh/`.
+
+## 4. Sesudah kirim hasil
+Ingatkan: download (server sementara); kredit suara (nama file audio kiriman user) dan sumber podcast aslinya; nyalakan upload HD di TikTok.
+
+## 5. Aturan file dan privasi
+- Jangan hapus versi lama; nomor versi selalu naik; backup sebelum mengubah file.
+- Email pribadi user **jangan pernah** dikirim ke layanan luar atau ditulis di file/commit.
+
+## 6. Teknis (pelajaran dari room 1)
+- Set di shell yang sama sebelum `treel.py`:
+  `export TOON_BROWSER=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell`
+  (kalau nomor folder beda, cek `ls /opt/pw-browsers`).
+- Mesin 4 core / 16 GB: render 3 worker, kira-kira 1,1 detik per frame.
+- **Memori:** set berat (kits/balapan) makan 3–4,7 GB per renderer, jadi maksimal 3 renderer. Kalau lebih, gambar diam-diam jadi putih lalu hitam tanpa pesan error. Cek tiap potongan (`scripts/check/cek_rusak.py FILE START`), dan jalankan still/tes di samping render lewat `scripts/jaga.py` (berhenti sendiri kalau memori mepet).
+- Render penuh: `scripts/render_par.py 3 PROJECT` (12 potongan, disambung, ditambah suara + musik). Contoh antrean potongan kecil: `scripts/render_potongan_contoh.sh`.
+- Sambung potongan revisi tanpa encode ulang: `scripts/sambung_p.py LAMA.mp4 START FOLDER_POTONGAN KELUARAN.mp4` (tiap gambar dibandingkan dengan sumbernya). Jam potongan beda-beda bikin durasi salah: `scripts/seragam.py`.
+- Still cepat: `engine/stills_par.mjs` (frame pilihan) dan `engine/draf.mjs` (tiap N frame). Rancang kamera drone/kejar-kejaran dulu di peta 2D: `scripts/peta/cam.py`.
+- 4K asli: `--scale=2`, sekitar 11–12 detik per frame per renderer (film 84 detik ±2,5–3,5 jam dengan 3 renderer). Kirim HD dulu, 4K hanya kalau user minta.
+- Perbaikan sebagian: `scripts/patch_par.py PROJECT OUTDIR a-b,...` lalu `scripts/splice.py PROJECT PATCHDIR OUT.mp4 --verify`.
+  Potongan mulai/berakhir di keyframe chunk lama; hard-link chunk lama ke folder hash yang baru.
+- Jangan render still 3D atau ekspor poster saat worker video jalan (kehabisan memori).
+- Shot pertama tiap beat harus mulai di frame kamera pindah (`span(beat)[0]*30`), bukan `Math.round(t*30)`.
+- Aksi guling: `roll` 0,76–1,36 supaya kepala nggak tenggelam. Papan tulisan kasih lebar lebih ±20%. Panah: cek ujungnya kena benda yang dimaksud.
+- Cek hasil sebelum kirim: `scripts/check/` (`chunk_sheet.py` frame tiap 0,5 dtk, `runtun.py` frame berurutan di pergantian adegan, `kedip.py` glitch 1 frame, `tiga.py`, `besar.py`, `kembar.py`, `check_av.py` sinkron suara). Loudness sekitar −14 LUFS.
+- Sebagian script di `check/` dan `thumbs_contoh/` masih berisi path proyek lama; sesuaikan dulu.
+- Katalog karakter: `library/characters/CHARACTERS.md`. Katalog set: `library/environments/ENVIRONMENTS.md`.
+
+## 7. Siapkan session baru
+1. Pasang repo ini (branch `claude/room1-animasi`), lalu `ln -sfn <folder repo> ~/.claude/skills/ast-toon-world`.
+2. `python3 ~/.claude/skills/ast-toon-world/scripts/treel.py setup`; kalau paket engine belum ada, `setup --install` (±600 MB).
+3. Transkripsi di room 1 pakai faster-whisper (model diunduh dari huggingface.co; host ini sudah diizinkan di environment user).
+
+## 8. Room 1, 2, dan 3 sudah digabung (24 Des 2026)
+Branch `claude/ustadz-majelis` memuat kerjaan ketiga room. Nama yang bentrok: versi room 1/3 dapat akhiran `_r1`
+(karakter `bedulsma gbA gbB gbC gbD topi ustA wasit`, gerakan `doa kartu`, print `retro`); `kits/sekolah` versi mereka jadi `kits/sma`.
+Gitar: `strum` = gitar umum (versi room 3), `gitaris` = gitar listrik Bedul di balapan (versi room 1, tangan `petik_r1`).
+**Sync antar room: ikuti `SYNC.md`** (ambil sebelum kerja, kirim sesudah ada hal baru).
+Video lama room 2 pakai `FEET_AT_ZERO = true` di `takes.ts` supaya kameranya tidak berubah; video baru tidak perlu.
+Kalau ganti nama karakter atau gerakan, cari nama lamanya di semua `kits/` juga (poster, kursi, kartu). Cara cepat nemuin yang kelewat: render 3 gambar storyboard video lama di versi lama dan versi gabungan, lalu bandingkan.
+
+## 9. Standar kualitas (wajib, samakan dengan hasil Room 1)
+- Patokan: studio `kits/taburai` + karakter `tbA` / `tbB` / `tbC`. Dites 23 Des di session lain: tekstur dan detailnya setara frame Room 1
+  (look `lite`, TOD `'day'` bawaan template, `dof: 0` di key kamera).
+- Karakter baru: `hd: true` (lapisan lukis `chars/hd*.ts`), rambut bergaris, detail baju, tangan dan sepatu. Kalau duduk, kaki lengkap kelihatan.
+- Set baru: tekstur canvas (kain, karpet, dinding, kayu) seperti `kits/taburai/draw.ts`; perabot jangan warna polos rata; poster dan prop detail.
+- Belum cukup: set polos, karakter datar tanpa kaki, orang kecil di tengah ruangan kosong.
+- Di tes, `--look full` bikin garis dobel tebal di kepala karakter HD berambut panjang; pakai `lite` kecuali sudah dicek.
+- Sebelum render penuh: render satu still per adegan, zoom, bandingkan dengan patokan.
+
+## 10. Pelajaran dari video "reuni di warung kopi" (23 Des 2026)
+- Posisi di meja podcast: **Bedul di kanan, mantannya di kiri** (permintaan user), di video dan di thumbnail.
+- Kata serapan dari bahasa Inggris ditulis pakai ejaan Inggris di subtitle (focus, team, surprise, moment).
+- Kamera bebas per adegan (`kam.ts` + tabel `look.ts`): semua set, staging, cahaya, dan kamera baca satu tabel waktu, jadi pindah adegan selalu di frame yang sama.
+- Alat cepat di `scripts/cepat/`: `foto.mjs` (still banyak frame, bundle sekali), `render.mjs` (render per 72 frame, 3 browser, 1.800 frame ±35 menit, potongan jadi bisa langsung dicek),
+  `cek_potong.py` (sheet + deteksi frame rusak), `cek_akhir.py` (sinkron suara, kedip, frame kosong).
+- Lengan tampak depan yang tangannya dekat dada, leher, atau mulut: pakai `siku()` di `rig.tsx`, jangan `armIK` (kelihatan patah).
+- Warna yang harus tetap kuat (tulisan emas, hati, spanduk) pakai material tanpa cahaya; tulisan emas di tembok terang butuh papan gelap di belakangnya.
+- SFX dan musik: tahan pita 260–4400 Hz waktu orang ngomong (±8 dB), hasil akhir −14 LUFS, lalu transkrip ulang mix-nya buat mastiin semua kata masih kebaca.
+- Render di belakang layar kepotong kalau lewat batas waktu bawaan (30 menit): kasih `timeout` paling panjang, dan selalu render per potongan supaya yang sudah jadi nggak hilang.
+- Pita atau asap yang "kesedot" ke hidung: kecilin lebarnya sampai hilang, jangan cuma dipendekin (sisa pendeknya jadi bentuk aneh di pipi).
+- Sinar lampu sorot ditaruh di belakang papan tulisan, jangan di depannya (tulisan jadi abu-abu).
+- Garis tepi rambut HD harus ngikutin bentuk rambut: fungsi rambut manggil `inkEdge(P)` dengan path-nya sendiri. Dulu yang ditebelin lingkaran kepalanya, jadi kelihatan nembus rambut dari belakang (sudah diperbaiki di `hdpaint.ts`, `hdgrind.ts`, `hdcr7.ts`).
+- Pose buat poster: act `pipi` (dua tangan nempel di pipi) + ekspresi `teriak` (mulut nganga lebar). Di poster kopi muncrat, mic dipindah rendah ke depan panci (`tanpaMik: 'LR'` + `MikMeja`) supaya muka nggak ketutup.
+- Thumbnail gaya poster film komedi: pakai `scripts/thumbs_contoh/poster_alat.py` (judul emas dan putih, mahkota, cipratan kopi, tumpukan koin / biji kopi / hati retak, petir, cek area aman TikTok), `poster_senja.py` (langit biru jadi senja), `poster_pisah.py` (pisahin orang dari latar biar bisa dikasih cahaya tepi). Urutannya: muka besar di atas, judul 2 baris di y 1050 sampai 1500, bagian bawah diisi tumpukan benda yang nyambung sama ceritanya, jangan dibiarin gelap kosong.
+- Bintang kilau dan cipratan jangan nutup huruf judul. Tulisan gedung yang kena bayangan diterangin dulu biar kebaca.
+- Megang gitar (koreksi user, 24 Des): act `strum` + `guitar: true` sekarang pose gitaris beneran dilihat dari depan: badan gitar di perut, leher gitar naik ke kanan layar, tangan di leher mencengkeram dari bawah (jari di depan leher, jempol nongol di atas), tangan satunya megang pick di atas senar, ada tali gitar. Jangan pernah balik ke pose lama (leher ke kiri, lengan nyilang di dada, siku ke atas). `pointUp: 1` = lagi loncat, `lf` kelipatan 6,4 = pas jreng.
+- Kabel gitar di `TembokPunk`: ujungnya (`colok`) harus ikut gitarnya. Buat act `gitaris` pakai `colokGitaris(p, cam)` tiap frame, biar tetap nyolok waktu orangnya loncat.
+- Orang megang alat (gitar, mic, HP): atur kamera supaya **kedua tangannya ada di atas subtitle**, dan petir / not / asap nggak nutup tangan, alatnya, atau muka.
+- Sebelum kirim, zoom frame pertama tiap adegan dan cek cara tiap orang megang barang; salah pegang di detik pertama langsung kelihatan.
+- Orang yang berdiri rapat jangan pakai pose tangan rentang (`pesawat`, `sorak`): tangannya nutupin muka orang di sebelahnya. Buat yang mabuk wangi / kesengsem pakai act `kasmaran` (dua tangan nempel di pipi, badan ngayun pelan, kaki ngegantung).
+
+## 11. Pelajaran dari video "Ronaldo di Tebet" versi HD (24 Des 2026)
+- Set baru `kits/tebet` (studio GRIND BALL, stadion final + Euro 2016, lapangan kampung PSPT, truk kampanye) dan orangnya di `chars/hdtebet.ts`: daftar lengkap di `library/`. Penonton stadion dipanggang dulu jadi gambar (`scripts/cepat/bake_penonton.mjs`), jadi 200 orang tetap ringan.
+- **Cek kedip sebelum render, 1 detik:** `cd engine && npx tsx --tsconfig src/videos/<slug>/tsconfig.json src/engine/check/loncat.ts`. Nemuin pose / muka / layar yang berubah cuma 1–3 frame sebelum atau sesudah pindah adegan, dan orang atau barang yang loncat. Obatnya: jepit waktu pose ke frame potongannya (fungsi `jepit` di `stage.ts` video ini). Sekarang juga nemuin **badan yang balik arah 1–3 frame** (depan / samping / belakang): arah badan dipilih mesin dari gerakan orangnya, jadi orang yang goyang kiri-kanan bisa berkedip pas balik arah. Obatnya: kasih `view: 'front'` (atau `'side'` + `dir`) di detik itu.
+- **Cek kedip sesudah render, dua alat:** `python3 scripts/check/kilat.py DIR|VIDEO` (benda atau warna yang muncul / hilang satu frame, tahan gerakan) dan `python3 scripts/check/kedip_halus.py DIR|VIDEO` (cahaya, tembok, lantai yang kedip halus). Dua-duanya masih nunjuk tangan dan kaki yang cepat: lihat frame-nya, jangan langsung render ulang.
+- **Jebakan cahaya di lantai:** bidang cahaya / stiker di lantai atau tembok jangan ikut grup yang goyang (mobil, truk) dan kasih jarak 3–5 cm. Contoh nyata: cahaya sirine di `y 0.012` ikut goyangan ±0.012, pas di titik terbawah dia masuk ke rumput dan hilang satu frame. Render ulang frame-nya sebagai gambar diam: kalau tetap rusak, sumbernya set, bukan kompresi.
+- **Perbaikan sebagian:** render ulang potongan yang rusak saja ke `DIR/tambal` (`render.mjs … DIR/tambal 3 72 a-b`), satu adegan penuh dari potongan ke potongan, lalu `scripts/cepat/gabung.py DIR MIX OUT` yang pakai tambalannya. Tiap rentang `a-b` dikerjakan satu worker: pecah jadi beberapa rentang (`765-807,808-850,…`) biar 3 worker kepakai.
+- **Ukuran file:** set HD di crf 17 = 25 Mbit/s (270 MB untuk 88 detik). `highlight.py … 48 20` (crf 20) kelihatan sama di HP dan sepertiga lebih kecil.
+- **Tokoh thumbnail tanpa render 3D:** `node scripts/thumbs_contoh/tokoh.mjs FOLDER/hero all DAFTAR.ts SLUG FOLDER/fontpkg` menggambar tokoh dan barang langsung dari kode karakter: transparan, 3220 px, 30 gambar dalam 10 detik. Contoh daftar `tokoh_ronaldo_hd.ts`, tata letak `poster_ronaldo_hd.py` (salin jadi `FOLDER/poster.py`), lalu `poster_alat.py FOLDER a b c v1`. Ukur dulu tinggi rambut dan dagu tiap tokoh; judul 900 px lebar, `cx` −24, atas kepala minimal y 290.
+- **Lihat gerak sebelum render penuh:** `scripts/cepat/pratinjau.mjs` (tiap 4 frame, seluruh video ±10 menit) + `lembar_gerak.py` (sheet per adegan). Masalah yang cuma kelihatan waktu bergerak: subtitle nutup muka di awal kamera naik, tulisan jam bolak-balik, barang meja terbang ke muka.
+- Kamera naik dari bawah (stadion, truk): di frame pertamanya muka orang harus sudah di atas garis subtitle (y 0,70). Kurangi miringnya, jangan geser subtitle.
+- Suara: `scripts/cepat/campur.py VOICE SFX OUT -4 8 -14 words.tsv` → efek turun waktu orang ngomong, dan tiap kata minimal 11 dB di atas efek (kata pelan di tengah sorakan tetap jelas).
+- Highlight di depan + rewind + PLAY: `scripts/cepat/highlight.py MASTER MIX A B OUT` (A dan B = frame potongan kamera).
+- Pose toa pakai `toahd` (muka nggak ketutup corong), orang tergeletak pakai `lie: 1, rebah: .05`, kartu efek yang harus selebar layar pakai `lebar` (meter).
+
+## 12. Pelajaran dari video "Malu sama Haji Bolot" versi HD (24 Des 2026)
+- Studio Podcast Seminggu = `kits/taburai` (sofa biru, ON AIR, TV). User lebih suka studio ini daripada studio papan lubang yang lama. Set cerita lain di `kits/bolot`, orangnya di `chars/hdbolot.ts`: daftar lengkap di `library/`.
+- **Kalimat sensitif:** user minta bagian itu cuma pakai tanda tanya, jadi dibuat dunia khusus berisi tanda tanya 3D (`TNY`). Jangan pernah digambar harfiah.
+- **Satu daftar potongan** (`story/kam.ts`: nama, frame, titik tengah, lebar meter, sudut) dibaca kamera dan staging, jadi pindah tempat selalu jatuh di frame yang sama. Gerak kamera cepat pakai `ease: 'cepat'`, titik tengah boleh fungsi waktu (geser ke jendela pas ada yang lewat).
+- **Warna jam (malam, fajar, pagi) harus dipasang saat bahan dibuat**, bukan cuma di loop tiap frame: kalau tidak, frame pertama tiap potongan render warnanya siang dan kelihatan kedip di sambungan. Obatnya `nd()` + `nada()` di `kits/bolot/bolot.tsx`.
+- **Adegan ramai di 9:16:** kamera agak dari atas (`el` 13-14), pemeran utama di tengah belakang, orang lain menyebar ke dalam (z), bukan ke samping. Orang tidur atau barang di depan taruh di bawah garis subtitle.
+- Isi sepertiga bawah layar dengan barang cerita (ayam, barbel kecil, meja kopi) biar tanahnya nggak kosong.
+- Latar yang dekat kamera pakai gambar datar resolusi tinggi, jangan bola langit: bola langit jadi kelihatan blur.
+- **`loncat.ts` sekarang juga cek ANGKA:** sudut, ukuran, atau bukaan benda yang melenceng 1-2 frame, paling sering di frame pertama sesudah potongan. Contoh nyata: getaran `exp(-(t - t0) * 6)` kepakai SEBELUM `t0`, kalender miring 95 derajat selama satu frame. Obatnya `t < t0 ? 0 : ...`. Jalankan sebelum render, 1 detik.
+- Pose yang mulai tepat di potongan masih bercampur 6 frame dengan pose sebelumnya (tangan bisa hilang di balik badan). Mulai posenya sekitar 0,2 detik SEBELUM potongan kalau orangnya harus langsung siap, dan jangan ganti pose di awal gerakan jatuh.
+- Benda yang muter di sekitar kepala: taruh di atas kepala, jangan lewat depan muka.
+- Poster: latar kosong = still dari salinan cerita sementara (`engine/src/videos/<slug>_latar`, orang dan efek dikosongkan, subtitle dikosongkan), hapus salinannya sesudahnya. Contoh daftar `tokoh_bolot_hd.ts`, tata letak `poster_bolot_hd.py` (tumpukan barang cerita di bawah = fungsi `tumpuk`).
+
+## 13. Pelajaran dari video podcast sofa lantai "bhap" (25 Des 2026)
+- Set dan orangnya: `kits/bhap` + `chars/hdbhap.ts` (studio sofa toska, jalan tol + mobil atap terbuka, minimarket, HP raksasa, pojok bayi, teriakan huruf 3D). Daftar lengkap di `library/`.
+- **Waktu kata dari Whisper sering kecepetan 0,3-0,7 detik sesudah jeda.** Kalau dipakai mentah, subtitle dan ledakan muncul duluan dari teriakannya. Jalankan `python3 scripts/check/mulai_kata.py VOICE.wav story/timeline.ts` sebelum bikin staging dan SFX, betulin awal katanya dulu.
+- Efek suara teriakan / ledakan paling keras 4-6 dB di atas suara orangnya, jangan lebih: kalau 10 dB, waktu dinormalkan ke -14 LUFS omongannya jadi kecil. Kata yang pelan dinaikkan pelan-pelan per kata (maksimal +6 dB) sebelum di-mix. Minimal 2 dB, rata-rata 12 dB di atas efek + musik.
+- User minta potongan (menit sekian sampai sekian): potong dan sambung suaranya dulu, cek sambungannya, baru hitung waktu kata dari suara hasil potongan.
+- Kata yang ejaannya ditentukan user (contoh "BHAPPPPP", "VHOOOMB") ditulis persis begitu di subtitle, huruf 3D, dan thumbnail.
+- Foto orang yang dikirim user dipakai buat ciri khasnya saja (topi, jaket, kumis, barang yang dipegang), jadi tokoh bola yang ramah. Nama asli jangan ditulis jadi label.
+- Orang yang pakai topi atau baju bertulisan jangan di-`flipF` (logo topinya kebalik): pakai act `pointL`.
+- Huruf raksasa 3D lebarnya maksimal 86 % layar, kalau lebih huruf terakhirnya kepotong. Tanda tanya 3D: tinggi 0,24-0,3 dan jangan lewat tepi atas.
+- Sebelum kirim, lihat semua sheet khusus buat nyari **benda yang nutup muka atau mulut**: bunga, hati, awan bau, badge 99+, dan piala di tangan orang sebelahnya. Bunga di adegan berdua pakai `bungaB` (lewat di belakang kepala), awan bau taruh di sisi yang kosong, piala diturunin (`pointUp` negatif).
+- Dunia HP raksasa (`HapeSet`) punya penonton bawaan. Kalau cuma butuh HP-nya: `penonton: false`, kalau nggak ada orang nyasar di pinggir layar.
+- Frame terakhir video: semua orang harus utuh di layar dan mukanya kelihatan (jangan pose `tutup`, jangan zoom terlalu dekat).
+- Subtitle jangan nimpa tulisan besar di barang (misalnya dus popok): geser barangnya ke bawah garis subtitle.
+- Lihat hasil render sambil render masih jalan: `python3 scripts/check/lihat_potongan.py DIR OUT.jpg 196 14 0-419:6`, terus zoom frame yang mencurigakan (`380 6 n1,n2,…`). Sesudah menambal: `batas.py VIDEO n1,n2,…` buat ngecek pinggir tambalannya nggak loncat.
+- Poster mobil: orangnya digedein 1,4x dibanding mobilnya (`LOOKS.<id>.scale` di salinan cerita sementara), kamera dari depan samping rendah, jadi muka besar dan lampu + pelek mobil tetap kelihatan di atas judul.
+- **Siapa yang ada di adegan = siapa yang lagi ngomong "gue"** (user pernah minta revisi karena ini). Obrolan podcast sering main peran, jadi sebelum bikin adegan cerita lihat klip aslinya per kalimat: `scripts/check/siapa_ngomong.py CLIP TIMELINE.ts OUT.jpg A B STEP COLS --potong … --crop …` (gambar klip + subtitle + nama adegan). Kalau pembawa acara yang niruin salah satu orang, yang digambar orang yang ditiru. Masih ragu: tanya, sebut detiknya.
+- Revisi kecil: render cuma adegan yang diminta (`render.mjs … a-b,c-d` ke `vN/tambal`, potongan lama di-hardlink), terus `scripts/check/beda_versi.py LAMA BARU a-b,c-d` buat buktiin bagian lain nggak berubah. Orang diganti = cek lagi rambut panjang di lantai/tumpukan dan pinggir layar.
+- Poster baru: bingkai emas ukir, wallpaper, cincin zigzag, tumpukan kubus huruf / dus / asap: `scripts/thumbs_contoh/tokoh_bhap.ts` + `poster_bhap.py`.
+
+## 14. Pelajaran dari video "Wancoy jadi MC" (25 Des 2026)
+- Studio lesehan dinding anyaman, panggung festival, backstage, brankas, dan panggung kuis = `kits/mc`, orangnya di `chars/hdmc.ts` + `chars/topengmc.ts` (topeng karet yang bisa dikupas): daftar lengkap di `library/`.
+- **Tokoh publik di cerita:** netral dan ramah, cuma main hal yang memang diucapkan di podcast. Nggak ada label nama di layar.
+- **Lampu sorot jangan di depan muka:** bidang cahayanya taruh sedikit di belakang orangnya. Di depan, mukanya jadi kuning tembus pandang.
+- **Dua permukaan jangan persis di bidang yang sama** (pintu di kusen, papan di meja): di satu sudut kamera barangnya hilang jadi putih. Kasih jarak minimal 2-3 cm.
+- **Layar yang ganti gambar** pakai dua kepingan yang jatuh (`Lipat` di `kits/mc/mc.tsx`), bukan dipipihkan: kalau dipipihkan, layarnya kosong gelap 3 frame dan kelihatan kayak kedip.
+- Tulisan di layar panggung harus muat di gambar: `pas(n, key)` di `stage.ts` video ini mengecilkan dan menggeser tulisannya sesuai lebar kamera tiap potongan.
+- Subtitle ada di y 0,69: angka papan skor, tulisan meja, dan tulisan ledakan jangan di garis itu. Geser titik tengah kameranya di `kam.ts`.
+- Lantai harus dipanjangin sampai di belakang kamera, kalau tidak ada garis langit di tepi bawah waktu kamera mundur.
+- Cache build Remotion (`engine/node_modules/.cache/webpack`) bisa membengkak sampai 16 GB. Hapus isinya yang lama kalau disk penuh; aman, dibuat ulang otomatis.
+- **Tanda baca nyasar di subtitle** ("presiden loh,"): `treel.py timeline` sekarang ngasih tahu kalau ada subtitle yang berakhir koma/titik atau pakai huruf besar. Bersihin di `plan.json` sebelum render.
+- Efek kecil di atas kepala (spiral pusing, bintang) jangan nutup huruf di layar panggung: taruh di samping kepala.
+- **Poster, orang megang papan:** pakai pose `gotong` lalu tukar gambar kotaknya (`tersangka()` di `tokoh_wancoy_mc.ts`), jangan nempel jari di papan, nanti tangannya jadi empat. Barisan belakang berdiri di undakan (`undak()` di `poster_wancoy_mc.py`), jangan melayang.
+- **Poster, latar di samping judul harus polos:** potongan huruf dari kotak atau kaos di belakang judul bikin judulnya susah dibaca. Gelapin latarnya mulai lebih atas, atau tutup celah antar kata.
+- **Subtitle kecepetan, benerin sebelum render:** jalankan `scripts/check/mulai_kata.py`, lalu isi `plan.json` → `"mulai": {"70": 24.8}` (nomor kata dari `work/words_index.txt`, detik mulai yang benar). `treel.py timeline` menggeser subtitle dan mulut kata itu, potongan adegannya tetap. Di video ini ada 15 kata yang kecepetan 0,15-0,4 detik dan baru ketahuan sesudah videonya dikirim.
+- **Pose `pusing` (dua tangan di kepala) hilang di belakang kepala yang lebar** (`mcW`, `mcWm`): orangnya kelihatan kayak nggak punya tangan. Untuk kepala lebar pakai `pipi` (telapak di pipi, di depan muka).
+- **Cek semua pose sekali lihat:** `python3 scripts/check/semua_pose.py projects/<slug> VIDEO` bikin 1 gambar per pose (video ini 113 gambar = 4 lembar). Lembaran tiap 0,5 detik kurang cukup buat nemuin tangan yang hilang.

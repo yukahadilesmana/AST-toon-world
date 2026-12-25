@@ -13,6 +13,7 @@
 import React, {useMemo} from 'react';
 import * as THREE from 'three';
 import {lookToon} from '../../look/look';
+import {Overlay} from '../../render/overlay';
 import type {V3} from '../../core/clock';
 
 export type CarState = {p: V3; ry: number; roll: number; doorD: number; doorP: number; glass: number; shake: number; lights: number; radio: number};
@@ -360,8 +361,12 @@ const FLOOR: V3 = [-Math.PI / 2, 0, 0];
 const UNIT_SPH = typeof document === 'undefined' ? (null as any) : new THREE.SphereGeometry(1, 14, 10);
 const yawTo = (cam: THREE.Vector3, p: V3) => Math.atan2(cam.x - p[0], cam.z - p[2]);
 /** camera-facing (yaw only) plane */
-const Bill: React.FC<{p: V3; m: THREE.Material; w: number; h: number; cam: THREE.Vector3; k?: number; ro?: number; rz?: number}> = ({p, m, w, h, cam, k = 1, ro = 30, rz = 0}) =>
-  k <= 0.002 ? null : <mesh position={p} rotation={[0, yawTo(cam, p), rz]} scale={[w * k, h * k, 1]} material={m} renderOrder={ro}><planeGeometry args={[1, 1]} /></mesh>;
+/** camera-facing card; cards that ignore depth (comic pop-ups, sparkles) draw through the engine Overlay, after the lens blur, so they stay sharp */
+const Bill: React.FC<{p: V3; m: THREE.Material; w: number; h: number; cam: THREE.Vector3; k?: number; ro?: number; rz?: number}> = ({p, m, w, h, cam, k = 1, ro = 30, rz = 0}) => {
+  if (k <= 0.002) return null;
+  const card = <mesh position={p} rotation={[0, yawTo(cam, p), rz]} scale={[w * k, h * k, 1]} material={m} renderOrder={ro}><planeGeometry args={[1, 1]} /></mesh>;
+  return m.depthTest === false && ro >= 0 ? <Overlay>{card}</Overlay> : card;   // ro < 0 = layered behind the cast: stays in the world
+};
 
 // ---------- Rahayu (local +x forward, driver on +z) ----------
 export const Rahayu: React.FC<{m: KotaMats; c: CarState; f: number}> = ({m, c, f}) => {
