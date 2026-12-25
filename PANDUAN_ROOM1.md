@@ -173,6 +173,9 @@ Kalau ganti nama karakter atau gerakan, cari nama lamanya di semua `kits/` juga 
 - Hotel mewah: `kits/taksi/hotel.tsx`. Dari jauh pun kasih halaman, lampu, dan palem; depan kosong bikin murahan.
 - Benda yang tumbuh dari muka (hidung bohong) jangan nutup mata atau pipi orang sebelah: tumbuh dari samping muka, lewat di bawah kacamata dan di atas mulut. Di poster pakai kepala tampak samping.
 - Uang, kertas, dan pecahan kaca terbang rendah atau ke luar, jangan lewat depan muka.
+- Benda yang nempel di muka (hidung, janggut, kacamata) dilukis datar segaya mukanya (`hidungP`), bukan bola/silinder 3D: garis luarnya jadi sama tebal dan nggak kelihatan tempelan.
+- Gambar di dalam balon pikiran, plang, dan kartu dicek dari dekat ukuran penuh (pernah ada cincin putih motong tulisan). Huruf besar yang terbang mulai dari atas kepala, bukan dari depan muka.
+- Pose tangan yang nutup mata di satu dua frame (facepalm waktu marah) ganti `pusing` (tangan di samping kepala), atau `gaze: 'cam'` kalau tangannya di pipi.
 - Orang yang kaget sambil megang piring: bekuin di pose megangnya (`lf` tetap), jangan ganti pose, nanti piringnya jatuh.
 - Suara asli yang pelan: naikin per kata (sampai 11 dB) dan turunin efek di detik itu. `cek_bunyi` = selisih suara lawan efek per kata, minimal 4 dB.
 - Poster dari taksi: foto 3D di bola hijau (`sphereGeometry` + `BackSide`), potong pakai `scripts/thumbs_contoh/nyamar_key.py`, orangnya dari `poster_taksi.ts`.

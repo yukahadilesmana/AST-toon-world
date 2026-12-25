@@ -10,7 +10,7 @@ import {Rakit, taruh} from '../sekut/warung';
 import '../sekut/fx';
 import * as C from './gambarC';
 Object.assign(KATA, {ciut: ['HAH?!', '#ffffff', '#ffd23a', 420], prang: ['PRAAANG!!', '#ffffff', '#7ad0ff', 420], crot: ['TING!', '#fff27a', '#ffb21e', 400], ngeng: ['NGEEENG!!', '#fff27a', '#4ab8ff', 400], sreng: ['SRENGGG!', '#fff27a', '#ff7a1a', 400], ups: ['UPS!', '#ffffff', '#ff7ac0', 420], tuing: ['TUINGGG!', '#fff27a', '#ff9a3a', 400]} as typeof KATA);
-Object.assign(FXT, {pikir: {m: (v: number) => atas('txpk' + v, () => C.gelembungP(v % 10, v >= 10 ? 1 : -1)), w: 1900 / 1640, h: 1, top: true}, larangT: {m: () => atas('txlr', C.laranganT), w: 1, h: 1, top: true}, lampuI: {m: () => atas('txlp', C.lampuIde), w: 1, h: 1, top: true}, centang: {m: () => atas('txct', C.centangH), w: 1, h: 1, top: true}} as typeof FXT);
+Object.assign(FXT, {hidungP: {m: (v: number) => atas('txhp' + v, () => C.hidungP(v)), w: 1488 / 528, h: 1, top: true}, rantingP: {m: () => atas('txrp', C.rantingP), w: 900 / 640, h: 1, top: true}, pikir: {m: (v: number) => atas('txpk' + v, () => C.gelembungP(v % 10, v >= 10 ? 1 : -1)), w: 1900 / 1640, h: 1, top: true}, larangT: {m: () => atas('txlr', C.laranganT), w: 1, h: 1, top: true}, lampuI: {m: () => atas('txlp', C.lampuIde), w: 1, h: 1, top: true}, centang: {m: () => atas('txct', C.centangH), w: 1, h: 1, top: true}} as typeof FXT);
 void solid;
 /** a bent sheet: w x h, curled by k */
 const LG = new Map<string, THREE.BufferGeometry>();
