@@ -1037,6 +1037,7 @@ export function computePose(c: PersonP, f: number, view: View, dir: number, cam?
   else if (c.sit && c.sitX && view !== 'side') { p.lR = c.sitX === 2 ? [1.95, -3.5, 0.0, 0.45] : [-1.0, 0.75, 0.0, 0.3]; }   // OBOR: crossed legs (front)
   if (c.axe && c.act !== 'nyender') { const sw = Math.sin(f * 0.42 + s); p.aR = view === 'side' ? [2.75 + 0.25 * sw, 0.5, 0] : [2.55 + 0.15 * sw, 0.45, 0]; p.hR = 'fist'; }   // MONYET: axe raised overhead
   if (c.obor && c.act !== 'peer' && c.act !== 'torch') { p.aR = view === 'side' ? [2.2, 0.35, 0] : [2.45, 0.32, 0]; p.hR = 'fist'; }   // OBOR: torch held up while walking etc.
+  if (c.prop && c.prop.startsWith('gm') && p.hR === 'open') p.hR = 'grip';   // MANGAH: a thing in the hand is held, it never floats under an open palm (shock, shrug with a dipper)
   if (c.mic) {   // OBOR: corded handheld mic under the chin; side view: the near arm holds it out in front of the mouth
     if (view === 'side') { p.aR = L.mikBH ? armIK(0.19, 0.345, -1, 'side') : armIK(0.2, 0.43, -1, 'side'); p.hR = 'fist'; }
     else if (L.hat === 'hoodHD') { const q = siku(0.315, 0.165, 0.072, 0.318); if (c.mic === 'L') { p.aL = q.a; p.uvL = q.uv; p.hL = 'fist'; } else { p.aR = q.a; p.uvR = q.uv; p.hR = 'fist'; } }   // HAJI BOLOT HD: the fist stays below the hem of the hood
