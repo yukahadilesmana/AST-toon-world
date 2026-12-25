@@ -50,7 +50,7 @@ export const kotak = (s: V3, p: V3, r: V3 = [0, 0, 0], rd = 0) => { const g = rd
 export const pipa = (pts: V3[], r: number, n = 24, tutup = false) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p)), tutup), n, r, 10, tutup);
 export const silinder = (r0: number, r1: number, h: number, p: V3, r: V3 = [0, 0, 0], buka = false) => { const g = new THREE.CylinderGeometry(r0, r1, h, 32, 1, buka); g.applyMatrix4(new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(...r))); g.translate(...p); return g; };
 /** inner side of a wheel arch: the upper half of a tube along z */
-const ceruk = (r: number, h: number, p: V3) => { const g = new THREE.CylinderGeometry(r, r, h, 36, 1, true, Math.PI / 2 - 0.12, Math.PI + 0.24); g.rotateX(Math.PI / 2); g.translate(...p); return g; };
+export const ceruk = (r: number, h: number, p: V3) => { const g = new THREE.CylinderGeometry(r, r, h, 36, 1, true, Math.PI / 2 - 0.12, Math.PI + 0.24); g.rotateX(Math.PI / 2); g.translate(...p); return g; };
 export const cermin = (f: (s: 1 | -1) => THREE.BufferGeometry) => merge([f(1), f(-1)]);
 const keX = (g: THREE.BufferGeometry) => g.rotateY(Math.PI / 2);   // a lathe that looks to +z -> looks to +x
 
@@ -158,7 +158,7 @@ const sf90 = (): Bagian[] => { const B = badan(FG, [5, 6, 6, 5, 7, 7]), L: Bagia
 
 // ---------- wheels (look to +z) ----------
 type RodaP = {R: number; w: number; rim: number; tulisan: string; muka: () => HTMLCanvasElement; km: string; kaliper: string; hitam: boolean};
-const roda = (o: RodaP): {putar: Bagian[]; diam: Bagian[]} => { const {R, w, rim} = o, h = w / 2, lip = o.hitam ? () => warna('#23242c', 0.12, 0.6) : krom;
+export const roda = (o: RodaP): {putar: Bagian[]; diam: Bagian[]} => { const {R, w, rim} = o, h = w / 2, lip = o.hitam ? () => warna('#23242c', 0.12, 0.6) : krom;
   const sis: P2[] = [[rim - 0.002, h - 0.012], [rim + 0.012, h - 0.001], [lin(rim, R, 0.55), h], [R - 0.012, h - 0.012]], tap: P2[] = [[R - 0.012, h - 0.012], [R - 0.003, h - 0.024], [R, h - 0.045], [R, -h + 0.045], [R - 0.004, -h + 0.02], [rim + 0.01, -h]];
   const bibirV: P2[] = [[rim - 0.038, h - 0.062], [rim - 0.034, h - 0.044], [rim - 0.018, h - 0.036], [rim - 0.012, h - 0.006], [rim - 0.004, h + 0.002], [rim + 0.004, h - 0.003], [rim + 0.002, h - 0.014]], rf = rim - 0.036, z0 = h - 0.058, muka: P2[] = o.hitam ? [[0, z0 + 0.03], [0.05, z0 + 0.03], [0.07, z0 + 0.012], [rf * 0.55, z0 - 0.012], [rf * 0.85, z0 + 0.006], [rf, z0 + 0.02]] : [[0, z0 + 0.024], [0.034, z0 + 0.022], [0.046, z0 + 0.008], [rf * 0.55, z0 - 0.012], [rf * 0.85, z0 - 0.006], [rf, z0 + 0.004]];
   const baut = o.hitam ? null : merge(Array.from({length: 28}, (_, i) => { const a = i / 28 * Math.PI * 2, r = rim - 0.0255; return new THREE.SphereGeometry(0.0036, 8, 6).translate(Math.cos(a) * r, Math.sin(a) * r, h - 0.0385); }));
@@ -166,8 +166,10 @@ const roda = (o: RodaP): {putar: Bagian[]; diam: Bagian[]} => { const {R, w, rim
     {g: bubut(muka, 80, rf), m: () => gamL('v' + o.km, o.muka, o.hitam ? 0.5 : 1.1)}, {g: bubut(muka, 60, rf).translate(0, 0, -0.011), m: () => memo('vb' + o.km, () => lookToon({map: clamp(o.muka()), color: o.hitam ? '#4a4c58' : '#7d8494', alphaTest: 0.5, side: THREE.DoubleSide}))}, ...(baut ? [{g: baut, m: () => warna('#ffd98a', 0.3, 0.8)}] : [])] as Bagian[],
     diam: [{g: bubut([[0, z0 - 0.045], [rf * 0.98, z0 - 0.047]], 60, rf * 1.0), m: () => gam('cak' + o.kaliper, () => C.cakram(o.kaliper), 0.6)}]}; };
 let RAKIT: Partial<Record<Jenis, {badan: Bagian[]; roda: {putar: Bagian[]; diam: Bagian[]; p: V3; depan: boolean}[]}>> = {};
-export type Jenis = 'rahayu' | 'sf90';
-const rakit = (k: Jenis) => RAKIT[k] ?? (RAKIT[k] = (() => { if (k === 'rahayu') { const r = roda({R: 0.285, w: 0.19, rim: 0.214, tulisan: 'YAPPER STUDIO', muka: C.velgJala, km: 'r', kaliper: '', hitam: false}); return {badan: rahayu(), roda: [[1.11, 0.728], [1.11, -0.728], [-1.11, 0.728], [-1.11, -0.728]].map(([x, z]) => ({...r, p: [x, 0.285, z] as V3, depan: x > 0}))}; }
+export type Jenis = 'rahayu' | 'sf90' | 'lx';
+/** bodies and wheels made in other kits (kits/bhap/mobilL.ts registers the open wedge supercar 'lx') */
+export const LAIN: Partial<Record<Jenis, () => {badan: Bagian[]; roda: {putar: Bagian[]; diam: Bagian[]; p: V3; depan: boolean}[]}>> = {};
+const rakit = (k: Jenis) => RAKIT[k] ?? (RAKIT[k] = (() => { if (LAIN[k]) return LAIN[k]!(); if (k === 'rahayu') { const r = roda({R: 0.285, w: 0.19, rim: 0.214, tulisan: 'YAPPER STUDIO', muka: C.velgJala, km: 'r', kaliper: '', hitam: false}); return {badan: rahayu(), roda: [[1.11, 0.728], [1.11, -0.728], [-1.11, 0.728], [-1.11, -0.728]].map(([x, z]) => ({...r, p: [x, 0.285, z] as V3, depan: x > 0}))}; }
   const a = roda({R: 0.336, w: 0.25, rim: 0.272, tulisan: 'YAPPER STUDIO', muka: C.velgSF, km: 'f', kaliper: '#ffd60a', hitam: true}), b = roda({R: 0.346, w: 0.31, rim: 0.272, tulisan: 'YAPPER STUDIO', muka: C.velgSF, km: 'f', kaliper: '#ffd60a', hitam: true}); return {badan: sf90(), roda: [{...a, p: [1.22, 0.336, 0.86] as V3, depan: true}, {...a, p: [1.22, 0.336, -0.86] as V3, depan: true}, {...b, p: [-1.22, 0.346, 0.84] as V3, depan: false}, {...b, p: [-1.22, 0.346, -0.84] as V3, depan: false}]}; })());
 
 // ---------- the car ----------

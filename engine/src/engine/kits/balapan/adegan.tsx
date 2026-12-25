@@ -153,7 +153,7 @@ export const jelagaM = () => memo('AjelagaM', () => lookToon({map: rep(A.jelagaP
 
 // ---------- drivers behind the glass ----------
 export type SopirP = {who: Who; act: ActName; expr: Expr; k?: number; talk?: boolean};
-const DUDUK = {rahayu: {p: [-0.1, 0.49, 0.34] as V3, s: 0.545}, sf90: {p: [-0.1, 0.42, 0.3] as V3, s: 0.475}};
+const DUDUK = {rahayu: {p: [-0.1, 0.49, 0.34] as V3, s: 0.545}, sf90: {p: [-0.1, 0.42, 0.3] as V3, s: 0.475}, lx: {p: [0, 0.3, 0.34] as V3, s: 0.62}};
 /** flat HD figure in the seat, child of <Mobil v>; turns to the camera, shows its front, side or back */
 export const Sopir: React.FC<{v: MobilP; s: SopirP; cam: THREE.Vector3; f: number}> = ({v, s, cam, f}) => { const q = DUDUK[v.k], dx = cam.x - v.p[0], dz = cam.z - v.p[2], r = v.ry ?? 0, c = Math.cos(r), n = Math.sin(r), lx = dx * c - dz * n - q.p[0], lz = dx * n + dz * c - q.p[2], a = Math.atan2(lx, lz), view = Math.abs(Math.sin(a)) > 0.52 ? (lx > 0 ? 'front' : 'back') : 'side', dir: 1 | -1 = view === 'side' ? (lz > 0 ? 1 : -1) : 1, step = Math.floor(f / 4) % 6, m = solid(`sopir${s.who}${s.act}${s.expr}${view}${dir}${step}${s.k ?? 0}`, () => toonSprite({who: s.who, p: [0, 0, 0], act: s.act, expr: s.expr, lf: 40 + step * 4 + (s.k ?? 0), k: 1, talk: s.talk, seed: 3} as unknown as PersonP, 40 + step * 4 + (s.k ?? 0), view as 'front' | 'side' | 'back', dir, 430, 1.7, 2.1, 0.85, 2.02)); return <group position={q.p} rotation={[0, a, 0]} scale={q.s}><mesh geometry={G_PLANE} position={[0, 2.02 - 1.05, 0]} scale={[1.7, 2.1, 1]} material={m} layers={3} /></group>; };
 export type {Fx};

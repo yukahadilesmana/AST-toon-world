@@ -128,3 +128,14 @@ Kalau ganti nama karakter atau gerakan, cari nama lamanya di semua `kits/` juga 
 - Pose yang mulai tepat di potongan masih bercampur 6 frame dengan pose sebelumnya (tangan bisa hilang di balik badan). Mulai posenya sekitar 0,2 detik SEBELUM potongan kalau orangnya harus langsung siap, dan jangan ganti pose di awal gerakan jatuh.
 - Benda yang muter di sekitar kepala: taruh di atas kepala, jangan lewat depan muka.
 - Poster: latar kosong = still dari salinan cerita sementara (`engine/src/videos/<slug>_latar`, orang dan efek dikosongkan, subtitle dikosongkan), hapus salinannya sesudahnya. Contoh daftar `tokoh_bolot_hd.ts`, tata letak `poster_bolot_hd.py` (tumpukan barang cerita di bawah = fungsi `tumpuk`).
+
+## 13. Pelajaran dari video podcast sofa lantai "bhap" (25 Des 2026)
+- Set dan orangnya: `kits/bhap` + `chars/hdbhap.ts` (studio sofa toska, jalan tol + mobil atap terbuka, minimarket, HP raksasa, pojok bayi, teriakan huruf 3D). Daftar lengkap di `library/`.
+- **Waktu kata dari Whisper sering kecepetan 0,3-0,7 detik sesudah jeda.** Kalau dipakai mentah, subtitle dan ledakan muncul duluan dari teriakannya. Jalankan `python3 scripts/check/mulai_kata.py VOICE.wav story/timeline.ts` sebelum bikin staging dan SFX, betulin awal katanya dulu.
+- Efek suara teriakan / ledakan paling keras 4-6 dB di atas suara orangnya, jangan lebih: kalau 10 dB, waktu dinormalkan ke -14 LUFS omongannya jadi kecil. Kata yang pelan dinaikkan pelan-pelan per kata (maksimal +6 dB) sebelum di-mix. Minimal 2 dB, rata-rata 12 dB di atas efek + musik.
+- User minta potongan (menit sekian sampai sekian): potong dan sambung suaranya dulu, cek sambungannya, baru hitung waktu kata dari suara hasil potongan.
+- Kata yang ejaannya ditentukan user (contoh "BHAPPPPP", "VHOOOMB") ditulis persis begitu di subtitle, huruf 3D, dan thumbnail.
+- Foto orang yang dikirim user dipakai buat ciri khasnya saja (topi, jaket, kumis, barang yang dipegang), jadi tokoh bola yang ramah. Nama asli jangan ditulis jadi label.
+- Orang yang pakai topi atau baju bertulisan jangan di-`flipF` (logo topinya kebalik): pakai act `pointL`.
+- Huruf raksasa 3D lebarnya maksimal 86 % layar, kalau lebih huruf terakhirnya kepotong. Tanda tanya 3D: tinggi 0,24-0,3 dan jangan lewat tepi atas.
+- Poster baru: bingkai emas ukir, wallpaper, cincin zigzag, tumpukan kubus huruf / dus / asap: `scripts/thumbs_contoh/tokoh_bhap.ts` + `poster_bhap.py`.
