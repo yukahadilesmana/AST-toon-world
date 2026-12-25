@@ -147,3 +147,21 @@ Kalau ganti nama karakter atau gerakan, cari nama lamanya di semua `kits/` juga 
 - **Siapa yang ada di adegan = siapa yang lagi ngomong "gue"** (user pernah minta revisi karena ini). Obrolan podcast sering main peran, jadi sebelum bikin adegan cerita lihat klip aslinya per kalimat: `scripts/check/siapa_ngomong.py CLIP TIMELINE.ts OUT.jpg A B STEP COLS --potong … --crop …` (gambar klip + subtitle + nama adegan). Kalau pembawa acara yang niruin salah satu orang, yang digambar orang yang ditiru. Masih ragu: tanya, sebut detiknya.
 - Revisi kecil: render cuma adegan yang diminta (`render.mjs … a-b,c-d` ke `vN/tambal`, potongan lama di-hardlink), terus `scripts/check/beda_versi.py LAMA BARU a-b,c-d` buat buktiin bagian lain nggak berubah. Orang diganti = cek lagi rambut panjang di lantai/tumpukan dan pinggir layar.
 - Poster baru: bingkai emas ukir, wallpaper, cincin zigzag, tumpukan kubus huruf / dus / asap: `scripts/thumbs_contoh/tokoh_bhap.ts` + `poster_bhap.py`.
+
+## 14. Pelajaran dari video "Wancoy jadi MC" (25 Des 2026)
+- Studio lesehan dinding anyaman, panggung festival, backstage, brankas, dan panggung kuis = `kits/mc`, orangnya di `chars/hdmc.ts` + `chars/topengmc.ts` (topeng karet yang bisa dikupas): daftar lengkap di `library/`.
+- **Tokoh publik di cerita:** netral dan ramah, cuma main hal yang memang diucapkan di podcast. Nggak ada label nama di layar.
+- **Lampu sorot jangan di depan muka:** bidang cahayanya taruh sedikit di belakang orangnya. Di depan, mukanya jadi kuning tembus pandang.
+- **Dua permukaan jangan persis di bidang yang sama** (pintu di kusen, papan di meja): di satu sudut kamera barangnya hilang jadi putih. Kasih jarak minimal 2-3 cm.
+- **Layar yang ganti gambar** pakai dua kepingan yang jatuh (`Lipat` di `kits/mc/mc.tsx`), bukan dipipihkan: kalau dipipihkan, layarnya kosong gelap 3 frame dan kelihatan kayak kedip.
+- Tulisan di layar panggung harus muat di gambar: `pas(n, key)` di `stage.ts` video ini mengecilkan dan menggeser tulisannya sesuai lebar kamera tiap potongan.
+- Subtitle ada di y 0,69: angka papan skor, tulisan meja, dan tulisan ledakan jangan di garis itu. Geser titik tengah kameranya di `kam.ts`.
+- Lantai harus dipanjangin sampai di belakang kamera, kalau tidak ada garis langit di tepi bawah waktu kamera mundur.
+- Cache build Remotion (`engine/node_modules/.cache/webpack`) bisa membengkak sampai 16 GB. Hapus isinya yang lama kalau disk penuh; aman, dibuat ulang otomatis.
+- **Tanda baca nyasar di subtitle** ("presiden loh,"): `treel.py timeline` sekarang ngasih tahu kalau ada subtitle yang berakhir koma/titik atau pakai huruf besar. Bersihin di `plan.json` sebelum render.
+- Efek kecil di atas kepala (spiral pusing, bintang) jangan nutup huruf di layar panggung: taruh di samping kepala.
+- **Poster, orang megang papan:** pakai pose `gotong` lalu tukar gambar kotaknya (`tersangka()` di `tokoh_wancoy_mc.ts`), jangan nempel jari di papan, nanti tangannya jadi empat. Barisan belakang berdiri di undakan (`undak()` di `poster_wancoy_mc.py`), jangan melayang.
+- **Poster, latar di samping judul harus polos:** potongan huruf dari kotak atau kaos di belakang judul bikin judulnya susah dibaca. Gelapin latarnya mulai lebih atas, atau tutup celah antar kata.
+- **Subtitle kecepetan, benerin sebelum render:** jalankan `scripts/check/mulai_kata.py`, lalu isi `plan.json` → `"mulai": {"70": 24.8}` (nomor kata dari `work/words_index.txt`, detik mulai yang benar). `treel.py timeline` menggeser subtitle dan mulut kata itu, potongan adegannya tetap. Di video ini ada 15 kata yang kecepetan 0,15-0,4 detik dan baru ketahuan sesudah videonya dikirim.
+- **Pose `pusing` (dua tangan di kepala) hilang di belakang kepala yang lebar** (`mcW`, `mcWm`): orangnya kelihatan kayak nggak punya tangan. Untuk kepala lebar pakai `pipi` (telapak di pipi, di depan muka).
+- **Cek semua pose sekali lihat:** `python3 scripts/check/semua_pose.py projects/<slug> VIDEO` bikin 1 gambar per pose (video ini 113 gambar = 4 lembar). Lembaran tiap 0,5 detik kurang cukup buat nemuin tangan yang hilang.
