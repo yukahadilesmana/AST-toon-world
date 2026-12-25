@@ -41,10 +41,10 @@ def poster_a():
     fx, fy, fw = 540, 742, 1010; fh = fw * 2420 / 1920; q = fw / 1920
     b += f'<div class="abs" style="left:{fx - 730 * q - 6:.0f}px;top:{fy - 980 * q - 6:.0f}px;width:{1460 * q + 12:.0f}px;height:{1960 * q + 12:.0f}px;background:radial-gradient(circle 620px at 50% 30%,#d8455a 0,#8f1630 46%,#38040f 100%)"></div>' + rays(540, 420, a=.42, col='255,190,120', hot='255,236,190', R=560)
     b += benda('bingkai', fw, fx, fy, 0, bayang=34)
-    b += orang('tamu', 330, 540, 408, 0, rim='255,226,150', rimd=(0, -7)) + orang('topi_foto', 312, 206, 470, -6, rim='255,226,150', rimd=(-3, -6)) + orang('wanita_foto', 304, 874, 486, 6, rim='255,226,150', rimd=(3, -6))
-    b += orang('suami_pipi', 356, 266, 852, -3, rim='255,226,150', rimd=(-3, -6)) + orang('istri_bhap', 356, 814, 850, 3, rim='255,226,150', rimd=(3, -6)) + bayi('bayi_bhap', 262, 540, 886, 0, rim='255,226,150', rimd=(0, -7))
+    b += orang('tamu', 330, 540, 408, 0, rim='255,226,150', rimd=(0, -7)) + orang('topi_foto', 312, 204, 446, -6, rim='255,226,150', rimd=(-3, -6)) + orang('wanita_foto', 304, 874, 486, 6, rim='255,226,150', rimd=(3, -6))
+    b += orang('suami_foto', 356, 262, 856, -3, rim='255,226,150', rimd=(-3, -6)) + orang('istri_bhap', 356, 814, 850, 3, rim='255,226,150', rimd=(3, -6)) + bayi('bayi_bhap', 262, 540, 886, 0, rim='255,226,150', rimd=(0, -7))
     b += keringat(92, 730, 70, 18) + keringat(438, 702, 60, -20) + bintang(956, 150, 64, 8) + bintang(118, 196, 54, -8) + bintang(700, 226, 40, 8)
-    b += BAWAH(1240) + tumpuk(5, [('kb', .84, 12), ('kh', .84, 14), ('ka', .84, 12), ('kp', .84, 14), ('kp', .84, 12)], 1590, 2020, 180, 270) + rays(540, 1660, a=.5, R=330) + benda('piala', 236, 540, 1660, 6, bayang=22) + title([('KELUARGA', 238, 'white'), ('BHAPPPPP!', 236, 'gold')], 1062, -3, cx=-20)
+    b += BAWAH(1240) + tumpuk(5, [('kb', .84, 12), ('kh', .84, 14), ('ka', .84, 12), ('kp', .84, 14), ('kp', .84, 12)], 1590, 2020, 180, 270) + rays(540, 1660, a=.5, R=330) + benda('piala', 236, 540, 1660, 6, bayang=22) + title([('KELUARGA', 238, 'white'), ('BHAPPPPP!', 230, 'gold')], 1064, -3, cx=-26)
     return BASE, b + grade(540, 760, (960, 1180), k=.45)
 def poster_c():
     """LUPA BELI / POPOK?!: she knows"""
@@ -56,7 +56,8 @@ def poster_c():
     b += BAWAH(1240, .8) + tumpuk(4, [('dus0', .98, 13), ('dus1', .98, 15), ('dus2', .98, 13)], 1590, 2020, 190, 290) + title([('LUPA BELI', 232, 'white'), ('POPOK?!', 280, 'gold')], 1046, -3, cx=-26)
     return BASE, b + grade(540, 760, (960, 1180), k=.45)
 def poster_b():
-    """ISTRI KABUR / VHOOOMB!: the getaway car at sunset (bg_tol: 3D still, she drives, he watches)"""
-    b = latar('bg_tol', 'filter:saturate(1.14) contrast(1.06)') + rays(560, 520, a=.34, col='255,190,120', hot='255,226,190')
-    b += BAWAH(1180, .72) + tumpuk(7, [('awan0', 1.25, 20), ('dus1', .8, 26), ('awan1', 1.25, 24), ('dus0', .8, 30), ('awan2', 1.2, 20), ('dus2', .8, 24)], 1600, 2020, 190, 300) + title([('ISTRI KABUR', 214, 'white'), ('VHOOOMB!', 262, 'biru')], 1062, -3, cx=-22)
+    """ISTRI KABUR / VHOOOMB!: the getaway car at sunset (bg_tol: 3D still, she drives), he screams behind it"""
+    b = latar('bg_tol', 'filter:saturate(1.12) contrast(1.05)')
+    b += orang('suami_kaget', 318, 196, 906, -9, rim='255,214,150', rimd=(4, -6), dz=30) + keringat(52, 786, 66, 24) + keringat(346, 764, 58, -24) + bintang(1000, 420, 70, 8) + bintang(720, 250, 54, -8) + bintang(958, 1010, 60, 12)
+    b += BAWAH(1240, .82) + tumpuk(7, [('awan0', 1.25, 20), ('dus1', .8, 26), ('awan1', 1.25, 24), ('dus0', .8, 30), ('awan2', 1.2, 20), ('dus2', .8, 24)], 1620, 2030, 190, 300) + title([('ISTRI KABUR', 206, 'white'), ('VHOOOMB!', 234, 'biru')], 1112, -3, cx=-32)
     return BASE + BIRU, b + grade(540, 760, (960, 1180), k=.45)

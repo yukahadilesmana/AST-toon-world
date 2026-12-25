@@ -138,4 +138,10 @@ Kalau ganti nama karakter atau gerakan, cari nama lamanya di semua `kits/` juga 
 - Foto orang yang dikirim user dipakai buat ciri khasnya saja (topi, jaket, kumis, barang yang dipegang), jadi tokoh bola yang ramah. Nama asli jangan ditulis jadi label.
 - Orang yang pakai topi atau baju bertulisan jangan di-`flipF` (logo topinya kebalik): pakai act `pointL`.
 - Huruf raksasa 3D lebarnya maksimal 86 % layar, kalau lebih huruf terakhirnya kepotong. Tanda tanya 3D: tinggi 0,24-0,3 dan jangan lewat tepi atas.
+- Sebelum kirim, lihat semua sheet khusus buat nyari **benda yang nutup muka atau mulut**: bunga, hati, awan bau, badge 99+, dan piala di tangan orang sebelahnya. Bunga di adegan berdua pakai `bungaB` (lewat di belakang kepala), awan bau taruh di sisi yang kosong, piala diturunin (`pointUp` negatif).
+- Dunia HP raksasa (`HapeSet`) punya penonton bawaan. Kalau cuma butuh HP-nya: `penonton: false`, kalau nggak ada orang nyasar di pinggir layar.
+- Frame terakhir video: semua orang harus utuh di layar dan mukanya kelihatan (jangan pose `tutup`, jangan zoom terlalu dekat).
+- Subtitle jangan nimpa tulisan besar di barang (misalnya dus popok): geser barangnya ke bawah garis subtitle.
+- Lihat hasil render sambil render masih jalan: `python3 scripts/check/lihat_potongan.py DIR OUT.jpg 196 14 0-419:6`, terus zoom frame yang mencurigakan (`380 6 n1,n2,…`). Sesudah menambal: `batas.py VIDEO n1,n2,…` buat ngecek pinggir tambalannya nggak loncat.
+- Poster mobil: orangnya digedein 1,4x dibanding mobilnya (`LOOKS.<id>.scale` di salinan cerita sementara), kamera dari depan samping rendah, jadi muka besar dan lampu + pelek mobil tetap kelihatan di atas judul.
 - Poster baru: bingkai emas ukir, wallpaper, cincin zigzag, tumpukan kubus huruf / dus / asap: `scripts/thumbs_contoh/tokoh_bhap.ts` + `poster_bhap.py`.
