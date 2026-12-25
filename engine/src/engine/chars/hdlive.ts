@@ -119,7 +119,7 @@ export function sepatuWL(g: G, L: number, INK: string, lw: number) { g.save(); g
 export type SilaWL = 'kolor' | 'sepatu' | 'polos' | 'lutut';
 /** sitting on the floor with crossed legs, seen from the front, as one piece: hips = 0,0, the floor at y = 0.17.
  *  kolor = shorts, bare shins and feet; sepatu = long trousers + trainers; polos = long trousers + socks; lutut = the screen-left knee up, rolled trousers, black socks with pink lines */
-export function silaWL(g: G, k: SilaWL, col: string, INK: string, lw: number) { const flip = (P: P2[]): P2[] => P.map(([x, y]) => [-x, y] as P2), kn: P2[] = [[0.05, -0.012], [0.2, 0.008], [0.325, 0.074]], sR: P2[] = [[0.325, 0.09], [0.17, 0.112], [-0.045, 0.13]];
+export function silaWL(g: G, k: SilaWL, col: string, INK: string, lw: number, strip = '#ff7fae') { const flip = (P: P2[]): P2[] => P.map(([x, y]) => [-x, y] as P2), kn: P2[] = [[0.05, -0.012], [0.2, 0.008], [0.325, 0.074]], sR: P2[] = [[0.325, 0.09], [0.17, 0.112], [-0.045, 0.13]];
   if (k === 'lutut') { // the folded leg first
     kain(g, kn, [0.082, 0.072, 0.056], col, INK, lw, 4); const kk: P2[] = [[0.02, 0.137], [-0.05, 0.142], [-0.115, 0.146]]; batang(g, kk, [0.034, 0.03, 0.026], '#1c1922', INK, lw, () => { for (let i = 0; i < 30; i++) line(g, [[-0.16 + i * 0.007, 0.08], [-0.16 + i * 0.007, 0.2]], 0.0014, i % 2 ? 'rgba(255,255,255,.12)' : 'rgba(0,0,0,.4)'); }); kain(g, sR.map(([x, y]) => [Math.max(0.03, x), y] as P2), [0.054, 0.05, 0.044], col, INK, lw, 7);
     // the raised leg: thigh behind, sock and foot, then the shin in its rolled trouser

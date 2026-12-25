@@ -5,7 +5,7 @@
 import React from 'react';
 import * as THREE from 'three';
 import {kupasTex, lemasTex, melarTex, pegangKupas, pegangMelar} from './topengmc';   // WANCOY MC: rubber masks
-import {CART_K, SK, LOOKS, FACE, HURUF, Who, View, Expr, Vis, HandK, EXPR, PartTex, InkFill, limbTex, sleeveTex, elbowTex, handTex, footTex, bodyTex, headTex, hatTex, taliTex, hbLimbTex, eyesTex, browsTex, mouthTex, accTex, basketTex, sweatTex, guitarTex, gitarTali, gitarTangan, watchTex, phoneTex, bottleTex, roboTex, phonesTex, micTex, mikBHTex, oborTex, axeTex, patchTex, cushionTex, hdLimbTex, hdSkinTex, hdSleeveTex, hdHandTex, hdShoeTex, sarungTex, propTex, PropK, crLimbTex, crShinTex, nikeTex, crBandTex, crTapeTex, tempelTex, pinggangTex, wlSleeveTex, wlLegTex, silaTex, clothTex, lapTex, heldTex, overTex, armbandTex, type HeldK, type OverK, cuffTex, shineTex, watchColTex, strapTex} from './charparts';
+import {CART_K, SK, LOOKS, FACE, HURUF, Who, View, Expr, Vis, HandK, EXPR, PartTex, InkFill, limbTex, sleeveTex, elbowTex, handTex, footTex, bodyTex, headTex, hatTex, taliTex, hbLimbTex, eyesTex, browsTex, mouthTex, accTex, basketTex, sweatTex, guitarTex, gitarTali, gitarTangan, watchTex, phoneTex, bottleTex, roboTex, phonesTex, micTex, mikBHTex, oborTex, axeTex, patchTex, cushionTex, hdLimbTex, hdSkinTex, hdSleeveTex, hdHandTex, hdShoeTex, sarungTex, propTex, PropK, crLimbTex, crShinTex, nikeTex, crBandTex, crTapeTex, tempelTex, pinggangTex, wlSleeveTex, wlLegTex, silaTex, rokTex, alisTex, jelagaTex, clothTex, lapTex, heldTex, overTex, armbandTex, type HeldK, type OverK, cuffTex, shineTex, watchColTex, strapTex} from './charparts';
 
 type V3 = [number, number, number];
 export type ActName = 'idle' | 'walk' | 'talk' | 'push' | 'point' | 'cross' | 'flex' | 'shrug' | 'slump' | 'bounce' | 'cheer' | 'tired' | 'tiredWalk'
@@ -23,6 +23,8 @@ export type ActName = 'idle' | 'walk' | 'talk' | 'push' | 'point' | 'cross' | 'f
   // HAJI BOLOT HD
   | 'serut' | 'denger' | 'silat' | 'nguap'
   // WANCOY MC
+  // MANGAH
+  | 'gemes' | 'nelpon' | 'pegangtopi' | 'ngendap' | 'ngeden' | 'gigit' | 'teh'
   | 'gotong' | 'kupas' | 'tarik' | 'pamertopeng' | 'pungut' | 'misi' | 'tuasin';
 export type PersonP = {
   who: Who; p: V3; act?: ActName; expr?: Expr;
@@ -69,7 +71,9 @@ export type PersonP = {
   propL?: PropK;
   /** PEMAIN NYAMAR: things stuck on the face (scales 0..1): the fake moustache (kumisR = tilt, kumisY = how far it has slipped, m), the two fake moles,
    *  a whistle in the mouth, a card stuck on the forehead, a beard (0..1 = length, 1 = down to the floor) */
-  tempel?: {kumis?: number; kumisR?: number; kumisY?: number; lalat?: [number, number]; peluit?: number; kartu?: number; janggut?: number};
+  tempel?: {kumis?: number; kumisR?: number; kumisY?: number; lalat?: [number, number]; peluit?: number; kartu?: number; janggut?: number; /** MANGAH: soot on the face (0 / 1), a grenade pin between the teeth */ jelaga?: number; pin?: number};
+  /** MANGAH: act 'gemes': where the pinching fingertips go, [metres to screen-left of the hips, height above them] */
+  raih?: [number, number];
   /** WANCOY MC: a rubber mask over the whole head, peeled off by k 0..1 (chars/topengmc; front view): who = the face on the mask, his own head comes out underneath.
    *  Act 'kupas' with the same pointUp moves the hand along. At k >= 1 the mask is gone: hand it over to `lemas` */
   topeng?: {who: Who; k: number; expr?: Expr; kumis?: number};
@@ -139,7 +143,7 @@ function blend(a: Pose, b: Pose, k: number): Pose {
   return o;
 }
 
-type Ctx = {f: number; t: number; lf: number; s: number; view: View; pace: number; dir: number; pointUp: number; scale: number; micL?: boolean; satu?: boolean; who?: Who};
+type Ctx = {f: number; t: number; lf: number; s: number; view: View; pace: number; dir: number; pointUp: number; scale: number; micL?: boolean; satu?: boolean; who?: Who; raih?: [number, number]; prop?: string};
 const blinkAt = (f: number, s: number) => {
   const per = 78 + Math.floor(hash(s * 3.1) * 64), ph = (f + Math.floor(hash(s + 9) * per)) % per, cyc = Math.floor((f + Math.floor(hash(s + 9) * per)) / per);
   return ph < 3 || (hash(cyc * 1.7 + s) > 0.65 && ph >= 6 && ph < 8);
@@ -918,7 +922,7 @@ const ACTS: Record<ActName, (c: Ctx) => Pose> = {
   nyetir: (c) => {   // hands on a steering wheel in front of the chest (front view), small corrections
     const p = idle(c), w = Math.sin(c.f * 0.12 + c.s); p.aR = armIK(0.13, 0.2 + 0.014 * w, 1); p.aL = armIK(0.13, 0.2 - 0.014 * w, 1); p.hL = p.hR = 'grip'; p.tilt = 0.012 * w; p.y = 0.004 * Math.abs(Math.sin(c.f * 0.9)); return p; },
   jinjit: (c) => {   // tiptoe: high slow knees, elbows up, hands dangling (side view: the sneaking walk of a cartoon)
-    const p = walk(c, 0.95, c.pace * 0.6), ph = TAU * c.pace * 0.6 * c.t + c.s * 2; if (c.view === 'side') { p.aR = [0.85 + 0.16 * Math.sin(ph), 1.05, -1.3]; p.aL = [0.7 - 0.16 * Math.sin(ph), 1.15, -1.3]; p.lean = 0.16; } else { p.aR = [0.75, 1.2, -1.0]; p.aL = [0.75, 1.2, -1.0]; } p.hL = p.hR = 'open'; p.y = 0.02 * Math.abs(Math.sin(ph)); p.hd = -0.05; return p; },
+    const p = walk(c, 0.95, c.pace * 0.6), ph = TAU * c.pace * 0.6 * c.t + c.s * 2; if (c.view === 'side') { p.aR = [0.85 + 0.16 * Math.sin(ph), 1.05, -1.3]; p.aL = [0.7 - 0.16 * Math.sin(ph), 1.15, -1.3]; p.lean = 0.16; } else { p.aR = [0.75, 1.2, -1.0]; p.aL = [0.75, 1.2, -1.0]; } p.hL = p.hR = 'open'; if (c.prop) p.hR = 'fist'; p.y = 0.02 * Math.abs(Math.sin(ph)); p.hd = -0.05; return p; },
   guling: (c) => {   // rolling on the grass, holding the shin (use with roll): curled up, both hands down on the near leg
     const p = idle(c), q = Math.sin(c.f * 0.5 + c.s); p.lR = [1.35 + 0.08 * q, -1.6, 0, 0]; p.lL = [0.85 - 0.06 * q, -1.25, 0, 0]; p.aR = c.view === 'side' ? armIK(0.3, 0.02, -1, 'side') : armIK(0.2, 0.02, 1); p.aL = c.view === 'side' ? armIK(0.27, 0.0, -1, 'side') : armIK(0.1, 0.02, 1); p.hL = p.hR = 'fist'; p.lean = 0.22; p.hd = -0.12 + 0.1 * q; return p; },
   // ---- SEKUT (2026-12-23, Bedul ketemu mantan di podcast warung kopi) ----
@@ -932,6 +936,22 @@ const ACTS: Record<ActName, (c: Ctx) => Pose> = {
     const p = idle(c), k = c.pointUp, side = c.view === 'side', j = Math.sin(c.f * 2.3) * k; p.aR = side ? armIK(0.2, lerp(0.36, 0.26, k), -1, 'side') : armIK(0.12, lerp(0.3, 0.22, k), 1); p.aL = side ? armIK(0.06, 0.15, -1, 'side') : armIK(0.02, 0.15, 1); p.hR = 'fist'; p.hL = 'flat'; p.lean = side ? lerp(-0.1, 0.24, k) : 0; p.hd = side ? lerp(-0.08, 0.16, k) + 0.01 * j : 0.03 * j; p.hy = lerp(0.012, -0.05, k); p.lookY = lerp(0.012, -0.03, k); p.sh = 0.018 * k; p.tsy = 1 - 0.03 * k; p.brow = 0.014; return p; },
   tameng: (c) => {   // a tray held up in front of the face as a shield (prop skNampan), the other hand calm on the lap; pointUp 0..1 = lifted
     const p = idle(c), k = backOut(c.pointUp), side = c.view === 'side'; p.aR = side ? armIK(lerp(0.2, 0.335, k), lerp(0.12, 0.5, k), -1, 'side') : armIK(lerp(0.2, 0.16, k), lerp(0.1, 0.46, k), -1); p.hR = 'grip'; p.aL = side ? [0.42, 0.7, 0] : armIK(0.05, 0.1, 1); p.hL = 'flat'; p.hd = -0.03 * k; p.lean = side ? -0.05 * k : 0; return p; },
+  // ---- MANGAH (2026-12-25) ----
+  gemes: (c) => {   // "gemes": the screen-left arm goes out to a neighbour's cheek and pinches it (raih = [outward x, y] of the fingertips from the hips; pointUp 0..1 = how far), trembling with joy, the other fist at the chest
+    const p = idle(c), k = sm(c.pointUp), q = Math.sin(c.f * 1.7) * k, T = 0.075 * k, [rx, ry] = c.raih ?? [0.5, 0.6], X = -lerp(0.2, rx, k), Y = lerp(0.2, ry, k) + 0.004 * q, cx = X * Math.cos(T) + Y * Math.sin(T), cy = -X * Math.sin(T) + Y * Math.cos(T), d = Math.hypot(-cx - SK.SX, cy - SK.SY), st = Math.max(1, (d - 0.05) / (SK.UA + SK.FA) * 1.03), g0 = Math.max(0.06, d - 0.062) / Math.max(d, 1e-3), [a, b] = ik(SK.SX + (-cx - SK.SX) * g0, SK.SY + (cy - SK.SY) * g0, SK.SX, SK.SY, SK.UA * st, SK.FA * st, -1);
+    p.aL = [a, b, Math.atan2(-cx - SK.SX, -(cy - SK.SY)) - a - b]; p.stL = st; p.hL = 'cubit'; p.aR = blendArm(p.aR, armIK(0.085, 0.235 + 0.006 * q, 1), k); p.hR = 'fist'; p.tilt = T; p.x = 0; p.sh = 0.016 * k; p.hd = 0.045 * k + 0.014 * q; p.hy = -0.004; p.look = -0.8 * k; p.turn = -0.5 * k; return p; },
+  nelpon: (c) => {   // the telephone of thumb and little finger at the ear and the mouth
+    const p = idle(c), e = backOut(c.lf / 7), q = Math.sin(c.f * 0.33 + c.s), sk = siku(0.352, 0.36, 0.272, 0.607 + 0.004 * q); p.uvR = [lerp(1, sk.uv[0], e), lerp(1, sk.uv[1], e)]; p.aR = blendArm(p.aR, sk.a, e); p.aR[2] = lerp(0, 1.5 * Math.PI - 0.12 - sk.a[0] - sk.a[1], Math.min(1, e)); p.hR = 'telp'; p.aL = blendArm(p.aL, armIK(0.255, 0.014, 1), e); p.aL[2] = -0.5 * e; p.hL = 'flat'; p.hd = -0.045 * e + 0.018 * q; p.tilt = 0; p.x = 0; return p; },
+  pegangtopi: (c) => {   // both hands at the cap / the hair, elbows out, settling it (pointUp 0..1 = pulled down over the brows)
+    const p = idle(c), e = backOut(c.lf / 7), q = Math.sin(c.f * 0.4 + c.s), k = c.pointUp, sk = siku(0.415, 0.585, 0.268, 0.86 - 0.02 * k + 0.004 * q); p.uvR = [lerp(1, sk.uv[0], e), lerp(1, sk.uv[1], e)]; p.uvL = p.uvR; p.aR = blendArm(p.aR, sk.a, e); p.aL = blendArm(p.aL, sk.a, e); p.aR[2] = lerp(0, Math.PI + 0.62 - sk.a[0] - sk.a[1], Math.min(1, e)); p.aL[2] = p.aR[2]; p.hL = p.hR = 'open'; p.hat = -0.012 * k * e; p.hd = 0.02 * q; p.tilt = 0; p.x = 0; return p; },
+  ngendap: (c) => {   // the mime of sneaking past: both fists at the chest, tiny alternating steps of the hands, shoulders up, eyes to both sides
+    const p = idle(c), e = backOut(c.lf / 7), q = Math.sin(c.f * 0.3 + c.s), n = Math.sin(c.f * 0.11 + c.s), R = siku(0.285, 0.21, 0.1, 0.285 + 0.026 * q), L = siku(0.285, 0.21, 0.1, 0.285 - 0.026 * q); p.uvR = [lerp(1, R.uv[0], e), lerp(1, R.uv[1], e)]; p.uvL = [lerp(1, L.uv[0], e), lerp(1, L.uv[1], e)]; p.aR = blendArm(p.aR, R.a, e); p.aL = blendArm(p.aL, L.a, e); p.hL = p.hR = 'fist'; p.sh = 0.022 * e; p.hy = -0.014 * e; p.tilt = 0.045 * q * e; p.x = 0.01 * q * e; p.hd = -0.04 * q * e; p.look = cl(n * 2.4, -1, 1); p.turn = 0.4 * cl(n * 2.4, -1, 1); return p; },
+  ngeden: (c) => {   // straining: fists clenched beside the hips, elbows out, shoulders up, the whole body shaking; pointUp 0..1 = how hard
+    const p = idle(c), k = sm(c.pointUp), q = Math.sin(c.f * 2.35), r = Math.sin(c.f * 1.9 + 1), sk = siku(lerp(0.25, 0.318, k), lerp(0.18, 0.235, k), lerp(0.215, 0.212, k), lerp(0.03, 0.085, k) + 0.004 * r * k); p.aL = p.aR = sk.a; p.uvL = p.uvR = sk.uv; p.hL = p.hR = 'fist'; p.sh = 0.03 * k; p.x = 0.006 * q * k; p.y = 0.004 * Math.abs(r) * k; p.tsy = 1 - 0.022 * k + 0.008 * q * k; p.hy = -0.008 * k; p.hd = 0.016 * r * k; p.tilt = 0.008 * q * k; p.lookY = -0.006 * k; p.look = 0; p.turn = 0; p.blink = false; return p; },
+  gigit: (c) => {   // the pin of a grenade between the teeth (prop gmGranatP -> gmGranat, tempel.pin): pointUp 0 = at the mouth .. 1 = pulled away to the side
+    const p = idle(c), k = backOut(c.pointUp), q = Math.sin(c.f * 1.8) * (1 - cl(c.pointUp)), sk = siku(lerp(0.292, 0.4, k), lerp(0.335, 0.4, k), lerp(0.055, 0.345, k), lerp(0.555, 0.6, k) + 0.003 * q); p.aR = sk.a; p.uvR = sk.uv; p.hR = 'grip'; p.aL = HIP_HAND; p.hd = lerp(0.02 * q, 0.09, k); p.hy = 0.004; p.tilt = 0.03 * k; p.sh = 0.012; p.look = 0; p.turn = -0.12 * k; p.blink = false; return p; },
+  teh: (c) => {   // the slow strut of a gang boss with a cup and saucer (prop gmTeh) held at the chest: long weight shifts, the coat swings
+    const pc = c.pace * 0.5, p = walk(c, 0.92, pc), ph = TAU * pc * c.t + c.s * 2, side = c.view === 'side', sk = siku(0.272, 0.2, 0.118, 0.262); if (!side) p.uvR = sk.uv; p.aR = side ? armIK(0.2, 0.27, -1, 'side') : sk.a; p.hR = 'grip'; p.aL = side ? p.aL : [0.3 + 0.12 * Math.sin(ph), 0.3 + 0.14 * Math.sin(ph + 0.4), 0]; p.tilt = -0.045 * Math.sin(ph); p.x = 0.024 * Math.sin(ph); p.hd = 0.05 * Math.sin(ph - 0.5); p.swing = 0.05 * Math.sin(ph); p.look = 0; p.turn = 0; p.lookY = -0.004; return p; },
   lempar: (c) => {   // throwing over the table: pointUp 0 = wound up over the head .. 1 = let go, the arm straight ahead
     const p = idle(c), k = sm(c.pointUp), side = c.view === 'side'; p.aR = side ? [lerp(3.25, 1.5, k), lerp(0.5, 0.05, k), 0] : [lerp(2.9, 1.2, k), lerp(0.4, 0.2, k), 0]; p.hR = k > 0.4 ? 'open' : 'fist'; p.aL = side ? [lerp(0.9, -0.5, k), 0.5, 0] : HIP_HAND; p.hL = 'fist'; p.lean = side ? lerp(-0.22, 0.2, k) : 0; p.hd = side ? lerp(-0.08, 0.04, k) : 0; p.tsy = 1.02; p.brow = 0.008; return p; },
   // ---- HAJI BOLOT HD ----
@@ -1011,7 +1031,7 @@ export const tanganDi = (p: Pose, s: 1 | -1): [number, number] => { const a = s 
 export const taliDi = (p: Pose, c: PersonP, f: number): {n: [number, number]; e: [number, number]; r: number; L: number; kepal: boolean}[] => ([-1, 1] as const).map((s) => { const hs: 1 | -1 | 0 = c.act === 'serut' ? (c.mic ? (c.mic === 'L' ? 1 : -1) : s) : 0, n: [number, number] = [s * 0.05, 0.392 + p.hy], q: [number, number] = [s * 0.06 + 0.006 * Math.sin(f * 0.11 + s), 0.262 + p.hy], h = hs ? tanganDi(p, hs) : q, k = hs ? cl((typeof c.pointUp === 'number' ? c.pointUp : 1) * 4) : 0, e: [number, number] = [lerp(q[0], h[0], k), lerp(q[1], h[1], k)], dx = e[0] - n[0], dy = e[1] - n[1]; return {n, e, r: Math.atan2(dx, -dy), L: Math.hypot(dx, dy), kepal: k > 0.5}; });
 export function computePose(c: PersonP, f: number, view: View, dir: number, cam?: THREE.Vector3): Pose {
   const L = LOOKS[c.who], s = c.seed ?? (c.who.length * 1.37 + c.p[0] * 3.1 + c.p[2] * 1.7);
-  const ctx: Ctx = {f, t: f / 30, lf: c.lf ?? f, s, view, pace: c.pace ?? 1.45, dir, pointUp: typeof c.pointUp === 'number' ? c.pointUp : c.pointUp ? 1 : 0, scale: L.scale ?? 1, micL: c.mic === 'L' && !!L.limbs, satu: !!c.mic, who: c.topeng?.who ?? c.who};
+  const ctx: Ctx = {f, t: f / 30, lf: c.lf ?? f, s, view, pace: c.pace ?? 1.45, dir, pointUp: typeof c.pointUp === 'number' ? c.pointUp : c.pointUp ? 1 : 0, scale: L.scale ?? 1, micL: c.mic === 'L' && !!L.limbs, satu: !!c.mic, who: c.topeng?.who ?? c.who, raih: c.raih, prop: c.prop};
   let p = ACTS[c.act ?? 'idle'](ctx); p.expr = c.expr ?? 'neutral';
   if (c.from && (c.k ?? 1) < 1) {
     const q = ACTS[c.from.act]({...ctx, lf: 999}); q.expr = c.from.expr ?? p.expr;
@@ -1113,7 +1133,7 @@ const ZT: Record<View, {lL: number; lR: number; body: number; aL: number; aR: nu
 /** PEMAIN NYAMAR: acts whose right hand is drawn in front of the face / whose prop is drawn between both hands */
 /** trophies carried between both hands (act 'piala' / 'pialas') */
 export const PIALA = (k?: string) => k === 'piala' || k === 'rtPialaE';
-export const DEPAN = new Set(['pipi', 'kasmaran', 'tunjuk', 'mohon', 'lepasbaju', 'pasangwig', 'tempel', 'lalat', 'sst', 'pluit', 'lup', 'popcorn', 'silau', 'seruput', 'keselek', 'nguap', 'kupas']), DUA = new Set(['lepasbaju', 'pasangwig', 'popcorn', 'tasdepan', 'dompet', 'gotong', 'pungut']);
+export const DEPAN = new Set(['nelpon', 'pegangtopi', 'gigit', 'pipi', 'kasmaran', 'tunjuk', 'mohon', 'lepasbaju', 'pasangwig', 'tempel', 'lalat', 'sst', 'pluit', 'lup', 'popcorn', 'silau', 'seruput', 'keselek', 'nguap', 'kupas']), DUA = new Set(['lepasbaju', 'pasangwig', 'popcorn', 'tasdepan', 'dompet', 'gotong', 'pungut']);
 export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel?: THREE.Vector3 | null}> = ({c, f, cam, vel}) => {
   const L = LOOKS[c.who], S = (L.scale ?? 1) * (c.kecil ?? 1), hk = L.headK ?? 1, big = !!L.bigArms;
   const yaw = Math.atan2(cam.x - c.p[0], cam.z - c.p[2]);
@@ -1200,12 +1220,12 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
           {!!L.sarungHD && !c.noLegs && <Part p={sarungTex(L.sarungHD, side)} z={0.0098} />}
           {c.sila && !side && <Part p={lapTex(c.who)} y={0.035} z={Z.body + 0.004} sx={L.wide ?? 1} />}
           <group position={[p.x, 0, 0]} rotation={[0, 0, torsoRot]}>
-            <Part p={bodyTex(c.who, view, dir < 0 && (!side || HURUF(L.hdBody)) && (!!L.num || !!L.hd), !!c.noLegs && !!L.phones && !!L.limbs)} z={Z.body} sy={p.tsy} />{L.hdBody === 'nyd' && <Part p={pinggangTex(c.who, view, dir < 0 && !side)} z={Z.body + 0.0006} sy={p.tsy} />}
+            <Part p={bodyTex(c.who, view, dir < 0 && (!side || HURUF(L.hdBody)) && (!!L.num || !!L.hd), !!c.noLegs && !!L.phones && !!L.limbs)} z={Z.body} sy={p.tsy} />{!!L.rokGM && !c.noLegs && <Part p={rokTex(c.who, side)} z={Z.body + 0.0008} />}{L.hdBody === 'nyd' && <Part p={pinggangTex(c.who, view, dir < 0 && !side)} z={Z.body + 0.0006} sy={p.tsy} />}
             {c.over && <Part p={overTex(c.over)} y={1.06} z={0.03} />}
             {gt && <><Part p={gitarTali()} x={GTR.x} y={GTR.y} z={Z.body + 0.0004} /><group position={[GTR.x, GTR.y, 0]} rotation={[0, 0, GTR.a]}><Part p={gitarTangan('telapak')} x={fretR(f)} z={0.0182} /><Part p={guitarTex(true)} sx={-1} z={0.0186} /><Part p={gitarTangan('jari')} x={fretR(f)} z={0.019} /></group></>}
             {c.guitar && !gt && (side ? <group position={[-0.075, 0.2, Z.body - 0.006]} rotation={[0, 0, 1.15]}><Part p={guitarTex(!!L.hd)} /></group>
               : !back && <Gitar g={p.gt ?? [-0.04, 0.12, 0.593, 0.4]} z={Z.body} hd={!!L.hd} jari={HF ? hdHandTex('kunci') : handTex('fist', big, FACE, lc?.hand)} jempol={HF ? hdHandTex('jempol') : undefined} n={HF ? -0.058 : -0.012} />)}
-            {arm(p.aL, sg, shx[0], ((c.act === 'serut' && c.mic !== 'L') || (L.hat === 'hoodHD' && c.mic === 'L') || c.act === 'pipi' || c.act === 'kasmaran' || c.act === 'piala' || c.act === 'lepasbaju' || c.act === 'pasangwig') && !back ? 0.0505 : gt ? 0.0205 : gtr ? Z.body + 0.0112 : Z.aL, side, p.stL, p.hL, false, !!L.watch && !L.jamKanan && (micW || !(lc && c.mic === 'L')), false, 0, c.mic === 'L' && !side ? -0.3 : 0, false, false, c.propL, p.uvL, false, c.inHand?.l)}
+            {arm(p.aL, sg, shx[0], ((c.act === 'serut' && c.mic !== 'L') || (L.hat === 'hoodHD' && c.mic === 'L') || c.act === 'pipi' || c.act === 'pegangtopi' || c.act === 'kasmaran' || c.act === 'piala' || c.act === 'lepasbaju' || c.act === 'pasangwig') && !back ? 0.0505 : gt ? 0.0205 : gtr ? Z.body + 0.0112 : Z.aL, side, p.stL, p.hL, false, !!L.watch && !L.jamKanan && (micW || !(lc && c.mic === 'L')), false, 0, c.mic === 'L' && !side ? -0.3 : 0, false, false, c.propL, p.uvL, false, c.inHand?.l)}
             {c.bantal && c.bantal !== 'muka' && !back && <Part p={cushionTex(!!L.hd)} x={side ? 0.13 : 0.01} y={0.17} z={Z.body + 0.006} sx={side ? 0.6 : 1} />}{c.bantal === 'muka' && <Part p={cushionTex(true)} x={0.02} y={0.66} z={0.0445} />}
             {arm(p.aR, 1, shx[1], ((c.act === 'serut' && c.mic !== 'R') || (L.hat === 'hoodHD' && c.mic === 'R') || c.act === 'tutup' || c.act === 'bibir' || c.act === 'kipas' || c.act === 'piala' || DEPAN.has(c.act ?? '')) && !back ? 0.052 : gt ? 0.0128 : gtr ? Z.body + 0.0006 : Z.aR, false, p.stR, p.hR, !!c.basket, !!L.watch && !!L.jamKanan || !!lc && !!L.watch && c.mic === 'L' && !micW, !!c.phone, c.bottle ?? 0, c.mic && (side || c.mic === 'R') ? (side ? 0.15 : 0.3) : 0, !!c.obor, !!c.axe, c.prop === 'tumbler' || PIALA(c.prop) || DUA.has(c.act ?? '') ? undefined : c.prop, p.uvR, !!L.held && !back, c.inHand?.r, true)}
             {L.hat === 'hoodHD' && view === 'front' && taliDi(p, c, f).map((t, i) => (<React.Fragment key={'tali' + i}><group position={[t.n[0], t.n[1], 0.0472]} rotation={[0, 0, t.r]}><Part p={taliTex('tali')} sy={t.L / 0.2} />{!t.kepal && <Part p={taliTex('ujung')} y={-t.L} z={0.0006} />}</group>{t.kepal && <group position={[t.e[0], t.e[1], 0.0472]} rotation={[0, 0, 0.12 * (i ? 1 : -1)]}><Part p={taliTex('tali')} sy={0.34} /><Part p={taliTex('ujung')} y={-0.068} z={0.0006} /></group>}<Part p={taliTex('mata')} x={t.n[0]} y={t.n[1]} z={0.0479} /></React.Fragment>))}
@@ -1220,16 +1240,17 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
             <group position={[0, SK.NECK * p.tsy + p.sh * 0.6 + p.hy, Z.head]} rotation={[0, 0, p.hd]}>
               <group position={[0, SK.HC * hk + (CR ? 0.036 : 0), 0]}>
                 {penuh ? <Part p={penuh} z={0.002} /> : <>
-                <Part p={headTex(c.who, view)} />
+                <Part p={headTex(c.who, view)} />{(c.tempel?.jelaga ?? 0) > 0.5 && !back && <Part p={jelagaTex(c.who)} z={0.0014} />}
                 {/* FACES: 3/4 turn - features slide up to ~0.16 m*turn toward the look side and compress; eyes sit low and close under the brows */}
                 {!back && <group position={[(side ? 0.12 : 0.16) * turn * hk, p.lookY * hk, 0.002]} scale={[hk * (1 - 0.22 * Math.min(1, Math.abs(turn))), hk, 1]}>
                   <Part p={eyesTex(eyeK, p.look * 2.2, !!L.cantik)} x={p.look * 0.024} y={-0.004} z={0.001} />
-                  <Part p={browsTex(ex.b, CR, !!L.cantik)} x={p.look * 0.014} y={(CR ? 0.057 : 0.066) + p.brow} z={0.0015} />
+                  <Part p={L.alisGM ? alisTex(ex.b, L.alisGM) : browsTex(ex.b, CR, !!L.cantik)} sx={L.alisGM && side ? 0.8 : 1} x={p.look * 0.014} y={(CR ? 0.057 : 0.066) + p.brow} z={0.0015} />
                   <Part p={mouthTex(ex.m, p.vis)} x={p.look * 0.016 + (side ? 0.012 : 0)} y={-0.112} z={0.001} />
                   <Part p={accTex(c.who, side)} z={0.002} />
                   {c.tempel && <>{(c.tempel.janggut ?? 0) > 0.02 && <Part p={tempelTex('janggut')} y={-0.15} sx={lerp(0.5, 0.78, c.tempel.janggut!)} sy={c.tempel.janggut!} z={0.0042} />}
                     {(c.tempel.lalat?.[0] ?? 0) > 0.02 && <Part p={tempelTex('lalat1')} x={0.128} y={-0.052} sx={c.tempel.lalat![0]} sy={c.tempel.lalat![0]} z={0.0031} />}{(c.tempel.lalat?.[1] ?? 0) > 0.02 && <Part p={tempelTex('lalat2')} x={-0.082} y={-0.168} sx={c.tempel.lalat![1]} sy={c.tempel.lalat![1]} z={0.0031} />}
                     {(c.tempel.kumis ?? 0) > 0.02 && <group position={[0, -0.078 - (c.tempel.kumisY ?? 0), 0.0036]} rotation={[0, 0, c.tempel.kumisR ?? 0]}><Part p={tempelTex('kumis')} sx={c.tempel.kumis!} sy={c.tempel.kumis!} /></group>}
+                    {(c.tempel.pin ?? 0) > 0.02 && <Part p={tempelTex('pin')} y={-0.122} sx={c.tempel.pin!} sy={c.tempel.pin!} z={0.0036} />}
                     {(c.tempel.peluit ?? 0) > 0.02 && <Part p={tempelTex('peluit')} y={-0.112} sx={c.tempel.peluit!} sy={c.tempel.peluit!} z={0.0034} />}
                     {(c.tempel.kartu ?? 0) > 0.02 && <group position={[0.01, 0.112, 0.0062]} rotation={[0, 0, -0.14]}><Part p={tempelTex('kartu')} sx={c.tempel.kartu!} sy={c.tempel.kartu!} /></group>}</>}
                   {(c.robo ?? 0) > 0.35 && <Part p={roboTex()} z={0.0025} />}

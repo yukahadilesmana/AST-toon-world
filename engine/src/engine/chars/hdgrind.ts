@@ -137,7 +137,7 @@ export function sleeveInner(g: G, U: boolean, len: number, w0: number, w1: numbe
 }
 
 // ---------- hands (wrist = 0,0, fingers down; thumb on +x) ----------
-export type HandG = 'fist' | 'open' | 'point' | 'thumb' | 'palm' | 'grip' | 'clasp' | 'none' | 'flat' | 'petik' | 'kunci' | 'jempol' | 'petik_r1' | 'damai';   // petik = strumming hand with a pick, kunci = fingers over a guitar neck, jempol = the thumb behind that neck
+export type HandG = 'fist' | 'open' | 'point' | 'thumb' | 'palm' | 'grip' | 'clasp' | 'none' | 'flat' | 'petik' | 'kunci' | 'jempol' | 'petik_r1' | 'damai' | 'telp' | 'cubit';   // petik = strumming hand with a pick, kunci = fingers over a guitar neck, jempol = the thumb behind that neck
 type Cap = [number, number, number, number, number];   // x0 y0 x1 y1 width
 const capsule = (g: G, [x0, y0, x1, y1, w]: Cap, grow: number, col: string) => { g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.lineCap = 'round'; g.lineWidth = w + grow * 2; g.strokeStyle = col; g.stroke(); g.lineCap = 'butt'; };
 const HANDS: Record<HandG, {caps: Cap[]; palm: [number, number, number, number, number][]; ln: [P2, P2, P2, number][]}> = {
@@ -158,6 +158,9 @@ const HANDS: Record<HandG, {caps: Cap[]; palm: [number, number, number, number, 
   jempol: {caps: [[0.004, 0.03, -0.0095, 0.0975, 0.0236]], palm: [], ln: [[[-0.0155, 0.0915], [-0.009, 0.0935], [-0.002, 0.0915], 0.0026]]},
   // peace sign, palm to the viewer: two long fingers in a V, the others held down by the thumb
   damai: {caps: [[-0.0135, 0.038, -0.0345, 0.1, 0.0188], [0.006, 0.04, 0.0175, 0.105, 0.0188], [0.0165, 0.03, 0.0195, 0.047, 0.0185], [0.0295, 0.026, 0.0305, 0.041, 0.0172], [-0.026, 0.014, 0.0165, 0.0325, 0.0188]], palm: [[0, 0.024, 0.0345, 0.0335, 0]], ln: [[[0.0092, 0.041], [0.0098, 0.05], [0.0122, 0.057], 0.0034], [[0.0246, 0.036], [0.025, 0.043], [0.0255, 0.05], 0.0032], [[-0.022, 0.0245], [-0.004, 0.0335], [0.0165, 0.0425], 0.0036], [[-0.018, 0.0068], [0.002, 0.0145], [0.0205, 0.0245], 0.0036]]},
+  // MANGAH: the telephone hand (thumb and little finger out) and a pinch (thumb and index finger closed on a cheek)
+  telp: {caps: [[0.022, 0.03, 0.052, 0.071, 0.0174], [-0.0185, 0.032, -0.0178, 0.0475, 0.0205], [-0.0014, 0.035, -0.001, 0.0515, 0.0207], [0.0148, 0.0325, 0.0148, 0.0465, 0.0186], [-0.022, 0.012, -0.064, 0.0235, 0.0205]], palm: [[0, 0.022, 0.0355, 0.0305, 0]], ln: [[[-0.0102, 0.033], [-0.0096, 0.045], [-0.01, 0.0575], 0.0036], [[0.0068, 0.0345], [0.0072, 0.047], [0.0066, 0.0585], 0.0036], [[0.0222, 0.029], [0.0232, 0.039], [0.0226, 0.0495], 0.0034], [[-0.034, 0.0265], [-0.022, 0.0255], [-0.012, 0.0325], 0.0038]]},
+  cubit: {caps: [[0.027, 0.025, 0.0245, 0.0415, 0.0182], [0.0138, 0.0305, 0.0138, 0.051, 0.0192], [-0.001, 0.0335, 0.0008, 0.056, 0.0196], [-0.0165, 0.03, -0.0052, 0.0715, 0.0194], [-0.0305, 0.012, -0.0182, 0.0655, 0.0186]], palm: [[0, 0.022, 0.0365, 0.0302, 0]], ln: [[[0.0198, 0.0295], [0.0202, 0.0405], [0.0192, 0.0495], 0.0034], [[0.0062, 0.0335], [0.0074, 0.0455], [0.0074, 0.0575], 0.0034], [[-0.0098, 0.0355], [-0.0056, 0.0505], [-0.0012, 0.066], 0.0034], [[-0.0232, 0.0215], [-0.0185, 0.043], [-0.0112, 0.0665], 0.0038]]},
   none: {caps: [], palm: [], ln: []},
 };
 /** ink silhouette or the white hand with finger lines, soft shading and nails */
