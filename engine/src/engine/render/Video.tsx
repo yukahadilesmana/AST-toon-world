@@ -187,11 +187,12 @@ const Caption: React.FC<{f: number; width: number; height: number}> = ({f, width
   if (ci < 0) return null;
   const [a, b] = CAPS[ci], end = WORDS[b][2] + 0.6, next = CAPS[ci + 1] ? WORDS[CAPS[ci + 1][0]][1] : 1e9;
   if (t > Math.min(end, next)) return null;
-  const txt = ((CAP_TEXT && CAP_TEXT[ci]) || WORDS.slice(a, b + 1).map((w) => w[0]).join(' ')).replace(/["\u201d\u201c]/g, '').toLowerCase();   // CAP_TEXT: written captions (e.g. Roman Hinglish for a Hindi voice)
+  const raw = ((CAP_TEXT && CAP_TEXT[ci]) || WORDS.slice(a, b + 1).map((w) => w[0]).join(' ')).replace(/["\u201d\u201c]/g, ''), asis = raw.startsWith('='), txt = asis ? raw.slice(1) : raw.toLowerCase();   // a card that starts with "=" keeps its capitals and turns yellow (catchphrases)
+     // CAP_TEXT: written captions (e.g. Roman Hinglish for a Hindi voice)
   const k = width / 1080;
   return (
     <div style={{position: 'absolute', left: 0, right: 0, top: height * 0.703, transform: 'translateY(-50%)', textAlign: 'center',
-      fontFamily: '"Archivo Black", Impact, sans-serif', fontSize: 74 * k, lineHeight: 1.1, color: '#fff', letterSpacing: 0.5 * k,
+      fontFamily: '"Archivo Black", Impact, sans-serif', fontSize: (asis ? 92 : 74) * k, lineHeight: 1.1, color: asis ? '#ffd93b' : '#fff', letterSpacing: 0.5 * k,
       WebkitTextStroke: `${11 * k}px #000`, paintOrder: 'stroke fill', textShadow: `0 ${4 * k}px 0 rgba(0,0,0,.5)`, padding: `0 ${50 * k}px`}}>{txt}</div>
   );
 };

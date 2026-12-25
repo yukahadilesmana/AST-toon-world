@@ -6,7 +6,7 @@ import React from 'react';
 import * as THREE from 'three';
 import {faceMaterial, type FaceDims} from './faceLight';   // FACE-AGENT
 import {kupasTex, lemasTex, melarTex, pegangKupas, pegangMelar} from '../chars/topengmc';   // WANCOY MC: rubber masks
-import {CART_K, SHAPES, SK, LOOKS, FACE, HURUF, Who, View, Expr, Vis, HandK, EXPR, PartTex, InkFill, limbTex, sleeveTex, elbowTex, handTex, footTex, bodyTex, headTex, hatTex, taliTex, hbLimbTex, eyesTex, browsTex, mouthTex, accTex, basketTex, sweatTex, guitarTex, watchTex, phoneTex, bottleTex, roboTex, phonesTex, micTex, oborTex, axeTex, patchTex, cushionTex, hdLimbTex, hdSkinTex, hdSleeveTex, hdHandTex, hdShoeTex, sarungTex, propTex, PropK, crLimbTex, crShinTex, nikeTex, crBandTex, crTapeTex, setInkFlip, tempelTex, pinggangTex, wlSleeveTex, wlLegTex, silaTex, clothTex, lapTex, heldTex, overTex, armbandTex, type HeldK, type OverK, cuffTex, shineTex, watchColTex, strapTex} from './charparts';   // LINE-AGENT: setInkFlip
+import {CART_K, SHAPES, SK, LOOKS, FACE, HURUF, Who, View, Expr, Vis, HandK, EXPR, PartTex, InkFill, limbTex, sleeveTex, elbowTex, handTex, footTex, bodyTex, headTex, hatTex, taliTex, hbLimbTex, eyesTex, browsTex, mouthTex, accTex, basketTex, sweatTex, guitarTex, watchTex, phoneTex, bottleTex, roboTex, phonesTex, micTex, mikBHTex, oborTex, axeTex, patchTex, cushionTex, hdLimbTex, hdSkinTex, hdSleeveTex, hdHandTex, hdShoeTex, sarungTex, propTex, PropK, crLimbTex, crShinTex, nikeTex, crBandTex, crTapeTex, setInkFlip, tempelTex, pinggangTex, wlSleeveTex, wlLegTex, silaTex, clothTex, lapTex, heldTex, overTex, armbandTex, type HeldK, type OverK, cuffTex, shineTex, watchColTex, strapTex} from './charparts';   // LINE-AGENT: setInkFlip
 
 type V3 = [number, number, number];
 export type ActName = 'idle' | 'walk' | 'talk' | 'push' | 'point' | 'cross' | 'flex' | 'shrug' | 'slump' | 'bounce' | 'cheer' | 'tired' | 'tiredWalk'
@@ -17,7 +17,7 @@ export type ActName = 'idle' | 'walk' | 'talk' | 'push' | 'point' | 'cross' | 'f
   | 'dansa' | 'goyang' | 'izin' | 'tampol' | 'cekik' | 'gulat' | 'ngopi'
   | 'doa_r1' | 'lipat' | 'gelas' | 'tunduk' | 'dongak' | 'gebrak' | 'bibir' | 'semprot' | 'kipas' | 'piala' | 'gendong' | 'dorong' | 'intip' | 'ajak' | 'meja' | 'pialas' | 'siu'
   | 'pesawat' | 'lompat' | 'lepasbaju' | 'pasangwig' | 'tempel' | 'lalat' | 'sst' | 'pluit' | 'lup' | 'kartu_r1' | 'sodor' | 'tepuk' | 'popcorn' | 'tasdepan' | 'geleng' | 'curiga' | 'silau'
-  | 'pangku' | 'lututk' | 'kibar' | 'kibar2' | 'tunjuk' | 'lemes' | 'mohon' | 'pipi' | 'kasmaran' | 'pencet' | 'pegangdua' | 'tepokp' | 'nyetir' | 'jinjit' | 'guling' | 'toahd' | 'ketokjam' | 'angkatb' | 'kibarl' | 'pamer'
+  | 'pangku' | 'lututk' | 'kibar' | 'kibar2' | 'tunjuk' | 'lemes' | 'mohon' | 'damai' | 'pointL' | 'pipi' | 'kasmaran' | 'pencet' | 'pegangdua' | 'tepokp' | 'nyetir' | 'jinjit' | 'guling' | 'toahd' | 'ketokjam' | 'angkatb' | 'kibarl' | 'pamer'
   | 'dompet' | 'seruput' | 'keselek' | 'batuk' | 'tameng' | 'lempar'
   // acts from this branch (studio talk shows, kebet, azan, doa, referee / medics ...)
   | 'facepalm' | 'slap' | 'kebet' | 'azan' | 'pusing' | 'ketik' | 'banting' | 'ngecat' | 'usir' | 'gebuk' | 'baca' | 'doa' | 'angkat' | 'kartu' | 'peluit' | 'toa' | 'cidera' | 'kolaps' | 'tendang' | 'tandu'
@@ -668,6 +668,11 @@ const ACTS: Record<ActName, (c: Ctx) => Pose> = {
   piala: (c) => {   // the World Cup trophy (prop 'piala', PersonP.pointUp 0..1 = how high): from the chest up over the head, elbows out around the head
     const p = idle(c), k = sm(c.pointUp), b = Math.sin(c.f * 0.4 + c.s), st = lerp(1.0, 2.14, k), ty = lerp(0.075, 1.13, k), tx = lerp(0.056, 0.062, k); const A = (s0: number): Arm => { const [a0, a1] = ik(tx, ty + s0, SK.SX, SK.SY, SK.UA * st, SK.FA * st, k > 0.35 ? -1 : 1); return [a0, a1, 0]; };
     p.aR = A(0); p.aL = A(-0.012); p.stR = p.stL = st; p.hR = p.hL = 'grip'; p.tsy = 1 + 0.025 * k; p.y = 0.03 * k * Math.abs(b); p.hd = 0.045 * b * k; p.lookY = 0.012 * k; p.brow = 0.008 * k; p.lL = [0.12 * k, 0, 0, 0]; p.lR = [0.12 * k, 0, 0, 0]; return p; },
+  pointL: (c) => {   // KELUARGA BHAP: 'point' to screen-left with the other arm (so printed caps and shirts stay readable, no flipF needed)
+    const p = ACTS.point(c), a = p.aR, h = p.hR; p.aR = HIP_HAND; p.hR = 'fist'; p.aL = a; p.hL = h; p.turn = -p.turn; p.look = -p.look; p.tilt = 0.03; return p; },
+  damai: (c) => {   // KELUARGA BHAP: peace sign beside the face (screen right), the other hand lifts a trophy (propL); pointUp 1 = the trophy pumps up
+    const p = idle(c), e = backOut(c.lf / 7), b = Math.sin(c.f * 0.3 + c.s), [a0, a1] = ik(0.325, 0.6 + 0.008 * b, SK.SX, SK.SY, SK.UA * 1.06, SK.FA * 1.06, -1), [b0, b1] = ik(0.425, 0.33 + 0.12 * c.pointUp + 0.014 * b, SK.SX, SK.SY, SK.UA * 1.06, SK.FA * 1.06, -1);
+    p.aR = blendArm(p.aR, [a0, a1, Math.PI - a0 - a1 - 0.1], e); p.hR = 'damai'; p.aL = blendArm(p.aL, [b0, b1, 0], e); p.hL = 'fist'; p.stR = p.stL = 1.06; p.hd = 0.04 + 0.02 * b; p.tilt = -0.02 * e; p.swing = 0.01 * b; return p; },
   pialas: (c) => {   // the trophy raised beside his face with one hand (screen right), the other fist pumping
     const p = idle(c), b = Math.sin(c.f * 0.3 + c.s), [a0, a1] = ik(0.405, 0.63 + 0.008 * b, SK.SX, SK.SY, SK.UA * 1.12, SK.FA * 1.12, -1); p.aR = [a0, a1, 0]; p.stR = 1.12; p.hR = 'grip'; p.aL = [0.72 + 0.05 * b, 2.05 + 0.1 * b, 0]; p.hL = 'fist'; p.hd = -0.03 + 0.012 * b; p.lookY = 0.006; p.swing = 0.008 * b; return p; },
   siu: (c) => {   // his goal celebration: pointUp 0 = in the air (legs tucked, arms in), 1 = landed (legs wide, chest out, arms flung down and back)
@@ -1013,9 +1018,9 @@ export function computePose(c: PersonP, f: number, view: View, dir: number, cam?
   if (c.axe && c.act !== 'nyender') { const sw = Math.sin(f * 0.42 + s); p.aR = view === 'side' ? [2.75 + 0.25 * sw, 0.5, 0] : [2.55 + 0.15 * sw, 0.45, 0]; p.hR = 'fist'; }   // MONYET: axe raised overhead
   if (c.obor && c.act !== 'peer' && c.act !== 'torch') { p.aR = view === 'side' ? [2.2, 0.35, 0] : [2.45, 0.32, 0]; p.hR = 'fist'; }   // OBOR: torch held up while walking etc.
   if (c.mic) {   // OBOR: corded handheld mic under the chin; side view: the near arm holds it out in front of the mouth
-    if (view === 'side') { p.aR = armIK(0.2, 0.43, -1, 'side'); p.hR = 'fist'; }
+    if (view === 'side') { p.aR = L.mikBH ? armIK(0.19, 0.345, -1, 'side') : armIK(0.2, 0.43, -1, 'side'); p.hR = 'fist'; }
     else if (L.hat === 'hoodHD') { const q = siku(0.315, 0.165, 0.072, 0.318); if (c.mic === 'L') { p.aL = q.a; p.uvL = q.uv; p.hL = 'fist'; } else { p.aR = q.a; p.uvR = q.uv; p.hR = 'fist'; } }   // HAJI BOLOT HD: the fist stays below the hem of the hood
-    else { const a: Arm = c.mic === 'L' && L.limbs && L.limbs.fa === FACE ? MICA.a : armIK(0.05, 0.4, -1); if (c.mic === 'L') { p.aL = a; p.hL = 'fist'; } else { p.aR = a; p.hR = 'fist'; } }
+    else { const a: Arm = c.mic === 'L' && L.limbs && L.limbs.fa === FACE ? MICA.a : L.mikBH ? armIK(0.088, 0.315, -1) : armIK(0.05, 0.4, -1); if (c.mic === 'L') { p.aL = a; p.hL = 'fist'; } else { p.aR = a; p.hR = 'fist'; } }
   }
   if (c.floor) {   // TENDEAN lesehan: thighs out (front) / forward (side), shins folded back under, hips low on the mat
     if (view === 'side') { p.lL = [1.5, -2.75, 0.3, 0]; p.lR = [1.42, -2.6, 0.3, 0]; } else { p.lL = [1.28, -2.45, 0.4, 0]; p.lR = [1.28, -2.45, 0.4, 0]; }
@@ -1167,7 +1172,7 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
             {cloth && L.held && <group rotation={[0, 0, comp + p.clothA]}><Part p={clothTex(L.held[0], L.held[1])} z={-0.0008} far={far} /></group>}
             {phone && <group rotation={[0, 0, comp]}><Part p={phoneTex()} y={0.01} z={0.0012} far={far} /></group>}
             {bottle === 2 && <group rotation={[0, 0, comp]}><Part p={bottleTex(2)} y={0.0} z={0.0012} far={far} /></group>}
-            {mic !== 0 && <group rotation={[0, 0, comp + mic]}><Part p={micTex(!!lc, !c.bantal, !!L.hd, L.mikMC)} z={0.046} /></group>}
+            {mic !== 0 && <group rotation={[0, 0, comp + mic]}><Part p={L.mikBH ? mikBHTex(!c.bantal) : micTex(!!lc, !c.bantal, !!L.hd, L.mikMC)} z={0.046} /></group>}
             {obor && <group rotation={[0, 0, comp + (side ? 0.12 : 0.06)]}><Part p={oborTex(Math.floor(f / 2) % 3)} z={0.0014} far={far} /></group>}
             {axe && <Part p={axeTex()} z={-0.0012} far={far} />}
           </group>

@@ -129,7 +129,24 @@ Kalau ganti nama karakter atau gerakan, cari nama lamanya di semua `kits/` juga 
 - Benda yang muter di sekitar kepala: taruh di atas kepala, jangan lewat depan muka.
 - Poster: latar kosong = still dari salinan cerita sementara (`engine/src/videos/<slug>_latar`, orang dan efek dikosongkan, subtitle dikosongkan), hapus salinannya sesudahnya. Contoh daftar `tokoh_bolot_hd.ts`, tata letak `poster_bolot_hd.py` (tumpukan barang cerita di bawah = fungsi `tumpuk`).
 
-## 13. Pelajaran dari video "Wancoy jadi MC" (25 Des 2026)
+## 13. Pelajaran dari video podcast sofa lantai "bhap" (25 Des 2026)
+- Set dan orangnya: `kits/bhap` + `chars/hdbhap.ts` (studio sofa toska, jalan tol + mobil atap terbuka, minimarket, HP raksasa, pojok bayi, teriakan huruf 3D). Daftar lengkap di `library/`.
+- **Waktu kata dari Whisper sering kecepetan 0,3-0,7 detik sesudah jeda.** Kalau dipakai mentah, subtitle dan ledakan muncul duluan dari teriakannya. Jalankan `python3 scripts/check/mulai_kata.py VOICE.wav story/timeline.ts` sebelum bikin staging dan SFX, betulin awal katanya dulu.
+- Efek suara teriakan / ledakan paling keras 4-6 dB di atas suara orangnya, jangan lebih: kalau 10 dB, waktu dinormalkan ke -14 LUFS omongannya jadi kecil. Kata yang pelan dinaikkan pelan-pelan per kata (maksimal +6 dB) sebelum di-mix. Minimal 2 dB, rata-rata 12 dB di atas efek + musik.
+- User minta potongan (menit sekian sampai sekian): potong dan sambung suaranya dulu, cek sambungannya, baru hitung waktu kata dari suara hasil potongan.
+- Kata yang ejaannya ditentukan user (contoh "BHAPPPPP", "VHOOOMB") ditulis persis begitu di subtitle, huruf 3D, dan thumbnail.
+- Foto orang yang dikirim user dipakai buat ciri khasnya saja (topi, jaket, kumis, barang yang dipegang), jadi tokoh bola yang ramah. Nama asli jangan ditulis jadi label.
+- Orang yang pakai topi atau baju bertulisan jangan di-`flipF` (logo topinya kebalik): pakai act `pointL`.
+- Huruf raksasa 3D lebarnya maksimal 86 % layar, kalau lebih huruf terakhirnya kepotong. Tanda tanya 3D: tinggi 0,24-0,3 dan jangan lewat tepi atas.
+- Sebelum kirim, lihat semua sheet khusus buat nyari **benda yang nutup muka atau mulut**: bunga, hati, awan bau, badge 99+, dan piala di tangan orang sebelahnya. Bunga di adegan berdua pakai `bungaB` (lewat di belakang kepala), awan bau taruh di sisi yang kosong, piala diturunin (`pointUp` negatif).
+- Dunia HP raksasa (`HapeSet`) punya penonton bawaan. Kalau cuma butuh HP-nya: `penonton: false`, kalau nggak ada orang nyasar di pinggir layar.
+- Frame terakhir video: semua orang harus utuh di layar dan mukanya kelihatan (jangan pose `tutup`, jangan zoom terlalu dekat).
+- Subtitle jangan nimpa tulisan besar di barang (misalnya dus popok): geser barangnya ke bawah garis subtitle.
+- Lihat hasil render sambil render masih jalan: `python3 scripts/check/lihat_potongan.py DIR OUT.jpg 196 14 0-419:6`, terus zoom frame yang mencurigakan (`380 6 n1,n2,…`). Sesudah menambal: `batas.py VIDEO n1,n2,…` buat ngecek pinggir tambalannya nggak loncat.
+- Poster mobil: orangnya digedein 1,4x dibanding mobilnya (`LOOKS.<id>.scale` di salinan cerita sementara), kamera dari depan samping rendah, jadi muka besar dan lampu + pelek mobil tetap kelihatan di atas judul.
+- Poster baru: bingkai emas ukir, wallpaper, cincin zigzag, tumpukan kubus huruf / dus / asap: `scripts/thumbs_contoh/tokoh_bhap.ts` + `poster_bhap.py`.
+
+## 14. Pelajaran dari video "Wancoy jadi MC" (25 Des 2026)
 - Studio lesehan dinding anyaman, panggung festival, backstage, brankas, dan panggung kuis = `kits/mc`, orangnya di `chars/hdmc.ts` + `chars/topengmc.ts` (topeng karet yang bisa dikupas): daftar lengkap di `library/`.
 - **Tokoh publik di cerita:** netral dan ramah, cuma main hal yang memang diucapkan di podcast. Nggak ada label nama di layar.
 - **Lampu sorot jangan di depan muka:** bidang cahayanya taruh sedikit di belakang orangnya. Di depan, mukanya jadi kuning tembus pandang.
