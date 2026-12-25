@@ -13,7 +13,7 @@ import {tubuhRT, isRT, peciRT, propRT, PROPRT, isPRT, type BodyRT, type PropRT} 
 import {tubuhHB, isHB, hoodHB, detektifHB, wajahHB, taliHB, lenganHB, propHB, PROPHB, isPHB, type BodyHB, type PropHB, type WajahHB} from './hdbolot';   // HAJI BOLOT HD
 import {tubuhMC, isMC, lenganMC, gulungMC, isLMC, LEBARMC, topiBalikMC, wajahMC, plontosMC, propMC, PROPMC, isPMC, micFestMC, type BodyMC, type LenganMC, type WajahMC, type PropMC} from './hdmc';   // WANCOY MC
 import {rambutBH, isHBH, topiBH, wajahBH, mulutBH, tubuhBH, isBH, silaBH, isSilaBH, mikBH, propBH, PROPBH, isPBH, type HairBH, type WajahBH, type BodyBH, type SilaBH, type PropBH} from './hdbhap';   // KELUARGA BHAP
-import {celanaTX, type CelanaTX, rambutTX, isRTX, lenganTX, tigaTX, isLTX, LEBARTX, type LenganTX, topiTX, isHTX, wajahTX, tubuhTX, isTX, dudukTX, dudukKulitTX, adaKulitTX, isSilaTX, propTX, PROPTX, isPTX, type HatTX, type WajahTX, type BodyTX, type SilaTX, type PropTX} from './hdtaksi';   // TAKSI
+import {celanaTX, type CelanaTX, rambutTX, isRTX, lenganTX, tigaTX, isLTX, LEBARTX, type LenganTX, topiTX, isHTX, wajahTX, tubuhTX, isTX, dudukTX, dudukKulitTX, adaKulitTX, isSilaTX, propTX, PROPTX, isPTX, type HatTX, type WajahTX, type BodyTX, type SilaTX, type PropTX, mulutTX, isMTX, type MulutTX} from './hdtaksi';   // TAKSI
 import {pinGM, rambutGM, rambutBelakangGM, isHGM, topiGM, isTGM, wajahGM, kacaGM, alisGM, mulutGM, isMGM, jelagaGM, tubuhGM, isGM, rokGM, silaGM, isSilaGM, propGM, PROPGM, isPGM, type HairGM, type HatGM, type WajahGM, type KacaGM, type MulutGM, type BodyGM, type RokGM, type SilaGM, type PropGM} from './hdmangah';   // MANGAH
 export const INK = '#241726';
 
@@ -2619,11 +2619,11 @@ export function hatTex(who: Who, view: View, tud = 0): PartTex | null {
 }
 
 // ---------- face layers (shared by everybody; anchor = their own centre) ----------
-export type Expr = 'juara' | 'seru' | 'neutral' | 'happy' | 'fake' | 'sad' | 'smirk' | 'worried' | 'surprised' | 'closed' | 'wink' | 'angry' | 'smug' | 'tired' | 'proud'
+export type Expr = 'mangap' | 'emut' | 'kunyah' | 'kunyahW' | 'juara' | 'seru' | 'neutral' | 'happy' | 'fake' | 'sad' | 'smirk' | 'worried' | 'surprised' | 'closed' | 'wink' | 'angry' | 'smug' | 'tired' | 'proud'
   | 'rage' | 'grin' | 'shock' | 'lol' | 'cry' | 'teriak' | 'bhap' | 'vhomb' | 'ngeden' | 'ngedenX' | 'mangah' | 'mangahW' | 'mangahX' | 'jutek' | 'manyun';   // FACES: peak-only expressions (teeth grid / big open mouth) - the defaults are small asymmetric mouths
 type EyeK = 'dot' | 'happy' | 'wide' | 'half' | 'closed' | 'wink' | 'tired' | 'blink' | 'lid' | 'perih' | 'tajam';
 type BrowK = 'flat' | 'up' | 'high' | 'worried' | 'angry' | 'smirk';
-export type MouthK = 'line' | 'smile' | 'grin' | 'teeth' | 'frown' | 'smirk' | 'o' | 'wavy' | 'pant' | 'grit' | 'senyum' | 'seru' | 'teriak' | 'teriakK' | 'bhap' | 'vhomb' | MulutGM;
+export type MouthK = 'line' | 'smile' | 'grin' | 'teeth' | 'frown' | 'smirk' | 'o' | 'wavy' | 'pant' | 'grit' | 'senyum' | 'seru' | 'teriak' | 'teriakK' | 'bhap' | 'vhomb' | MulutGM | MulutTX;
 // FACES: ref default = lidded deadpan eye + thick angled brow + small (10-15 % HW) asymmetric mouth; teeth grids only for rage / fake / grin
 export const EXPR: Record<Expr, {e: EyeK; b: BrowK; m: MouthK}> = {
   neutral: {e: 'lid', b: 'flat', m: 'line'}, happy: {e: 'happy', b: 'up', m: 'smile'}, fake: {e: 'wide', b: 'high', m: 'teeth'},
@@ -2634,6 +2634,7 @@ export const EXPR: Record<Expr, {e: EyeK; b: BrowK; m: MouthK}> = {
   juara: {e: 'dot', b: 'up', m: 'senyum'}, seru: {e: 'dot', b: 'angry', m: 'seru'},   // CR7
   lol: {e: 'happy', b: 'up', m: 'grin'},   // PODCAST: laughing out loud - happy arc eyes + wide open grin
   bhap: {e: 'wide', b: 'angry', m: 'bhap'}, vhomb: {e: 'half', b: 'smirk', m: 'vhomb'}, ngeden: {e: 'tajam', b: 'angry', m: 'ngeden'}, ngedenX: {e: 'perih', b: 'angry', m: 'ngeden'}, mangah: {e: 'tajam', b: 'angry', m: 'ngedenM'}, mangahW: {e: 'wide', b: 'angry', m: 'ngedenM'}, mangahX: {e: 'perih', b: 'angry', m: 'ngedenM'}, jutek: {e: 'tajam', b: 'angry', m: 'frown'}, manyun: {e: 'tajam', b: 'angry', m: 'manyun'},   // KELUARGA BHAP: the two catchwords
+  mangap: {e: 'happy', b: 'up', m: 'mangap'}, emut: {e: 'happy', b: 'up', m: 'emut'}, kunyah: {e: 'happy', b: 'up', m: 'kunyah'}, kunyahW: {e: 'dot', b: 'up', m: 'kunyah'},   // SUAP: eating (set by the act itself)
   teriak: {e: 'wide', b: 'high', m: 'teriak'},   // screaming: a tall wide-open mouth (posters, big reactions)
   cry: {e: 'closed', b: 'worried', m: 'wavy'},   // ROBOT: sobbing - squeezed eyes, worried brows, wobbly mouth
 };
@@ -2687,7 +2688,7 @@ export function browsTex(k: BrowK, tebal = false, tipis = false): PartTex {
   });
 }
 /** people with a drawn moustache (wajahTX) scream with a mouth that starts below it */
-export const mulutK = (who: Who, m: MouthK): MouthK => m === 'teriak' && (who === 'txR' || (!!LOOKS[who].wajahTX && LOOKS[who].wajahTX !== 'kacamataTX')) ? 'teriakK' : m;
+export const mulutK = (who: Who, m: MouthK): MouthK => (m === 'teriak' || m === 'mangap') && (who === 'txR' || (!!LOOKS[who].wajahTX && LOOKS[who].wajahTX !== 'kacamataTX')) ? (m === 'mangap' ? 'mangapK' : 'teriakK') : m;
 /** MANGAH: one joined brow in the character's own colour */
 export const alisTex = (k: BrowK, col: string): PartTex => mk(`alisgm:${k}:${col}`, 0.36, 0.15, 0.18, 0.075, 2600, (g) => { rawInk++; alisGM(g, k, col, INK); rawInk--; });
 /** MANGAH: soot over the whole head (behind the eyes) */
@@ -2697,6 +2698,7 @@ export const rokTex = (who: Who, side: boolean): PartTex => { const L = LOOKS[wh
 export function mouthTex(m: MouthK, v: Vis): PartTex {
   return mk(`mouth2:${m}:${v}`, 0.28, 0.2, 0.14, 0.08, 2400, (g) => {
     if (m === 'senyum' || m === 'seru') { rawInk++; senyumCR(g, INK, m === 'seru' ? 1 : 0); rawInk--; return; }   // CR7: the wide white smile
+    if (isMTX(m)) { rawInk++; mulutTX(g, m, v, INK); rawInk--; return; }   // SUAP: eating
     if (isMGM(m)) { rawInk++; mulutGM(g, m, v, INK); rawInk--; return; }   // MANGAH: clenched teeth / pushed-out lips
     if (m === 'bhap' || m === 'vhomb') { rawInk++; mulutBH(g, m, INK); rawInk--; return; }
     if (m === 'teriak' || m === 'teriakK') { if (m === 'teriakK') { g.translate(0, 0.0216); g.scale(0.96, 0.775); }   // teriakK: starts under a moustache

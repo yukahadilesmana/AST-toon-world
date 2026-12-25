@@ -13,7 +13,7 @@ export type ActName = 'idle' | 'walk' | 'talk' | 'push' | 'point' | 'cross' | 'f
   | 'wink' | 'lookSide' | 'think' | 'present' | 'proud' | 'eureka' | 'pull' | 'wave' | 'run' | 'cycle' | 'squat' | 'lift' | 'tug' | 'stop' | 'salute' | 'ears' | 'drive' | 'laugh' | 'ngakak' | 'comb' | 'nod' | 'swag' | 'knock' | 'give' | 'strum' | 'whisper' | 'scratch' | 'flaunt' | 'shoo'
   | 'robot' | 'bot' | 'aim' | 'cry' | 'write' | 'peel' | 'shock' | 'hang' | 'call' | 'buka' | 'shout'
   | 'sholat' | 'torch' | 'peer' | 'sprawl' | 'chest' | 'nyender'
-  | 'gigil' | 'tutup' | 'peluk' | 'potong' | 'gambreng' | 'jabat' | 'makan' | 'kendali'
+  | 'gigil' | 'tutup' | 'peluk' | 'potong' | 'gambreng' | 'jabat' | 'makan' | 'suap' | 'kendali'
   | 'dansa' | 'goyang' | 'izin' | 'tampol' | 'cekik' | 'gulat' | 'ngopi'
   | 'doa_r1' | 'lipat' | 'gelas' | 'tunduk' | 'dongak' | 'gebrak' | 'bibir' | 'semprot' | 'kipas' | 'piala' | 'gendong' | 'dorong' | 'intip' | 'ajak' | 'meja' | 'pialas' | 'siu'
   | 'pesawat' | 'lompat' | 'lepasbaju' | 'pasangwig' | 'tempel' | 'lalat' | 'sst' | 'pluit' | 'lup' | 'kartu_r1' | 'sodor' | 'tepuk' | 'popcorn' | 'tasdepan' | 'geleng' | 'curiga' | 'silau'
@@ -132,6 +132,7 @@ export type Pose = {
   expr: Expr; vis: Vis; blink: boolean; sweat: number; swing: number; clothA: number;
   /** front view: length factors [upper arm, forearm] of an arm that comes towards the lens (foreshortened) */ uvL?: [number, number]; uvR?: [number, number];
   /** GITAR: [x, y] of the pickups (hips = 0,0), angle of the neck, place of the fretting hand along the neck */ gt?: [number, number, number, number];
+  /** SUAP: the spoon [x, y, angle, 0 loaded / 1 empty / 2 bowl in the mouth], the plate and the hand under it [x, y, wrist x, wrist y, angle of the hand], the face of the moment (torso frame) */ sd?: [number, number, number, number]; pr?: [number, number, number, number, number]; wajah?: Expr;
 };
 const NUM: (keyof Pose)[] = ['x', 'y', 'sq', 'lean', 'tilt', 'tsy', 'sh', 'hd', 'hy', 'turn', 'look', 'lookY', 'brow', 'hat', 'stL', 'stR', 'sweat', 'swing', 'clothA'];
 const base = (): Pose => ({x: 0, y: 0, sq: 1, lean: 0, tilt: 0, tsy: 1, sh: 0, hd: 0, hy: 0, turn: 0, look: 0, lookY: 0, brow: 0, hat: 0,
@@ -251,7 +252,7 @@ const ACTS: Record<ActName, (c: Ctx) => Pose> = {
   shrug: (c) => {
     const p = idle(c), u = (c.lf % 40) / 40, k = sm(u / 0.2) * (1 - sm((u - 0.7) / 0.25));
     p.sh = 0.045 * k; p.hy = -0.03 * k; p.hd = 0.13 * k; p.brow = 0.02 * k;
-    p.aL = [0.35 + 0.3 * k, 0.4 + 1.0 * k, 0.3]; p.aR = [0.35 + 0.3 * k, 0.4 + 1.0 * k, 0.3]; p.hL = p.hR = 'open';
+    const n = cl(c.pointUp); p.aL = [0.35 + (0.3 - 0.42 * n) * k, 0.4 + (1.0 + 0.75 * n) * k, 0.3]; p.aR = [...p.aL]; p.hL = p.hR = 'open';   // pointUp 0..1 = narrower: hands up beside the shoulders (somebody sits close by)
     return p;
   },
   slump: (c) => {
@@ -702,6 +703,7 @@ const ACTS: Record<ActName, (c: Ctx) => Pose> = {
     const p = idle(c), e = backOut(c.lf / 8), b = Math.sin(c.f * 0.5);
     p.aR = blendArm(p.aR, c.view === 'side' ? armIK(0.35, 0.17 + 0.04 * b, -1, 'side') : [0.95 + 0.1 * b, 0.45, 0], e); p.hR = 'fist'; p.hd = 0.03 * b; p.lean = c.view === 'side' ? 0.05 * e : 0;
     return p; },
+  suap: (c) => { if (c.view !== 'front') return ACTS.makan(c); const p = idle(c); p.tilt *= 0.5; p.x *= 0.5; return p; },   // eating rice from a plate like a person does: see applySuap (it needs the final head turn, so it runs after the gaze)
   makan: (c) => {   // eating noodles from a bowl in the left hand: the right hand (chopsticks) travels bowl -> mouth, slurping
     const p = idle(c), e = sm(c.lf / 7), u = 0.5 - 0.5 * Math.cos(c.f * 0.17 + c.s), side = c.view === 'side';
     p.aL = blendArm(p.aL, side ? armIK(0.2, 0.22, -1, 'side') : armIK(-0.02, 0.2, 1), e); p.hL = 'open';
@@ -1013,6 +1015,28 @@ function viseme(f: number, s: number): Vis {
 export const tanganDi = (p: Pose, s: 1 | -1): [number, number] => { const a = s > 0 ? p.aR : p.aL, uv = (s > 0 ? p.uvR : p.uvL) ?? [1, 1], st = s > 0 ? p.stR : p.stL, U = SK.UA * st * uv[0], F = SK.FA * st * uv[1]; return [s * (SK.SX + Math.sin(a[0]) * U + Math.sin(a[0] + a[1]) * F), SK.SY * p.tsy + p.sh - Math.cos(a[0]) * U - Math.cos(a[0] + a[1]) * F]; };
 /** the two cords of the hood: eyelet n, free end e (hanging, or in the pulling fist), angle and length */
 export const taliDi = (p: Pose, c: PersonP, f: number): {n: [number, number]; e: [number, number]; r: number; L: number; kepal: boolean}[] => ([-1, 1] as const).map((s) => { const hs: 1 | -1 | 0 = c.act === 'serut' ? (c.mic ? (c.mic === 'L' ? 1 : -1) : s) : 0, n: [number, number] = [s * 0.05, 0.392 + p.hy], q: [number, number] = [s * 0.06 + 0.006 * Math.sin(f * 0.11 + s), 0.262 + p.hy], h = hs ? tanganDi(p, hs) : q, k = hs ? cl((typeof c.pointUp === 'number' ? c.pointUp : 1) * 4) : 0, e: [number, number] = [lerp(q[0], h[0], k), lerp(q[1], h[1], k)], dx = e[0] - n[0], dy = e[1] - n[1]; return {n, e, r: Math.atan2(dx, -dy), L: Math.hypot(dx, dy), kepal: k > 0.5}; });
+/** SUAP (front view): the hand on screen-right carries the plate (fingers under it, thumb on the rim), the hand on screen-left = his own right hand takes the spoon plate -> mouth -> plate;
+ *  the elbows stay out at their own sides, the arms never cross, the bowl of the spoon really lands in the mouth. Phase = pointUp 0..1 from the story (0 / not set = a loop of 2.1 s):
+ *  0-.2 scoop, .22-.42 lift (mouth opens at .3), .46-.57 spoon in the closed mouth, .57-.84 spoon back down, .57-1 chewing. pointUp 1..2 = stopped at phase pointUp - 1 with the face of the story (startled in the middle of a bite; lf = frames since then) */
+const SUAP = {x: -0.004, y: 0.238, k: 0.88, L: 0.114, cubit: 0.067};
+const kunciS = (u: number, K: number[][]) => { let i = 0; while (i < K.length - 2 && u >= K[i + 1][0]) i++; const a = K[i], b = K[i + 1], k = sm((u - a[0]) / (b[0] - a[0])); return a.slice(1).map((v, j) => lerp(v, b[j + 1], k)); };
+function applySuap(p: Pose, c: PersonP, f: number, s: number) {
+  const L = LOOKS[c.who], hk = L.headK ?? 1, pu = typeof c.pointUp === 'number' ? c.pointUp : 0, henti = pu >= 1, u = pu > 0 ? pu % 1 : (f / 64 + hash(s)) % 1, jalan = !c.talk && !henti;
+  const m = sm((u - 0.2) / 0.16) * (1 - sm((u - 0.57) / 0.16)) * (henti ? 1 - sm((c.lf ?? 99) / 5) : 1), kunyah = jalan && (u >= 0.575 || u < 0.1);
+  p.turn = lerp(p.turn, -0.1, 0.75 * m); p.look = lerp(p.look, -0.4, 0.9 * m); p.hd = lerp(p.hd, 0.045, 0.75 * m); p.hy -= 0.014 * m;
+  if (kunyah) { p.hy += 0.0035 * Math.sin(f * 0.62); p.hd += 0.012 * Math.sin(f * 0.31); }
+  if (jalan) { if (u >= 0.3 && u < 0.455) { p.wajah = 'mangap'; p.vis = u < 0.335 ? 'M' : 'A'; } else if (u >= 0.455 && u < 0.575) { p.wajah = 'emut'; p.vis = 'M'; } else if (kunyah) { p.wajah = u >= 0.575 && u < 0.8 ? 'kunyah' : 'kunyahW'; p.vis = (['M', 'E', 'A', 'E'] as const)[Math.floor(f / 4) % 4]; } }
+  if (p.wajah) p.expr = p.wajah;
+  const nY = SK.NECK * p.tsy + p.sh * 0.6 + p.hy, ax = (0.16 * p.turn + 0.016 * p.look) * hk, ay = (SK.HC + p.lookY - 0.112) * hk, C = Math.cos(p.hd), D = Math.sin(p.hd), mx = ax * C - ay * D, my = nY + ax * D + ay * C;   // where the mouth is
+  const X = SUAP.x, Y = SUAP.y + p.sh * 0.5 + 0.0025 * Math.sin(f * 0.11 + s), R = [X - 0.052, Y + 0.088, -0.42, -0.1, 0.325, 0.272], M = [mx + 0.012, my - 0.004, 0.3, 0.6, 0.31, 0.342];
+  // bowl of the spoon x, y, angle of the spoon, direction of the hand, elbow (outward, up)
+  const q = kunciS(u, [[0, ...R], [0.07, X - 0.062, Y + 0.042, -0.74, -0.3, 0.325, 0.262], [0.15, X - 0.02, Y + 0.05, -0.3, -0.06, 0.322, 0.268], [0.22, X - 0.018, Y + 0.106, 0.06, 0.2, 0.322, 0.285], [0.42, mx - 0.016, my - 0.014, 0.36, 0.62, 0.313, 0.342], [0.47, ...M], [0.565, ...M], [0.64, mx - 0.092, my - 0.06, 0.24, 0.5, 0.318, 0.334], [0.84, ...R], [1, ...R]]);
+  q[0] -= 0.034 * Math.sin(Math.PI * cl((u - 0.22) / 0.2)) + 0.02 * Math.sin(Math.PI * cl((u - 0.64) / 0.2));
+  const [bx, by, r, h, ex, ey] = q, gx = bx - SUAP.L * Math.cos(r), gy = by - SUAP.L * Math.sin(r), xl = L.jari ? 0.0115 : 0, wx = gx - SUAP.cubit * Math.cos(h) + xl * Math.sin(h), wy = gy - SUAP.cubit * Math.sin(h) - xl * Math.cos(h);
+  const e = c.from && (c.k ?? 1) < 1 ? sm(c.k ?? 1) : 1, l = siku(ex, ey, -wx, wy); l.a[2] = -(h + Math.PI / 2) - l.a[0] - l.a[1]; p.aL = blendArm(p.aL, l.a, e); p.uvL = [lerp(1, l.uv[0], e), lerp(1, l.uv[1], e)]; p.stL = 1; p.hL = L.jari ? 'cubit' : 'fist';
+  const vx = X + 0.18, vy = Y - 0.027, hr = 3.3, a = siku(0.32, 0.245 + 0.3 * (Y - SUAP.y), vx, vy); a.a[2] = hr + Math.PI / 2 - a.a[0] - a.a[1]; p.aR = blendArm(p.aR, a.a, e); p.uvR = [lerp(1, a.uv[0], e), lerp(1, a.uv[1], e)]; p.stR = 1; p.hR = L.jari ? 'sangga' : 'flat';
+  p.sd = [gx, gy, r, u >= 0.12 && u < 0.455 ? 0 : u >= 0.455 && u < 0.575 ? 2 : 1]; p.pr = [X, Y, vx, vy, hr + Math.PI / 2];
+}
 export function computePose(c: PersonP, f: number, view: View, dir: number, cam?: THREE.Vector3): Pose {
   const L = LOOKS[c.who], s = c.seed ?? (c.who.length * 1.37 + c.p[0] * 3.1 + c.p[2] * 1.7);
   const ctx: Ctx = {f, t: f / 30, lf: c.lf ?? f, s, view, pace: c.pace ?? 1.45, dir, pointUp: typeof c.pointUp === 'number' ? c.pointUp : c.pointUp ? 1 : 0, scale: L.scale ?? 1, micL: c.mic === 'L' && !!L.limbs, satu: !!c.mic, who: c.topeng?.who ?? c.who, raih: c.raih, prop: c.prop};
@@ -1058,6 +1082,7 @@ export function computePose(c: PersonP, f: number, view: View, dir: number, cam?
   }
   if (c.look !== undefined) p.look = c.look;
   if (c.turn !== undefined) p.turn = c.turn;
+  if (c.act === 'suap' && view === 'front') applySuap(p, c, f, s);
   if (c.sweat) p.sweat = 1;
   return p;
 }
@@ -1223,10 +1248,12 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
             {c.over && <Part p={overTex(c.over)} y={1.06} z={0.03} />}
             {c.guitar && (side ? <group position={[-0.075, 0.2, Z.body - 0.006]} rotation={[0, 0, 1.15]}><Part p={guitarTex(!!L.hd)} /></group>
               : !back && <Gitar g={p.gt ?? [-0.04, 0.12, 0.593, 0.4]} z={Z.body} hd={!!L.hd} jari={HF ? hdHandTex('kunci') : handTex('fist', big, FACE, lc?.hand)} jempol={HF ? hdHandTex('jempol') : undefined} n={HF ? -0.058 : -0.012} />)}
-            {arm(p.aL, sg, shx[0], ((c.act === 'serut' && c.mic !== 'L') || (L.hat === 'hoodHD' && c.mic === 'L') || c.act === 'pipi' || c.act === 'pegangtopi' || c.act === 'kasmaran' || c.act === 'piala' || c.act === 'lepasbaju' || c.act === 'pasangwig') && !back ? 0.0505 : gtr ? Z.body + 0.0112 : Z.aL, side, p.stL, p.hL, false, !!L.watch && !L.jamKanan && (micW || !(lc && c.mic === 'L')), false, 0, c.mic === 'L' && !side ? -0.3 : 0, false, false, c.propL, p.uvL, false, c.inHand?.l)}
+            {arm(p.aL, sg, shx[0], ((c.act === 'serut' && c.mic !== 'L') || (L.hat === 'hoodHD' && c.mic === 'L') || c.act === 'pipi' || c.act === 'pegangtopi' || c.act === 'kasmaran' || c.act === 'piala' || c.act === 'lepasbaju' || c.act === 'pasangwig' || c.act === 'suap') && !back ? 0.0505 : gtr ? Z.body + 0.0112 : Z.aL, side, p.stL, p.hL, false, !!L.watch && !L.jamKanan && (micW || !(lc && c.mic === 'L')), false, 0, c.mic === 'L' && !side ? -0.3 : 0, false, false, c.propL, p.uvL, false, c.inHand?.l)}
             {c.bantal && c.bantal !== 'muka' && !back && <Part p={cushionTex(!!L.hd)} x={side ? 0.13 : 0.01} y={0.17} z={Z.body + 0.006} sx={side ? 0.6 : 1} />}{c.bantal === 'muka' && <Part p={cushionTex(true)} x={0.02} y={0.66} z={0.0445} />}
             {arm(p.aR, 1, shx[1], ((c.act === 'serut' && c.mic !== 'R') || (L.hat === 'hoodHD' && c.mic === 'R') || c.act === 'tutup' || c.act === 'bibir' || c.act === 'kipas' || c.act === 'piala' || DEPAN.has(c.act ?? '')) && !back ? 0.052 : gtr ? Z.body + 0.0006 : Z.aR, false, p.stR, p.hR, !!c.basket, !!L.watch && !!L.jamKanan || !!lc && !!L.watch && c.mic === 'L' && !micW, !!c.phone, c.bottle ?? 0, c.mic && (side || c.mic === 'R') ? (side ? 0.15 : 0.3) : 0, !!c.obor, !!c.axe, c.prop === 'tumbler' || PIALA(c.prop) || DUA.has(c.act ?? '') ? undefined : c.prop, p.uvR, !!L.held && !back, c.inHand?.r, true)}
             {L.hat === 'hoodHD' && view === 'front' && taliDi(p, c, f).map((t, i) => (<React.Fragment key={'tali' + i}><group position={[t.n[0], t.n[1], 0.0472]} rotation={[0, 0, t.r]}><Part p={taliTex('tali')} sy={t.L / 0.2} />{!t.kepal && <Part p={taliTex('ujung')} y={-t.L} z={0.0006} />}</group>{t.kepal && <group position={[t.e[0], t.e[1], 0.0472]} rotation={[0, 0, 0.12 * (i ? 1 : -1)]}><Part p={taliTex('tali')} sy={0.34} /><Part p={taliTex('ujung')} y={-0.068} z={0.0006} /></group>}<Part p={taliTex('mata')} x={t.n[0]} y={t.n[1]} z={0.0479} /></React.Fragment>))}
+            {p.pr && <><Part p={propTex('txPiring')} x={p.pr[0]} y={p.pr[1] - 0.045 * SUAP.k} z={Z.aR + 0.0056} sx={SUAP.k} sy={SUAP.k} />{HF && <group position={[p.pr[2], p.pr[3], Z.aR + 0.0062]} rotation={[0, 0, p.pr[4]]}><IF t={hdHandTex('sanggaJ')} /></group>}</>}
+            {p.sd && <group position={[p.sd[0], p.sd[1], 0.0505 + 0.0028]} rotation={[0, 0, p.sd[2]]}><Part p={propTex((['txSuapA', 'txSuapB', 'txSuapC'] as const)[p.sd[3]])} /></group>}
             {c.prop === 'jersey' && c.act === 'lepasbaju' && <Part p={propTex('jersey')} y={lerp(0.36, 1.23, sm(typeof c.pointUp === 'number' ? c.pointUp : 1))} z={back ? 0.001 : 0.0475} />}
             {c.prop === 'wig' && c.act === 'pasangwig' && <Part p={propTex('wig')} y={lerp(SK.NECK + SK.HC, 1.38, sm(typeof c.pointUp === 'number' ? c.pointUp : 1))} z={0.0475} />}
             {(c.prop === 'mcBoks' || c.prop === 'mcBoksK') && (c.act === 'gotong' || c.act === 'pungut') && !back && (() => { const yb = (c.act === 'pungut' ? lerp(-0.2, 0.055, sm(typeof c.pointUp === 'number' ? c.pointUp : 1)) : lerp(0.055, 0.2, typeof c.pointUp === 'number' ? c.pointUp : c.pointUp ? 1 : 0)) + p.sh; return <><Part p={propTex(c.prop)} x={side ? 0.29 : 0} y={yb - 0.035} z={side ? 0.0245 : 0.0312} />{!side && [-1, 1].map((q) => <group key={q} position={[q * 0.262, yb, 0.0318]} scale={[q < 0 ? -1 : 1, 1, 1]}><IF t={HF ? hdHandTex('fist') : handTex('fist', big, FACE, lc?.hand, L.limbCol)} /></group>)}</>; })()}

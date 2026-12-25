@@ -192,6 +192,10 @@ Kalau ganti nama karakter atau gerakan, cari nama lamanya di semua `kits/` juga 
 - Benda yang nempel di muka (hidung, janggut, kacamata) dilukis datar segaya mukanya (`hidungP`), bukan bola/silinder 3D: garis luarnya jadi sama tebal dan nggak kelihatan tempelan.
 - Gambar di dalam balon pikiran, plang, dan kartu dicek dari dekat ukuran penuh (pernah ada cincin putih motong tulisan). Huruf besar yang terbang mulai dari atas kepala, bukan dari depan muka.
 - Pose tangan yang nutup mata di satu dua frame (facepalm waktu marah) ganti `pusing` (tangan di samping kepala), atau `gaze: 'cam'` kalau tangannya di pipi.
-- Orang yang kaget sambil megang piring: bekuin di pose megangnya (`lf` tetap), jangan ganti pose, nanti piringnya jatuh.
+- **Orang makan nasi pakai act `suap`** (user negur: "tangan karakternya pas makan aneh, ga normal kayak orang makan"). Tangan kanannya sendiri megang sendok (kiri layar), tangan kiri nyangga piring dari bawah dengan jempol di bibir piring, siku di sisi masing-masing, lengan jangan nyilang. Sendok beneran masuk mulut: ambil nasi, angkat, mangap, sendok di mulut tertutup, sendok keluar kosong, ngunyah. Piring dan sendok digambar act-nya sendiri, jadi `prop`/`propL` nggak perlu.
+  - `pointUp` 0..1 = fase dari cerita (0,5 = sendok di mulut), contoh: `const SUAP = (tb, P = 2.1) => ({sit: true, act: 'suap', pointUp: 0.0001 + 0.9998 * ((((t - tb) / P + 0.5) % 1 + 1) % 1)})`. Atur `tb` supaya suapannya jatuh di shot dekat. Dua orang semeja jangan barengan.
+  - Kaget di tengah makan: `pointUp: 1 + fase` dan `lf` = frame sejak kaget. Sendok dan piring tetap dipegang, jangan ganti act, nanti piringnya hilang.
+  - Act `makan` yang lama (mangkok + sumpit, lengan nyilang) jangan dipakai lagi buat orang tampak depan.
+  - Orang yang makan sikutnya makan tempat: orang di sebelahnya pakai gestur sempit (`shrug` + `pointUp: 1`), biar tangannya nggak ketutup sikut.
 - Suara asli yang pelan: naikin per kata (sampai 11 dB) dan turunin efek di detik itu. `cek_bunyi` = selisih suara lawan efek per kata, minimal 4 dB.
 - Poster dari taksi: foto 3D di bola hijau (`sphereGeometry` + `BackSide`), potong pakai `scripts/thumbs_contoh/nyamar_key.py`, orangnya dari `poster_taksi.ts`.

@@ -137,7 +137,7 @@ export function sleeveInner(g: G, U: boolean, len: number, w0: number, w1: numbe
 }
 
 // ---------- hands (wrist = 0,0, fingers down; thumb on +x) ----------
-export type HandG = 'fist' | 'open' | 'point' | 'thumb' | 'palm' | 'grip' | 'clasp' | 'none' | 'flat' | 'petik' | 'kunci' | 'jempol' | 'petik_r1' | 'damai' | 'telp' | 'cubit';   // petik = strumming hand with a pick, kunci = fingers over a guitar neck, jempol = the thumb behind that neck
+export type HandG = 'fist' | 'open' | 'point' | 'thumb' | 'palm' | 'grip' | 'clasp' | 'none' | 'flat' | 'petik' | 'kunci' | 'jempol' | 'petik_r1' | 'damai' | 'telp' | 'cubit' | 'sangga' | 'sanggaJ';   // petik = strumming hand with a pick, kunci = fingers over a guitar neck, jempol = the thumb behind that neck
 type Cap = [number, number, number, number, number];   // x0 y0 x1 y1 width
 const capsule = (g: G, [x0, y0, x1, y1, w]: Cap, grow: number, col: string) => { g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.lineCap = 'round'; g.lineWidth = w + grow * 2; g.strokeStyle = col; g.stroke(); g.lineCap = 'butt'; };
 const HANDS: Record<HandG, {caps: Cap[]; palm: [number, number, number, number, number][]; ln: [P2, P2, P2, number][]}> = {
@@ -161,10 +161,18 @@ const HANDS: Record<HandG, {caps: Cap[]; palm: [number, number, number, number, 
   // MANGAH: the telephone hand (thumb and little finger out) and a pinch (thumb and index finger closed on a cheek)
   telp: {caps: [[0.022, 0.03, 0.052, 0.071, 0.0174], [-0.0185, 0.032, -0.0178, 0.0475, 0.0205], [-0.0014, 0.035, -0.001, 0.0515, 0.0207], [0.0148, 0.0325, 0.0148, 0.0465, 0.0186], [-0.022, 0.012, -0.064, 0.0235, 0.0205]], palm: [[0, 0.022, 0.0355, 0.0305, 0]], ln: [[[-0.0102, 0.033], [-0.0096, 0.045], [-0.01, 0.0575], 0.0036], [[0.0068, 0.0345], [0.0072, 0.047], [0.0066, 0.0585], 0.0036], [[0.0222, 0.029], [0.0232, 0.039], [0.0226, 0.0495], 0.0034], [[-0.034, 0.0265], [-0.022, 0.0255], [-0.012, 0.0325], 0.0038]]},
   cubit: {caps: [[0.027, 0.025, 0.0245, 0.0415, 0.0182], [0.0138, 0.0305, 0.0138, 0.051, 0.0192], [-0.001, 0.0335, 0.0008, 0.056, 0.0196], [-0.0165, 0.03, -0.0052, 0.0715, 0.0194], [-0.0305, 0.012, -0.0182, 0.0655, 0.0186]], palm: [[0, 0.022, 0.0365, 0.0302, 0]], ln: [[[0.0198, 0.0295], [0.0202, 0.0405], [0.0192, 0.0495], 0.0034], [[0.0062, 0.0335], [0.0074, 0.0455], [0.0074, 0.0575], 0.0034], [[-0.0098, 0.0355], [-0.0056, 0.0505], [-0.0012, 0.066], 0.0034], [[-0.0232, 0.0215], [-0.0185, 0.043], [-0.0112, 0.0665], 0.0038]]},
+  // SUAP: a hand that carries a plate from below, seen from the front (fingers under the plate, +x = the side nearer to the viewer); 'sanggaJ' = its thumb, same origin, drawn over the rim
+  sangga: {caps: [[-0.021, 0.03, -0.0215, 0.09, 0.0186], [-0.0035, 0.034, -0.0025, 0.1, 0.0194], [0.0155, 0.031, 0.0195, 0.094, 0.0198]], palm: [[0.0005, 0.02, 0.0365, 0.032, 0]], ln: [[[-0.0125, 0.034], [-0.0128, 0.058], [-0.0122, 0.088], 0.0034], [[0.006, 0.034], [0.0072, 0.06], [0.0088, 0.09], 0.0036], [[0.0325, 0.012], [0.0235, 0.022], [0.0235, 0.034], 0.0034]]},
+  sanggaJ: {caps: [], palm: [], ln: []},
   none: {caps: [], palm: [], ln: []},
 };
 /** ink silhouette or the white hand with finger lines, soft shading and nails */
-export function handPaint(g: G, k: HandG, ink: boolean, INK: string, lw: number) { const H = HANDS[k], grow = ink ? lw : 0, c = ink ? INK : FACE;
+const JEMPOL_S: P2[] = [[-0.0335, -0.012], [-0.0365, 0.006], [-0.0415, 0.022], [-0.0525, 0.04], [-0.063, 0.0565], [-0.0672, 0.0695], [-0.0625, 0.0785], [-0.0525, 0.0785], [-0.0435, 0.069], [-0.0335, 0.0545], [-0.0215, 0.0435], [-0.0085, 0.039]];
+export function handPaint(g: G, k: HandG, ink: boolean, INK: string, lw: number) {
+  if (k === 'sanggaJ') { g.lineJoin = 'round'; g.lineCap = 'round'; const T = Array.from({length: 61}, (_, i) => cat(JEMPOL_S, i / 60)); g.beginPath(); g.moveTo(...T[0]); for (const q of T.slice(1)) g.lineTo(...q); if (ink) { g.lineWidth = lw * 2 + 0.001; g.strokeStyle = INK; g.stroke(); g.lineCap = 'butt'; return; }
+    g.lineTo(0.004, 0.02); g.lineTo(-0.012, -0.012); g.closePath(); g.fillStyle = FACE; g.fill(); g.save(); g.clip(); g.beginPath(); T.slice(34).forEach(([x, y], i) => (i ? g.lineTo(x - 0.0022, y - 0.0028) : g.moveTo(x - 0.0022, y - 0.0028))); g.lineWidth = 0.0062; g.strokeStyle = 'rgba(176,160,196,.3)'; g.stroke(); g.restore();
+    g.save(); g.translate(-0.0595, 0.0672); g.rotate(0.6); g.beginPath(); g.ellipse(0, 0, 0.0056, 0.0082, 0, 0, 7); g.fillStyle = '#ffeef0'; g.fill(); g.lineWidth = 0.0013; g.strokeStyle = 'rgba(120,90,120,.7)'; g.stroke(); g.restore(); strand(g, quad([-0.0465, 0.0375], [-0.0425, 0.0395], [-0.0395, 0.0435]), 0.0026, INK); g.lineCap = 'butt'; return; }
+  const H = HANDS[k], grow = ink ? lw : 0, c = ink ? INK : FACE;
   if (k === 'petik') { g.lineJoin = 'round'; for (const [w, q] of ink ? [[lw * 2 + 0.002, INK]] as [number, string][] : [[0.0062, INK], [0, '#ffd21c']] as [number, string][]) { area(g, [[-0.031, 0.066], [-0.002, 0.063], [0.001, 0.07], [-0.0085, 0.0965], [-0.0135, 0.098], [-0.03, 0.074]]); g.fillStyle = q; g.fill(); if (w) { g.lineWidth = w; g.strokeStyle = q; g.stroke(); } } if (!ink) line(g, [[-0.024, 0.0735], [-0.0135, 0.0915]], 0.0022, 'rgba(255,255,255,.75)'); }
   if (k === 'petik_r1') { g.beginPath(); g.moveTo(0.0155, 0.05); g.lineTo(0.0345, 0.05); g.quadraticCurveTo(0.0345, 0.064, 0.0262, 0.0785); g.quadraticCurveTo(0.0165, 0.065, 0.0155, 0.05); g.closePath(); g.lineJoin = 'round'; if (ink) { g.lineWidth = lw * 2; g.strokeStyle = INK; g.stroke(); } g.fillStyle = ink ? INK : '#ffd23a'; g.fill(); }
   for (const [x, y, rx, ry, a] of H.palm) { g.beginPath(); g.ellipse(x, y, rx + grow, ry + grow, a, 0, 7); g.fillStyle = c; g.fill(); } for (const q of H.caps) capsule(g, q, grow, c); if (ink) return;
