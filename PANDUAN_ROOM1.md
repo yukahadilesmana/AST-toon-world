@@ -166,7 +166,23 @@ Kalau ganti nama karakter atau gerakan, cari nama lamanya di semua `kits/` juga 
 - **Pose `pusing` (dua tangan di kepala) hilang di belakang kepala yang lebar** (`mcW`, `mcWm`): orangnya kelihatan kayak nggak punya tangan. Untuk kepala lebar pakai `pipi` (telapak di pipi, di depan muka).
 - **Cek semua pose sekali lihat:** `python3 scripts/check/semua_pose.py projects/<slug> VIDEO` bikin 1 gambar per pose (video ini 113 gambar = 4 lembar). Lembaran tiap 0,5 detik kurang cukup buat nemuin tangan yang hilang.
 
-## 15. Pelajaran dari video "supir taksi ternyata manager" (25 Des 2026)
+## 15. Pelajaran dari video "Mangah, nenek paling Birmingham" (25 Des 2026)
+- **Aturan user buat Gofar:** pas nggak pakai topi, rambutnya = rambut Bedul (jambul); **tanpa kumis dan tanpa jenggot di semua adegan dan thumbnail**. Noda jelaga di dekat mulut juga kebaca kumis, jadi area mulut harus bersih.
+- **Lihat gerakannya dulu sebelum render HD:** `pratinjau.mjs` ukuran 0.3 tiap 4 frame (video 94 detik kira-kira 12 menit) langsung ketahuan 4 salah framing: konde kepotong, tulisan "GEMES!" nutupin logo, orang yang kaget cuma kelihatan setengah, dan adegan lebar yang kelamaan diam.
+- **Orang yang bereaksi harus utuh di layar.** Kalau dua orang di satu gambar, hitung lebar layar di jarak orang yang paling dekat kamera, bukan di jarak yang duduk di belakang.
+- **Tulisan komik (`kata`) jangan pernah nutupin logo di tembok**, taruh di celah antara logo dan topi.
+- Adegan lebar lebih dari 3 detik: mulai dari dua orang yang lagi ngobrol, baru melebar pas semua ketawa.
+- `mv()` di `kam.ts` ngembaliin pose, bukan daftar angka. Kalau mau ditumpuk: `const q = mv(...); return mv([q.p, q.l, q.fov, q.roll], ...)`. Kalau lupa, SEMUA foto dan render gagal walau framenya bukan di adegan itu.
+- Benda di dalam set yang digeser (`<group position>`) pakai x lokal, bukan x dunia. `smooth()` di hdgrind nggak buka garis baru sendiri: pakai `halus` atau panggil `beginPath` dulu.
+- **Suara:** musik -14 dB, efek -4 dB, bed turun 6 dB pas orang ngomong = kata paling lemah masih 7 dB di atas bed, rata-rata 17 dB.
+- **Thumbnail:** muka raksasa digambar sendiri dengan `globalThis.TEXK = 2` (tekstur 2x lebih halus, jadi nggak blur). Mata muka raksasa diarahkan ke tokoh kecilnya (`look: -0.75`), badan raksasanya digelapin, tokoh kecil dikasih lampu lantai. Kaki orang di belakang ditutup gumpalan asap biar nggak kelihatan melayang. Percikan api jangan kena muka (`bara(..., jauh=)`). Karung pasir harus lonjong dan ada kuping karungnya, kalau kotak kelihatan kayak kursi bioskop. Latar kosong: `scripts/thumbs_contoh/latar_kosong.sh`. Contoh: `tokoh_mangah.ts` + `poster_mangah.py`.
+- **Limit 5 jam:** user minta kerjaan lanjut sendiri begitu limit reset. Pasang jadwal tiap jam ke room itu (`create_trigger`, `0 * * * *`), isi pesannya "lanjutin kerjaan yang belum kelar, jangan ulang yang udah jadi", dan matikan (`enabled: false`) begitu semua hasil terkirim.
+- **Barang di tangan harus digenggam.** Pose kaget/angkat bahu bikin telapak kebuka, jadi barang properti `gm...` melayang di bawahnya. Sekarang rig otomatis ngepalin tangan kanan kalau pegang properti `gm...`. Habis render selalu zoom tangan yang pegang barang (potong 700x560 px dari HD), di lembar kecil nggak kelihatan.
+- `scripts/check/check_av.py VIDEO` sekarang ambil suara dari `assets/voice.wav` proyek videonya sendiri (dulu selalu proyek Wancoy, jadi angka sinkronnya ngaco). Hasil bener = 0,0 ms di enam titik.
+- Perbaikan pendek: `render.mjs SLUG DIR/tambal 3 72 a-b,c-d` (48 frame = 1 menit), lalu cek frame terakhir sebelum potongan adegan, karena batasnya sering geser satu frame dari detik x 30.
+- **Omongan asal bunyi jangan ditulis tebakannya.** Revisi user (v2 Mangah): subtitle "wuliok" dan "malamaranna" dihapus karena beda dari suara aslinya. Kalau nggak kedengeran jelas: kosongin subtitle-nya (hapus barisnya di `plan.json` lalu `treel.py timeline`; mulut tetap gerak karena ikut WORDS, bukan CAPS), atau pakai simbol kalau user setuju.
+
+## 16. Pelajaran dari video "supir taksi ternyata manager" (25 Des 2026)
 - **Yang ditegur user:** (1) karakter pencerita di luar set podcast harus pakai tampilan yang user udah kenal (rambut botak fade, tanpa sorban). Aksesori podcast cuma dipakai di set podcast, termasuk di thumbnail. (2) Kaki orang duduk di sofa aneh. Sarung = satu tabung kain nutup dua lutut, dua kaki napak di lantai. Bandingin selalu sama klip aslinya sebelum storyboard, dan kalau ketemu salah di satu orang, cek semua orang yang duduk.
 - **Kalau kena limit 5 jam** user minta lanjut otomatis: pasang jadwal per jam ke sesi ini, hapus setelah semuanya terkirim.
 - Mobil yang diminta "detail dari atas, bawah, kanan, kiri" harus punya kolong beneran dan satu shot dari bawah (loncat polisi tidur) biar kelihatan.

@@ -297,3 +297,13 @@ Rule: orange/warm vs teal/blue complementary scheme; medium brightness; never cr
 - A sign behind a pushing camera needs about 20 % spare width on both sides ("YAPPER STUDIO" lost its Y at first).
 - Pointer arrows (`panah`): give `rz` so that the tip touches the thing that is meant.
 - More checks: `scripts/check/kedip.py` (one-frame glitches), `tiga.py` (t-1, t, t+1), `besar.py` (one large frame per shot), `chunk_sheet.py` (a frame every 0.5 s).
+
+## Kit `kits/mangah/` (Room 1, 25 Dec 2026): seven sets for "Mangah"
+`<MangahSet st cam/>` + `<MgFx fx cam/>`, state `MG0()`, pictures in `gambar.ts` / `gambar2.ts`; load `muatMangah()` before the first frame (`public/kit_mangah/bham.jpg` = a still of our own street). Origins on x: studio 5000, Birmingham street 5100, Padang yard 5200, two flats on top of each other 5300, dawn house 5400, trench 5500, manga page 5600.
+- **Dark floor studio:** red-lit felt wall, lit sign GRIND BOYS (user's logo, never "LIVE"), low pale table with black mugs, bean bags, door. `logo` dims the sign, `hop` makes the table things jump, `gosong` = scorch mark, `granat` flies and lies on the table.
+- **Birmingham street** at dusk (brick factory "MANGAH & CO.", iron arch, wet cobbles, steam) is also a painted flat that falls over (`jatuh` 0..1) in the **Padang yard** (rumah gadang with carved panels, thatch, songket path). `marah` = red power-up, `batu` = floating stones.
+- **Two flats** (yellow above, blue below) for a phone call: `dering`, `angkat`, one cable between them (`jalurKabel(u)`).
+- **Dawn house:** purple bedroom, corridor, teal living room with a cane chair; `kerucut` = her view cone on the floor (red light, green light). **Sneaking past somebody: camera high (y 2.7, looking at y .3) and the sneaker close to the camera, otherwise he hides her.**
+- **Trench** (sandbags, wire, burning sky) and **manga page** (3 panels, halftone; `huruf` = blocks that drop in, `sobek` = the hole somebody bursts through).
+- Effects (`fx`): glif simbol urat uap aura ukuran jarum retak mata asapH asapP debu api ledak percik kilau keringat fokus fokusM fokusK glow; `kata` = comic word, `plat` = name plate.
+- **Things inside a set stand in a group shifted to its origin: give them LOCAL x** (`Granat3D ox`), with world x they are drawn 5000 m away and nobody sees an error.

@@ -1,7 +1,8 @@
-"""Quick check of a finished render: size, length, loudness, voice offset at 6 spots (ms, should be ~0), black / frozen frames. usage: check_av.py video.mp4"""
+"""Quick check of a finished render: size, length, loudness, voice offset at 6 spots (ms, should be ~0), black / frozen frames. usage: check_av.py video.mp4 [voice.wav] (default: assets/voice.wav of the project the video lies in)"""
 import json, subprocess, sys
+from pathlib import Path
 import numpy as np
-V = sys.argv[1]; W = '/home/user/podcast-wancoylive/assets/voice.wav'; SR = 8000
+V = sys.argv[1]; W = sys.argv[2] if len(sys.argv) > 2 else str(Path(V).resolve().parents[1] / 'assets/voice.wav'); SR = 8000
 def pcm(p): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-ac', '1', '-ar', str(SR), '-f', 's16le', '-'], capture_output=True).stdout, np.int16).astype(np.float32) / 32768
 j = json.loads(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'stream=codec_type,width,height,r_frame_rate,nb_frames,duration', '-show_entries', 'format=duration,size', '-of', 'json', V], capture_output=True, text=True).stdout)
 for s in j['streams']: print({k: s.get(k) for k in ('codec_type', 'width', 'height', 'r_frame_rate', 'nb_frames', 'duration') if s.get(k)})

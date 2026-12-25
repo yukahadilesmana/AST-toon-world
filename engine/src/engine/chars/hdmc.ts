@@ -194,3 +194,6 @@ export function plontosMC(g: G, rx: number, ry: number, v: VW, col: string, INK:
   for (const [a, b, c] of (v === 'back' ? [[[-0.5, -0.86], [-0.2, -0.98], [0.2, -0.96]]] : v === 'side' ? [[[-0.6, -0.76], [-0.2, -0.96], [0.3, -0.92]]] : [[[-0.62, -0.78], [-0.3, -0.93], [0.1, -0.94]]]) as [P2, P2, P2][]) strand(g, quad([X(a[0]), Y(a[1])], [X(b[0]), Y(b[1])], [X(c[0]), Y(c[1])], 16), 0.017, 'rgba(255,255,255,.2)'); g.restore();
   // the hairline: tiny hairs over a thin ink edge
   g.save(); luar(); g.clip(); H(); g.lineWidth = 0.0075; g.strokeStyle = lite(col, -0.1); g.stroke(); g.restore(); g.lineCap = 'butt'; }
+
+/** the cloth helpers, for other cast files */
+export {base as dasarMC, lipat as lipatMC, celana as celanaMC, leherO as leherMC};
