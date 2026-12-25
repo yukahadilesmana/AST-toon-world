@@ -269,6 +269,17 @@ Five places, 100 m or more apart on x, one `<McSet>` + `<McFx>`; state = `McStat
 - **LSR (4500) vault:** steel wall, round door, lasers (`nLaser`, `laser`, `alarm`), rope, mask under a painted glass dome (`kubah`).
 - **KUI (4600) quiz stage:** big board that flips from the survey to 100 (`papan`), sign, chequered floor, desks from the story (`meja`).
 
+## 31 · Dark two-sofa podcast, taxi sedan, rainy night road, fried-rice stall, five-star hotel + lobby, town inside a head (`kits/taksi/`, 2026-12-25)
+All night sets: lit like a room, painted far things and sky unlit. A sky dome that stands inside a group needs `ox` (x of the group), otherwise it hangs beside the set. State = pure function of the frame.
+- **S (5200) studio** (`studio.tsx`): black louvres and slotted panels, hero screen, trio / gold / nine-portrait / tour posters, big logo board, red light behind the sofa, black L-sofa, long wooden table (two tablets, green boxes, mugs). Seats `KUR_A..D`, people `floor: true`.
+- **Taxi** (`taksi.ts`, `taksi_cat.ts`, drawn by `kits/balapan/mobil.tsx` as `k: 'taksi'`, call `daftarTaksi()` once): light-blue sedan modelled from every side: roof sign, chequered band, spoke wheels with tyre lettering, seats, dashboard, meter, **a full underside** (floor pan, engine tray, exhaust, suspension) for shots from below. Driver: `sit: true, inCar: true, act: 'nyetir'` at `[-0.05, -0.02, 0.36]`.
+- **J (5600) wet road** (`kota.tsx` `JalanSet`): the road rolls under a car at the origin (`jarak`), `hujan` 0..1, `langit` turns the sky, `angka: [['5', metres]]` = giant gold numerals the car passes (years).
+- **N (5500) stall** (`NasgorSet`): teal cart with wok and flames (`api`, `masak`), checked table, stools, bulbs, street sign, golden hotel far behind; `kabut` = night haze over what is far, so faces stay the brightest thing.
+- **H (5300) hotel front** (`hotel.tsx`): 28 lit arched windows with balconies, giant columns, patina roof, solid gold letters (`huruf` 0..6 lights them one by one), canopy with a starred ceiling, revolving door, `Halaman` = paving, red carpet, ropes, urns, palms, fountain (also use it when the hotel is only seen from afar: an empty forecourt looks unfinished).
+- **L (5400) lobby**: medallion floor, double stairs, crystal chandelier, reception, luggage trolley.
+- **B (5700) head world** (`benak.tsx`): the skull opens like a lid and a town stands on a plate on the head, a tiny taxi drives round it (`KEPALA` = size and radius).
+- **Effects** (`cerita.tsx`): `Helai` flying banknotes / calendar pages (ink border painted into the picture; a separate ink mesh behind a curved two-sided sheet hides its back), `Hidung` liar's nose with rings and a twig, `KacaPecah` a picture that bursts into shards (they fly up and out, never through a face). `tulis3.tsx` = solid 3D letters from font contours (`aksara3.ts`).
+
 ## Palette (base, flat — not the premium light/grade)
 | use | colours |
 |---|---|

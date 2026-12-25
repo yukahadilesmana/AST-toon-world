@@ -166,7 +166,7 @@ export const roda = (o: RodaP): {putar: Bagian[]; diam: Bagian[]} => { const {R,
     {g: bubut(muka, 80, rf), m: () => gamL('v' + o.km, o.muka, o.hitam ? 0.5 : 1.1)}, {g: bubut(muka, 60, rf).translate(0, 0, -0.011), m: () => memo('vb' + o.km, () => lookToon({map: clamp(o.muka()), color: o.hitam ? '#4a4c58' : '#7d8494', alphaTest: 0.5, side: THREE.DoubleSide}))}, ...(baut ? [{g: baut, m: () => warna('#ffd98a', 0.3, 0.8)}] : [])] as Bagian[],
     diam: [{g: bubut([[0, z0 - 0.045], [rf * 0.98, z0 - 0.047]], 60, rf * 1.0), m: () => gam('cak' + o.kaliper, () => C.cakram(o.kaliper), 0.6)}]}; };
 let RAKIT: Partial<Record<Jenis, {badan: Bagian[]; roda: {putar: Bagian[]; diam: Bagian[]; p: V3; depan: boolean}[]}>> = {};
-export type Jenis = 'rahayu' | 'sf90' | 'lx';
+export type Jenis = 'rahayu' | 'sf90' | 'lx' | 'taksi';
 /** bodies and wheels made in other kits (kits/bhap/mobilL.ts registers the open wedge supercar 'lx') */
 export const LAIN: Partial<Record<Jenis, () => {badan: Bagian[]; roda: {putar: Bagian[]; diam: Bagian[]; p: V3; depan: boolean}[]}>> = {};
 const rakit = (k: Jenis) => RAKIT[k] ?? (RAKIT[k] = (() => { if (LAIN[k]) return LAIN[k]!(); if (k === 'rahayu') { const r = roda({R: 0.285, w: 0.19, rim: 0.214, tulisan: 'YAPPER STUDIO', muka: C.velgJala, km: 'r', kaliper: '', hitam: false}); return {badan: rahayu(), roda: [[1.11, 0.728], [1.11, -0.728], [-1.11, 0.728], [-1.11, -0.728]].map(([x, z]) => ({...r, p: [x, 0.285, z] as V3, depan: x > 0}))}; }

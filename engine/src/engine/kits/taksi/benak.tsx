@@ -1,0 +1,28 @@
+// ENGINE kit "taksi", set 6 (2026-12-25): inside somebody's head. A giant head (a normal person at `kecil` 3.4) stands in puffy clouds, its top opened like a lid;
+// on top a toy town with a ring road, on which a toy taxi drives its rounds. The person himself is added by the story at BNX (see KEPALA).
+import React from 'react';
+import * as THREE from 'three';
+import type {V3} from '../../core/clock';
+import {lookToon} from '../../look/look';
+import {G_PLANE} from '../taburai/parts';
+import {memo, rep, clamp, merge, kotak, silinder, warna, em, nyala, ENV} from '../balapan/mobil';
+import {hh, susun, tegak} from '../balapan/sirkuit';
+import {Rakit, putar, taruh} from '../sekut/warung';
+import * as H from './gambarH';
+export const BNX = 5700;
+/** cut plane of the head: y, radius of the town plate */
+export const KEPALA = {skala: 3.4, y: 4.42, r: 1.72};
+const kM = (k: string, f: () => HTMLCanvasElement) => memo('TxB' + k, () => new THREE.MeshBasicMaterial({map: clamp(f()), alphaTest: 0.5, alphaToCoverage: true, side: THREE.DoubleSide, toneMapped: false, fog: false}));
+const kota = susun((add) => { const R = KEPALA.r; add(new THREE.CircleGeometry(R, 72).rotateX(-Math.PI / 2).translate(0, 0.002, 0), () => memo('TxCcn', () => lookToon({map: clamp(H.jalanCincin()), alphaTest: 0.5}, 0.35)), {bayang: false}); add(putar([[R * 0.985, 0], [R, -0.03], [R, -0.09], [R * 0.93, -0.13], [0, -0.13]], 72), () => warna('#fff6ea', 0.03, 0.3)); add(putar([[R * 1.002, -0.05], [R * 1.012, -0.065], [R * 1.002, -0.08]], 72), () => em('#17101f'), {bayang: false});
+  // hill (hides the skull) with houses
+  add(new THREE.SphereGeometry(0.8, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, 0.82, 1), () => warna('#3f9a44', 0.02, 0.2)); const G: THREE.BufferGeometry[][] = [[], [], [], [], []], A: THREE.BufferGeometry[] = [], at = (a: number, r: number): V3 => [Math.cos(a) * r, 0.82 * Math.sqrt(Math.max(0, 0.64 - r * r)), Math.sin(a) * r]; for (let i = 0; i < 17; i++) { const a = i * 2.4, r = i === 0 ? 0 : 0.2 + 0.5 * Math.sqrt(i / 17), [x, y, z] = at(a, r), w = 0.17 + 0.07 * hh(i, 131), h = 0.34 + 0.62 * hh(i, 132) * (1 - r * 0.6) + (i === 0 ? 0.5 : 0), k = i % 5, uv: [[number, number], [number, number], [number, number], [number, number]] = [[0, 0], [1, 0], [1, h * 1.6], [0, h * 1.6]]; for (let s = 0; s < 4; s++) { const g = tegak(-w / 2, w / 2, -0.12, h, w / 2, uv); g.rotateY(s * Math.PI / 2 + a); g.translate(x, y, z); G[k].push(g); } A.push(taruh(kotak([w + 0.03, 0.03, w + 0.03], [0, h, 0], [0, 0, 0], 0.004), [x, y, z], a)); if (i % 3 === 0) A.push(taruh(kotak([w * 0.4, 0.08, w * 0.4], [0, h + 0.05, 0]), [x, y, z], a)); } G.forEach((q, k) => q.length && add(merge(q), () => memo('TxRm' + k, () => lookToon({map: rep(H.rumahMini(k))}, 0.1)))); add(merge(A), () => warna('#fff2dc', 0.03, 0.3));
+  const P: THREE.BufferGeometry[] = [], T: THREE.BufferGeometry[] = [], L: THREE.BufferGeometry[] = [], B: THREE.BufferGeometry[] = []; for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2 + 0.2; P.push(new THREE.SphereGeometry(0.075, 14, 10).scale(1, 1.2, 1).translate(Math.cos(a) * 0.91, 0.17, Math.sin(a) * 0.91)); T.push(silinder(0.014, 0.018, 0.12, [Math.cos(a) * 0.91, 0.05, Math.sin(a) * 0.91])); if (i % 2) { const x = Math.cos(a) * R * 0.895, z = Math.sin(a) * R * 0.895; T.push(silinder(0.011, 0.014, 0.4, [x, 0.2, z])); L.push(new THREE.SphereGeometry(0.04, 14, 10).translate(x, 0.42, z)); } else { const x = Math.cos(a) * R * 0.9, z = Math.sin(a) * R * 0.9; B.push(new THREE.ConeGeometry(0.036, 0.1, 14).translate(x, 0.05, z)); } } add(merge(P), () => warna('#2f9a4a', 0.03, 0.3)); add(merge(T), () => warna('#6a4a3a', 0.03, 0.3)); add(merge(L), () => em('#fff2b0'), {bayang: false}); add(merge(B), () => warna('#ff7a1a', 0.05, 0.4)); });
+/** the lid: half a skull with hair, hinged at the back */
+const tutup = susun((add) => { const R = KEPALA.r * 0.98; add(new THREE.SphereGeometry(R, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, 0.62, 1), () => memo('TxTtL', () => lookToon({map: rep(H.tutupKepala(false))}, 0.3))); add(new THREE.SphereGeometry(R * 0.95, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, 0.62, 1), () => memo('TxTtD', () => { const m = lookToon({map: rep(H.tutupKepala(true)), side: THREE.BackSide}, 0.35); return m; })); add(putar([[R * 0.94, 0.0], [R * 0.94, -0.02], [R * 1.005, -0.02], [R * 1.005, 0.0]], 64), () => warna('#fff6ea', 0.03, 0.3)); });
+export type BenakSt = {/** lid 0 shut .. 1 open */ buka: number; muncul: number; awan?: number};
+export const BenakSet: React.FC<{f: number; cam: THREE.Vector3; v: BenakSt; children?: React.ReactNode}> = ({f, cam, v, children}) => { if (Math.abs(cam.x - BNX) > 60) return null; ENV.envMode.value = 1; const R = KEPALA.r * 0.98, a = v.buka * 1.75; return (<group position={[BNX, 0, 0]}>
+  <mesh geometry={G_PLANE} material={nyala('Txpkr', H.pikiranHD)} position={[0, 4.2, -13]} scale={[27, 36, 1]} />
+  <group position={[0, KEPALA.y, 0]}>{v.muncul > 0.01 && <group scale={[1, v.muncul, 1]}><Rakit k="txKotaM" f={kota} />{children}</group>}
+    <group position={[0, 0, -R]} rotation={[-a, 0, 0]}><group position={[0, 0.02, R]}><Rakit k="txTtp" f={tutup} /></group></group></group>
+  {([[-1.7, 0.55, 1.7, 3.0, 0], [1.8, 0.4, 1.9, 3.2, 1], [0.1, 0.0, 2.3, 3.4, 2], [-3.4, 1.7, -2.6, 3.4, 1], [3.5, 1.9, -2.8, 3.4, 0], [-3.0, 6.9, -5, 3.0, 2], [3.2, 7.6, -5.5, 3.2, 0]] as [number, number, number, number, number][]).map(([x, y, z, w, k], i) => <mesh key={i} geometry={G_PLANE} material={kM('aw' + k, () => H.awanK(k))} position={[x + 0.12 * Math.sin(f * 0.035 + i * 2), y + 0.05 * Math.sin(f * 0.06 + i), z]} scale={[w, w * 0.475, 1]} />)}
+</group>); };

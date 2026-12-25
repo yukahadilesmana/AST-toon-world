@@ -165,3 +165,14 @@ Kalau ganti nama karakter atau gerakan, cari nama lamanya di semua `kits/` juga 
 - **Subtitle kecepetan, benerin sebelum render:** jalankan `scripts/check/mulai_kata.py`, lalu isi `plan.json` → `"mulai": {"70": 24.8}` (nomor kata dari `work/words_index.txt`, detik mulai yang benar). `treel.py timeline` menggeser subtitle dan mulut kata itu, potongan adegannya tetap. Di video ini ada 15 kata yang kecepetan 0,15-0,4 detik dan baru ketahuan sesudah videonya dikirim.
 - **Pose `pusing` (dua tangan di kepala) hilang di belakang kepala yang lebar** (`mcW`, `mcWm`): orangnya kelihatan kayak nggak punya tangan. Untuk kepala lebar pakai `pipi` (telapak di pipi, di depan muka).
 - **Cek semua pose sekali lihat:** `python3 scripts/check/semua_pose.py projects/<slug> VIDEO` bikin 1 gambar per pose (video ini 113 gambar = 4 lembar). Lembaran tiap 0,5 detik kurang cukup buat nemuin tangan yang hilang.
+
+## 15. Pelajaran dari video "supir taksi ternyata manager" (25 Des 2026)
+- **Yang ditegur user:** (1) karakter pencerita di luar set podcast harus pakai tampilan yang user udah kenal (rambut botak fade, tanpa sorban). Aksesori podcast cuma dipakai di set podcast, termasuk di thumbnail. (2) Kaki orang duduk di sofa aneh. Sarung = satu tabung kain nutup dua lutut, dua kaki napak di lantai. Bandingin selalu sama klip aslinya sebelum storyboard, dan kalau ketemu salah di satu orang, cek semua orang yang duduk.
+- **Kalau kena limit 5 jam** user minta lanjut otomatis: pasang jadwal per jam ke sesi ini, hapus setelah semuanya terkirim.
+- Mobil yang diminta "detail dari atas, bawah, kanan, kiri" harus punya kolong beneran dan satu shot dari bawah (loncat polisi tidur) biar kelihatan.
+- Hotel mewah: `kits/taksi/hotel.tsx`. Dari jauh pun kasih halaman, lampu, dan palem; depan kosong bikin murahan.
+- Benda yang tumbuh dari muka (hidung bohong) jangan nutup mata atau pipi orang sebelah: tumbuh dari samping muka, lewat di bawah kacamata dan di atas mulut. Di poster pakai kepala tampak samping.
+- Uang, kertas, dan pecahan kaca terbang rendah atau ke luar, jangan lewat depan muka.
+- Orang yang kaget sambil megang piring: bekuin di pose megangnya (`lf` tetap), jangan ganti pose, nanti piringnya jatuh.
+- Suara asli yang pelan: naikin per kata (sampai 11 dB) dan turunin efek di detik itu. `cek_bunyi` = selisih suara lawan efek per kata, minimal 4 dB.
+- Poster dari taksi: foto 3D di bola hijau (`sphereGeometry` + `BackSide`), potong pakai `scripts/thumbs_contoh/nyamar_key.py`, orangnya dari `poster_taksi.ts`.
