@@ -139,3 +139,7 @@ Kalau ganti nama karakter atau gerakan, cari nama lamanya di semua `kits/` juga 
 - Subtitle ada di y 0,69: angka papan skor, tulisan meja, dan tulisan ledakan jangan di garis itu. Geser titik tengah kameranya di `kam.ts`.
 - Lantai harus dipanjangin sampai di belakang kamera, kalau tidak ada garis langit di tepi bawah waktu kamera mundur.
 - Cache build Remotion (`engine/node_modules/.cache/webpack`) bisa membengkak sampai 16 GB. Hapus isinya yang lama kalau disk penuh; aman, dibuat ulang otomatis.
+- **Tanda baca nyasar di subtitle** ("presiden loh,"): `treel.py timeline` sekarang ngasih tahu kalau ada subtitle yang berakhir koma/titik atau pakai huruf besar. Bersihin di `plan.json` sebelum render.
+- Efek kecil di atas kepala (spiral pusing, bintang) jangan nutup huruf di layar panggung: taruh di samping kepala.
+- **Poster, orang megang papan:** pakai pose `gotong` lalu tukar gambar kotaknya (`tersangka()` di `tokoh_wancoy_mc.ts`), jangan nempel jari di papan, nanti tangannya jadi empat. Barisan belakang berdiri di undakan (`undak()` di `poster_wancoy_mc.py`), jangan melayang.
+- **Poster, latar di samping judul harus polos:** potongan huruf dari kotak atau kaos di belakang judul bikin judulnya susah dibaca. Gelapin latarnya mulai lebih atas, atau tutup celah antar kata.

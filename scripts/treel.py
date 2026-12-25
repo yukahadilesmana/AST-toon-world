@@ -259,6 +259,9 @@ export const warp = (t: number) => t;
 '''
     (P / 'story' / 'timeline.ts').write_text(src, encoding='utf-8')
     print(f'story/timeline.ts: {len(shot_real)} beats, {len(W)} words, {len(caps)} captions, {D:.2f} s')
+    kotor = [t for t in txt if re.search(r'[,.;:]$', t) or re.search(r'[A-Z]', t)]
+    if kotor:
+        print('CAPTIONS to clean (house style: lowercase, no comma or full stop at the end):', ' | '.join(kotor[:12]))
     for n, t in shot_real.items():
         print(f'  {t:6.2f}s  {n}')
 
