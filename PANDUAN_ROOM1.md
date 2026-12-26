@@ -199,3 +199,16 @@ Kalau ganti nama karakter atau gerakan, cari nama lamanya di semua `kits/` juga 
   - Orang yang makan sikutnya makan tempat: orang di sebelahnya pakai gestur sempit (`shrug` + `pointUp: 1`), biar tangannya nggak ketutup sikut.
 - Suara asli yang pelan: naikin per kata (sampai 11 dB) dan turunin efek di detik itu. `cek_bunyi` = selisih suara lawan efek per kata, minimal 4 dB.
 - Poster dari taksi: foto 3D di bola hijau (`sphereGeometry` + `BackSide`), potong pakai `scripts/thumbs_contoh/nyamar_key.py`, orangnya dari `poster_taksi.ts`.
+
+## 17. Pelajaran dari video "seafood Bali" (26 Des 2026)
+- **Tangan harus kayak manusia: ada sikunya** (user negur: "gaada sikunya, ukurannya aneh, bentuknya aneh"). Lengan satu pita melengkung jangan dipakai buat orang podcast. Pakai `lentur` (dua tulang, siku bulat, lipatan di siku): lengan atas .22 m, lengan bawah .21 m, telapak normal.
+- **Tangan jangan ngumpet setengah di balik kepala.** Yang kelihatan tinggal siku, jadi kayak buntung. Kalau dekat kepala: taruh di depan muka, atau geser keluar (x >= .35).
+- **Orang berjajar jangan semua buka tangan lebar.** Tangannya numpuk di belakang tangan sebelahnya. Kasih gaya beda-beda: satu angkat tangan, satu pegang topi, satu pegang dagu. Orang rambut panjang yang sorak: tangan bentuk V lebar (`baSorak` + `pointUp: 2`), kalau sempit ketutup rambut.
+- **Kaki sila** (user negur: "kayak bukan orang duduk bersila"): lutut kebuka ke samping dan rendah, tulang kering nyilang di tengah, telapak di bawah lutut seberangnya, tangan di lutut. Contoh jadi: `silaBL` di `chars/hdbali.ts`. Cek HD dekat sebelum render, jangan cuma di lembar kecil.
+- Orang berkumis yang teriak pakai mulut `teriakK` (mulai di bawah kumis). Nambah orang berkumis baru = tambahin di `mulutK`.
+- Orang/monyet di tangga: kaki ikut garis ujung anak tangga, jangan rata-rata dua anak tangga (kakinya tenggelam).
+- Subtitle jangan nutup mulut: orang berdiri di depan toko, arahkan kamera ke y 1,6.
+- Gambar tempel (udang, kartu) kasih kanvas lebih: antena udang pernah kepotong datar di tepi kanvas.
+- Kata yang nggak kedengeran jelas: user minta dikosongin, animasi tetap jalan.
+- Sebelum render penuh, gambar semua pose tiap orang di 2-3 fase gerak (`scripts/thumbs_contoh/tokoh.mjs`, 25 detik buat 30 gambar). Pose yang bagus di satu fase bisa jelek di fase lain.
+- **Ketemu cacat pas render jalan:** `scripts/cepat/jeda.sh STOP SLUG` (render berhenti sementara, nggak hilang), cek semua adegan sisa sekaligus pakai 4 pekerja foto, benerin, `CONT`, lalu sisanya dirender dari versi baru. `scripts/check/ambil.sh` = ambil frame ukuran penuh dari potongan yang udah jadi.

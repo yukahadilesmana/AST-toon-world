@@ -307,3 +307,14 @@ Rule: orange/warm vs teal/blue complementary scheme; medium brightness; never cr
 - **Trench** (sandbags, wire, burning sky) and **manga page** (3 panels, halftone; `huruf` = blocks that drop in, `sobek` = the hole somebody bursts through).
 - Effects (`fx`): glif simbol urat uap aura ukuran jarum retak mata asapH asapP debu api ledak percik kilau keringat fokus fokusM fokusK glow; `kata` = comic word, `plat` = name plate.
 - **Things inside a set stand in a group shifted to its origin: give them LOCAL x** (`Granat3D ox`), with world x they are drawn 5000 m away and nobody sees an error.
+
+## Kit `kits/bali/` (Room 1, 26 Dec 2026): podcast on a rug + a Bali seafood hunt
+`<BaliSet st cam/>` + `<BlFx fx cam/>`, state `BL0()`, pictures in `gambar.ts` / `gambar2.ts`. Origins on x: studio 6000, beach 6100, stairs 6200, stall street 6300 (`KIOS[i]`, six stalls 14 m apart), mall 6500, phone 6600.
+- **Studio:** black board wall, dark sign GRIND BOYS (user's logo, never "LIVE"), striped rug, low pine table with mugs, ashtray, snack packs, paper cup. `logo` 0..1 lights the sign, `hop` makes the table things jump, `tutup` = seconds since the cloche popped off, `bon` = bill.
+- **Beach at sunset** (jukung boats with striped sails, penjor poles, volcano): `udang` 0..1 = a giant prawn with sunglasses rises from the sea, `ciprat` = splash.
+- **999 stairs** (cliff, frangipani, sign MASIH JAUH): `monyet` = hopping monkeys. Feet on stairs: use the line over the step edges (`-((z0 - z) / dz) * dy`), the average of two steps sinks them.
+- **Stalls:** es kelapa, Warung Made, Pak Ketut, Oleh-oleh Krisna, Ayam Nyoman, Ayam Wijaya; `papan` = sign scale (slam in), `kecak` = a ring of dancing chickens round a fire.
+- **Mall:** `board` 0 BAGUS CENTER, 1 IDA BAGUS CENTER (`ida` drops the word), 2 SEAFOOD PLAZA BLI, `tirai` = red curtain, `konfeti`, `kedip` = lamps.
+- **Phone close-up** (`hp`): typed letters, list of hits, stamps, thumbs that really press the keys.
+- **Wipes at a cut** (`fx` kind `sapu`): v 0 wave, 1 poleng cloth, 2 red curtain. One material per place, so every jump says where we go.
+- Two people in front of a stall: aim the camera at y 1.6, then the caption lies on the chest and not on the mouth.
