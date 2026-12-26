@@ -3,7 +3,7 @@
 //   TOON_CAP=0 node ../scripts/cepat/foto.mjs SLUG public/<dir> 1 <c-1,c,...> 4     (-> fNNNNN.png; make them again when a shot changes at its edge)
 import React from 'react';
 import {Img, staticFile} from 'remotion';
-/** first frame of the new shot, half length in frames: 5 = another place, 2 = same place (longer shows every face twice) */
+/** first frame of the new shot, half length in frames: 5 = another place, 2 = same place (longer shows every face twice), 0 = plain cut. Punchlines and funny reactions want the plain cut (user: not every change has to be smooth) */
 export type Potong = [number, number];
 /** the plate on top at frame n and how strong it is, or null */
 export const larutAt = (n: number, L: Potong[]): {f: number; a: number} | null => {
