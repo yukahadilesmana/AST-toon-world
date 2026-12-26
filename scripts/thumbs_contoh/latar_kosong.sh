@@ -12,7 +12,8 @@ S, cams = sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else ''
 p = S + '/timeline.ts'; s = open(p).read()
 s = re.sub(r'export const CAPS: \[number, number\]\[\] = .*', 'export const CAPS: [number, number][] = [[0, 0]];', s); s = re.sub(r'export const CAP_TEXT: string\[\] = .*', 'export const CAP_TEXT: string[] = [" "];', s); open(p, 'w').write(s)
 p = S + '/stage.ts'; s = open(p).read(); a = '  return {people: P,'; assert s.count(a) == 1, 'stage.ts has no single "return {people: P,"'
-open(p, 'w').write(s.replace(a, '  P.length = 0; bp.fx.length = 0; return {people: P,'))
+m = re.search(r'(\w+(?:\.\w+)*\.fx)\.push\(', s); fx = m.group(1) if m else 'bp.fx'  # the list the story pushes its effects into
+open(p, 'w').write(s.replace(a, f'  P.length = 0; {fx}.length = 0; return {{people: P,'))
 if cams:
     p = S + '/kam.ts'; s = open(p).read()
     for k, v in json.load(open(cams)).items(): i = s.index(f'  {k}: ('); j = s.index('\n', i); s = s[:i] + f'  {k}: {v},' + s[j:]

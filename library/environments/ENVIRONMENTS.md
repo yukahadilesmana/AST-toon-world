@@ -318,3 +318,12 @@ Rule: orange/warm vs teal/blue complementary scheme; medium brightness; never cr
 - **Phone close-up** (`hp`): typed letters, list of hits, stamps, thumbs that really press the keys.
 - **Wipes at a cut** (`fx` kind `sapu`: 0 wave, 1 poleng cloth, 2 red curtain): do NOT use them. The user got dizzy from 22 of them ("kayak buka lembar buku"). Use the soft cuts of `render/larut.tsx` instead (see PANDUAN_ROOM1 section 17).
 - Two people in front of a stall: aim the camera at y 1.6, then the caption lies on the chest and not on the mouth.
+
+## Kit `kits/duit/` (Room 1, 26 Dec 2026): a friend wants to give you money, your pocket is hungry
+`<DuitSet st bl cam/>` (it draws `<BaliSet>` too: the podcast studio is kits/bali with `BlState.meja = 1`: the low white table of this clip), state `DT0()`, pictures in `gambar.ts`. Origins on x: street 7100, school 7200, counter 7300, giant pocket 7400.
+- **Everywhere:** `saku` = pocket monsters (denim, two eyes on top, teeth; `v` 0 asleep, 1 looks, 2 mouth open, 3 chews; any size), `uang` = red notes with a crown head (own design, no real bank note).
+- **Street:** house front with a green door, motorbike (`kempes` 1 = flat tyre, < 0 = blown up too far), floor pump, brick wall to sit on, fishing rod with a note on the line.
+- **School in the rain:** gate SD YAPPER, spotlight, puddles, three layers of rain. The light beam stands BEHIND the people, in front of them it washes their colours out.
+- **Counter LOKET TOLAK DUIT:** number board, stamp, pile of crumpled notes.
+- **Giant pocket (`besar`):** denim wall, a pocket 2.15 m wide with a lip at y 1.75; the note slides between its two layers (`bill.y` = height of the lower edge over the lip). Wave of the note (`o`) at most .35 when it is inside the pocket, more pokes through the cloth. Extras: scaffold, crates (`peti`), plank, giant arm, paper plane, signs AWAS! and BANDARA KANTONG, ruler, x-ray, lamps, suction lines.
+- **Captions lie at 70 % of the picture height.** Aim the camera so that faces, mouths and signs stay above 66 %.

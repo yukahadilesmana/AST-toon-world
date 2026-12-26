@@ -223,3 +223,18 @@ Kalau ganti nama karakter atau gerakan, cari nama lamanya di semua `kits/` juga 
 - Cara pasang larut: foto dua sisi tiap potongan tanpa subtitle (`TOON_CAP=0 node ../scripts/cepat/foto.mjs SLUG public/SLUG/sambung 1 c-1,c,... 4`), pasang `Hud` di `set.tsx` (contoh di kepala `larut.tsx`), render ulang cuma frame di sekitar potongan.
 - `gabung.py` sekarang kuat puluhan tambalan sekaligus, tambalan paling baru yang menang.
 - **Kamera juga harus smooth:** getaran kamera kecil dan pendek (0,02-0,03 m, reda cepat), kamera maju ke muka minimal 0,5 detik. Ngeceknya pakai angka: `scripts/check/gerak.py VIDEO` (seberapa jauh gambar geser per frame). Versi yang bikin pusing punya 69 frame dengan perubahan di atas 50, versi halus 0.
+
+## 18. Pelajaran dari video "Wancoy dikasih duit" (26 Des 2026)
+Kit `kits/duit/` (jalan depan rumah no. 28, loket gajian, laut di dalam saku, kantong celana raksasa), tokoh `dtW / dtR / dtG`, polah `chars/polahduit.ts`. Transisi campur (18 larut, 13 potongan langsung) langsung dari versi pertama.
+- **Duduk sila, bentuk yang user bilang "udah bener":** satu kaki utuh dari paha sampai sepatu, baju jatuh di depan paha, tulang kering nyilang. **Telapak kaki nggak napak:** sepatu rebah di sisi luarnya, tali sepatu ngadep penonton, sol ngadep ke luar. Yang nempel lantai cuma pinggir sepatu. Contoh jadi: `silaBL` + `sepatuRebah` di `chars/hdbali.ts`. Jangan diubah lagi.
+- **Tangan harus kelihatan megang bendanya.** Tali tambang yang ujungnya nggak di kepalan kelihatan aneh: mending orangnya megang barangnya langsung (`dtTarik` dengan |pointUp| 1..2). Dorong motor dari belakang: `act 'dorong', pointUp: 1` (dua tangan nempel di jok, naik-turun jalannya diperkecil). Cek HD dekat di tiap adegan yang ada pegang-pegangannya.
+- Orang yang berdiri di depan benda tinggi: kasih peti (`besar.peti`, `PETI`) biar mukanya di atas subtitle.
+- Subtitle ada di 70 % tinggi gambar. Dagu, mulut, dan tulisan surat harus di luar area itu.
+- **Kata komik muncul 1,3 x lebih gede pas frame pertama** (setengah lebar = 1,3 x W). Syarat muat: x + 1,3 x W ≤ 0,95. Kalau lebih, hurufnya kepotong 1 frame di pinggir.
+- Sinar lampu/hujan duit yang terang taruh di BELAKANG orang. Di depan bikin mukanya pucat.
+- Tulisan di benda yang dipegang (surat, duit): geser dari jempol, cap jangan nutup tulisan.
+- Duit yang masuk kantong: gelombangnya kecil (bend ≤ 0,35), kalau lebih dia nembus kain.
+- Preview gerak (`pratinjau.mjs`) kelamaan buat set seberat ini. Yang lebih cepat dan cukup: foto semua adegan + foto dua sisi tiap potongan, terus tonton potongan HD-nya sambil render jalan (`lihat_potongan.py`).
+- Preview dan foto ninggalin folder `/tmp/remotion-webpack-bundle-*` (0,6-0,8 GB per biji). Hapus punya sendiri sebelum render, biar disk nggak penuh.
+- Thumbnail: `poster_duit.py` + `tokoh_duit.ts`. Kantong bermuka (`kt*b` belakang, `kt*d` depan) dipisah dua lapis, jadi duit sama orang bisa "masuk" ke mulutnya. `latar_kosong.sh` sekarang nemu sendiri daftar efek cerita mana pun.
+- **Bayangan di bawah badan getar tipis** = bayangan bulat tokoh dan karpet sama-sama di tinggi 6 mm (rebutan tempat). Bayangan tokoh yang duduk sila sekarang di 12 mm, yang berdiri tetap 6 mm (`rig.tsx`, dua-duanya). Set baru: karpet tempat orang duduk jangan di 0,010-0,014, karpet tempat orang berdiri jangan di 0,004-0,008. `kedip_halus.py` sekarang nyebut duluan tempat yang getar berulang; jalanin di 2-3 potongan HD PERTAMA, jangan nunggu semua render selesai (di sini baru ketauan di akhir, jadi render ulang 1.259 frame).

@@ -7,10 +7,11 @@ import * as THREE from 'three';
 import {kupasTex, lemasTex, melarTex, pegangKupas, pegangMelar} from './topengmc';   // WANCOY MC: rubber masks
 import {susunLengan, MAJU, jalurKaki, type Potong} from './lentur';   // BALI
 import {polahBA, type PolahBA} from './polahbali';   // BALI
+import {polahDT, type PolahDT} from './polahduit';   // DUIT
 import {lenturTex, kakiTex, bahuL, pinggulL, lapBelakang, bodyDims, CART_K, SK, LOOKS, FACE, HURUF, Who, View, Expr, Vis, HandK, EXPR, PartTex, InkFill, limbTex, sleeveTex, elbowTex, handTex, footTex, bodyTex, headTex, hatTex, taliTex, hbLimbTex, eyesTex, browsTex, mulutK, mouthTex, accTex, basketTex, sweatTex, guitarTex, gitarTali, gitarTangan, watchTex, phoneTex, bottleTex, roboTex, phonesTex, micTex, mikBHTex, oborTex, axeTex, patchTex, cushionTex, hdLimbTex, hdSkinTex, hdSleeveTex, hdHandTex, hdShoeTex, sarungTex, propTex, PropK, crLimbTex, crShinTex, nikeTex, crBandTex, crTapeTex, tempelTex, pinggangTex, wlSleeveTex, wlLegTex, silaTex, silaKulitTex, adaKulit, rokTex, alisTex, jelagaTex, clothTex, lapTex, heldTex, overTex, armbandTex, type HeldK, type OverK, cuffTex, shineTex, watchColTex, strapTex} from './charparts';
 
 type V3 = [number, number, number];
-export type ActName = PolahBA | 'idle' | 'walk' | 'talk' | 'push' | 'point' | 'cross' | 'flex' | 'shrug' | 'slump' | 'bounce' | 'cheer' | 'tired' | 'tiredWalk'
+export type ActName = PolahBA | PolahDT | 'idle' | 'walk' | 'talk' | 'push' | 'point' | 'cross' | 'flex' | 'shrug' | 'slump' | 'bounce' | 'cheer' | 'tired' | 'tiredWalk'
   | 'wink' | 'lookSide' | 'think' | 'present' | 'proud' | 'eureka' | 'pull' | 'wave' | 'run' | 'cycle' | 'squat' | 'lift' | 'tug' | 'stop' | 'salute' | 'ears' | 'drive' | 'laugh' | 'ngakak' | 'comb' | 'nod' | 'swag' | 'knock' | 'give' | 'strum' | 'gitaris' | 'whisper' | 'scratch' | 'flaunt' | 'shoo'
   | 'robot' | 'bot' | 'aim' | 'cry' | 'write' | 'peel' | 'shock' | 'hang' | 'call' | 'buka' | 'shout'
   | 'sholat' | 'torch' | 'peer' | 'sprawl' | 'chest' | 'nyender'
@@ -222,6 +223,7 @@ function walk(c: Ctx, amp = 1, pace = c.pace): Pose {
 }
 const ACTS: Record<ActName, (c: Ctx) => Pose> = {
   ...polahBA<Pose, Ctx>({idle: (c) => idle(c), armIK: (x, y, b) => armIK(x, y, b)}),   // BALI
+  ...polahDT<Pose, Ctx>({idle: (c) => idle(c), armIK: (x, y, b) => armIK(x, y, b)}),   // DUIT
   idle,
   walk: (c) => walk(c),
   stop: (c) => { const p = idle(c), e = backOut(c.lf / 8); p.aR = blendArm(p.aR, [1.5, 0.62, 0], e); p.hR = 'open'; p.aL = HIP_HAND; p.lean = -0.04 * e; p.brow = 0.01; return p; },   // BADAK: palm-out 'stop!'
@@ -707,8 +709,8 @@ const ACTS: Record<ActName, (c: Ctx) => Pose> = {
     p.hR = p.hL = k > 0.5 ? 'open' : 'fist'; p.tsy = 1 + 0.035 * k - 0.06 * q; p.hd = 0; p.tilt = 0; p.lookY = 0.022 * k; p.hy = 0.012 * k; p.brow = 0.01; p.y = -0.03 * q; return p; },
   gendong: (c) => {   // carrying the whole household on the back: bent double, tiny heavy steps, knees shaking
     const p = walk(c, 0.62, 1.05), j = 0.012 * Math.sin(c.f * 1.7); if (c.view === 'side') { p.lean = 0.5 + j; p.aR = armIK(0.16, 0.3, -1, 'side'); p.aL = armIK(0.13, 0.31, -1, 'side'); p.hd = -0.34 + j; p.lL[1] -= 0.22; p.lL[0] += 0.12; p.lR[1] -= 0.22; p.lR[0] += 0.12; } else { p.aR = armIK(0.1, 0.33, 1); p.aL = armIK(0.1, 0.33, 1); p.hy = -0.03; } p.hR = p.hL = 'fist'; p.sweat = 1; return p; },
-  dorong: (c) => {   // pushing a motorbike by the handlebar (side view), leaning in
-    const p = walk(c, 0.8); if (c.view === 'side') { p.aR = armIK(0.35, 0.4, -1, 'side'); p.aL = armIK(0.31, 0.42, -1, 'side'); p.lean = 0.24; p.hd = -0.12; } else { p.aR = armIK(0.2, 0.36, 1); p.aL = armIK(0.2, 0.36, 1); } p.hR = p.hL = 'grip'; return p; },
+  dorong: (c) => {   // pushing a motorbike by the handlebar (side view), leaning in; pointUp 1 = from behind, both hands down on its seat
+    const p = walk(c, 0.8), d = typeof c.pointUp === 'number' ? c.pointUp : 0; if (c.view === 'side') { p.aR = armIK(0.35 + 0.01 * d, 0.4 - 0.112 * d, -1, 'side'); p.aL = armIK(0.31 - 0.055 * d, 0.42 - 0.162 * d, -1, 'side'); p.y *= 1 - 0.75 * d; p.lean = 0.24; p.hd = -0.12; } else { p.aR = armIK(0.2, 0.36, 1); p.aL = armIK(0.2, 0.36, 1); } p.hR = p.hL = 'grip'; return p; },
   intip: (c) => {   // peeking into a fridge that is hardly open: bent forward, one hand on the door, the other reaching in
     const p = idle(c), e = sm(c.lf / 8), w = Math.sin(c.f * 0.3 + c.s); if (c.view === 'side') { p.lean = 0.2 * e; p.aR = blendArm(p.aR, armIK(0.33 + 0.02 * w, 0.42, -1, 'side'), e); p.aL = blendArm(p.aL, armIK(0.28, 0.3, -1, 'side'), e); p.hd = -0.1; } else { p.aR = blendArm(p.aR, armIK(0.3, 0.4 + 0.01 * w, -1), e); p.aL = blendArm(p.aL, HIP_HAND, e); p.tilt = 0.08 * e; } p.hR = 'open'; p.hL = 'grip'; return p; },
   ajak: (c) => {   // "terus gua sama dia...": points at the neighbour (screen-left hand), then taps the own chest
@@ -1269,7 +1271,7 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
   const drip = (f * 0.004) % 0.09;
   return (
     <group position={c.p} rotation={[0, yaw, 0]}>
-      {!c.noLegs && <mesh geometry={blobGeo} material={blobMat} rotation={[-Math.PI / 2, 0, 0]} position={[-(c.lie ?? 0) * (c.lieDir ?? 1) * 0.74 * S, 0.006, 0]} scale={[((sila ? 0.43 : 0.27) + 0.6 * (c.lie ?? 0)) * S, ((sila ? 0.2 : 0.15) + 0.05 * (c.lie ?? 0)) * S, 1]} />}
+      {!c.noLegs && <mesh geometry={blobGeo} material={blobMat} rotation={[-Math.PI / 2, 0, 0]} position={[-(c.lie ?? 0) * (c.lieDir ?? 1) * 0.74 * S, sila ? 0.012 : 0.006, 0]} scale={[((sila ? 0.43 : 0.27) + 0.6 * (c.lie ?? 0)) * S, ((sila ? 0.2 : 0.15) + 0.05 * (c.lie ?? 0)) * S, 1]} />}
       <group rotation={[0, 0, (c.lie ?? 0) * (c.lieDir ?? 1) * Math.PI / 2]} position={[0, (c.lie ?? 0) * (0.27 - (c.rebah ?? 0)) * S, 0]}><group scale={[dir * S / Math.sqrt(p.sq), S * p.sq, S]}>
         <group position={[0, hipY, 0]} rotation={[0, 0, -(c.roll ?? 0) * dir]}>
           {sila && adaKulit(L.sila) && <Part p={silaKulitTex(L.sila as 'txA')} x={0} y={FLOOR_HIP - hipY} z={Z.body + 0.003} />}
