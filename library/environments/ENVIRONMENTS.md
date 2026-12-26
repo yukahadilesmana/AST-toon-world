@@ -316,5 +316,5 @@ Rule: orange/warm vs teal/blue complementary scheme; medium brightness; never cr
 - **Stalls:** es kelapa, Warung Made, Pak Ketut, Oleh-oleh Krisna, Ayam Nyoman, Ayam Wijaya; `papan` = sign scale (slam in), `kecak` = a ring of dancing chickens round a fire.
 - **Mall:** `board` 0 BAGUS CENTER, 1 IDA BAGUS CENTER (`ida` drops the word), 2 SEAFOOD PLAZA BLI, `tirai` = red curtain, `konfeti`, `kedip` = lamps.
 - **Phone close-up** (`hp`): typed letters, list of hits, stamps, thumbs that really press the keys.
-- **Wipes at a cut** (`fx` kind `sapu`): v 0 wave, 1 poleng cloth, 2 red curtain. One material per place, so every jump says where we go.
+- **Wipes at a cut** (`fx` kind `sapu`: 0 wave, 1 poleng cloth, 2 red curtain): do NOT use them. The user got dizzy from 22 of them ("kayak buka lembar buku"). Use the soft cuts of `render/larut.tsx` instead (see PANDUAN_ROOM1 section 17).
 - Two people in front of a stall: aim the camera at y 1.6, then the caption lies on the chest and not on the mouth.

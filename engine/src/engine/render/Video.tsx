@@ -215,6 +215,7 @@ const Inner: React.FC<{f: number; rt: number; width: number; height: number}> = 
   { const sh = shotAt(f), sw = st.extra.includes('sunsweep') ? (sh.t - 0.5) * 2 : 0; setFaceLight(tod, k, sunOffset(LOOK_LIGHT[tod].sunOff, sw)); }   // engine v2
   const bg = new THREE.Color(LOOK_BG[tod]).lerp(new THREE.Color('#1a2350'), k), fogC = new THREE.Color(FG.color).lerp(new THREE.Color('#1a2350'), k);
   const voice = (getInputProps() as any).voice !== false;
+  const cap = (getInputProps() as any).cap !== false;   // cap false = the clean picture (no captions, no Hud): plates for soft cuts (render/larut.tsx)
   const cover = coverSpec();   // treel.py cover: a TikTok cover still (no captions, title block, story overlay told to hide chat / watermark)
   return (
     <AbsoluteFill style={{backgroundColor: '#000'}}>
@@ -234,9 +235,9 @@ const Inner: React.FC<{f: number; rt: number; width: number; height: number}> = 
         <Post aoK={aoStory(f)} k={k} focus={cc.focus} cInf={cc.cInf} tod={tod} anchor={cc.anchor} cookie={KB?.cookie} sheen={KB?.sheen} />
       </ThreeCanvas>
       </div>
-      {Hud && <Hud f={f} rt={rt} width={width} height={height} />}
+      {Hud && cap && <Hud f={f} rt={rt} width={width} height={height} />}
       {fl > 0 && <AbsoluteFill style={{backgroundColor: '#fff', opacity: fl}} />}
-      {!cover && <Caption f={f} width={width} height={height} />}
+      {!cover && cap && <Caption f={f} width={width} height={height} />}
       {StoryOverlay && <StoryOverlay f={f} rt={rt} width={width} height={height} cover={!!cover} />}
       {cover && <CoverText spec={cover} width={width} height={height} />}
     </AbsoluteFill>

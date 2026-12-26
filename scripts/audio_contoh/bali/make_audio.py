@@ -150,12 +150,12 @@ hit(71.0, (45, 52, 57, 64), 0.3, 1.1, 33); byar(71.0, 0.9); pawai(71.12, e['seap
 santai(s['akhir'], 74.72, 1.08, 1); byar(74.78, 1.0); M(gong(33, 2.0), 74.78, 0.3)
 
 # ======================= sound effects =======================
-SAPU = re.search(r'export const SAPU[^=]*= (\[\[.*?\]\]);', open(f'{P}/story/stage.ts').read(), re.S).group(1)
-SAPU = [(SG[k], int(v)) for k, v in re.findall(r'\[SEG\.(\w+)\[0\], (\d), -?1\]', SAPU)]; print(len(SAPU), 'wipes')
+# no wipes any more (they made the user dizzy): the old calls stay with gain 0, so every other sound keeps its random numbers
+SAPU = [(SG[k], v) for k, v in [('view', 0), ('tanya', 0), ('cari1', 0), ('sabi', 0), ('naik', 0), ('udang1', 0), ('made', 1), ('ketut', 1), ('nunduk', 1), ('pojok', 1), ('ngakak', 1), ('ngakak2', 0), ('ayam1', 1), ('wijaya', 1), ('apaan', 1), ('bagus', 2), ('tawa3', 2), ('lupa', 2), ('plaza', 2), ('ngakak3', 2), ('seaplaza', 2), ('akhir', 2)]]; TR = 0.0
 for at, v in SAPU:
-    if v == 0: F(whoosh(0.4), at - 0.2, 0.3); F(ombak(0.7, 0.2), at - 0.24, 0.24)
-    elif v == 1: F(kain(0.4), at - 0.2, 0.42); F(whoosh(0.36), at - 0.18, 0.2)
-    else: F(rel(0.4), at - 0.2, 0.34); F(kain(0.4), at - 0.2, 0.26)
+    if v == 0: F(whoosh(0.4), at - 0.2, 0.3 * TR); F(ombak(0.7, 0.2), at - 0.24, 0.24 * TR)
+    elif v == 1: F(kain(0.4), at - 0.2, 0.42 * TR); F(whoosh(0.36), at - 0.18, 0.2 * TR)
+    else: F(rel(0.4), at - 0.2, 0.34 * TR); F(kain(0.4), at - 0.2, 0.26 * TR)
 for k in ('view', 'cari1', 'naik', 'esk', 'udang1', 'nengok'): F(ombak(e[k] - s[k] + 0.2, 0.13 * len(k)), s[k] - 0.05, 0.13)
 kil = lambda ats, g=0.2: [F(kilat(0.45), a, g) for a in ats]
 tny = lambda a, g=0.32: [F(luncur(420 + 130 * j, 700 + 190 * j, 0.11), a + j * 0.155, g) for j in range(3)]
