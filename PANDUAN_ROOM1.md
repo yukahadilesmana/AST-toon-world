@@ -212,3 +212,5 @@ Kalau ganti nama karakter atau gerakan, cari nama lamanya di semua `kits/` juga 
 - Kata yang nggak kedengeran jelas: user minta dikosongin, animasi tetap jalan.
 - Sebelum render penuh, gambar semua pose tiap orang di 2-3 fase gerak (`scripts/thumbs_contoh/tokoh.mjs`, 25 detik buat 30 gambar). Pose yang bagus di satu fase bisa jelek di fase lain.
 - **Ketemu cacat pas render jalan:** `scripts/cepat/jeda.sh STOP SLUG` (render berhenti sementara, nggak hilang), cek semua adegan sisa sekaligus pakai 4 pekerja foto, benerin, `CONT`, lalu sisanya dirender dari versi baru. `scripts/check/ambil.sh` = ambil frame ukuran penuh dari potongan yang udah jadi.
+- Kain/tirai yang jatuh di depan orang: jangan nerima bayangan (`receiveShadow` mati). Bayangan tangan orang kelihatan kayak noda gelap 2 frame.
+- Nambal beberapa frame pas render utama hampir kelar: jalanin `render.mjs` kedua dengan 1 pekerja ke folder lain, hasilnya taruh di `tambal/`. Nggak nambah waktu tunggu.
