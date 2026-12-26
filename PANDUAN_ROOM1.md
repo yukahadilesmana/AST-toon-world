@@ -229,6 +229,7 @@ Kalau ganti nama karakter atau gerakan, cari nama lamanya di semua `kits/` juga 
 - Klub, stadion, atau motor asli yang diminta user: cari dulu (warna, tulisan, bagian khas dari tiap sisi), bikin gambar tes tiap sisi, baru dipakai di cerita. Yang nggak ketemu fotonya: bilang terus terang, bikin dari spesifikasi, dan tawarin user kirim foto.
 - **Penonton:** puluhan ribu orang = gambar jadi (`scripts/cepat/bake_tribun.mjs`), baris depan orang beneran (`FansHD`). Barang di dalam set wajib di grup yang digeser ke titik set (`<group position={[OTX, 0, 0]}>`), kalau nggak baris depannya kosong.
 - **Debu lari:** gumpalan krem bersih (`debuR`), jangan banyak bulatan kecil (kelihatan kayak popcorn). Muka orang yang jatuh harus di atas garis subtitle.
+- **Hujan:** selalu kasih `cam={cam}` ke `Hujan`. Tetes yang lewat persis depan kamera kelihatan sebagai garis putih yang kedip satu frame (ketemu pakai `scripts/check/kilat.py`).
 - Benda yang dilempar atau jatuh jangan lewat depan muka: geser orangnya ke samping, jatuhin bendanya di depan sisi lain.
 - **Nama ekspresi jangan dipaksa `as Expr`.** Satu nama salah bikin render mati di tengah, dan pemeriksa tipe nggak nangkap.
 - Pose di potongan tengah kalimat mulai 1 frame setelah waktunya (`C1`): tulis 28,23, bukan 28,2. Kalau nggak, posenya kedip 1 frame sebelum potongan. Ngeceknya: `engine/src/engine/check/loncat.ts`.
