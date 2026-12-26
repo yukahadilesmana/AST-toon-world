@@ -223,3 +223,15 @@ Kalau ganti nama karakter atau gerakan, cari nama lamanya di semua `kits/` juga 
 - Cara pasang larut: foto dua sisi tiap potongan tanpa subtitle (`TOON_CAP=0 node ../scripts/cepat/foto.mjs SLUG public/SLUG/sambung 1 c-1,c,... 4`), pasang `Hud` di `set.tsx` (contoh di kepala `larut.tsx`), render ulang cuma frame di sekitar potongan.
 - `gabung.py` sekarang kuat puluhan tambalan sekaligus, tambalan paling baru yang menang.
 - **Kamera juga harus smooth:** getaran kamera kecil dan pendek (0,02-0,03 m, reda cepat), kamera maju ke muka minimal 0,5 detik. Ngeceknya pakai angka: `scripts/check/gerak.py VIDEO` (seberapa jauh gambar geser per frame). Versi yang bikin pusing punya 69 frame dengan perubahan di atas 50, versi halus 0.
+
+## 18. Pelajaran dari video "stadion bola + motor bebek" (26 Des 2026)
+- **User lihat semua gambar tes, bukan cuma hasil akhir.** Jangan pakai nama contoh ("KAPTEN", "KIPER") di punggung jersey: dia langsung negur. Isi nama dan nomor asli dari awal (`isiNama(LOOKS, NAMA)`, `story/nama.ts`), cek nomornya lewat pencarian, dan kasih sumbernya di laporan. File nama nggak pernah masuk repo.
+- Klub, stadion, atau motor asli yang diminta user: cari dulu (warna, tulisan, bagian khas dari tiap sisi), bikin gambar tes tiap sisi, baru dipakai di cerita. Yang nggak ketemu fotonya: bilang terus terang, bikin dari spesifikasi, dan tawarin user kirim foto.
+- **Penonton:** puluhan ribu orang = gambar jadi (`scripts/cepat/bake_tribun.mjs`), baris depan orang beneran (`FansHD`). Barang di dalam set wajib di grup yang digeser ke titik set (`<group position={[OTX, 0, 0]}>`), kalau nggak baris depannya kosong.
+- **Debu lari:** gumpalan krem bersih (`debuR`), jangan banyak bulatan kecil (kelihatan kayak popcorn). Muka orang yang jatuh harus di atas garis subtitle.
+- Benda yang dilempar atau jatuh jangan lewat depan muka: geser orangnya ke samping, jatuhin bendanya di depan sisi lain.
+- **Nama ekspresi jangan dipaksa `as Expr`.** Satu nama salah bikin render mati di tengah, dan pemeriksa tipe nggak nangkap.
+- Pose di potongan tengah kalimat mulai 1 frame setelah waktunya (`C1`): tulis 28,23, bukan 28,2. Kalau nggak, posenya kedip 1 frame sebelum potongan. Ngeceknya: `engine/src/engine/check/loncat.ts`.
+- Preview seluruh video dulu (tiap 4 frame, skala 0,3, sekitar 8 menit), lihat semua lembarnya, baru foto larut dan render penuh. Semua cacat ketemu sebelum render sejam.
+- **Suara:** alat bunyi lengkap ada di `scripts/audio_contoh/komedi/bunyi_alat.py` (stadion, peluit, bedug, hujan, motor, tepok jidat massal, band kecil). Patokan yang udah diterima user: suara rekaman 11-12 LU di atas efek dan 18-22 LU di atas musik.
+- **Thumbnail:** orang di atas motor dipotong pakai `kunci_bw.py` (tembok hitam lawan tembok putih, semua warna aman). Dua muka besar lebih kuat dari tiga. Barang utama cerita (motor) jangan ketutup judul: judulnya taruh di atas.

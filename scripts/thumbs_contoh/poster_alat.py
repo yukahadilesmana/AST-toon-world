@@ -3,7 +3,7 @@ FOLDER holds  hero/*.png   plates rendered at scale 2 (2160x3840; people on gree
               poster.py    poster_a(), poster_b(), poster_c(): each returns (BASE, body) built from the helpers below
               fontpkg/     npm i --ignore-scripts @fontsource/anton @fontsource/luckiest-guy @fontsource/archivo-black
 Only big words: a TikTok grid tile is ~1/6 of this width. Words and faces inside y 240-1500, nothing important right of x 960 between y 900 and 1600.
-Helpers: title stk grade rays beams bintang konfeti uang kopi tumpah tumpukan(koin|biji|hati) tokoh mahkota petir keringat
+Helpers: riak(call rings) debuP(comic dust) title stk grade rays beams bintang konfeti uang kopi tumpah tumpukan(koin|biji|hati) tokoh mahkota petir keringat
 usage: python3 poster_alat.py FOLDER [a b c] [vN]  -> FOLDER/out/thumb_X_vN.png + thumb_X_vN_cek_tiktok.jpg + preview_vN.jpg"""
 import math, random, subprocess, sys
 from pathlib import Path
@@ -151,6 +151,20 @@ def tumpah(cx, cy, w, h, seed=3, n=17):
     return (f'<svg class="l" width="1080" height="1920" style="filter:drop-shadow(0 16px 14px rgba(20,4,0,.55))"><defs><linearGradient id="tp" gradientUnits="userSpaceOnUse" x1="0" y1="{cy - h / 2:.0f}" x2="0" y2="{cy + h / 2:.0f}"><stop offset="0" stop-color="#8a3f16"/><stop offset=".4" stop-color="#5a2409"/><stop offset="1" stop-color="#2c0f04"/></linearGradient></defs>'
             f'<path d="{d}" fill="url(#tp)" stroke="#120a0c" stroke-width="12" stroke-linejoin="round"/><path d="{d}" transform="translate({cx * .05:.1f} {cy * .05:.1f}) scale(.95)" fill="none" stroke="#d98a48" stroke-width="7" stroke-dasharray="190 90 60 240" stroke-linecap="round" opacity=".85"/></svg>')
 exec((W / 'poster.py').read_text())
+def riak(x, y, r0, n, arah, col='255,92,200', a0=-38, a1=38, w=20):
+    """rings of a call, to the left (arah -1) or right (1)"""
+    o = ''
+    for i in range(n):
+        r = r0 + i * 58; p = [(x + arah * r * math.cos(math.radians(q)), y + r * math.sin(math.radians(q))) for q in (a0, a1)]; d = f'M{p[0][0]:.0f} {p[0][1]:.0f}A{r} {r} 0 0 {1 if arah > 0 else 0} {p[1][0]:.0f} {p[1][1]:.0f}'
+        o += f'<path d="{d}" fill="none" stroke="#120a0c" stroke-width="{w + 14}" stroke-linecap="round"/><path d="{d}" fill="none" stroke="rgb({col})" stroke-width="{w}" stroke-linecap="round"/><path d="{d}" fill="none" stroke="#ffe3f6" stroke-width="{w * .3:.0f}" stroke-linecap="round"/>'
+    return f'<svg class="l" width="1080" height="1920">{o}</svg>'
+def debuP(L):
+    """comic dust: [(x, y, r)]"""
+    o = ''
+    for pas in (0, 1, 2):
+        for x, y, r in L:
+            for dx, dy, q in ((0, 0, 1), (-.75, .2, .72), (.78, .18, .7), (-.3, -.55, .62), (.42, -.5, .58)): o += f'<circle cx="{x + dx * r - (0 if pas < 2 else r * .12):.0f}" cy="{y + dy * r - (0 if pas < 2 else r * .16):.0f}" r="{r * q + (9 if pas == 0 else 0 if pas == 1 else -r * .16):.0f}" fill="{("#120a0c", "#f1c9a0", "#fff3df")[pas]}"/>'
+    return f'<svg class="l" width="1080" height="1920">{o}</svg>'
 def shoot(key, css, body):
     html = f'<!doctype html><html><head><meta charset="utf-8"><style>{css}</style></head><body><div class="p">{body}</div></body></html>'
     p = OUT / f'thumb_{key}_{ver}.html'; p.write_text(html); png = OUT / f'thumb_{key}_{ver}.png'

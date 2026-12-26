@@ -1,0 +1,13 @@
+// Cast plates of chars/hdtrafford (football kits, open-face helmets, beards, fans). Neutral shirt names; a story puts its own names on with isiNama().
+//   node scripts/thumbs_contoh/tokoh.mjs OUT all scripts/thumbs_contoh/tokoh_trafford.ts SLUG FONTPKG
+import {drawToon} from '../../engine/src/engine/chars/sprite2d';
+import {LOOKS} from '../../engine/src/engine/chars/charparts';
+import {LOOKS_TF, isiNama} from '../../engine/src/engine/chars/hdtrafford';
+type G = CanvasRenderingContext2D; type C = HTMLCanvasElement;
+const cv = (w: number, h: number): [C, G] => { const c = document.createElement('canvas'); c.width = Math.round(w); c.height = Math.round(h); const g = c.getContext('2d')!; g.imageSmoothingQuality = 'high'; g.lineJoin = 'round'; g.lineCap = 'round'; return [c, g]; };
+isiNama(LOOKS as any, ((window as any).NAMA ?? {tfKap: ['KAPTEN'], tfKapT: ['KAPTEN'], tfKapH: ['KAPTEN'], tfGk: ['KIPER'], tfGkH: ['KIPER'], tfGof: ['GOFAR'], tfRic: ['RICO'], tfWan: ['WANCOY'], tfJoj: ['JOJO']}) as any);
+const PX = 620, one = (who: string, view: 'front' | 'side' | 'back', act = 'idle', expr = 'neutral', dir: 1 | -1 = 1, x: object = {}): C => { const [c, g] = cv(1.5 * PX, 1.75 * PX); g.scale(PX, PX); g.translate(0.75, 1.66); drawToon(g, {p: [0, 0, 0], who, act, expr, lf: 60, turn: 0, look: 0, seed: 3, gaze: 'cam', talk: false, ...x} as any, 40, view, dir); return c; };
+const L: Record<string, () => C> = {};
+for (const k of Object.keys(LOOKS_TF)) { L[k] = () => one(k, 'front'); L[k + '_s'] = () => one(k, 'side'); L[k + '_b'] = () => one(k, 'back'); L[k + '_m'] = () => one(k, 'side', 'run', 'neutral', -1); L[k + '_r'] = () => one(k, 'side', 'run'); L[k + '_t'] = () => one(k, 'front', 'shout', 'teriak'); }
+for (const [n, w, v, a, e, x] of [['mot_s', 'tfKapH', 'side', 'tfMotor', 'happy', {}], ['mot_f', 'tfKapH', 'front', 'tfMotor', 'happy', {}], ['mot_b', 'tfKapH', 'back', 'tfMotor', 'happy', {}], ['bon_s', 'tfGkH', 'side', 'tfBonceng', 'happy', {}], ['bon_f', 'tfGkH', 'front', 'tfBonceng', 'happy', {}], ['bon_b', 'tfGkH', 'back', 'tfBonceng', 'happy', {}], ['ban0', 'tfKap', 'front', 'tfBan', 'sad', {pointUp: 0.25}], ['ban1', 'tfKapT', 'front', 'tfBan', 'sad', {pointUp: 0.62, propL: 'tfBanK'}], ['ban2', 'tfKapT', 'front', 'tfBan', 'sad', {pointUp: 1, propL: 'tfBanK'}], ['tepok0', 'tfF1', 'front', 'tfTepok', 'neutral', {lf: 5}], ['tepok1', 'tfF1', 'front', 'tfTepok', 'tired', {lf: 9}], ['tepok2', 'tfF9', 'front', 'tfTepok', 'tired', {lf: 30, pointUp: -1}], ['tepok3', 'tfWan', 'front', 'tfTepok', 'tired', {lf: 40}]] as [string, string, any, string, string, object][]) L[n] = () => one(w, v, a, e, 1, x);
+(window as any).LIST = L;

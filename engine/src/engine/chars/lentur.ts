@@ -4,6 +4,7 @@
 // not human".) The pose says where the HAND is; this file finds the elbow. Legs: one trouser leg with a soft knee. Pure maths + canvas paint, shared by the rig (ribbon meshes) and
 // sprite2d (canvas slices), BOTH character tiers. Metres; geometry: y up, paint: y down along the arm (0 = shoulder, LU = elbow, LL = wrist).
 import {rng, lite, mix, line, quad, area, fold, strand, stitch, twill, type G, type P2} from './hdgrind';
+import {isLTF, panjangTF, motifTF, mansetTF, type LenganTF, type SisiL} from './hdtrafford';   // OLD TRAFFORD: football sleeves
 export const LU = 0.222, LF = 0.206, LL = LU + LF;                     // upper arm, forearm, whole arm
 export type Potong = {x: number; y: number; nx: number; ny: number; s: number; km?: number; kp?: number; z?: number};   // z: the forearm comes forward along its length, so it lies over the sleeve and the lap without a second layer; km / kp: the inside of a sharp bend is pressed together (minus / plus side of the normal)
 //   // one cross-section: its middle, the unit normal, the place on the straight arm (0 = shoulder, LL = wrist)
@@ -42,9 +43,9 @@ export function jalurLengan(S0: P2, H0: P2, sg: 1 | -1, e?: P2 | [number, number
 }
 // ---------- paint: the straight arm, x across, y down (0 = shoulder .. LL = wrist)
 /** polos = one cloth, garis = wide stripes with a rib cuff (polo shirt), tato = plain sleeve + tattooed forearm, renda = long lace sleeve, bunga = flowered holiday shirt, panjang = long plain sleeve with a cuff, buntung = sleeveless */
-export type LenganL = 'polos' | 'garis' | 'tato' | 'renda' | 'bunga' | 'panjang' | 'buntung';
+export type LenganL = LenganTF | 'polos' | 'garis' | 'tato' | 'renda' | 'bunga' | 'panjang' | 'buntung';
 export const HEM = 0.158; const FACE = '#fdf9f6', TAU = Math.PI * 2;
-const panjang = (k: LenganL) => k === 'renda' || k === 'panjang', bulat = (g: G, x: number, y: number, r: number, c: string) => { g.beginPath(); g.arc(x, y, r, 0, 7); g.fillStyle = c; g.fill(); };
+const panjang = (k: LenganL) => k === 'renda' || k === 'panjang' || panjangTF(k), bulat = (g: G, x: number, y: number, r: number, c: string) => { g.beginPath(); g.arc(x, y, r, 0, 7); g.fillStyle = c; g.fill(); };
 /** half width of the sleeve / of the bare arm at the place s */
 const wS = (k: LenganL, s: number) => panjang(k) ? (s < 0 ? 0.0475 * Math.sqrt(Math.max(0, 1 - (s / 0.05) ** 2)) : 0.0475 - 0.0135 * Math.min(1, s / (LL - 0.02))) : s < 0 ? 0.0475 * Math.sqrt(Math.max(0, 1 - (s / 0.05) ** 2)) : 0.0475 + 0.0035 * Math.pow(s / HEM, 1.5);
 const wA = (s: number) => { const T: [number, number][] = [[-0.05, 0.034], [0.1, 0.0372], [0.17, 0.0346], [LU, RE], [LU + 0.052, 0.0346], [LU + 0.112, 0.0302], [LL - 0.034, 0.0238], [LL, 0.0224], [LL + 0.014, 0.022]]; let i = 0; while (i + 2 < T.length && s > T[i + 1][0]) i++; const a = T[i], b = T[i + 1], t = cl((s - a[0]) / (b[0] - a[0])), q = t * t * (3 - 2 * t); return a[1] + (b[1] - a[1]) * q; };
@@ -75,9 +76,10 @@ function tato(g: G) { const c = '#43506b', d = '#2c3650', r = rng(91); for (cons
   for (let i = 0; i < 46; i++) bulat(g, (r() - 0.5) * 0.05, 0.338 + 0.024 * r(), 0.0011 + 0.0007 * r(), c); }
 export type WarnaL = {main: string; second: string; accent: string; knit?: boolean};
 /** the sleeve cloth: no ink, a soft shoulder seam, folds that run round the arm, a stitched hem */
-export function kainL(g: G, k: LenganL, C: WarnaL, INK: string, ruas: Ruas) { if (!lengan(k) || ruas === 'F' && !panjang(k)) return; const potong = () => panjang(k) ? ruasL(g, ruas, (s) => wS(k, s), -0.05, akhir(k)) : badan(g, (s) => wS(k, s), -0.05, akhir(k)); const {main, second, accent} = C, y1 = akhir(k), lo = `rgba(${gelap(main)},.42)`, hi = 'rgba(255,255,255,.34)', dark = terang(main) < 90, r = rng(17 + main.charCodeAt(2)); g.save(); potong(); g.fillStyle = main; g.fill(); potong(); g.clip();
+export function kainL(g: G, k: LenganL, C: WarnaL, INK: string, ruas: Ruas, sisi?: SisiL) { if (!lengan(k) || ruas === 'F' && !panjang(k)) return; const potong = () => panjang(k) ? ruasL(g, ruas, (s) => wS(k, s), -0.05, akhir(k)) : badan(g, (s) => wS(k, s), -0.05, akhir(k)); const {main, second, accent} = C, y1 = akhir(k), lo = `rgba(${gelap(main)},.42)`, hi = 'rgba(255,255,255,.34)', dark = terang(main) < 90, r = rng(17 + main.charCodeAt(2)); g.save(); potong(); g.fillStyle = main; g.fill(); potong(); g.clip();
   const v = g.createLinearGradient(-0.056, 0, 0.056, 0); v.addColorStop(0, lite(main, -0.3)); v.addColorStop(0.3, lite(main, 0.03)); v.addColorStop(0.62, lite(main, 0.09)); v.addColorStop(1, lite(main, -0.12)); const a = g.createLinearGradient(0, -0.03, 0, 0.05); a.addColorStop(0, 'rgba(0,0,0,0)'); a.addColorStop(1, 'rgba(0,0,0,1)');
   g.fillStyle = v; g.globalAlpha = 0.9; g.fillRect(-0.07, 0.03, 0.14, 0.5); g.globalAlpha = 0.5; g.fillRect(-0.07, 0.0, 0.14, 0.03); g.globalAlpha = 1; void a;
+  if (isLTF(k)) motifTF(g, k, y1, LU, ruas, main, second, sisi);
   if (k === 'garis') { for (const [y, h, c] of [[-0.06, 0.056, second], [0.052, 0.058, second], [0.143, 0.03, '#17151c']] as [number, number, string][]) { g.fillStyle = c; g.fillRect(-0.08, y, 0.16, h); } for (const y of [-0.004, 0.052, 0.11]) line(g, [[-0.08, y], [0.08, y]], 0.0016, 'rgba(60,54,80,.5)'); const s = g.createLinearGradient(-0.056, 0, 0.056, 0); s.addColorStop(0, 'rgba(70,60,96,.42)'); s.addColorStop(0.35, 'rgba(70,60,96,0)'); s.addColorStop(0.8, 'rgba(255,255,255,.08)'); s.addColorStop(1, 'rgba(70,60,96,.2)'); g.fillStyle = s; g.fillRect(-0.08, 0, 0.16, 0.2); for (let x = -0.06; x < 0.06; x += 0.0042) line(g, [[x, 0.1435], [x, 0.16]], 0.0015, 'rgba(255,255,255,.2)'); }
   if (k === 'bunga') bungaL(g, -0.06, -0.05, 0.06, y1, second, accent, 5);
   // knit / twill
@@ -85,7 +87,7 @@ export function kainL(g: G, k: LenganL, C: WarnaL, INK: string, ruas: Ruas) { if
   // shoulder seam (the sleeve is sewn on), folds round the arm
   const J = quad([-0.044, 0.018], [0, -0.012], [0.046, 0.012], 16); if (k !== 'renda') { line(g, J, 0.0024, `rgba(${gelap(main)},.5)`); stitch(g, J.map(([x, y]) => [x, y + 0.0056] as P2), dark ? 'rgba(255,255,255,.3)' : 'rgba(60,50,90,.35)', 0.0016, 0.0046); }
   for (const [y, w, s] of panjang(k) ? [[0.06, 0.011, 1], [0.105, 0.01, -1], [0.17, 0.011, 1], [0.206, 0.013, -1], [0.232, 0.012, 1], [0.29, 0.01, -1], [0.345, 0.01, 1]] : [[0.052, 0.011, 1], [0.088, 0.012, -1], [0.121, 0.011, 1]] as [number, number, number][]) fold(g, [-s * 0.05, y + 0.012], [0, y - 0.004], [s * 0.034, y + 0.006], w, lo, hi); for (let i = 0; i < 9; i++) { const x = (r() - 0.5) * 0.07, y = 0.03 + (y1 - 0.05) * r(); strand(g, [[x, y], [x + 0.007, y + 0.004], [x + 0.017, y + 0.003]], 0.003, r() > 0.5 ? lo : hi); }
-  if (panjang(k)) { const c = k === 'renda' ? accent : second; g.fillStyle = k === 'renda' ? lite(main, 0.1) : lite(main, -0.12); g.fillRect(-0.06, y1 - 0.024, 0.12, 0.03); line(g, [[-0.06, y1 - 0.024], [0.06, y1 - 0.024]], 0.0034, INK); stitch(g, [[-0.06, y1 - 0.018], [0.06, y1 - 0.018]], c, 0.0022); if (k === 'renda') for (let x = -0.05; x < 0.05; x += 0.0095) bulat(g, x, y1 - 0.008, 0.0034, c); }
+  if (isLTF(k)) mansetTF(g, k, y1, INK); else if (panjang(k)) { const c = k === 'renda' ? accent : second; g.fillStyle = k === 'renda' ? lite(main, 0.1) : lite(main, -0.12); g.fillRect(-0.06, y1 - 0.024, 0.12, 0.03); line(g, [[-0.06, y1 - 0.024], [0.06, y1 - 0.024]], 0.0034, INK); stitch(g, [[-0.06, y1 - 0.018], [0.06, y1 - 0.018]], c, 0.0022); if (k === 'renda') for (let x = -0.05; x < 0.05; x += 0.0095) bulat(g, x, y1 - 0.008, 0.0034, c); }
   else { for (const d of [0.011, 0.0165]) stitch(g, [[-0.07, y1 - d], [0.07, y1 - d]], dark ? 'rgba(255,255,255,.42)' : 'rgba(60,50,90,.5)', 0.0017, 0.0048); line(g, [[-0.07, y1 - 0.0012], [0.07, y1 - 0.0012]], 0.0036, `rgba(${gelap(main)},.6)`); }
   void twill; void area; void mix; g.restore(); }
 const terang = (c: string) => 0.3 * parseInt(c.slice(1, 3), 16) + 0.59 * parseInt(c.slice(3, 5), 16) + 0.11 * parseInt(c.slice(5, 7), 16);

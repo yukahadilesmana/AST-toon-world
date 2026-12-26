@@ -4,12 +4,12 @@
 import {createRequire} from 'module'; import path from 'path'; import fs from 'fs'; import {fileURLToPath} from 'url';
 const E = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../engine'), rq = createRequire(E + '/x.js'), esbuild = rq('esbuild'), {chromium} = createRequire(import.meta.url)('playwright');
 const [kit, looks, ppm = '640'] = process.argv.slice(2), L = looks.split(',');
-const PLUS = !!process.env.BAKE_PLUS;
+const PLUS = !!process.env.BAKE_PLUS;   // BAKE_POSES='[["cheer","lol",9], ... 5 entries]' = other front poses (act, expression, frame)
 const src = `import {toonSprite, drawToon} from './src/engine/chars/sprite2d';
 import {LOOKS} from './src/engine/chars/charparts';
 const PLUS = ${PLUS};
 const L = ${JSON.stringify(L)}, PPM = ${Number(ppm)}, N = 4096, G = 14;
-const P = [['cheer', 'lol', 9], ['wave', 'happy', 16], ['idle', '', 30], ['pusing', 'shock', 24], PLUS ? ['silau', 'neutral', 24] : ['doa_r1', 'closed', 24]], ID = ['happy', 'neutral', 'smirk', 'grin', 'happy', 'surprised', 'happy', 'neutral'];
+const P = ${process.env.BAKE_POSES ?? 'null'} ?? [['cheer', 'lol', 9], ['wave', 'happy', 16], ['idle', '', 30], ['pusing', 'shock', 24], PLUS ? ['silau', 'neutral', 24] : ['doa_r1', 'closed', 24]], ID = ['happy', 'neutral', 'smirk', 'grin', 'happy', 'surprised', 'happy', 'neutral'];
 const trim = (c, ax, ay) => { const g = c.getContext('2d'), d = g.getImageData(0, 0, c.width, c.height).data; let x0 = 1e9, y0 = 1e9, x1 = -1, y1 = -1; for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) if (d[(y * c.width + x) * 4 + 3] > 6) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; } const o = document.createElement('canvas'); o.width = x1 - x0 + 5; o.height = y1 - y0 + 5; o.getContext('2d').drawImage(c, 2 - x0, 2 - y0); return {c: o, ax: Math.round(ax - x0 + 2), ay: Math.round(ay - y0 + 2)}; };
 window.bake = async () => { const it = []; for (let i = 0; i < L.length; i++) { for (let k = 0; k < 6; k++) { const s = k === 5, [act, ex, f] = s ? ['idle', '', 30] : P[k], c = toonSprite({who: L[i], p: [0, 0, 0], act, expr: ex || ID[(i * 3 + 1) % 8], lf: f + i, turn: 0, look: 0, seed: i} , f + i * 5, s ? 'side' : 'front', 1, PPM, 2.2, 2.2, 1.1, 2.12), t = trim(c, 1.1 * PPM, 2.12 * PPM); it.push({v: s ? 's' : 'f', i, k: s ? 0 : k, ...t}); } }
   if (PLUS) for (let i = 0; i < L.length; i++) { const add = (v, k, c) => it.push({v, i, k, ...trim(c, 1.1 * PPM, 2.12 * PPM)}), who = L[i], q = {who, p: [0, 0, 0], turn: 0, look: 0, seed: i}; [['cheer', 'lol', 9], ['wave', 'happy', 16], ['idle', 'happy', 30]].forEach(([act, expr, f], k) => add('b', k, toonSprite({...q, act, expr, lf: f + i}, f + i * 5, 'back', 1, PPM, 2.2, 2.2, 1.1, 2.12)));

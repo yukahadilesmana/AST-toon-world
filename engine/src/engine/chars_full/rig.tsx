@@ -8,10 +8,11 @@ import {faceMaterial, type FaceDims} from './faceLight';   // FACE-AGENT
 import {kupasTex, lemasTex, melarTex, pegangKupas, pegangMelar} from '../chars/topengmc';   // WANCOY MC: rubber masks
 import {susunLengan, MAJU, jalurKaki, type Potong} from '../chars/lentur';   // BALI
 import {polahBA, type PolahBA} from '../chars/polahbali';   // BALI
-import {lenturTex, kakiTex, bahuL, pinggulL, lapBelakang, bodyDims, CART_K, SHAPES, SK, LOOKS, FACE, HURUF, Who, View, Expr, Vis, HandK, EXPR, PartTex, InkFill, limbTex, sleeveTex, elbowTex, handTex, footTex, bodyTex, headTex, hatTex, taliTex, hbLimbTex, eyesTex, browsTex, mulutK, mouthTex, accTex, basketTex, sweatTex, guitarTex, watchTex, phoneTex, bottleTex, roboTex, phonesTex, micTex, mikBHTex, oborTex, axeTex, patchTex, cushionTex, hdLimbTex, hdSkinTex, hdSleeveTex, hdHandTex, hdShoeTex, sarungTex, propTex, PropK, crLimbTex, crShinTex, nikeTex, crBandTex, crTapeTex, setInkFlip, tempelTex, pinggangTex, wlSleeveTex, wlLegTex, silaTex, silaKulitTex, adaKulit, rokTex, alisTex, jelagaTex, clothTex, lapTex, heldTex, overTex, armbandTex, type HeldK, type OverK, cuffTex, shineTex, watchColTex, strapTex} from './charparts';   // LINE-AGENT: setInkFlip
+import {polahTF, type PolahTF} from '../chars/polahtrafford';   // OLD TRAFFORD
+import {lenturTex, kakiTex, kiperTex, banTex, bahuL, pinggulL, lapBelakang, bodyDims, CART_K, SHAPES, SK, LOOKS, FACE, HURUF, Who, View, Expr, Vis, HandK, EXPR, PartTex, InkFill, limbTex, sleeveTex, elbowTex, handTex, footTex, bodyTex, headTex, hatTex, taliTex, hbLimbTex, eyesTex, browsTex, mulutK, mouthTex, accTex, basketTex, sweatTex, guitarTex, watchTex, phoneTex, bottleTex, roboTex, phonesTex, micTex, mikBHTex, oborTex, axeTex, patchTex, cushionTex, hdLimbTex, hdSkinTex, hdSleeveTex, hdHandTex, hdShoeTex, sarungTex, propTex, PropK, crLimbTex, crShinTex, nikeTex, crBandTex, crTapeTex, setInkFlip, tempelTex, pinggangTex, wlSleeveTex, wlLegTex, silaTex, silaKulitTex, adaKulit, rokTex, alisTex, jelagaTex, clothTex, lapTex, heldTex, overTex, armbandTex, type HeldK, type OverK, cuffTex, shineTex, watchColTex, strapTex} from './charparts';   // LINE-AGENT: setInkFlip
 
 type V3 = [number, number, number];
-export type ActName = PolahBA | 'idle' | 'walk' | 'talk' | 'push' | 'point' | 'cross' | 'flex' | 'shrug' | 'slump' | 'bounce' | 'cheer' | 'tired' | 'tiredWalk'
+export type ActName = PolahTF | PolahBA | 'idle' | 'walk' | 'talk' | 'push' | 'point' | 'cross' | 'flex' | 'shrug' | 'slump' | 'bounce' | 'cheer' | 'tired' | 'tiredWalk'
   | 'wink' | 'lookSide' | 'think' | 'present' | 'proud' | 'eureka' | 'pull' | 'wave' | 'run' | 'cycle' | 'squat' | 'lift' | 'tug' | 'stop' | 'salute' | 'ears' | 'drive' | 'laugh' | 'ngakak' | 'comb' | 'nod' | 'swag' | 'knock' | 'give' | 'strum' | 'whisper' | 'scratch' | 'flaunt' | 'shoo'
   | 'robot' | 'bot' | 'aim' | 'cry' | 'write' | 'peel' | 'shock' | 'hang' | 'call' | 'buka' | 'shout'
   | 'sholat' | 'torch' | 'peer' | 'sprawl' | 'chest' | 'nyender'
@@ -215,6 +216,7 @@ function walk(c: Ctx, amp = 1, pace = c.pace): Pose {
 }
 const ACTS: Record<ActName, (c: Ctx) => Pose> = {
   ...polahBA<Pose, Ctx>({idle: (c) => idle(c), armIK: (x, y, b) => armIK(x, y, b)}),   // BALI
+  ...polahTF<Pose, Ctx>({idle: (c) => idle(c), armIK, T: SK.T, S: SK.S, FH: SK.FH}),   // OLD TRAFFORD
   idle,
   walk: (c) => walk(c),
   stop: (c) => { const p = idle(c), e = backOut(c.lf / 8); p.aR = blendArm(p.aR, [1.5, 0.62, 0], e); p.hR = 'open'; p.aL = HIP_HAND; p.lean = -0.04 * e; p.brow = 0.01; return p; },   // BADAK: palm-out 'stop!'
@@ -1199,7 +1201,7 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
   const torsoRot = -p.lean + p.tilt;
   const shinZ = lc?.thigh && lc?.shin && lc.thigh !== lc.shin ? -0.002 : 0;   // SENTAUR v3: bare shins come out from under the shorts (were in one plane with them: stripes at the knee)
   // BALI: a leg without a knee joint: the shoe first, the hem falls over it
-  const tungkai = (l: Leg, s: number, x: number, z: number, far: boolean) => { const t = kakiTex(c.who), J = jalurKaki(x, s * l[0], s * l[1], SK.T * (1 - l[3]), SK.S), e = J[J.length - 1], zk = t.kulit ? 0 : 0.0036; return (<><group position={[e.x, e.y, z]} rotation={[0, 0, s * l[2]]}><IF t={foot} far={far} z={0.0002} /></group><Pita t={t.tinta} J={J} z={z + zk - 0.0004} far={far} /><Pita t={t.isi} J={J} z={z + zk + 0.0011} far={far} /></>); };
+  const tungkai = (l: Leg, s: number, x: number, z: number, far: boolean) => { const t = kakiTex(c.who, view, s < 0 ? -1 : 1, mirT), J = jalurKaki(x, s * l[0], s * l[1], SK.T * (1 - l[3]), SK.S), e = J[J.length - 1], zk = t.kulit ? 0 : 0.0036; return (<><group position={[e.x, e.y, z]} rotation={[0, 0, s * l[2]]}><IF t={foot} far={far} z={0.0002} /></group><Pita t={t.tinta} J={J} z={z + zk - 0.0004} far={far} /><Pita t={t.isi} J={J} z={z + zk + 0.0011} far={far} /></>); };
   const leg = (l: Leg, s: number, x: number, z: number, far: boolean) => L.lentur ? tungkai(l, s, x, z, far) : (
     <group position={[x, 0, z]} rotation={[0, 0, s * l[0]]}>
       <IF t={PT ? crLimbTex('T', SK.T, back ? 'polos' : (side ? !far : s < 0) !== (mirT && !side) ? 'crest' : CR ? 'tujuh' : 'polos', mirT) : thigh} sy={1 - l[3]} far={far} />
@@ -1210,14 +1212,15 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
     </group>);
   // BALI: the bendy arm (Look.lentur): same pose, same hand, no joints
   const lengan = (a: Arm, s: number, x: number, z: number, far: boolean, st: number, hand: HandK, watch: boolean, phone: boolean, mic: number, prop?: PropK, uv?: [number, number], held?: HeldK) => {
-    const lt = lenturTex(c.who), kiri = s < 0 || (side && far), q = susunLengan({a, s, x0: x, y0: SK.SY, st, uv, ua: SK.UA, fa: SK.FA, bahu: bahuL(c.who), side, geser: SK.SY * (p.tsy - 1) + p.sh, keluar: c.floor || c.sit ? 0 : bodyDims(L, 'front').wb / 2 + 0.034, t: side ? undefined : kiri ? p.tL : p.tR, putar: side ? undefined : kiri ? p.pL : p.pR, siku: side ? undefined : kiri ? p.eL : p.eR}), hm = !side && (s < 0) !== (hand === 'palm' || hand === 'petik_r1') ? -1 : 1, comp = -(torsoRot + s * q.tot), zb = back || side ? z - 0.0006 : Z.body - 0.0006;
+    const lt = lenturTex(c.who, side ? far !== mirT : (s > 0) !== (back || mirT), mirT), kiri = s < 0 || (side && far), q = susunLengan({a, s, x0: x, y0: SK.SY, st, uv, ua: SK.UA, fa: SK.FA, bahu: bahuL(c.who), side, geser: SK.SY * (p.tsy - 1) + p.sh, keluar: c.floor || c.sit ? 0 : bodyDims(L, 'front').wb / 2 + 0.034, t: side ? undefined : kiri ? p.tL : p.tR, putar: side ? undefined : kiri ? p.pL : p.pR, siku: side ? undefined : kiri ? p.eL : p.eR}), hm = !side && (s < 0) !== (hand === 'palm' || hand === 'petik_r1') ? -1 : 1, comp = -(torsoRot + s * q.tot), zb = back || side ? z - 0.0006 : Z.body - 0.0006;
     return (<>
       {([['U', q.U], ['F', q.F]] as const).map(([r, J]) => <React.Fragment key={r}><Pita t={lt[r].belakang} J={J} z={zb} far={far} datar />{!back && !side && <Pita t={lt[r].tinta} J={J} z={z} far={far} />}<Pita t={lt[r].kulit} J={J} z={z + 0.0015} far={far} />{lt[r].kain && <Pita t={lt[r].kain!} J={J} z={z + 0.0021} far={far} />}</React.Fragment>)}
       {q.tekuk > 0.02 && <group position={[q.e[0], q.e[1], z + (lt.panjang ? 0.0024 : 0.0018)]} rotation={[0, 0, q.bis]} ><group scale={[q.tekuk, q.tekuk, 1]}><Part p={lt.siku} far={far} /></group><Part p={lt.lipat} sx={q.rapat} sy={q.tekuk} far={far} /></group>}
+      {L.banTF && (side ? far !== mirT : (s > 0) !== (back || mirT)) && (() => { const j = q.U.find((o) => o.s >= 0.108) ?? q.U[q.U.length - 1]; return <group position={[j.x, j.y, z + 0.0027]} rotation={[0, 0, Math.atan2(j.ny, j.nx)]}><Part p={banTex(0.0462, mirT)} far={far} /></group>; })()}
       {watch && <group position={[q.jam.x, q.jam.y, z + 0.0046 + MAJU]} rotation={[0, 0, q.jam.r]}><Part p={watchTex(true, L.wrist)} far={far} /></group>}
       <group position={[q.h[0], q.h[1], z + MAJU]} rotation={[0, 0, s * q.tot]}>
         {prop && <group rotation={[0, 0, comp + p.swing]}><Part p={propTex(prop)} z={prop === 'baKlp' ? -0.0012 : 0.0031} far={far} /></group>}
-        {hand !== 'none' && <group scale={[hm, 1, 1]}><IF t={hdHandTex(hand)} far={far} z={0.0034} /></group>}
+        {hand !== 'none' && <group scale={[hm, 1, 1]}><IF t={L.sarungT ? kiperTex(hand, L.accent) : hdHandTex(hand)} far={far} z={0.0034} /></group>}
         {held && <group rotation={[0, 0, comp]}><Part p={heldTex(held)} y={held === 'phone' ? 0.04 : 0.03} z={0.0032} far={far} /></group>}
         {phone && <group rotation={[0, 0, comp]}><Part p={phoneTex()} y={0.01} z={0.0014} far={far} /></group>}
         {mic !== 0 && <group rotation={[0, 0, comp + mic]}><Part p={micTex(true, !c.bantal, !!L.hd, L.mikMC)} z={0.046} /></group>}
@@ -1260,7 +1263,7 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
   const micW = bareA && c.mic === 'L' && !side && !back;   // SENTAUR: the watch sits on the mic wrist (as in the clip)
   const shx = side ? [-0.025, 0.02] : [-SK.SX, SK.SX], hipx = side ? [-0.012, 0.012] : [-SK.HX, SK.HX];
   const turn = side ? 1.15 : p.turn, rx = SK.RX * hk, ry = SK.RY * hk;
-  const hat = hatTex(c.who, view, c.tudung);
+  const hat = hatTex(c.who, view, c.tudung, mirT);
   // WANCOY MC: the whole head as one picture: a mask that is being peeled, or a cheek pulled like rubber
   const penuh = side || back ? null : c.topeng && c.topeng.k < 0.999 ? kupasTex(c.topeng.who, c.topeng.k, c.topeng.expr ?? 'happy', {kumis: c.topeng.kumis}, {who: c.who, expr: p.expr}) : (c.melar ?? 0) > 0.02 ? melarTex(c.who, c.melar!, p.expr, {kumis: c.tempel?.kumis}) : null;
   const drip = (f * 0.004) % 0.09;
