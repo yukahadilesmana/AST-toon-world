@@ -22,7 +22,7 @@ export const BLS = 6000, BLP = 6100, BLT = 6200, BLJ = 6300, BLM = 6500, BLH = 6
 export const MEJA = 0.34, KIOS = [0, 1, 2, 3, 4, 5].map((i) => i * 14);
 const PI = Math.PI, TAU = PI * 2;
 export type BlState = {
-  /** studio: things on the table jump, sign 0..1 */ hop: number; logo: number;
+  /** studio: things on the table jump, sign 0..1 */ hop: number; logo: number; /** DUIT: 1 = empty table and floor, kits/duit puts its own things there */ meja?: number;
   /** restaurant: seconds since the cloche popped off (0 = closed), bill 0..1 */ tutup: number; bon: number;
   /** prawn 0 under water .. 1 up, water splash 0..1 */ udang: number; ciprat: number;
   /** stairs: monkeys */ monyet: {p: V3; fl: boolean; rz: number; s: number}[];
@@ -50,9 +50,9 @@ const Studio: React.FC<SetP> = ({f, st}) => { const lompat = (i: number) => Math
     <Pl p={[0, 0.006, 1.5]} s={[3.4, 5.2]} r={FLOOR} m={pic('rugbl', D.permadaniBL)} />
     <TB p={[1.36, 0.3, -0.34]} s={[0.8, 0.6, 0.24]} rd={0.09} t={0.5} r={[-0.16, -0.3, 0]} m={tile('btlbl', () => B.fabricHD('#23222c', 0.9))} />
     <group position={[0, 0, 0.82]}><TB p={[0, MEJA - 0.018, 0]} s={[1.2, 0.036, 0.58]} rd={0.012} t={0.6} m={tile('pinsbl', () => B.woodHD('#e8b066', 8))} /><Pl p={[0, MEJA + 0.0012, 0]} s={[1.184, 0.564]} r={FLOOR} m={pic('pinbl', M.pinusHD, 0.2)} />{[-1, 1].map((s) => <group key={s}><TB p={[s * 0.55, (MEJA - 0.036) / 2, 0.25]} s={[0.055, MEJA - 0.036, 0.055]} rd={0.008} m={col('#f6f4fa', 0.3)} /><TB p={[s * 0.55, (MEJA - 0.036) / 2, -0.25]} s={[0.055, MEJA - 0.036, 0.055]} rd={0.008} m={col('#f6f4fa', 0.3)} /><Box p={[s * 0.55, MEJA - 0.075, 0]} s={[0.03, 0.075, 0.46]} m={col('#e6e4ee', 0.2)} /></group>)}<Box p={[0, MEJA - 0.075, 0.25]} s={[1.06, 0.075, 0.03]} m={col('#f6f4fa', 0.3)} />
-      <Pak p={[-0.42, j(1), 0.0]} s={[0.158, 0.113, 0.044]} k={0} ry={0.12} c="#f4f2fa" /><Mug p={[-0.3, j(2), -0.17]} ry={2.4} /><Asbak p={[-0.04, j(3), 0.02]} /><Pak p={[0.33, j(4), 0.02]} s={[0.066, 0.11, 0.034]} k={1} ry={-0.1} c="#3a2280" /><Pak p={[0.405, j(5), 0.0]} s={[0.066, 0.11, 0.034]} k={2} ry={-0.04} c="#e8c010" /><Pak p={[0.48, j(6), 0.02]} s={[0.058, 0.096, 0.03]} k={3} ry={-0.2} c="#c82a16" /></group>
-    <group position={[-0.34, 0.006, 0.62]} rotation={[0, 0.1, 0]}><TB p={[0, 0.115, 0]} s={[0.26, 0.23, 0.13]} rd={0.03} m={col('#6a4c3e')} /><Pl p={[0, 0.115, 0.067]} s={[0.24, 0.215]} m={pic('tasbl', D.tasHD)} /></group>
-    <group position={[0.83, 0.006, 1.02]}><Cyl p={[0, 0.07, 0]} r={0.034} rt={0.045} h={0.14} m={pic('cupbl', D.cupHD, 0.2)} /><Cyl p={[0, 0.146, 0]} r={0.048} rt={0.044} h={0.014} m={col('#ffffff', 0.4)} /><Cyl p={[0, 0.157, 0]} r={0.038} rt={0.034} h={0.012} m={col('#ffffff', 0.4)} /></group>
+      {!st.meja && <><Pak p={[-0.42, j(1), 0.0]} s={[0.158, 0.113, 0.044]} k={0} ry={0.12} c="#f4f2fa" /><Mug p={[-0.3, j(2), -0.17]} ry={2.4} /><Asbak p={[-0.04, j(3), 0.02]} /><Pak p={[0.33, j(4), 0.02]} s={[0.066, 0.11, 0.034]} k={1} ry={-0.1} c="#3a2280" /><Pak p={[0.405, j(5), 0.0]} s={[0.066, 0.11, 0.034]} k={2} ry={-0.04} c="#e8c010" /><Pak p={[0.48, j(6), 0.02]} s={[0.058, 0.096, 0.03]} k={3} ry={-0.2} c="#c82a16" /></>}</group>
+    {!st.meja && <><group position={[-0.34, 0.006, 0.62]} rotation={[0, 0.1, 0]}><TB p={[0, 0.115, 0]} s={[0.26, 0.23, 0.13]} rd={0.03} m={col('#6a4c3e')} /><Pl p={[0, 0.115, 0.067]} s={[0.24, 0.215]} m={pic('tasbl', D.tasHD)} /></group>
+    <group position={[0.83, 0.006, 1.02]}><Cyl p={[0, 0.07, 0]} r={0.034} rt={0.045} h={0.14} m={pic('cupbl', D.cupHD, 0.2)} /><Cyl p={[0, 0.146, 0]} r={0.048} rt={0.044} h={0.014} m={col('#ffffff', 0.4)} /><Cyl p={[0, 0.157, 0]} r={0.038} rt={0.034} h={0.012} m={col('#ffffff', 0.4)} /></group></>}
     <pointLight position={[-1.4, 2.7, 2.6]} intensity={2.2} distance={6} decay={2} color="#ffe2bd" /><pointLight position={[1.4, 2.7, 2.6]} intensity={2.2} distance={6} decay={2} color="#ffe2bd" /><pointLight position={[0, 2.75, 0.4]} intensity={1.6} distance={4.4} decay={2} color="#ffd9b0" />
   </group>); };
 
