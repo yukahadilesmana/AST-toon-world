@@ -8,3 +8,8 @@ engine/public/*
 engine/src/videos/*
 !engine/src/videos/_template/
 !engine/src/videos/01_example/
+
+# horror kit: 226 MB, made again by scripts/sinema (see PANDUAN_ROOM1.md section 20)
+engine/public/kit_horor/*.bin
+engine/public/kit_horor/*.npy
+engine/public/kit_horor/*.png

@@ -254,3 +254,28 @@ Kit `kits/duit/` (jalan depan rumah no. 28, loket gajian, laut di dalam saku, ka
 - **Muka bonyok ditolak user** ("normal aja"), jadi versi berplester dari orang-orang ini udah dihapus dari engine. Aturannya di bagian 2. Konfeti juga jangan lewat depan muka: serpihan pink atau merah di pipi kelihatan kayak plester. Taruh semua konfeti di belakang orang (`p` z negatif, `w`, `h`, dan `k` digedein).
 - **Sesudah revisi, buktiin cuma yang diminta yang berubah:** `scripts/check/beda_versi.py LAMA.mp4 BARU.mp4 a-b,c-d` (frame mana) dan `scripts/check/beda_tempat.py LAMA.mp4 FOLDER_POTONGAN OUT.jpg f1,f2` (bagian gambar mana; putih = berubah).
 - **Thumbnail:** orang di atas motor dipotong pakai `kunci_bw.py` (tembok hitam lawan tembok putih, semua warna aman). Dua muka besar lebih kuat dari tiga. Barang utama cerita (motor) jangan ketutup judul: judulnya taruh di atas.
+
+## 20. Film horor sinematik: jalur baru, bukan toon (27 Des 2026)
+
+Jalur kedua di skill ini: orang, tangan, hantu dan kamar yang kelihatan nyata, hitam putih + aksen merah. Dipakai buat horor / thriller pendek 9:16. Jalur toon lama nggak berubah.
+
+**Bagian-bagiannya**
+- `engine/src/film.ts` = pintu masuk sendiri. Render dan foto: `TOON_ENTRY=src/film.ts node scripts/cepat/render.mjs SLUG OUT 3 96` (jalur toon tetap tanpa variabel itu).
+- `engine/src/engine/film/`: `muat` (mesh + morph + tekstur), `bahan` (kulit, rambut, gigi, benda), `Film` (render per frame, glow, grading, vinyet merah, glitch), `tokoh` (kepala bisa berekspresi), `hp` (HP dengan aplikasi yang digambar), `kamar` (kamar tidur, jam digital, lekukan kasur, 3 lampu).
+- `scripts/sinema/`: pembuat mesh. Data manusianya MakeHuman (CC0). Contoh cerita lengkap: `scripts/sinema/contoh/film_contoh.tsx`. Contoh suara: `scripts/audio_contoh/horor_bunyi.py` + `horor_master.py`.
+- Hasil mesh dan tekstur (226 MB) NGGAK ada di GitHub. Bikin ulang (sekitar 10 menit): clone MakeHuman, set `MH`, `pip install embreex trimesh numba scikit-image scipy`, lalu di `scripts/sinema`: `python3 tekstur.py; python3 tokoh.py korban; python3 tokoh.py hantu; python3 tangan.py; python3 kamar.py; python3 tidur.py badan; python3 tidur.py miring; python3 tidur.py lurus; python3 tidur.py pak`.
+
+**Pelajaran**
+- **Pantulan:** jangan cermin lewat matriks kamera, arah cahaya di kulit kebalik dan muka jadi item. Render biasa ke target, terus balik koordinat x waktu dibaca di layar HP.
+- **Hantu di belakang bahu:** geser 22 cm ke samping dan 15 cm ke belakang, satu lampu sempit (sudut 0.17) per muka, badan dibiarin gelap. Kalau lampunya lebar, potongan kaos di bahu kelihatan sobek.
+- **Bibir:** mesh dasarnya sedikit kebuka. Mulut nutup = `buka: -0.2`. Gigi yang ngintip pas tidur atau nahan napas langsung kelihatan aneh.
+- **Selimut:** simulasi kain bebas gampang meledak atau tembus. Yang jalan: tenda dari peta tinggi badan (`selubung`), diendapin 40 langkah (`settle`), terus diangkat di tempat badan masih nembus (`angkat`). Kaki yang tegak bikin menara, jadi pendekin dulu.
+- **Gelap tapi kebaca:** muka sekitar 90-120 dari 255, latar 5-25. Terangin lewat `C.gain`, bukan exposure, biar item tetap item. Foto kecil selalu kelihatan lebih gelap dari video aslinya.
+- **Subtitle:** jangan nabrak tombol play atau baris daftar di aplikasi. Taruh di sela-selanya (`CY`) dan kasih bayangan bulat hitam tipis.
+- **Jumpscare:** ukur mulai katanya dari gelombang suara, bukan dari catatan waktu per kata (di sini telat 0,3 detik). Gambar, sting dan kata harus di frame yang sama. Sedetik sebelumnya beneran sunyi, napas rekaman ikut dimatiin.
+- **Suara:** drone 40 Hz nggak kedengeran di HP. Tambah nada 160-400 Hz dan ukur ulang lapisan di atas 180 Hz. Detak jantung butuh ketukan 110-230 Hz.
+- **Kain biar keliatan HD:** tenunan halus aja hilang di gambar lebar dan jadi kayak blur. Kasih pola tegas (kotak-kotak, `tekstur.selimut`), arah teksturnya ikut grid kain, bukan panjang lipatan (polanya melintir).
+- **Kasur amblas:** `Kamar.lekukan` terima beberapa titik beban sekaligus. Kameranya di atas selimut, liat ke ujung kaki yang kosong, terus titik kedua muncul lebih deket ke kamera. Dari sudut rendah lekukannya nggak keliatan.
+- **Grading akhir:** kurva ffmpeg yang naikin abu-abu gelap (0.10 ke 0.125, 0.20 ke 0.31, 0.35 ke 0.50) bikin kebaca di HP. Matiin di jumpscare biar kulitnya nggak putih rata.
+- **Render tambalan:** satu rentang = satu potongan. Pecah rentang panjang sendiri (100 frame) biar semua pekerja kepake.
+- `SpotLight` pertama pakai peta bayangan 4096 (garis cahaya jendela tajam), dua lainnya 2048.

@@ -5,7 +5,7 @@ const {bundle} = await im('@remotion/bundler'), R = await im('@remotion/renderer
 const [slug, out, scale, frames, nw = '3'] = process.argv.slice(2); fs.mkdirSync(out, {recursive: true}); process.chdir(E);
 const webpackOverride = (c) => ({...c, resolve: {...c.resolve, alias: {...(c.resolve?.alias ?? {}), '@story': path.resolve(E, 'src/videos', slug)}}});
 const b = (await im('@remotion/bundler')); const t0 = Date.now();
-const serveUrl = await (b.bundle ?? b.default.bundle)({entryPoint: E + '/src/index.ts', webpackOverride, publicDir: E + '/public'});
+const serveUrl = await (b.bundle ?? b.default.bundle)({entryPoint: E + '/' + (process.env.TOON_ENTRY ?? 'src/index.ts'), webpackOverride, publicDir: E + '/public'});
 const opts = {browserExecutable: process.env.TOON_BROWSER, timeoutInMilliseconds: 600000, inputProps: {voice: false, cap: process.env.TOON_CAP !== '0'}, logLevel: 'error'};
 const composition = await selectComposition({serveUrl, id: 'Video', ...opts}); console.log('bundle', ((Date.now() - t0) / 1000).toFixed(1));
 const L = frames.split(',').map(Number); let i = 0;

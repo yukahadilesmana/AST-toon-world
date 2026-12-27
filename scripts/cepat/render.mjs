@@ -6,7 +6,7 @@ const B = await im('@remotion/bundler'), R0 = await im('@remotion/renderer'), {r
 const [slug, out, nw = '3', len = '72', ranges] = process.argv.slice(2); fs.mkdirSync(out, {recursive: true}); process.chdir(E); const t0 = Date.now(), pad = (n) => String(n).padStart(5, '0');
 const say = (s) => fs.appendFileSync(path.join(out, 'log.txt'), `${new Date().toISOString().slice(11, 19)} ${s}\n`);
 const SV = path.join(out, 'bundle'); fs.rmSync(SV, {recursive: true, force: true});
-const serveUrl = await bundle({entryPoint: E + '/src/index.ts', outDir: SV, publicDir: E + '/public', webpackOverride: (c) => ({...c, resolve: {...c.resolve, alias: {...(c.resolve?.alias ?? {}), '@story': path.resolve(E, 'src/videos', slug)}}})});
+const serveUrl = await bundle({entryPoint: E + '/' + (process.env.TOON_ENTRY ?? 'src/index.ts'), outDir: SV, publicDir: E + '/public', webpackOverride: (c) => ({...c, resolve: {...c.resolve, alias: {...(c.resolve?.alias ?? {}), '@story': path.resolve(E, 'src/videos', slug)}}})});
 const opts = {browserExecutable: process.env.TOON_BROWSER, timeoutInMilliseconds: 600000, inputProps: {voice: false}, logLevel: 'error'};
 const composition = await selectComposition({serveUrl, id: 'Video', ...opts}), N = composition.durationInFrames; say(`bundle ${((Date.now() - t0) / 1000).toFixed(1)}s, ${N} frames ${composition.width}x${composition.height}`);
 const L = ranges ? ranges.split(',').map((r) => r.split('-').map(Number)) : Array.from({length: Math.ceil(N / +len)}, (_, i) => [i * +len, Math.min(N, (i + 1) * +len) - 1]);

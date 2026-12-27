@@ -335,3 +335,6 @@ Load `muatTrafford()` before the first frame (`public/kit_trafford/` = baked fan
 - **Motorbike** `<JupiterMX v={MotorP}/>` (`jupiter.tsx`): full 3D from every side, wheels, steering, lean, lights; `naikMotor(v, 'side' | 'front' | 'back')` gives the seats for `tfMotor` and `tfBonceng`.
 - Cards in `cerita.tsx`: `debuR` (clean cream dust), `napas`, `asapA` (exhaust), `rumputC` (grass), sun `Surya`, shy ghost `Pocong`, grey silhouettes, falling arm band, detective board `Detektif`.
 - Net of the goal: thin lines and a ball that stops 5 cm before it, otherwise the ball flies through the mesh.
+
+## Realistic horror set (cinematic pipeline, not toon)
+`engine/src/engine/film/kamar.ts` + `scripts/sinema/kamar.py`: small dark bedroom 3.2 x 3.8 m (wooden bed with blanket, blinds throwing moon stripes, nightstand with red digital clock, wooden door with iron bolt, wardrobe, fan, cobweb corner). Meshes are generated, see PANDUAN_ROOM1.md section 20.
