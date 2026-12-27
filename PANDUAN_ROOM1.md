@@ -25,6 +25,7 @@ Kalau panduan ini beda dengan `SKILL.md`, ikuti panduan ini. Kalau user minta la
 - **Tangan harus benar-benar memegang bendanya.** Gitar listrik: act `gitaris` (kiri di neck, kanan metik senar). Bendera: act `kibarb` (kepalan di samping kepala, tiang di dalam kepalan). Cek dari dekat sebelum render.
 - Logo/merek/tokoh asli hanya kalau user minta. Jangan pakai nama asli sebagai label di layar.
 - Tulisan tercetak jangan pernah di-mirror. Nggak ada anak kecil dalam konteks pernikahan.
+- **Muka Grind Boys selalu normal, jangan dibuat bonyok** (plester, mata biru, goresan, muka kotor), walaupun rekamannya bilang "babak belur". Di video maupun thumbnail. Capeknya cukup dari pose, keringat, napas, dan bintang di atas kepala.
 
 ## 3. Thumbnail TikTok
 - 3 konsep, gaya poster film komedi Hollywood: cinematic, elegan, kelihatan mahal, tetap lucu.
@@ -250,4 +251,5 @@ Kit `kits/duit/` (jalan depan rumah no. 28, loket gajian, laut di dalam saku, ka
 - Pose di potongan tengah kalimat mulai 1 frame setelah waktunya (`C1`): tulis 28,23, bukan 28,2. Kalau nggak, posenya kedip 1 frame sebelum potongan. Ngeceknya: `engine/src/engine/check/loncat.ts`.
 - Preview seluruh video dulu (tiap 4 frame, skala 0,3, sekitar 8 menit), lihat semua lembarnya, baru foto larut dan render penuh. Semua cacat ketemu sebelum render sejam.
 - **Suara:** alat bunyi lengkap ada di `scripts/audio_contoh/komedi/bunyi_alat.py` (stadion, peluit, bedug, hujan, motor, tepok jidat massal, band kecil). Patokan yang udah diterima user: suara rekaman 11-12 LU di atas efek dan 18-22 LU di atas musik.
+- **Muka bonyok ditolak user** ("normal aja"), jadi versi berplester dari orang-orang ini udah dihapus dari engine. Aturannya di bagian 2.
 - **Thumbnail:** orang di atas motor dipotong pakai `kunci_bw.py` (tembok hitam lawan tembok putih, semua warna aman). Dua muka besar lebih kuat dari tiga. Barang utama cerita (motor) jangan ketutup judul: judulnya taruh di atas.
